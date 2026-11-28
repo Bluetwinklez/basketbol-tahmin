@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-11-27T16:59:19.932776+00:00",
-  "collection_checked_at_utc": "2026-11-27T16:54:06.597772+00:00",
+  "checked_at_utc": "2026-11-28T15:49:21.078183+00:00",
+  "collection_checked_at_utc": "2026-11-28T15:45:04.902195+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -1575,8 +1575,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-21T14:51:54.245028+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 3,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.032339408021751774
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.154898654709414
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.3806283552485588
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.15863806602139086
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.089802401283552,
+        "away_absolute_error": 1.774905193026958,
+        "total_absolute_error": 2.8647075943105103,
+        "margin_absolute_error": 0.6851027917434058,
+        "total_in_80": false,
+        "log_loss": 1.501641400651326,
+        "brier": 0.948259025775864,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga"
+      },
       "fixture_review": null
     },
     {
@@ -4994,8 +5030,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-21T14:56:12.990906+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 2,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.052923223851493374
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.21903642174671606
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.476916752543349
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.18697861695757717
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.5286307137610122,
+        "away_absolute_error": 0.6653214332895356,
+        "total_absolute_error": 2.193952147050548,
+        "margin_absolute_error": 0.8633092804714766,
+        "total_in_80": true,
+        "log_loss": 0.9037879756753845,
+        "brier": 0.5351491363784708,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -12161,6 +12233,103 @@
     },
     {
       "fixture": {
+        "event_id": "EN2_2409d46b13ecd1fe7fd037be",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-04",
+        "home": "sheffield united fc",
+        "away": "west ham united fc",
+        "home_name": "Sheffield United FC",
+        "away_name": "West Ham United FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-11-28T15:45:04.902195+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-04",
+        "verified_start_utc": "2026-12-04T20:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880116",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-04T20:00:00+00:00",
+          "captured_at": "2026-11-27T16:58:18.673000+00:00",
+          "home_name": "Sheffield United",
+          "away_name": "West Ham United",
+          "provider_home_id": "398",
+          "provider_away_id": "371",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880116",
+          "status": "scheduled",
+          "event_id": "EN2_2409d46b13ecd1fe7fd037be",
+          "home": "sheffield united fc",
+          "away": "west ham united fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "sheffield united fc",
+        "away": "west ham united fc",
+        "expected_home_goals": 1.7772265075825204,
+        "expected_away_goals": 1.5584154307084,
+        "probabilities": {
+          "home": 0.4320420280840221,
+          "draw": 0.2275014787119347,
+          "away": 0.3404564932040432
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.8456869976339279,
+          "2.5": 0.6476811720683799,
+          "3.5": 0.4275223268075937
+        },
+        "both_teams_score": 0.656015907768911,
+        "total_goals_80": [
+          1,
+          6
+        ],
+        "training_cutoff_exclusive": "2026-11-28",
+        "training_games": 1665,
+        "prior_team_games": {
+          "sheffield united fc": 112,
+          "west ham united fc": 17
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-11-28T15:45:07.836666+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "EN2_33df370db2f6677bd3341dd0",
         "league": "EN2",
         "season": "2026-27",
@@ -14270,8 +14439,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-21T14:51:54.304825+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.052605596198425
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.284043654387696
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.09629666335596673
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.30875978825701755
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.35804137002303893,
+        "away_absolute_error": 1.1681709577585522,
+        "total_absolute_error": 0.8101295877355135,
+        "margin_absolute_error": 1.526212327781591,
+        "total_in_80": true,
+        "log_loss": 0.7254242265740487,
+        "brier": 0.399568591648888,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -23060,8 +23265,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-22T13:01:29.178437+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 3,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.01685356428595621
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.09618791094847692
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.274616713297756
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.11668111884267984
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.2150673557013794,
+        "away_absolute_error": 1.6564518350534387,
+        "total_absolute_error": 0.4413844793520596,
+        "margin_absolute_error": 2.8715191907548183,
+        "total_in_80": true,
+        "log_loss": 1.485249851490833,
+        "brier": 0.9662198756344196,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -29689,8 +29930,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-21T14:51:54.356721+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.6011035485915011
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2911124588151489
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.1001857733364066
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.33008312697026687
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.4390223277704044,
+        "away_absolute_error": 1.3989494422293063,
+        "total_absolute_error": 1.8379717699997107,
+        "margin_absolute_error": 0.9599271144589019,
+        "total_in_80": true,
+        "log_loss": 0.9580630327775662,
+        "brier": 0.5764448825830829,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1"
+      },
       "fixture_review": null
     },
     {
@@ -33686,8 +33963,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-22T13:01:29.237221+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 0,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.5027991591136085
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.20401374584151846
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.056968298029609434
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.2372343370131656
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.9894945601171218,
+        "away_absolute_error": 1.492961690309761,
+        "total_absolute_error": 2.482456250426883,
+        "margin_absolute_error": 0.5034671301926391,
+        "total_in_80": false,
+        "log_loss": 1.344239945032206,
+        "brier": 0.848097240521419,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
+      },
       "fixture_review": null
     },
     {
@@ -38996,8 +39309,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-21T14:51:54.404404+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.008198365326304743
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.5836457150105557
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.3240971325672495
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.11486127857831702
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.796630019432858,
+        "away_absolute_error": 0.2175501630517993,
+        "total_absolute_error": 2.0141801824846572,
+        "margin_absolute_error": 1.5790798563810586,
+        "total_in_80": true,
+        "log_loss": 1.8544683391873917,
+        "brier": 1.2252638848305937,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie"
+      },
       "fixture_review": null
     },
     {
@@ -41128,6 +41477,103 @@
     },
     {
       "fixture": {
+        "event_id": "NL1_ff7440977c7780afe0edae0c",
+        "league": "NL1",
+        "season": "2026-27",
+        "date": "2026-12-04",
+        "home": "telstar 1963",
+        "away": "fc groningen",
+        "home_name": "Telstar 1963",
+        "away_name": "FC Groningen",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/nl.1.json",
+        "captured_at_utc": "2026-11-28T15:45:04.902195+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-04",
+        "verified_start_utc": "2026-12-04T19:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401875522",
+          "league": "NL1",
+          "season_year": 2026,
+          "start_utc": "2026-12-04T19:00:00+00:00",
+          "captured_at": "2026-11-27T16:58:19.347831+00:00",
+          "home_name": "Telstar",
+          "away_name": "FC Groningen",
+          "provider_home_id": "3735",
+          "provider_away_id": "145",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401875522",
+          "status": "scheduled",
+          "event_id": "NL1_ff7440977c7780afe0edae0c",
+          "home": "telstar 1963",
+          "away": "fc groningen"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "NL1",
+        "home": "telstar 1963",
+        "away": "fc groningen",
+        "expected_home_goals": 1.7641314882719081,
+        "expected_away_goals": 1.8741695372799865,
+        "probabilities": {
+          "home": 0.3689582893095658,
+          "draw": 0.21775781195346264,
+          "away": 0.4132838987369716
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.8780266724331388,
+          "2.5": 0.7039770028595065,
+          "3.5": 0.4928953057572686
+        },
+        "both_teams_score": 0.7014790798135707,
+        "total_goals_80": [
+          1,
+          6
+        ],
+        "training_cutoff_exclusive": "2026-11-28",
+        "training_games": 919,
+        "prior_team_games": {
+          "telstar 1963": 47,
+          "fc groningen": 81
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-11-28T15:45:07.868890+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "PT1_16ff5031c2fa00975ab8144b",
         "league": "PT1",
         "season": "2026-27",
@@ -41521,8 +41967,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T15:25:05.297308+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06519421507167397
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2525763400732699
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.07723473275561266
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.21022557463562155
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.3037899940606703,
+        "away_absolute_error": 0.6401369843953955,
+        "total_absolute_error": 0.33634699033472515,
+        "margin_absolute_error": 0.9439269784560658,
+        "total_in_80": true,
+        "log_loss": 0.9598598374158116,
+        "brier": 0.5758225937326356,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -44424,8 +44906,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T15:12:27.659393+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 2,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06417227722343452
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.24988852549004623
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.5179726347688401
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.20823219397228737
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.640078568250807,
+        "away_absolute_error": 0.6854089852589884,
+        "total_absolute_error": 2.325487553509795,
+        "margin_absolute_error": 0.9546695829918186,
+        "total_in_80": true,
+        "log_loss": 0.9656787497405234,
+        "brier": 0.5802748276532742,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_S%C3%BCper_Lig"
+      },
       "fixture_review": null
     },
     {
@@ -45500,8 +46018,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T15:12:27.766915+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.10760082022769174
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.35138493388239134
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.04127404128126492
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2843061169405329
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.2512495272661872,
+        "away_absolute_error": 0.9389404793539335,
+        "total_absolute_error": 0.6876909520877463,
+        "margin_absolute_error": 1.1901900066201208,
+        "total_in_80": true,
+        "log_loss": 1.1627399608380204,
+        "brier": 0.7165400410693801,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_S%C3%BCper_Lig"
+      },
       "fixture_review": null
     },
     {
@@ -46064,46 +46618,6 @@
   ],
   "skipped": [
     {
-      "event_id": "BR1_324c366a5b6a0dfbdd775fa5",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "BR1_6ff25a489447a08c0d3ed2a8",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "BR1_836551b8168ab8548c223bfb",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "BR1_8e362510af5c106e7798a4b9",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "BR1_962f2bf9edec3fab65a1de34",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "BR1_9835925969045d6ed09a7de9",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "BR1_aa70efd12032aa34e3b18781",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "BR1_ac1080009c8552500bc1a7eb",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "BR1_baffb0ef870940263ba7d52c",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "BR1_f926cff72ff4e87dcb21f062",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
       "event_id": "BR1_0bb146ce9f90fc706f9baa23",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
@@ -46144,180 +46658,80 @@
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
     {
-      "event_id": "EN2_2409d46b13ecd1fe7fd037be",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "NL1_ff7440977c7780afe0edae0c",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "DE1_065e05c409d2d243a54fee5d",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "DE1_09926564cf1e3d4d45bed438",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "DE1_2dbc56577007ea94a87708ae",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
       "event_id": "DE1_3f94615518b274aa866c9fca",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "DE1_47a3d2ae4b8aacb35377ca3b",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "DE1_6bf91519ab75cbdf24363bb6",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "DE1_83e8ab412cbd84283d7538d4",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "DE1_84124b16df0d406b62dc457e",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "DE1_fe48bf4738236243cf8281d0",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN1_255392465ee1edc9f274d27f",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN1_40179dd1c0be314d79cdb93e",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_607716b410c961bc6699539a",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_6feb6779d60525061aa551fd",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_7f6905d837d1568bb63892fa",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN1_bf6aae52243677aed5e554c6",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_cc403285a5f4ab8c00ec5beb",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_cde98a7ba31dc1ad76c01ec6",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN1_e0b9b93d53ab08bc0a483f15",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN1_e2abdb356aa6884fa4c41c39",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_1101df27791a8c57c540c55a",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_192e3f02d8fbce02f5d6cdb7",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_1933e9def997788c79620712",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_29889e8327b7326034e8f1b8",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_344b0b13e7f424fe156174b3",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_621420c693394ca291abd8e1",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_6b4365a23a097ef6b701857c",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_86c911a4455c7692a935f650",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_93064386f314f7eb3e096bf6",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_b153dca4c291e63829683408",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_0a0bd5abf89a86eb8b1e85c6",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "FR1_3e6add90a311d9a4897280fc",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_45343822af8ee1974f775f4c",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_5185654bf8788bbfeabfb09e",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_6ea36ff6d09c993e5d79e408",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_87d178db2d09edb4de4fe281",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_c00ccb2752a452202236ea0e",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_c5c6fc38f343d7720b57a229",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_fe8dbd67926eb4b567b3b03c",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "NL1_331618b1b45991b1b7bb606f",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "NL1_34c4283dd7f8b83d951a2458",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "NL1_9b1c259cf3346094073ec13b",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "NL1_9f7785f0c01920ab65b0dc17",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_f4f05030cfdbda22c5a2b4e5",
@@ -46490,38 +46904,130 @@
     {
       "event_id": "TR1_ec47941156b6aed5a8a94394",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "record": "data/football_ledger/forecasts/DE1_065e05c409d2d243a54fee5d.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/DE1_09926564cf1e3d4d45bed438.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/DE1_2dbc56577007ea94a87708ae.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/DE1_6bf91519ab75cbdf24363bb6.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/DE1_83e8ab412cbd84283d7538d4.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/DE1_84124b16df0d406b62dc457e.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_255392465ee1edc9f274d27f.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_40179dd1c0be314d79cdb93e.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_bf6aae52243677aed5e554c6.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_e0b9b93d53ab08bc0a483f15.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_e2abdb356aa6884fa4c41c39.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_1101df27791a8c57c540c55a.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_192e3f02d8fbce02f5d6cdb7.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_1933e9def997788c79620712.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_29889e8327b7326034e8f1b8.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_344b0b13e7f424fe156174b3.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_621420c693394ca291abd8e1.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_6b4365a23a097ef6b701857c.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_86c911a4455c7692a935f650.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_93064386f314f7eb3e096bf6.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_b153dca4c291e63829683408.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/FR1_3e6add90a311d9a4897280fc.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/NL1_331618b1b45991b1b7bb606f.json",
+      "reason": "Forecast was recorded after requested clock"
     }
   ],
-  "pending": 134,
+  "pending": 126,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 292,
-    "winner_accuracy": 0.5787671232876712,
-    "log_loss": 0.9774814797857793,
-    "brier": 0.5803766525178893,
-    "total_mae": 1.428196281092625,
-    "margin_mae": 1.4435856965239824,
-    "total_in_80": 0.886986301369863,
-    "team_score_games": 292,
-    "home_score_mae": 1.0041597162728466,
-    "away_score_mae": 1.01026617343089,
-    "team_score_mae": 1.0072129448518683,
+    "games": 302,
+    "winner_accuracy": 0.5761589403973509,
+    "log_loss": 0.9843898854861942,
+    "brier": 0.5855682868710321,
+    "total_mae": 1.4338662966435054,
+    "margin_mae": 1.4357762504796514,
+    "total_in_80": 0.8841059602649006,
+    "team_score_games": 302,
+    "home_score_mae": 1.00273656950112,
+    "away_score_mae": 1.0120414563097602,
+    "team_score_mae": 1.0073890129054401,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.8013698630136986,
-        "brier": 0.16076000690859726
+        "accuracy": 0.8013245033112583,
+        "brier": 0.1604162655470935
       },
       "over_2.5": {
-        "accuracy": 0.5205479452054794,
-        "brier": 0.25147055102115673
+        "accuracy": 0.5198675496688742,
+        "brier": 0.252040361785043
       },
       "over_3.5": {
-        "accuracy": 0.6712328767123288,
-        "brier": 0.22520600652900674
+        "accuracy": 0.6655629139072847,
+        "brier": 0.22551769868759794
       },
       "both_teams_score": {
-        "accuracy": 0.547945205479452,
-        "brier": 0.2451964191325327
+        "accuracy": 0.5529801324503312,
+        "brier": 0.2442164059764516
       }
     }
   },
