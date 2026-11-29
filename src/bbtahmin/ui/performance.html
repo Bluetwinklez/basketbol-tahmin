@@ -192,6 +192,43 @@
           </table>
         </div>
       </section>
+      <details id="match-explorer" class="results-section match-explorer">
+        <summary>Match records</summary>
+        <p class="muted">Inspect saved pregame records. Historical replay is separate from the live ledger.</p>
+        <form id="match-filters" class="match-filters" role="search" aria-label="Filter match records">
+          <label>Search team or match ID
+            <input name="q" type="search" maxlength="160" />
+          </label>
+          <label>League <select id="match-league" name="league"><option value="">All</option></select></label>
+          <label>Final status
+            <select name="status">
+              <option value="">All</option>
+              <option value="pending">Pending</option>
+              <option value="reported_final">Final reported</option>
+              <option value="fixture_review">Under review</option>
+            </select>
+          </label>
+          <button class="match-control" type="submit">Find matches</button>
+        </form>
+        <p id="match-list-status" role="status" class="muted"></p>
+        <ul id="match-list" class="match-list"></ul>
+        <div id="match-paging" class="match-paging" hidden>
+          <button type="button" class="match-control" id="match-prev">Previous</button>
+          <button type="button" class="match-control" id="match-next">Next</button>
+        </div>
+        <details id="match-coverage" class="match-coverage" hidden>
+          <summary>Ligue 1 source coverage</summary>
+          <div id="match-coverage-body"></div>
+        </details>
+      </details>
+      <dialog id="match-dialog" class="match-dialog" aria-labelledby="match-dialog-title">
+        <header class="match-dialog-header">
+          <h2 id="match-dialog-title">Match record</h2>
+          <button type="button" class="match-control" id="match-close" autofocus>Close</button>
+        </header>
+        <p id="match-detail-status" role="status" class="muted"></p>
+        <div id="match-detail-body"></div>
+      </dialog>
       <details class="run-settings perf-definitions">
         <summary>Methodology &amp; definitions</summary>
         <dl id="definitions-list" class="perf-def-list"></dl>
