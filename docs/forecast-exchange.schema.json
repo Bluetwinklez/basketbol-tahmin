@@ -1,0 +1,454 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Basketbol-tahmin forecast exchange JSONL row",
+  "description": "Use separate files for predictions and finals. The CLI validates UTC timing, cross-row identity and paired fixture semantics.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/prediction"
+    },
+    {
+      "$ref": "#/$defs/final"
+    }
+  ],
+  "$defs": {
+    "prediction": {
+      "type": "object",
+      "required": [
+        "sport",
+        "league",
+        "season",
+        "event_id",
+        "provider_event_id",
+        "match_date",
+        "kickoff_utc",
+        "cutoff_kind",
+        "spec",
+        "experiment",
+        "period",
+        "lead_days",
+        "cutoff_utc",
+        "variant",
+        "model_id",
+        "class_labels",
+        "probabilities",
+        "selected"
+      ],
+      "properties": {
+        "spec": {
+          "const": "forecast-exchange-prediction-v1"
+        },
+        "sport": {
+          "enum": [
+            "football",
+            "basketball"
+          ]
+        },
+        "league": {
+          "type": "string",
+          "minLength": 1
+        },
+        "season": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_event_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "match_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "kickoff_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cutoff_kind": {
+          "enum": [
+            "hypothetical_archive",
+            "live_frozen"
+          ]
+        },
+        "experiment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "period": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lead_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cutoff_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "variant": {
+          "enum": [
+            "reference",
+            "candidate"
+          ]
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "class_labels": {
+          "type": "array"
+        },
+        "probabilities": {
+          "type": "array"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "expected_home": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "expected_away": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "total_interval_80": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "margin_interval_80": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nominal_coverage": {
+          "enum": [
+            0.8,
+            null
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sport": {
+                "const": "football"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "class_labels": {
+                "const": [
+                  "home",
+                  "draw",
+                  "away"
+                ]
+              },
+              "probabilities": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sport": {
+                "const": "basketball"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "class_labels": {
+                "const": [
+                  "home",
+                  "away"
+                ]
+              },
+              "probabilities": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "cutoff_kind": {
+                "const": "live_frozen"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provider_event_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kickoff_utc": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "lead_days": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kickoff_utc": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "score"
+                ]
+              },
+              {
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "required": [
+                  "actual_home"
+                ]
+              },
+              {
+                "required": [
+                  "actual_away"
+                ]
+              },
+              {
+                "required": [
+                  "first_final_observed_utc"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "final": {
+      "type": "object",
+      "required": [
+        "sport",
+        "league",
+        "season",
+        "event_id",
+        "provider_event_id",
+        "match_date",
+        "kickoff_utc",
+        "cutoff_kind",
+        "spec",
+        "first_final_observed_utc",
+        "score",
+        "source"
+      ],
+      "properties": {
+        "spec": {
+          "const": "forecast-exchange-final-v1"
+        },
+        "sport": {
+          "enum": [
+            "football",
+            "basketball"
+          ]
+        },
+        "league": {
+          "type": "string",
+          "minLength": 1
+        },
+        "season": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_event_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "match_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "kickoff_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cutoff_kind": {
+          "enum": [
+            "hypothetical_archive",
+            "live_frozen"
+          ]
+        },
+        "first_final_observed_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "cutoff_kind": {
+                "const": "live_frozen"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provider_event_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kickoff_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "first_final_observed_utc": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sport": {
+                "const": "basketball"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
