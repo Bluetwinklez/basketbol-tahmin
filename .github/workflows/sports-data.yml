@@ -63,6 +63,17 @@ jobs:
         if: always() && steps.collect.outcome != 'skipped'
         continue-on-error: true
         run: python -m scripts.run_shadow_ci
+      - name: Freeze and settle the Ligue 1 Davidson–Elo shadow test
+        id: ligue1_shadow
+        if: always() && steps.collect.outcome != 'skipped'
+        continue-on-error: true
+        run: |
+          shadow_dir="$RUNNER_TEMP/ligue1-davidson-shadow"
+          mkdir -p "$shadow_dir"
+          if [ -d data/ligue1_davidson_shadow ]; then
+            cp -a data/ligue1_davidson_shadow/. "$shadow_dir/"
+          fi
+          python -m scripts.run_ligue1_davidson_shadow --output "$shadow_dir"
       - name: Freeze football forecasts after independent checks and supplements
         id: football
         if: always() && steps.collect.outcome != 'skipped'
@@ -81,9 +92,14 @@ jobs:
         if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && steps.shadow.outcome == 'success' && steps.football.outcome == 'success'
         env:
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
+          LIGUE1_SHADOW_OUTCOME: ${{ steps.ligue1_shadow.outcome }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ "$LIGUE1_SHADOW_OUTCOME" = success ]; then
+            mkdir -p data/ligue1_davidson_shadow
+            cp -a "$RUNNER_TEMP/ligue1-davidson-shadow/." data/ligue1_davidson_shadow/
+          fi
           git add data/ docs/kanit/competitions/ docs/kanit/asia_data/
           if [ "$SCORECARD_OUTCOME" = success ]; then
             cp "$RUNNER_TEMP/live-scorecard/scorecard.json" "$RUNNER_TEMP/live-scorecard/scorecard.md" docs/kanit/live_scorecard/
@@ -106,10 +122,11 @@ jobs:
             data/football/licensed_collection.json
             data/football/licensed_source_refresh.json
             data/improvement_shadow/experiments/
+            data/ligue1_davidson_shadow/
             docs/kanit/asia_data/
             docs/kanit/competitions/*_collection.json
       - name: Surface incomplete source refresh
-        if: always() && (steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.football.outcome == 'failure' || steps.scorecard.outcome == 'failure')
+        if: always() && (steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.ligue1_shadow.outcome == 'failure' || steps.football.outcome == 'failure' || steps.scorecard.outcome == 'failure')
         shell: bash
         env:
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}
@@ -117,6 +134,7 @@ jobs:
           LICENSED_SOURCES_OUTCOME: ${{ steps.licensed_sources.outcome }}
           LICENSED_OUTCOME: ${{ steps.licensed.outcome }}
           SHADOW_OUTCOME: ${{ steps.shadow.outcome }}
+          LIGUE1_SHADOW_OUTCOME: ${{ steps.ligue1_shadow.outcome }}
           FOOTBALL_OUTCOME: ${{ steps.football.outcome }}
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
         run: |
@@ -133,6 +151,7 @@ jobs:
             printf '| Licensed-source inspection | %s |\n' "$LICENSED_SOURCES_OUTCOME"
             printf '| Licensed supplement | %s |\n' "$LICENSED_OUTCOME"
             printf '| Shadow forecasts | %s |\n' "$SHADOW_OUTCOME"
+            printf '| Ligue 1 Davidson–Elo shadow | %s |\n' "$LIGUE1_SHADOW_OUTCOME"
             printf '| Football forecasts | %s |\n' "$FOOTBALL_OUTCOME"
             printf '| Live forecast scorecard | %s |\n' "$SCORECARD_OUTCOME"
             echo
