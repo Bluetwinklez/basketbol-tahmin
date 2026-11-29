@@ -18,9 +18,13 @@ Publisher scores are used to check the licensed scores, not as a training feed.
 An independently checked date may correct a training overlay only with its
 explicit original date retained. The frozen forecast stays quarantined for a
 separate pregame-timing review; no original forecast is rewritten or
-automatically awarded a correct result. Source/score conflicts preserve the prior
-league supplement. These are community/publisher observations, not official
-verification or certified calendar completeness.
+automatically awarded a correct result. Unexpected source/score conflicts preserve
+the prior league supplement. A score conflict reviewed against an official match
+report can be recorded in `data/football/licensed_score_reviews.json`. The exact
+fixture, date, source URLs and conflicting scores must match for the collector to
+skip the licensed row and continue with other verified fixtures. The collector
+reports the skip and never imports the official or publisher score as a replacement.
+The supplement does not certify calendar completeness.
 
 `python scripts/inspect_wikipedia_football.py` inspects current matrices;
 `python scripts/confirm_football_fixtures.py --lookback 40` checks existing fixture
