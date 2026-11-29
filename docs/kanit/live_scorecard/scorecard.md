@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-11-29T10:24:41.669968+00:00**.
+Data cutoff (UTC) **2026-11-29T13:56:34.327899+00:00**.
 
 ## Definitions
 
@@ -17,9 +17,9 @@ Data cutoff (UTC) **2026-11-29T10:24:41.669968+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-11-29T10:24:08.877054+00:00**.
+Ledger cutoff (UTC) **2026-11-29T13:55:39.849436+00:00**.
 Class order is home, away.
-Ledger availability: pending: 126, scored: 394.
+Ledger availability: pending: 127, scored: 394.
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---|---:|---:|---:|---:|
@@ -201,13 +201,13 @@ Ledger availability: pending: 126, scored: 394.
 
 ## Football
 
-Ledger cutoff (UTC) **2026-11-29T10:24:41.669968+00:00**.
+Ledger cutoff (UTC) **2026-11-29T13:56:34.327899+00:00**.
 Class order is home, draw, away.
 Excluded 128 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 7, FR1 11, IT1 27, NL1 15, PT1 13, TR1 5).
 Source errors in the football daily report: 8.
 - Excluded FR1 `FR1_f23f9ab69c3d540ea9e3dbe6`: provider teams, source or kickoff disagree with frozen fixture.
-Ledger availability: final conflict: 1, fixture review: 27, no verified kickoff: 128, pending: 112, scored: 211, scored without observation: 1.
+Ledger availability: final conflict: 1, fixture review: 27, no verified kickoff: 128, pending: 121, scored: 211.
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---|---:|---:|---:|---:|
