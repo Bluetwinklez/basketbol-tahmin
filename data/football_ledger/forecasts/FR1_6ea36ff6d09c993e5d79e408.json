@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-11-29T09:19:11.136389+00:00",
+  "fixture": {
+    "event_id": "FR1_6ea36ff6d09c993e5d79e408",
+    "league": "FR1",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "racing club de lens",
+    "away": "le havre ac",
+    "home_name": "Racing Club de Lens",
+    "away_name": "Le Havre AC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json",
+    "captured_at_utc": "2026-11-29T09:19:07.601574+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-05",
+    "verified_start_utc": "2026-12-05T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401876385",
+      "league": "FR1",
+      "season_year": 2026,
+      "start_utc": "2026-12-05T19:45:00+00:00",
+      "captured_at": "2026-11-28T15:48:41.068102+00:00",
+      "home_name": "Lens",
+      "away_name": "Le Havre AC",
+      "provider_home_id": "175",
+      "provider_away_id": "3236",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401876385",
+      "status": "scheduled",
+      "event_id": "FR1_6ea36ff6d09c993e5d79e408",
+      "home": "racing club de lens",
+      "away": "le havre ac"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "FR1",
+    "home": "racing club de lens",
+    "away": "le havre ac",
+    "expected_home_goals": 2.181467602094855,
+    "expected_away_goals": 0.9263537737696199,
+    "probabilities": {
+      "home": 0.6598544887941064,
+      "draw": 0.19230924730875645,
+      "away": 0.14783626389713733
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      2,
+      0
+    ],
+    "over": {
+      "1.5": 0.8163876554165845,
+      "2.5": 0.6005275280328198,
+      "3.5": 0.3769092886727892
+    },
+    "both_teams_score": 0.5358275092113355,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-11-29",
+    "training_games": 902,
+    "prior_team_games": {
+      "racing club de lens": 100,
+      "le havre ac": 100
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "9c01e49ccd17ca39fe207e7f98c70768a9f2a4c32e5ddd6dbd64b7cd21d91934",
+  "source_code_sha256": "e22140e4ea93345fa34a25c3f6276a265066c7b94469e20fc25bd05eeff3201d",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-11-29T09:19:09.244115+00:00",
+    "information_cutoff_exclusive": "2026-11-29",
+    "teams": {
+      "racing club de lens": {
+        "prior_finals": 113,
+        "active_season_finals": 11,
+        "last_final_date": "2026-11-21",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "le havre ac": {
+        "prior_finals": 113,
+        "active_season_finals": 11,
+        "last_final_date": "2026-11-20",
+        "days_since_last_final": 9,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "4ee90cdb141ea32c9fd40bc5823165bb7d615a1956b7df65979ddcc7fbf9761a"
+}
