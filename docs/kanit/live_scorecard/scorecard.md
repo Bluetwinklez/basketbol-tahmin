@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-11-29T09:58:57.079937+00:00**.
+Data cutoff (UTC) **2026-11-29T10:24:41.669968+00:00**.
 
 ## Definitions
 
@@ -17,7 +17,7 @@ Data cutoff (UTC) **2026-11-29T09:58:57.079937+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-11-29T09:58:11.778290+00:00**.
+Ledger cutoff (UTC) **2026-11-29T10:24:08.877054+00:00**.
 Class order is home, away.
 Ledger availability: pending: 126, scored: 394.
 
@@ -201,7 +201,7 @@ Ledger availability: pending: 126, scored: 394.
 
 ## Football
 
-Ledger cutoff (UTC) **2026-11-29T09:58:57.079937+00:00**.
+Ledger cutoff (UTC) **2026-11-29T10:24:41.669968+00:00**.
 Class order is home, draw, away.
 Excluded 128 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 7, FR1 11, IT1 27, NL1 15, PT1 13, TR1 5).
