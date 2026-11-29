@@ -1,0 +1,55 @@
+"""Run the canonical paired cycle and summarize its active experiment."""
+
+import os
+from pathlib import Path
+
+
+def render_summary(report):
+    experiment_id = report["experiment_id"]
+    active = [experiment for experiment in report["experiments"] if experiment["active_experiment"]]
+    if len(active) != 1 or active[0]["experiment_id"] != experiment_id:
+        raise ValueError("Expected one active experiment matching the cycle report")
+    experiment = active[0]
+
+    snapshot = "Verified" if experiment["source_snapshot_verified"] else "Unverified"
+    lines = [
+        "### Paired forward forecasts",
+        "",
+        f"Active experiment: `{experiment_id}`",
+        "",
+        "| Measure | Count or status |",
+        "| --- | --- |",
+        f"| New pregame pairs this run | {report['new_pairs']} |",
+        f"| Reused pregame pairs this run | {report['reused_pairs']} |",
+        f"| Settled games in active experiment | {experiment['settled_games']} |",
+        f"| Pending games in active experiment | {experiment['pending']} |",
+        f"| Rejected settlements in active experiment | {len(experiment['rejected'])} |",
+        f"| Skipped entries this run | {len(report['skipped'])} |",
+        f"| Frozen source snapshot | {snapshot} |",
+        "",
+        "| League with settled games | Settled games | Match days | Promotion review eligible |",
+        "| --- | ---: | ---: | --- |",
+    ]
+    for league in experiment["leagues"]:
+        paired = league["paired"]
+        eligibility = "Yes" if league["promotion_review_eligible"] else "No"
+        lines.append(
+            f"| {league['league']} | {paired['games']} | {paired['day_blocks']} | {eligibility} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    # The cycle's file hash is part of the frozen experiment identity. Keep
+    # Actions presentation here so report changes preserve the active cohort.
+    from scripts.run_shadow_cycle import run
+
+    summary = render_summary(run())
+    print(summary, end="")
+    if summary_path := os.getenv("GITHUB_STEP_SUMMARY"):
+        with Path(summary_path).open("a", encoding="utf-8") as output:
+            output.write(summary)
+
+
+if __name__ == "__main__":
+    main()

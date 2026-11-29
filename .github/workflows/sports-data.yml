@@ -62,7 +62,7 @@ jobs:
         id: shadow
         if: always() && steps.collect.outcome != 'skipped'
         continue-on-error: true
-        run: python scripts/run_shadow_cycle.py
+        run: python -m scripts.run_shadow_ci
       - name: Freeze football forecasts after independent checks and supplements
         id: football
         if: always() && steps.collect.outcome != 'skipped'
