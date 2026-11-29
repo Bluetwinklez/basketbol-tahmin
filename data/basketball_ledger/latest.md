@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-11-29T13:55:37.114272+00:00
+Checked: 2026-11-29T15:51:12.619941+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -62,11 +62,12 @@ Checked: 2026-11-29T13:55:37.114272+00:00
 | 06 Dec 01:00 | UKR | NIKO-BASKET (Mykolaiv) – KYIV-BASKET (Kyiv) | 79.9–80.5 | 43.8% | not selected |
 | 06 Dec 01:00 | UKR | CHERKASKI MAVPY (Cherkasy) – KHARKIVSKI SOKOLY (Kharkiv) | 64.7–85.2 | 22.3% | passed |
 | 06 Dec 14:00 | UKR | DNIPRO (Dnipro) – RIVNE (Rivne) | 82.2–71.7 | 77.0% | passed |
+| 06 Dec 17:00 | UKR | ZAPORIZHZHYA (Zaporizhzhya) – VOLYN (Lutsk) | 80.6–70.6 | 70.1% | passed |
 | 04 Dec 04:05 | ARG_LNB | FERRO – RACING (CH) | 82.8–77.4 | 65.5% | passed |
 | 05 Dec 04:00 | ARG_LNB | OLIMPICO (LB) – SAN LORENZO | 84.2–76.6 | 72.8% | passed |
 | 06 Dec 02:05 | ARG_LNB | PLATENSE – RACING (CH) | 81.8–77.1 | 62.8% | not selected |
 
-Settled: 394; pending: 124; winner accuracy: 69.0%.
+Settled: 394; pending: 125; winner accuracy: 69.0%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -349,6 +350,7 @@ Settled: 394; pending: 124; winner accuracy: 69.0%.
 | E2026_99 | final | 88–67 | True | 9.71 | 19.41 | 14.02 | True / True |
 | E2026_85 | final | 94–79 | True | 6.24 | 6.79 | 12.49 | True / True |
 | E2026_137 | final | 71–84 | False | 9.06 | 9.59 | 18.11 | True / False |
+| UKR_2026_N72_UKR_334833_UKR_4657261 | pending | — | — | — | — | — | — |
 | ECW_F135315 | final | 43–96 | True | 8.13 | 7.70 | 16.27 | True / True |
 | ARG_LNB_4e653fb7b84a45d993c7c9ca | final | 97–93 | True | 11.78 | 23.56 | 4.74 | False / True |
 | TR_BSL_BID2026_1518185 | pending | — | — | — | — | — | — |
@@ -631,7 +633,6 @@ Settled: 394; pending: 124; winner accuracy: 69.0%.
 - JP_B2_507422: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B2_507425: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B2_507434: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- UKR_2026_N48_UKR_334833_UKR_4704541: Fixture changed; original forecast retained, manual review required
 - NBA: No NBA schedule snapshot; run with --guncelle
 - data/basketball_ledger/forecasts/0c5b33bf9264fa036fbd9da2c10bebe5fe997ef378bbad0856b469539ddde9cd.json: Rescheduled fixture requires explicit review
 - data/basketball_ledger/forecasts/57f3a131963185bb48315d171aebc0295abf63b28ae362172c923e77a03cd9df.json: Rescheduled fixture requires explicit review

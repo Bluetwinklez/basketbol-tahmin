@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-11-29T15:47:09.239296+00:00",
+  "fixture": {
+    "event_id": "DE1_47a3d2ae4b8aacb35377ca3b",
+    "league": "DE1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "fc schalke 04",
+    "away": "borussia dortmund",
+    "home_name": "FC Schalke 04",
+    "away_name": "Borussia Dortmund",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/de.1.json",
+    "captured_at_utc": "2026-11-29T15:47:04.807883+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-05",
+    "verified_start_utc": "2026-12-06T14:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401884711",
+      "league": "DE1",
+      "season_year": 2026,
+      "start_utc": "2026-12-06T14:30:00+00:00",
+      "captured_at": "2026-11-29T13:55:46.988599+00:00",
+      "home_name": "Schalke 04",
+      "away_name": "Borussia Dortmund",
+      "provider_home_id": "133",
+      "provider_away_id": "124",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401884711",
+      "status": "scheduled",
+      "event_id": "DE1_47a3d2ae4b8aacb35377ca3b",
+      "home": "fc schalke 04",
+      "away": "borussia dortmund"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "DE1",
+    "home": "fc schalke 04",
+    "away": "borussia dortmund",
+    "expected_home_goals": 0.8400044489820708,
+    "expected_away_goals": 1.6010187237542786,
+    "probabilities": {
+      "home": 0.19639338167127293,
+      "draw": 0.24994718623970197,
+      "away": 0.5536594320890251
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      0,
+      1
+    ],
+    "over": {
+      "1.5": 0.7003842059604928,
+      "2.5": 0.44097169666456937,
+      "3.5": 0.2298943811682252
+    },
+    "both_teams_score": 0.4536721677579292,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-11-29",
+    "training_games": 906,
+    "prior_team_games": {
+      "fc schalke 04": 11,
+      "borussia dortmund": 100
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "01c98dd528d59a14fa6a38bb8b707036e5fa7e0a514008d1ecbd1de3225ce15b",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-11-29T15:47:06.965473+00:00",
+    "information_cutoff_exclusive": "2026-11-29",
+    "teams": {
+      "fc schalke 04": {
+        "prior_finals": 419,
+        "active_season_finals": 11,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "borussia dortmund": {
+        "prior_finals": 554,
+        "active_season_finals": 10,
+        "last_final_date": "2026-11-21",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "d73e9f2fca1fa464b213a1038182000689eb12c034f4113b3b88a5bbf355123c"
+}

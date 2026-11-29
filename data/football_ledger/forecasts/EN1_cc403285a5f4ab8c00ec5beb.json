@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-11-29T15:47:09.339881+00:00",
+  "fixture": {
+    "event_id": "EN1_cc403285a5f4ab8c00ec5beb",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "newcastle united fc",
+    "away": "sunderland afc",
+    "home_name": "Newcastle United FC",
+    "away_name": "Sunderland AFC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.1.json",
+    "captured_at_utc": "2026-11-29T15:47:04.807883+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-05",
+    "verified_start_utc": "2026-12-06T14:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401878748",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-06T14:00:00+00:00",
+      "captured_at": "2026-11-29T13:55:44.241593+00:00",
+      "home_name": "Newcastle United",
+      "away_name": "Sunderland",
+      "provider_home_id": "361",
+      "provider_away_id": "366",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401878748",
+      "status": "scheduled",
+      "event_id": "EN1_cc403285a5f4ab8c00ec5beb",
+      "home": "newcastle united fc",
+      "away": "sunderland afc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "newcastle united fc",
+    "away": "sunderland afc",
+    "expected_home_goals": 1.587868053047102,
+    "expected_away_goals": 1.0342737985609745,
+    "probabilities": {
+      "home": 0.5021254990937875,
+      "draw": 0.2508582711375332,
+      "away": 0.2470162297686796
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7368619103841265,
+      "2.5": 0.4871147080390474,
+      "3.5": 0.2688238441753598
+    },
+    "both_teams_score": 0.5128018221563988,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-11-29",
+    "training_games": 1124,
+    "prior_team_games": {
+      "newcastle united fc": 112,
+      "sunderland afc": 49
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "01c98dd528d59a14fa6a38bb8b707036e5fa7e0a514008d1ecbd1de3225ce15b",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-11-29T15:47:06.965473+00:00",
+    "information_cutoff_exclusive": "2026-11-29",
+    "teams": {
+      "newcastle united fc": {
+        "prior_finals": 239,
+        "active_season_finals": 11,
+        "last_final_date": "2026-11-21",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "sunderland afc": {
+        "prior_finals": 315,
+        "active_season_finals": 11,
+        "last_final_date": "2026-11-21",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "1b6e64c6cef2664e3949404b50900f0c6849ac35c89c9b37c64218170932f581"
+}
