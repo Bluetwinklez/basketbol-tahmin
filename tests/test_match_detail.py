@@ -125,6 +125,31 @@ def test_verified_final_is_a_separate_exchange_resource(local_app):
     assert verify_delivery(predictions, [final], require_finals=True)["matched_finals"] == 1
 
 
+@pytest.mark.parametrize("with_production", [False, True])
+def test_final_is_blocked_by_another_provider_claiming_the_same_match(local_app, with_production):
+    server, _ = local_app
+    root = Path.cwd()
+    if with_production:
+        make_production(root)
+    make_pair(root, with_final=True)
+    path = root / "data/football_fixture_checks/settlement_finals.json"
+    evidence = json.loads(path.read_bytes())
+    original, = evidence["fixtures"]["FR1:1234"]
+    other = dict(original, provider_event_id="5678", source_url=SOURCE.replace("1234", "5678"))
+    evidence["fixtures"]["FR1:5678"] = [dict(other, event_id="unrelated-match")]
+    write(path, evidence)
+    assert get(server, DETAIL)[1]["final"]["status"] == "verified_final"
+
+    evidence["fixtures"]["FR1:5678"] = [other]
+    write(path, evidence)
+    status, detail = get(server, DETAIL)
+    assert status == 200 and detail["final"] == {"status": "final_conflict"}
+    assert detail["pair_state"] == "verified" and not detail["final_exportable"]
+    assert request(server, PREDICTIONS)[0] == 200
+    status, error = get(server, FINAL)
+    assert status == 404 and error["code"] == "verified_final_missing"
+
+
 @pytest.mark.parametrize(("change", "code"), [
     ({"information_cutoff_utc": "2025-12-03T06:46:00Z"}, "pair_mismatch"),
     ({"provider_event_id": "other"}, "pair_mismatch"),
@@ -181,9 +206,12 @@ def test_multiple_experiments_require_a_selection_and_legacy_coverage_is_optiona
                                fixtures=[
                                    dict(fixture_key="diagnostic-1", league="FR1", event_id="fixture-1",
                                         provider_event_id="1234", status="confirmation_missing", reason_detail="Fixture source unavailable.",
+                                        published_skip_reasons=["Less than 10 prior matches.", None, "", 5],
                                         window_membership="inside", kickoff_utc=KICKOFF),
                                    dict(fixture_key="diagnostic-2", league="FR1", window_membership="unknown", status="new_status"),
                                ]))
     coverage = get(server, "/api/performance/matches?sport=football")[1]["coverage"]
     assert coverage["inside"] == coverage["unknown"] == 1 and sum(coverage["counts_by_status"].values()) == 2
-    assert get(server, DETAIL)[1]["coverage"]["reason_detail"] == "Fixture source unavailable."
+    assert coverage["fixtures"][0]["published_skip_reasons"] == ["Less than 10 prior matches."]
+    assert "published_skip_reasons" not in coverage["fixtures"][1]
+    assert get(server, DETAIL)[1]["coverage"] == coverage["fixtures"][0]

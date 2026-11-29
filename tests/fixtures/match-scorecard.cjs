@@ -18,7 +18,8 @@ const coverage = {
   window_start_utc: '2025-12-04T00:00:00+00:00', window_end_utc: '2025-12-05T00:00:00+00:00',
   inside: 1, unknown: 1, fixtures: [
     {...match, fixture_key: 'inside-1', status: 'confirmation_missing', window_membership: 'inside',
-      reason_detail: 'Unknown publisher response', source_url: 'javascript:alert(9)'},
+      reason_detail: 'Unknown publisher response', source_url: 'javascript:alert(9)',
+      published_skip_reasons: ['Unknown publisher response', 'History incomplete <img src=x>', 'Verification timed out']},
     {fixture_key: 'unknown-1', status: 'new-status', window_membership: 'unknown'},
   ],
 };
