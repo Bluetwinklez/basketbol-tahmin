@@ -306,7 +306,12 @@ test('performance page renders sport tabs, baselines, market availability, zero-
       basketball: {
         cutoff_utc: '2026-11-23T18:39:45+00:00',
         class_order: ['home', 'away'],
+        availability: { total: { pending: 2 } },
         total: {
+          basketball_diagnostics: {
+            winner_margin: { compared: 10, different: 4, probability_pick_correct: 3, margin_pick_correct: 1 },
+            score: { total_in_80: { n: 8, mean: 0.75 } },
+          },
           model: sampleMetric(10, 0.7, 0.58, 0.2),
           always_home: sampleMetric(10, 0.5, 14.0, 0.4),
           expanding_rate: sampleMetric(10, 0.6, 0.69, 0.25),
@@ -352,7 +357,7 @@ test('performance page renders sport tabs, baselines, market availability, zero-
           ],
           class_frequencies: {
             home: { top_pick_n: 8, top_pick_rate: 0.667, actual_n: 5, actual_rate: 0.417 },
-            draw: { top_pick_n: 0, top_pick_rate: 0.0, actual_n: 3, actual_rate: 0.25 },
+            draw: { top_pick_n: 0, top_pick_rate: 0.0, actual_n: 3, actual_rate: 0.25, forecast_mean: 0.21 },
             away: { top_pick_n: 4, top_pick_rate: 0.333, actual_n: 4, actual_rate: 0.333 },
           },
         },
@@ -402,6 +407,9 @@ test('performance page renders sport tabs, baselines, market availability, zero-
   assert.match(d.querySelector('#calibration-body').textContent, /50%–60%/);
   assert.match(d.querySelector('#calibration-body').textContent, /90%–100%/);
   assert.equal(d.querySelector('#class-freq-section').hidden, true);
+  assert.match(d.querySelector('#sport-meta').textContent, /Pending: 2/);
+  assert.match(d.querySelector('#score-disagreement').textContent, /disagreed in 4 of 10 games/);
+  assert.match(d.querySelector('#score-diagnostics-body').textContent, /coverage875\.0%/);
 
   d.querySelector('#tab-football').click();
   const fbText = d.querySelector('#league-table-body').textContent;
@@ -414,5 +422,7 @@ test('performance page renders sport tabs, baselines, market availability, zero-
   assert.equal(tr1Rows[0].children[2].textContent, '0');
   assert.equal(tr1Rows[0].children[3].textContent, '—');
   assert.equal(d.querySelector('#class-freq-section').hidden, false);
+  assert.equal(d.querySelector('#score-diagnostics-section').hidden, true);
+  assert.match(d.querySelector('#class-freq-body').textContent, /21\.0%/);
   assert.match(d.querySelector('#sport-meta').textContent, /Excluded 5 publisher finals/);
 });

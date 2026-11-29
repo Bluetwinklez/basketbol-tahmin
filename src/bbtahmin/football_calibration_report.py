@@ -34,7 +34,8 @@ def walk_forward(games, temperatures, scale):
     """Scale predictions in freeze order and return the prior count and choice per game."""
     order = sorted(range(len(games)), key=lambda i: (games[i].frozen_at, games[i].league,
                                                      games[i].event_id))
-    finals = iter(sorted((games[i] for i in order), key=lambda game: game.known_at))
+    finals = iter(sorted((game for game in games if game.known_at is not None),
+                         key=lambda game: game.known_at))
     result = next(finals, None)
     prior_n = 0
     cumulative_loss = np.zeros(len(temperatures))
@@ -183,10 +184,12 @@ def _market_probability(prediction, field):
     return value
 
 
-def build_report(records, snapshot, temperatures, scale):
+def build_report(records, snapshot, temperatures, scale, football_evidence=None):
     """Reuse scorecard verification and join, then score the untouched forecasts."""
     records = list(records)
-    games, cutoff, missing_kickoff = _football_games(records, snapshot)
+    games, cutoff, availability, conflicts = _football_games(records, snapshot, football_evidence)
+    missing_kickoff = {league: counts["no_verified_kickoff"]
+                       for league, counts in availability.items() if counts["no_verified_kickoff"]}
     games.sort(key=lambda game: (game.frozen_at, game.league, game.event_id))
     rows = snapshot["forecasts"] if snapshot is not None else []
     review = [row for row in rows if row.get("fixture_review") or row["status"] == "fixture_review_required"]
@@ -198,6 +201,8 @@ def build_report(records, snapshot, temperatures, scale):
         "publisher_finals_without_verified_kickoff": sum(missing_kickoff.values()),
         "missing_kickoff_by_league": dict(sorted(missing_kickoff.items())),
         "fixture_review": len(review),
+        "final_conflicts": len(conflicts),
+        "duplicate_provider": sum(counts["duplicate_provider"] for counts in availability.values()),
         "other_nonfinal_by_status": dict(sorted(other.items())),
     }
 
@@ -224,8 +229,8 @@ def build_report(records, snapshot, temperatures, scale):
     if not fitted_n:
         comparison["walk_forward_limitation"] = (
             f"Walk-forward temperature fitting could not run at all. {fitted_n} of {len(y)} games "
-            f"had at least {MIN_PRIOR} earlier finals known before freeze because the football ledger "
-            "has no per-game result times. No temperature was applied, and no calibration "
+            f"had at least {MIN_PRIOR} earlier finals known before freeze. "
+            "No temperature was applied, and no calibration "
             "conclusion is possible yet. " + RELIABILITY_SCOPE
         )
 
@@ -253,8 +258,8 @@ def build_report(records, snapshot, temperatures, scale):
         "protocol": {"minimum_prior_games": MIN_PRIOR, "minimum_evaluation_games": MIN_EVALUATION,
                      "temperature_grid": list(temperatures), "bootstrap_seed": SEED,
                      "bootstrap_replicates": REPLICATES,
-                     "availability": "Scorecard known_at, the saved daily report check time. "
-                                     "Require known_at < frozen_at.",
+                     "availability": "Earliest matching independent final observation from the scorecard. "
+                                     "Require known_at < frozen_at; missing observations cannot train.",
                      "binary_baseline": "A constant-rate prediction for each game, set before freeze "
                                         "from the per-league expanding rate with one prior count per outcome.",
                      "improvement_sign": "Positive favors the candidate.",
@@ -332,6 +337,7 @@ def markdown(report):
         f"Excluded **{exclusions['total_snapshot_rows_excluded']}** snapshot rows. "
         f"{exclusions['publisher_finals_without_verified_kickoff']} publisher finals lacked a verified "
         f"kickoff and {exclusions['fixture_review']} rows required fixture review. "
+        f"{exclusions['final_conflicts']} finals were disputed and {exclusions['duplicate_provider']} rows were duplicates. "
         f"Other nonfinal rows **{sum(other.values())}**" + (f" ({nonfinal})." if other else "."),
         f"Frozen fixtures absent from the snapshot **{exclusions['frozen_fixtures_absent_from_snapshot']}**.",
     ]

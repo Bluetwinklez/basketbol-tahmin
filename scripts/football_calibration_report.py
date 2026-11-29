@@ -7,22 +7,25 @@ from pathlib import Path
 
 
 def run(root, output):
+    from bbtahmin.football.fixture_confirmation import read_settlement_evidence, SETTLEMENT_FILE
     from bbtahmin.football_calibration_report import build_report, markdown
     from scripts.evaluate_improvement_football import TEMPERATURES, temperature
     from scripts.live_scorecard import _read
 
     ledger = root / "data/football_ledger"
     snapshot = ledger / "latest.json"
+    evidence_path = root / "data/football_fixture_checks" / SETTLEMENT_FILE
     paths = sorted((ledger / "forecasts").glob("*.json"))
     report = build_report(
         [_read(path) for path in paths],
         _read(snapshot) if snapshot.exists() else None,
         (.5, .6, *TEMPERATURES),
         temperature,
+        read_settlement_evidence(evidence_path),
     )
     report["input_sha256"] = {
         path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in [*paths, *([snapshot] if snapshot.exists() else [])]
+        for path in [*paths, *(path for path in (snapshot, evidence_path) if path.exists())]
     }
     output.mkdir(parents=True, exist_ok=True)
     (output / "report.json").write_text(

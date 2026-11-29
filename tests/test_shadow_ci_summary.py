@@ -32,7 +32,7 @@ def test_summary_uses_only_the_active_cohort():
     summary = render_summary(report)
 
     assert "| Settled games in active experiment | 2 |" in summary
-    assert "| Pending games in active experiment | 6 |" in summary
+    assert "| Pending games in active experiment (excluding rejected settlements) | 5 |" in summary
     assert "| Rejected settlements in active experiment | 1 |" in summary
     assert "| Frozen source snapshot | Verified |" in summary
     assert "| KBL | 2 | 1 | No |" in summary

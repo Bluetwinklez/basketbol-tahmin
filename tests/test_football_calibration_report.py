@@ -117,7 +117,7 @@ def test_local_ledgers_are_deterministic_and_use_frozen_market_fields(tmp_path):
     assert scaling["improvement"]["ci95"]["log_loss"] == [0, 0]
     limitation = scaling["walk_forward_limitation"]
     assert "0 of 2 games had at least 30 earlier finals known before freeze" in limitation
-    assert "no per-game result times" in limitation
+    assert "missing observations cannot train" in report["protocol"]["availability"]
     assert "No temperature was applied, and no calibration conclusion is possible yet." in limitation
     assert report["one_x_two"]["reliability_scope"] in limitation
     rendered = (output / "report.md").read_text(encoding="utf-8")
