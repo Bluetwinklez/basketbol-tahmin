@@ -18,6 +18,7 @@ python scripts/live_scorecard.py
 ```
 
 `scripts/live_scorecard.py` adds `src/` to `sys.path` and invokes `bbtahmin.live_scorecard.build_scorecard` and `bbtahmin.live_scorecard.markdown`, writing outputs into `docs/kanit/live_scorecard/`.
+Pass `--output PATH` to generate both reports in a separate directory.
 
 ## Inputs and outputs
 
@@ -27,6 +28,7 @@ python scripts/live_scorecard.py
 - **Basketball frozen forecasts:** `data/basketball_ledger/forecasts/*.json` (`spec: "prospective-v1"`), plus any JSON files under `data/argentina_ledger/forecasts/` and `docs/kanit/prospective/` referenced by a settlement batch's `record` path in `check_*.json`.
 - **Football frozen forecasts:** `data/football_ledger/forecasts/*.json` (`spec: "football-prospective-v1"`).
 - **Football daily report:** `data/football_ledger/latest.json` (`spec: "football-daily-v1"`, optional if absent).
+- **Football final observations:** `data/football_fixture_checks/settlement_finals.json` (`spec: "football-settlement-evidence-v1"`, optional for older archives).
 
 ### Outputs
 
@@ -45,20 +47,22 @@ All definitions below follow `src/bbtahmin/live_scorecard.py` and the `Definitio
 - **Confidence intervals:** 95% Wilson score intervals for accuracy. Log loss and Brier use the 2.5th and 97.5th percentiles of 2,000 bootstrap samples of games with replacement (`NumPy` `default_rng` seed `20261124`, reset per cohort). Games are the resampling unit.
 - **Baselines:**
   - **Always home (`always_home`):** Assigns probability `1` to `home` and `0` to every other class.
-  - **Expanding league rate (`expanding_rate`):** Per-league class counts from eligible ledger finals known strictly before each forecast was frozen (`known_at < frozen_at`). Adds one prior count per class, giving a uniform forecast at cold start. Basketball uses the earliest saved final capture time (`captured_at`). Football uses the saved report's check time (`checked_at_utc`) because it has no per-game final observation times.
+  - **Expanding league rate (`expanding_rate`):** Per-league class counts from scored ledger finals known strictly before each forecast was frozen (`known_at < frozen_at`). Adds one prior count per class, giving a uniform forecast at cold start. Basketball uses the earliest saved final capture time. Football matches the earliest independent observation visible at the daily report cutoff by provider identity (or unambiguous archive identity), teams, verified kickoff and score. A game missing a matching observation time can contribute to model metrics without contributing to the historical counts.
   - **Market (`market`):** Uses only complete decimal odds strictly greater than `1` from the frozen prediction (`decimal_odds` by class, or `oran_ev` and `oran_dep` for basketball). Normalizes reciprocals to sum to one. When odds are present, both the `Market` row and its companion `Model on market games` row (`model_same_games`) cover the same odds-available games; otherwise the row is reported as `Market (no market data)` with `n = 0`.
 - **Calibration:** Grouped by highest forecast probability in left-closed 10 percentage-point bins, with `100%` included in the last bin (`90%–100%`). Observed frequency is the fraction whose top pick occurred. Bins begin at `50%` for basketball (`50%–60%` through `90%–100%`) and `30%` for football (`30%–40%` through `90%–100%`) to cover all 1X2 favourites.
-- **Football top picks vs. actual outcomes:** For football, the scorecard also tabulates per-class `top_pick_n`, `top_pick_rate`, `actual_n`, and `actual_rate`.
+- **Football class diagnostics:** Per-class pick and outcome counts, mean probabilities, a confusion matrix (actual rows, predicted columns) and draw-probability calibration.
+- **Basketball score diagnostics:** Mean absolute margin and total errors, measured coverage and mean width of the frozen 80% intervals, and winner accuracy for probability and margin picks on games where the two picks disagree. Every measure uses its own available-field denominator. Zero predicted margins are excluded from the disagreement comparison.
+- **Ledger availability:** Counts by sport and league for scored, pending and applicable exclusion categories. Football disputes list the event and reason. Missing observation time is a subset of scored football games.
 
 ## Latest results
 
 Use the [generated Markdown report](kanit/live_scorecard/scorecard.md) or its [JSON counterpart](kanit/live_scorecard/scorecard.json) for the current sample sizes, exclusions, metrics and data cutoff. The local app exposes the same report at `/performance`.
 
-The [GitHub sports data workflow](../.github/workflows/sports-data.yml) regenerates and publishes the scorecard after collecting sources and updating the ledgers. Refer to the cutoff printed in the report when citing results.
+The [GitHub sports data workflow](../.github/workflows/sports-data.yml) generates both scorecard files in a temporary directory and publishes them after successful generation. If the scorecard step fails, eligible data and forecast updates can still publish, the previous scorecard stays in place and the run reports failure with the scorecard outcome. Refer to the cutoff printed in the report when citing results.
 
 ## Limitations
 
-- **Uniform expanding-rate baseline in football:** Football has no per-game final observation timestamps, so `expanding_rate` uses the single saved report's `checked_at_utc` as `known_at`. Because every forecast in that snapshot was frozen before `checked_at_utc`, all football forecasts receive uniform expanding rates (`1/3` per class; Log loss `1.0986`, Brier `0.6667`, with accuracy ties broken to `home`).
+- **Football observation coverage:** A missing first-seen timestamp does not establish when a game could have informed the baseline. The report counts scored games with no usable observation and excludes those games from the expanding history. A visible disputed or incompatible final is excluded from scoring and reported.
 - **No market data:** When frozen forecasts have no complete decimal odds, the report shows market sample size zero. Any market comparison uses only matches with matching recorded odds.
 - **Matches without verified start timestamps are excluded:** Only games with a timezone-aware start strictly after the freeze are scored. In football, finals with date-only kickoff evidence (missing `verified_start_utc`) and matches flagged for `fixture_review` are excluded. The generated report lists the date-only exclusions by league.
 - **Unverified football publisher finals:** Football relies on community `publisher_final` entries from `data/football_ledger/latest.json`, which lack official verification.

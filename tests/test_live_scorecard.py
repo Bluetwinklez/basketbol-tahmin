@@ -19,9 +19,10 @@ def save(path, record):
 
 
 def basketball_game(root, event, day, probability, score=None, capture=None,
-                    frozen=None, league="E", odds=None):
+                    frozen=None, league="E", odds=None, extra_prediction=None):
     fixture = dict(event_id=event, league=league, home="H", away="A", start_utc=utc(day))
     prediction = {"ev_kazanir": probability}
+    prediction.update(extra_prediction or {})
     if odds:
         prediction.update(oran_ev=odds[0], oran_dep=odds[1])
     record = dict(spec="prospective-v1", recorded_at_utc=frozen or utc(day, 8),
@@ -42,10 +43,13 @@ def basketball_checks(root, batches):
          dict(spec="daily-research-v1", checked_at_utc=utc(23, 11), settlements=batches))
 
 
-def football_game(root, event, day, probabilities, score, verified=True, league="EN1"):
+def football_game(root, event, day, probabilities, score, verified=True, league="EN1",
+                  provider=None):
     fixture = dict(event_id=event, league=league, home="H", away="A")
     if verified:
         fixture["verified_start_utc"] = utc(day)
+    if provider:
+        fixture["independent_fixture"] = {"provider_event_id": provider}
     prediction = dict(probabilities=dict(zip(("home", "draw", "away"), probabilities)))
     record = dict(spec="football-prospective-v1", recorded_at_utc=utc(day - 1),
                   fixture=fixture, prediction=prediction)
@@ -59,6 +63,24 @@ def football_game(root, event, day, probabilities, score, verified=True, league=
 def football_report(root, rows):
     save(root / "data/football_ledger/latest.json",
          dict(spec="football-daily-v1", checked_at_utc=utc(24), forecasts=rows))
+
+
+def football_observation(row, provider, capture, archive_id=None):
+    fixture = row["fixture"]
+    return dict(league=fixture["league"], event_id=archive_id or fixture["event_id"],
+                provider_event_id=provider, home=fixture["home"], away=fixture["away"],
+                source_url=f"https://www.espn.com/soccer/game/_/gameId/{provider}",
+                status="final", start_utc=fixture["verified_start_utc"], captured_at=capture,
+                home_score=row["result"]["actual_home"], away_score=row["result"]["actual_away"])
+
+
+def football_evidence(root, *observations):
+    fixtures = {}
+    for fact in observations:
+        key = f"{fact['league']}:{fact['provider_event_id']}"
+        fixtures.setdefault(key, []).append(fact)
+    save(root / "data/football_fixture_checks/settlement_finals.json",
+         dict(spec="football-settlement-evidence-v1", fixtures=fixtures))
 
 
 def test_model_metrics_and_paired_market(tmp_path):
@@ -134,6 +156,65 @@ def test_football_multiclass_and_date_only_exclusion(tmp_path):
     frequencies = group["class_frequencies"]
     assert [frequencies[label]["top_pick_n"] for label in ("home", "draw", "away")] == [0, 1, 1]
     assert [frequencies[label]["actual_n"] for label in ("home", "draw", "away")] == [1, 1, 0]
+    assert group["confusion_actual_by_pick"] == [[0, 0, 1], [0, 1, 0], [0, 0, 0]]
+    assert frequencies["draw"]["forecast_mean"] == pytest.approx(.30)
+    assert group["draw_calibration"][4]["observed_frequency"] == 1
+
+
+def test_football_rates_use_only_first_matching_final_seen_before_freeze(tmp_path):
+    first = football_game(tmp_path, "first", 2, (.6, .2, .2), (1, 0), provider="10")
+    delayed = football_game(tmp_path, "delayed", 3, (.6, .2, .2), (0, 1), provider="20")
+    target = football_game(tmp_path, "target", 6, (.6, .2, .2), (2, 1))
+    future = football_game(tmp_path, "future", 8, (.6, .2, .2), (1, 0), provider="30")
+    football_report(tmp_path, [future, target, delayed, first])
+    football_evidence(
+        tmp_path,
+        football_observation(first, "10", utc(5, 13), "new-archive-id"),
+        football_observation(first, "10", utc(2, 15), "old-archive-id"),
+        football_observation(delayed, "20", utc(5)),  # exactly at target freeze
+        football_observation(future, "30", utc(25)),  # outside the report cutoff
+    )
+    summary = run(tmp_path, tmp_path / "out")["sports"]["football"]
+    assert summary["availability"]["total"] == {"scored": 4, "scored_without_observation": 2}
+    assert summary["total"]["expanding_rate"]["log_loss"] == pytest.approx(
+        -sum(math.log(p) for p in (1 / 3, 1 / 3, 1 / 2, 2 / 5)) / 4
+    )
+
+
+def test_football_reports_conflicting_finals_and_reissued_duplicates(tmp_path):
+    first = football_game(tmp_path, "first", 2, (.6, .2, .2), (1, 0), provider="10")
+    duplicate = football_game(tmp_path, "alias", 3, (.6, .2, .2), (1, 0), provider="10")
+    conflict = football_game(tmp_path, "conflict", 4, (.6, .2, .2), (2, 1), provider="20")
+    incompatible = football_game(tmp_path, "wrong-kickoff", 5, (.6, .2, .2), (2, 1), provider="30")
+    football_report(tmp_path, [duplicate, conflict, incompatible, first])
+    contested = football_observation(conflict, "20", utc(4, 15))
+    football_evidence(
+        tmp_path,
+        football_observation(first, "10", utc(2, 15)),
+        contested,
+        dict(contested, home_score=3, captured_at=utc(5, 16)),
+        dict(football_observation(incompatible, "30", utc(5, 15)), start_utc=utc(5, 13)),
+    )
+    summary = run(tmp_path, tmp_path / "out")["sports"]["football"]
+    assert summary["availability"]["total"] == {"scored": 1, "duplicate_provider": 1, "final_conflict": 2}
+    assert summary["total"]["model"]["n"] == 1
+    assert [row["event_id"] for row in summary["final_conflicts"]] == ["conflict", "wrong-kickoff"]
+
+
+def test_basketball_score_diagnostics_leave_missing_intervals_out_of_denominator(tmp_path):
+    first = basketball_game(tmp_path, "first", 1, .7, (80, 75), extra_prediction={
+        "fark": -1, "toplam": 151, "fark_80": [-4, 4], "toplam_80": [145, 155],
+    })
+    second = basketball_game(tmp_path, "second", 2, .6, (80, 75), extra_prediction={"fark": 0})
+    basketball_checks(tmp_path, [first, second])
+    group = run(tmp_path, tmp_path / "out")["sports"]["basketball"]["total"]["basketball_diagnostics"]
+    assert group["winner_margin"] == {
+        "compared": 1, "different": 1, "probability_pick_correct": 1, "margin_pick_correct": 0,
+    }
+    assert group["score"]["margin_absolute_error"] == {"n": 2, "mean": 5.5}
+    assert group["score"]["margin_in_80"] == {"n": 1, "mean": 0}
+    assert group["score"]["total_in_80"] == {"n": 1, "mean": 1}
+    assert group["score"]["total_width_80"] == {"n": 1, "mean": 10}
 
 
 def test_basketball_final_requires_matching_forecast_checksum(tmp_path):
