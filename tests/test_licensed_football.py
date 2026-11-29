@@ -53,6 +53,42 @@ def test_validated_final_survives_source_omission_and_reissued_date_id():
     with pytest.raises(ValueError):merge([dict(reissued,status='final',home_goals=0,away_goals=0)],[overlay()])
 
 
+def test_reviewed_score_conflict_skips_only_the_exact_source_row():
+    from scripts.collect_licensed_football import build
+
+    publisher_url = overlay()['fixture_verification_url']
+    source_url = overlay()['source_url']
+    official_url = 'https://example.org/official-result'
+    source = dict(license='CC-BY-SA-4.0', league='EN1', season='2026-27',
+                  captured_at_utc='2026-10-25T12:00Z', source_url=source_url,
+                  license_url='https://creativecommons.org/licenses/by-sa/4.0/', sha256='a'*64,
+                  rows=[dict(home_name='A', away_name='B', home_goals=4, away_goals=0),
+                        dict(home_name='C', away_name='D', home_goals=2, away_goals=1)])
+    first = dict(overlay(), home_name='A', away_name='B', start_utc='2026-10-24T19:00Z',
+                 captured_at='2026-10-25T12:00Z', source_url=publisher_url, home_score=2, away_score=0)
+    second = dict(first, event_id='y', home_name='C', away_name='D', away_score=1)
+    reviews = [dict(status='confirmed', event_id=item['event_id'], observation=item)
+               for item in (first, second)]
+    frame = pd.DataFrame([base(), dict(base(), event_id='y', home='c', away='d')])
+    conflict = dict(date='2026-10-24', licensed_source_url=source_url, publisher_url=publisher_url,
+                    licensed_score=[4, 0], publisher_score=[2, 0])
+    score_reviews = {'x': dict(observed_conflict=conflict, official_source_url=official_url)}
+
+    rows, skipped = build(frame, source, reviews, '2026-10-25T13:00Z', score_reviews=score_reviews)
+    assert [row['event_id'] for row in rows] == ['y']
+    assert skipped == [dict(event_id='x', reason='Reviewed licensed score conflict',
+                            official_source_url=official_url, **conflict)]
+
+    source['rows'][0]['home_goals'] = 3
+    with pytest.raises(ValueError, match='score conflict: x'):
+        build(frame, source, reviews, '2026-10-25T13:00Z', score_reviews=score_reviews)
+
+    source['rows'][0]['home_goals'] = 2
+    rows, skipped = build(frame, source, reviews, '2026-10-25T13:00Z', score_reviews=score_reviews)
+    assert [row['event_id'] for row in rows] == ['x', 'y']
+    assert not skipped
+
+
 def test_conflicting_new_base_snapshot_retains_previous_bytes(tmp_path):
     from bbtahmin.football.storage import save
     save([base()],'EN1','2026-27',tmp_path)
