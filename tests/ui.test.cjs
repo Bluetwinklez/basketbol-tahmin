@@ -467,6 +467,11 @@ test('match records tolerate old scorecards and expose only verified pair downlo
   assert.equal(d.querySelectorAll('img').length, 0);
   assert.equal(d.querySelectorAll('a[href^="javascript:"]').length, 0);
   assert.match(d.querySelector('#match-coverage-body').textContent, /needs review/);
+  const skipReasons = ['Unknown publisher response', 'History incomplete <img src=x>', 'Verification timed out'];
+  for (const coverage of [d.querySelector('#match-coverage-body li'), dialog.querySelector('.match-coverage-note')]) {
+    assert.deepEqual([...coverage.querySelectorAll('p.muted')].map(p => p.textContent), skipReasons);
+    assert.equal(coverage.querySelector('img'), null);
+  }
   dialog.dispatchEvent(new w.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
   assert.equal(dialog.open, false);
   assert.equal(d.activeElement, button);

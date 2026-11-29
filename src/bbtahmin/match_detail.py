@@ -224,7 +224,12 @@ class Ledger:
             if len(unique) != len(rows) or any(not isinstance(k, str) or not k for k in unique):
                 return None
             counts = defaultdict(int)
-            for row in normalized:
+            for row, source_row in zip(normalized, rows, strict=True):
+                reasons = source_row.get("published_skip_reasons")
+                if isinstance(reasons, list):
+                    row["published_skip_reasons"] = [
+                        reason for reason in reasons if isinstance(reason, str) and reason.strip()
+                    ]
                 counts[row["status"] or "unknown"] += 1
             header = {k: report.get(k) for k in ("spec", "experiment_id", "run_state", "source_state")}
             header.update({k: iso(report.get(k)) for k in (
@@ -310,21 +315,23 @@ class Ledger:
         raw = self.optional(f"data/football_fixture_checks/{SETTLEMENT_FILE}")
         if not isinstance(raw, dict) or raw.get("spec") != "football-settlement-evidence-v1" or not provider(fixture):
             return dict(status=basic)
-        provider_key = f"{fixture['league']}:{provider(fixture)}"
+        provider_id = provider(fixture)
+        provider_key = f"{fixture['league']}:{provider_id}"
         observations = raw["fixtures"].get(provider_key, [])
-        evidence = dict(raw, fixtures={provider_key: observations})
-        facts = settlement_finals(evidence)
-        if not facts:
+        # Another provider key may claim the same archive fixture.
+        fact = next((fact for fact in settlement_finals(raw)
+                     if (fact["league"], fact["event_id"]) == entry.identity[1:]
+                     and str(fact["provider_event_id"]) == provider_id
+                     and fact in observations), None)
+        if fact is None:
             return dict(status="final_conflict" if any(f.get("status") == "final" for f in observations) else basic)
-        fact, = facts
         score = [fact["home_score"], fact["away_score"]]
-        if (fact["league"] != fixture["league"] or str(fact["provider_event_id"]) != provider(fixture)
-                or not start or iso(fact["start_utc"]) != start
+        if (not start or iso(fact["start_utc"]) != start
                 or any(fact.get(side) != fixture[side] for side in ("home", "away"))
                 or not entry.recorded < timestamp(start) < timestamp(fact["captured_at"])
                 or any([row["result"]["actual_home"], row["result"]["actual_away"]] != score
                        for row in rows if row.get("status") == "publisher_final")
-                or fact.get("source_url") != f"https://www.espn.com/soccer/game/_/gameId/{provider(fixture)}"):
+                or fact.get("source_url") != f"https://www.espn.com/soccer/game/_/gameId/{provider_id}"):
             return dict(status="final_conflict")
         return result_info(score, iso(fact["captured_at"]), fact["source_url"])
 

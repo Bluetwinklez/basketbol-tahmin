@@ -416,6 +416,14 @@ function coverageText(row) {
     : 'This coverage status needs review. Check the reason and source.';
 }
 
+function appendCoverageReasons(container, row) {
+  const published = Array.isArray(row.published_skip_reasons) ? row.published_skip_reasons : [];
+  const reasons = [row.reason_detail, ...published]
+    .filter(reason => typeof reason === 'string' && reason.trim())
+    .map(reason => reason.trim());
+  for (const reason of new Set(reasons)) container.append(node('p', 'muted', reason));
+}
+
 function renderCoverage(report) {
   const panel = $('match-coverage');
   panel.hidden = report?.spec !== 'ligue1-coverage-v1';
@@ -433,7 +441,7 @@ function renderCoverage(report) {
     const entry = node('li');
     entry.append(node('strong', '', `${row.home || 'Unknown home'} – ${row.away || 'Unknown away'}`),
       node('p', '', coverageText(row)), node('small', 'muted', `${row.window_membership || 'unknown'} · ${utcLabel(row.kickoff_utc)}`));
-    if (row.reason_detail) entry.append(node('p', 'muted', String(row.reason_detail)));
+    appendCoverageReasons(entry, row);
     const link = sourceLink('Fixture source', row.source_url);
     if (link) entry.append(link);
     list.append(entry);
@@ -525,7 +533,7 @@ function renderMatch(match, params, reload) {
   if (match.coverage) {
     const status = node('div', 'match-coverage-note');
     status.append(node('strong', '', 'Source coverage'), node('p', '', coverageText(match.coverage)));
-    if (match.coverage.reason_detail) status.append(node('p', 'muted', String(match.coverage.reason_detail)));
+    appendCoverageReasons(status, match.coverage);
     body.append(status);
   }
   if (match.production) body.append(modelCard(match.production));
