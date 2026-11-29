@@ -1,5 +1,6 @@
 """Write the scorecard from the repository's existing local ledgers."""
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -10,6 +11,7 @@ def _read(path):
 
 
 def run(root, output):
+    from bbtahmin.football.fixture_confirmation import read_settlement_evidence, SETTLEMENT_FILE
     from bbtahmin.live_scorecard import build_scorecard, markdown
 
     basketball = root / "data/basketball_ledger"
@@ -29,16 +31,19 @@ def run(root, output):
         basketball_checks,
         [_read(path) for path in sorted((football / "forecasts").glob("*.json"))],
         _read(football_report) if football_report.exists() else None,
+        read_settlement_evidence(root / "data/football_fixture_checks" / SETTLEMENT_FILE),
     )
+    encoded = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    rendered = markdown(report)
     output.mkdir(parents=True, exist_ok=True)
-    (output / "scorecard.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8"
-    )
-    (output / "scorecard.md").write_text(markdown(report), encoding="utf-8")
+    (output / "scorecard.json").write_text(encoded, encoding="utf-8")
+    (output / "scorecard.md").write_text(rendered, encoding="utf-8")
     return report
 
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root / "src"))
-    run(root, root / "docs/kanit/live_scorecard")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=root / "docs/kanit/live_scorecard")
+    run(root, parser.parse_args().output)

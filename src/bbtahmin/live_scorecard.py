@@ -8,6 +8,7 @@ import pandas as pd
 
 from .experiment_metrics import losses, validate
 from .football.daily import digest as football_digest
+from .football.fixture_confirmation import settlement_finals
 from .prospective import verify
 from .quality import timestamp
 
@@ -25,7 +26,8 @@ DEFINITIONS = {
         "including checks that reference earlier Argentina and prospective forecast records. "
         "Football uses publisher finals from the saved daily report joined to immutable forecasts "
         "by fixture identity and freeze time. Community publisher finals lack official verification. "
-        "Football finals with date-only kickoff evidence and matches flagged for fixture review are excluded."
+        "Football finals with date-only kickoff evidence, disputed finals and matches flagged for "
+        "fixture review are excluded."
     ),
     "cutoff": (
         "Latest saved settlement check timestamp used, with each sport's cutoff reported separately. "
@@ -46,9 +48,9 @@ DEFINITIONS = {
     "expanding_rate": (
         "Per-league class counts from eligible ledger finals known strictly before each forecast "
         "was frozen. Add one prior count per class, giving a uniform forecast at cold start. "
-        "Basketball uses the earliest saved final capture time. Football uses the saved report's check "
-        "time because it has no per-game final observation times. All football forecasts in that "
-        "single snapshot therefore receive uniform rates."
+        "Basketball uses the earliest saved final capture time. Football uses the earliest matching "
+        "independent observation of each scored final. Scored football games without a matching "
+        "observation time are excluded from the historical counts."
     ),
     "market": (
         "Use only complete decimal odds greater than 1 from the frozen prediction. Read decimal_odds "
@@ -68,10 +70,11 @@ class Game:
     league: str
     event_id: str
     frozen_at: pd.Timestamp
-    known_at: pd.Timestamp
+    known_at: pd.Timestamp | None
     outcome: int
     probabilities: tuple[float, ...]
     market: tuple[float, ...] | None
+    score_details: dict | None = None
 
 
 def _key(fixture):
@@ -99,25 +102,48 @@ def _market(prediction, classes):
     return tuple(implied / implied.sum())
 
 
+def _basketball_score_details(prediction, home, away):
+    details = {}
+    for name, field, actual in (("margin", "fark", home - away),
+                                ("total", "toplam", home + away)):
+        estimate = prediction.get(field)
+        if estimate is not None:
+            if not np.isfinite(estimate):
+                raise ValueError(f"Invalid frozen basketball {name} estimate")
+            details[f"{name}_absolute_error"] = abs(estimate - actual)
+        interval = prediction.get(f"{field}_80")
+        if interval is not None:
+            low, high = interval
+            if not np.isfinite([low, high]).all() or low > high:
+                raise ValueError(f"Invalid frozen basketball {name} interval")
+            details[f"{name}_in_80"] = low <= actual <= high
+            details[f"{name}_width_80"] = high - low
+    if prediction.get("fark") is not None and prediction["fark"] != 0:
+        details["margin_pick"] = int(prediction["fark"] < 0)
+    return details
+
+
 def _game(sport, frozen, start, known, final):
     frozen_at, _, item = frozen
     fixture, prediction = item["fixture"], item["prediction"]
-    if not frozen_at < start < known:
+    if frozen_at >= start or (known is not None and start >= known):
         raise ValueError(f"Invalid freeze/start/final timing for {_key(fixture)}")
     home, away = final["actual_home"], final["actual_away"]
     if any(type(score) is not int or score < 0 for score in (home, away)):
         raise ValueError(f"Invalid final scores for {_key(fixture)}")
+    score_details = None
     if sport == "basketball":
         if min(home, away) == 0 or home == away:
             raise ValueError(f"Invalid basketball final for {_key(fixture)}")
         p_home = prediction["ev_kazanir"]
         probabilities = (p_home, 1 - p_home)
+        score_details = _basketball_score_details(prediction, home, away)
     else:
         probabilities = tuple(prediction["probabilities"][label] for label in CLASSES[sport])
     label = "home" if home > away else "away" if home < away else "draw"
     outcome = CLASSES[sport].index(label)
     return Game(*_key(fixture), frozen_at, known, outcome, probabilities,
-                _market(prediction, CLASSES[sport]))
+                _market(prediction, CLASSES[sport]), score_details)
 
 
 def _basketball_games(records, checks):
@@ -157,20 +183,59 @@ def _basketball_games(records, checks):
                     finals[key] = (known_at, result)
 
     games = []
+    availability = defaultdict(Counter)
     for frozen in forecasts.values():
         _, checksum, item = frozen
         fixture = item["fixture"]
         final = finals.get((checksum, fixture["event_id"]))
         if final is None:
+            availability[fixture["league"]]["pending"] += 1
             continue
         known_at, result = final
         if any(fixture[side] != result[side] for side in ("home", "away")):
             raise ValueError(f"Result identity mismatch for {_key(fixture)}")
         games.append(_game("basketball", frozen, timestamp(fixture["start_utc"]), known_at, result))
-    return games, max(cutoffs, default=None)
+        availability[fixture["league"]]["scored"] += 1
+    return games, max(cutoffs, default=None), availability
 
 
-def _football_games(records, report):
+def _football_evidence(evidence, cutoff):
+    # Record aliases separately so a moved archive ID still resolves through
+    # the provider identity, including when the provider fact is disputed.
+    aliases = defaultdict(set)
+    visible = set()
+    if evidence is None:
+        return aliases, visible, {}
+    for observations in evidence["fixtures"].values():
+        for fact in observations:
+            if timestamp(fact["captured_at"]) <= cutoff:
+                provider = (fact["league"], str(fact["provider_event_id"]))
+                aliases[_key(fact)].add(provider)
+                visible.add(provider)
+    accepted = {(fact["league"], str(fact["provider_event_id"])): fact
+                for fact in settlement_finals(evidence, now=cutoff)}
+    return aliases, visible, accepted
+
+
+def _football_observation(fixture, result, start, providers, reported_providers, visible, accepted):
+    if len(providers) > 1 or (reported_providers and reported_providers != providers):
+        return None, "ambiguous provider identity"
+    if not providers:
+        return None, None
+    provider = next(iter(providers))
+    fact = accepted.get(provider)
+    if fact is None:
+        return None, "disputed provider observation" if provider in visible else None
+    if (any(fact[side] != fixture[side] for side in ("home", "away"))
+            or fact["source_url"] != f"https://www.espn.com/soccer/game/_/gameId/{provider[1]}"
+            or timestamp(fact["start_utc"]) != start):
+        return None, "provider teams, source or kickoff disagree with frozen fixture"
+    if (fact["home_score"], fact["away_score"]) != (result["actual_home"], result["actual_away"]):
+        return None, "provider score disagrees with the daily ledger score"
+    return timestamp(fact["captured_at"]), None
+
+
+def _football_games(records, report, evidence):
     forecasts = {}
     for record in records:
         payload = dict(record)
@@ -179,35 +244,65 @@ def _football_games(records, report):
             raise ValueError("Invalid frozen football forecast")
         _retain_earliest(forecasts, record["fixture"], record, record)
     if report is None:
-        return [], None, {}
+        return [], None, {}, []
     if report["spec"] != "football-daily-v1":
         raise ValueError("Unexpected football report schema")
     checked_at = timestamp(report["checked_at_utc"])
+    aliases, visible, accepted = _football_evidence(evidence, checked_at)
     games = []
     seen = set()
-    missing_kickoff = Counter()
-    for row in report["forecasts"]:
-        if row["status"] != "publisher_final" or row.get("fixture_review"):
-            continue
+    seen_providers = set()
+    availability = defaultdict(Counter)
+    conflicts = []
+    for row in sorted(report["forecasts"], key=lambda row: timestamp(row["recorded_at_utc"])):
         fixture = row["fixture"]
         key = _key(fixture)
         frozen = forecasts.get(key)
         if (frozen is None or frozen[0] != timestamp(row["recorded_at_utc"])
                 or frozen[2]["fixture"] != fixture or key in seen):
-            raise ValueError(f"Football final does not match a unique frozen forecast for {key}")
+            raise ValueError(f"Football report row does not match a unique frozen forecast for {key}")
         seen.add(key)
+        counts = availability[fixture["league"]]
+        provider_id = fixture.get("independent_fixture", {}).get("provider_event_id")
+        reported_providers = aliases.get(key, set())
+        providers = {(fixture["league"], str(provider_id))} if provider_id else reported_providers
+        if len(providers) == 1:
+            provider = next(iter(providers))
+            if provider in seen_providers:
+                counts["duplicate_provider"] += 1
+                continue
+            seen_providers.add(provider)
+        if row.get("fixture_review") or row["status"] == "fixture_review_required":
+            counts["fixture_review"] += 1
+            continue
+        if row["status"] != "publisher_final":
+            counts["pending"] += 1
+            continue
         if not fixture.get("verified_start_utc"):
-            missing_kickoff[fixture["league"]] += 1
+            counts["no_verified_kickoff"] += 1
             continue
         start = timestamp(fixture["verified_start_utc"])
-        games.append(_game("football", frozen, start, checked_at, row["result"]))
-    return games, checked_at, missing_kickoff
+        if start >= checked_at:
+            raise ValueError(f"Football kickoff does not precede the final report for {key}")
+
+        known_at, conflict = _football_observation(fixture, row["result"], start, providers,
+                                                  reported_providers, visible, accepted)
+        if conflict:
+            counts["final_conflict"] += 1
+            conflicts.append(dict(league=fixture["league"], event_id=fixture["event_id"], reason=conflict))
+            continue
+        games.append(_game("football", frozen, start, known_at, row["result"]))
+        counts["scored"] += 1
+        if known_at is None:
+            counts["scored_without_observation"] += 1
+    return games, checked_at, availability, conflicts
 
 
 def expanding_rates(games, class_count):
     """Return predictions aligned with games, using only finals known at freeze time."""
     counts = defaultdict(lambda: np.ones(class_count, dtype=int))
-    finals = iter(sorted(games, key=lambda game: game.known_at))
+    finals = iter(sorted((game for game in games if game.known_at is not None),
+                         key=lambda game: game.known_at))
     result = next(finals, None)
     rates = np.empty((len(games), class_count))
     for index in sorted(range(len(games)), key=lambda i: games[i].frozen_at):
@@ -246,6 +341,46 @@ def _metrics(outcomes, probabilities, sport):
     return {"n": n, **dict(zip(names, means.tolist())), "ci95": dict(zip(names, ci))}
 
 
+def _calibration(confidence, correct, first_decile):
+    bins = []
+    for decile in range(first_decile, 10):
+        lo, hi = decile / 10, (decile + 1) / 10
+        mask = (confidence >= lo) & ((confidence < hi) if hi < 1 else (confidence <= hi))
+        n = int(mask.sum())
+        bins.append({
+            "lower": lo, "upper": hi, "n": n,
+            "forecast_mean": float(confidence[mask].mean()) if n else None,
+            "observed_frequency": float(correct[mask].mean()) if n else None,
+        })
+    return bins
+
+
+def _basketball_diagnostics(games, picks):
+    disagreement = Counter()
+    scores = defaultdict(list)
+    for game, pick in zip(games, picks):
+        details = game.score_details
+        if details is None:
+            continue
+        for name, value in details.items():
+            if name != "margin_pick":
+                scores[name].append(value)
+        margin_pick = details.get("margin_pick")
+        if margin_pick is not None:
+            disagreement["compared"] += 1
+            if margin_pick != pick:
+                disagreement["different"] += 1
+                disagreement["probability_pick_correct"] += int(pick == game.outcome)
+                disagreement["margin_pick_correct"] += int(margin_pick == game.outcome)
+    return {
+        "winner_margin": {key: disagreement[key] for key in (
+            "compared", "different", "probability_pick_correct", "margin_pick_correct")},
+        "score": {key: {"n": len(scores[key]), "mean": float(np.mean(scores[key])) if scores[key] else None}
+                  for key in ("margin_absolute_error", "total_absolute_error", "margin_in_80",
+                              "total_in_80", "margin_width_80", "total_width_80")},
+    }
+
+
 def _group(games, rates, sport):
     classes = CLASSES[sport]
     outcomes = np.array([game.outcome for game in games], dtype=int)
@@ -270,59 +405,68 @@ def _group(games, rates, sport):
         ),
     }
     picks = probabilities.argmax(axis=1)
-    confidence = probabilities.max(axis=1)
-    bins = []
-    for decile in range(5 if sport == "basketball" else 3, 10):
-        lo, hi = decile / 10, (decile + 1) / 10
-        mask = (confidence >= lo) & ((confidence < hi) if hi < 1 else (confidence <= hi))
-        n = int(mask.sum())
-        bins.append({
-            "lower": lo, "upper": hi, "n": n,
-            "forecast_mean": float(confidence[mask].mean()) if n else None,
-            "observed_frequency": float((picks[mask] == outcomes[mask]).mean()) if n else None,
-        })
-    group["calibration"] = bins
+    group["calibration"] = _calibration(probabilities.max(axis=1), picks == outcomes,
+                                        5 if sport == "basketball" else 3)
     if sport == "football":
+        confusion = np.zeros((3, 3), dtype=int)
+        np.add.at(confusion, (outcomes, picks), 1)
+        group["confusion_actual_by_pick"] = confusion.tolist()
+        group["draw_calibration"] = _calibration(probabilities[:, 1], outcomes == 1, 0)
         group["class_frequencies"] = {
             label: {
                 "top_pick_n": int((picks == i).sum()),
                 "top_pick_rate": float((picks == i).mean()) if games else None,
                 "actual_n": int((outcomes == i).sum()),
                 "actual_rate": float((outcomes == i).mean()) if games else None,
+                "forecast_mean": float(probabilities[:, i].mean()) if games else None,
             } for i, label in enumerate(classes)
         }
+    else:
+        group["basketball_diagnostics"] = _basketball_diagnostics(games, picks)
     return group
 
 
-def _sport_summary(games, cutoff, sport, additional_leagues=()):
+def _sport_summary(games, cutoff, sport, availability):
     games = sorted(games, key=lambda game: (game.league, game.event_id))
     rates = expanding_rates(games, len(CLASSES[sport]))
     leagues = defaultdict(list)
     for i, game in enumerate(games):
         leagues[game.league].append(i)
+    counts = Counter()
+    for league_counts in availability.values():
+        counts.update(league_counts)
     return {
         "cutoff_utc": cutoff.isoformat() if cutoff is not None else None,
         "class_order": list(CLASSES[sport]),
         "total": _group(games, rates, sport),
+        "availability": {"total": dict(counts), "by_league": dict(sorted(availability.items()))},
         "leagues": {
             league: _group([games[i] for i in leagues[league]], rates[leagues[league]], sport)
-            for league in sorted(set(leagues).union(additional_leagues))
+            for league in sorted(set(leagues).union(availability))
         },
     }
 
 
-def build_scorecard(basketball_records, basketball_checks, football_records, football_report):
+def build_scorecard(basketball_records, basketball_checks, football_records, football_report,
+                    football_evidence=None):
     """Combine parsed ledger snapshots into a JSON-serializable evaluation."""
-    basketball, basketball_cutoff = _basketball_games(basketball_records, basketball_checks)
-    football, football_cutoff, missing_kickoff = _football_games(football_records, football_report)
+    basketball, basketball_cutoff, basketball_availability = _basketball_games(
+        basketball_records, basketball_checks)
+    football, football_cutoff, football_availability, conflicts = _football_games(
+        football_records, football_report, football_evidence)
     cutoff = max((value for value in (basketball_cutoff, football_cutoff) if value is not None),
                  default=None)
     sports = {
-        "basketball": _sport_summary(basketball, basketball_cutoff, "basketball"),
-        "football": _sport_summary(football, football_cutoff, "football", missing_kickoff),
+        "basketball": _sport_summary(basketball, basketball_cutoff, "basketball", basketball_availability),
+        "football": _sport_summary(football, football_cutoff, "football", football_availability),
     }
+    missing_kickoff = {league: counts["no_verified_kickoff"]
+                       for league, counts in football_availability.items()
+                       if counts["no_verified_kickoff"]}
     sports["football"]["publisher_finals_excluded_no_verified_kickoff"] = sum(missing_kickoff.values())
     sports["football"]["kickoff_exclusions_by_league"] = dict(sorted(missing_kickoff.items()))
+    sports["football"]["final_conflicts"] = conflicts
+    sports["football"]["source_errors"] = football_report.get("source_errors", []) if football_report else []
     return {
         "spec": "live-scorecard-v1",
         "data_cutoff_utc": cutoff.isoformat() if cutoff is not None else None,
@@ -356,6 +500,12 @@ def markdown(report):
                 breakdown = ", ".join(f"{league} {n}"
                                       for league, n in summary["kickoff_exclusions_by_league"].items())
                 lines.append(f"Kickoff exclusions by league ({breakdown}).")
+            lines.append(f"Source errors in the football daily report: {len(summary['source_errors'])}.")
+            for conflict in summary["final_conflicts"]:
+                lines.append(f"- Excluded {conflict['league']} `{conflict['event_id']}`: {conflict['reason']}.")
+        counts = summary["availability"]["total"]
+        availability = ", ".join(f"{key.replace('_', ' ')}: {value}" for key, value in sorted(counts.items()))
+        lines.append(f"Ledger availability: {availability or 'no rows'}.")
         lines += ["", "| League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |",
                   "|---|---|---:|---:|---:|---:|"]
 
@@ -390,13 +540,53 @@ def markdown(report):
                 )
         if sport == "football":
             lines += ["", "### Model top picks and actual outcomes", "",
-                      "| League | Class | Top pick n | Top pick rate | Actual n | Actual rate |",
-                      "|---|---|---:|---:|---:|---:|"]
+                      "| League | Class | Top pick n | Top pick rate | Actual n | Actual rate | Mean probability |",
+                      "|---|---|---:|---:|---:|---:|---:|"]
             for league, group in groups:
                 for label, counts in group["class_frequencies"].items():
                     lines.append(
                         f"| {league} | {label} | {counts['top_pick_n']} | "
                         f"{_display(counts['top_pick_rate'], True)} | {counts['actual_n']} | "
-                        f"{_display(counts['actual_rate'], True)} |"
+                        f"{_display(counts['actual_rate'], True)} | "
+                        f"{_display(counts['forecast_mean'], True)} |"
                     )
+            lines += ["", "### Football confusion matrix", "",
+                      "| League | Actual | Pick home | Pick draw | Pick away |",
+                      "|---|---|---:|---:|---:|"]
+            for league, group in groups:
+                for label, (home, draw, away) in zip(CLASSES[sport], group["confusion_actual_by_pick"]):
+                    lines.append(f"| {league} | {label} | {home} | {draw} | {away} |")
+            lines += ["", "### Draw probability calibration", "",
+                      "| League | Draw probability | n | Forecast mean | Draw frequency |",
+                      "|---|---|---:|---:|---:|"]
+            for league, group in groups:
+                for bin_ in group["draw_calibration"]:
+                    if bin_["n"]:
+                        lines.append(
+                            f"| {league} | {bin_['lower']:.0%}–{bin_['upper']:.0%} | {bin_['n']} | "
+                            f"{_display(bin_['forecast_mean'], True)} | "
+                            f"{_display(bin_['observed_frequency'], True)} |"
+                        )
+        else:
+            lines += ["", "### Basketball score diagnostics", "",
+                      "| League | Measure | n | Value |", "|---|---|---:|---:|"]
+            labels = {
+                "margin_absolute_error": "Margin MAE",
+                "total_absolute_error": "Total MAE",
+                "margin_in_80": "80% margin interval coverage",
+                "total_in_80": "80% total interval coverage",
+                "margin_width_80": "80% margin interval mean width",
+                "total_width_80": "80% total interval mean width",
+            }
+            for league, group in groups:
+                for key, result in group["basketball_diagnostics"]["score"].items():
+                    value = _display(result["mean"], key.endswith("_in_80"))
+                    lines.append(f"| {league} | {labels[key]} | {result['n']} | {value} |")
+            lines += ["", "### Basketball winner and margin disagreement", "",
+                      "| League | Compared | Disagreements | Probability pick correct | Margin pick correct |",
+                      "|---|---:|---:|---:|---:|"]
+            for league, group in groups:
+                row = group["basketball_diagnostics"]["winner_margin"]
+                lines.append(f"| {league} | {row['compared']} | {row['different']} | "
+                             f"{row['probability_pick_correct']} | {row['margin_pick_correct']} |")
     return "\n".join(lines) + "\n"

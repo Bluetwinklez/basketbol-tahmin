@@ -10,6 +10,10 @@ def render_summary(report):
     if len(active) != 1 or active[0]["experiment_id"] != experiment_id:
         raise ValueError("Expected one active experiment matching the cycle report")
     experiment = active[0]
+    rejected = len(experiment["rejected"])
+    waiting = experiment["pending"] - rejected
+    if waiting < 0:
+        raise ValueError("Rejected settlements must be included in the unresolved total")
 
     snapshot = "Verified" if experiment["source_snapshot_verified"] else "Unverified"
     lines = [
@@ -22,8 +26,8 @@ def render_summary(report):
         f"| New pregame pairs this run | {report['new_pairs']} |",
         f"| Reused pregame pairs this run | {report['reused_pairs']} |",
         f"| Settled games in active experiment | {experiment['settled_games']} |",
-        f"| Pending games in active experiment | {experiment['pending']} |",
-        f"| Rejected settlements in active experiment | {len(experiment['rejected'])} |",
+        f"| Pending games in active experiment (excluding rejected settlements) | {waiting} |",
+        f"| Rejected settlements in active experiment | {rejected} |",
         f"| Skipped entries this run | {len(report['skipped'])} |",
         f"| Frozen source snapshot | {snapshot} |",
         "",

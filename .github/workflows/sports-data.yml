@@ -74,15 +74,21 @@ jobs:
         run: python scripts/pin_improvement_baseline.py --verify-only
       - name: Update live forecast scorecard
         id: scorecard
-        if: always() && steps.collect.outcome != 'skipped'
+        if: always() && steps.football.outcome == 'success'
         continue-on-error: true
-        run: python scripts/live_scorecard.py
+        run: python scripts/live_scorecard.py --output "$RUNNER_TEMP/live-scorecard"
       - name: Preserve data and earliest forecasts even on partial failure
         if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && steps.shadow.outcome == 'success' && steps.football.outcome == 'success'
+        env:
+          SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/ docs/kanit/competitions/ docs/kanit/asia_data/ docs/kanit/live_scorecard/
+          git add data/ docs/kanit/competitions/ docs/kanit/asia_data/
+          if [ "$SCORECARD_OUTCOME" = success ]; then
+            cp "$RUNNER_TEMP/live-scorecard/scorecard.json" "$RUNNER_TEMP/live-scorecard/scorecard.md" docs/kanit/live_scorecard/
+            git add docs/kanit/live_scorecard/
+          fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh separate sports archives and frozen forecasts'
           git diff --exit-code
@@ -103,7 +109,7 @@ jobs:
             docs/kanit/asia_data/
             docs/kanit/competitions/*_collection.json
       - name: Surface incomplete source refresh
-        if: steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.football.outcome == 'failure'
+        if: always() && (steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.football.outcome == 'failure' || steps.scorecard.outcome == 'failure')
         shell: bash
         env:
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}
@@ -112,11 +118,12 @@ jobs:
           LICENSED_OUTCOME: ${{ steps.licensed.outcome }}
           SHADOW_OUTCOME: ${{ steps.shadow.outcome }}
           FOOTBALL_OUTCOME: ${{ steps.football.outcome }}
+          SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
         run: |
           {
             echo '### Sports refresh incomplete'
             echo
-            echo 'At least one independent collection or forecast stage did not complete successfully.'
+            echo 'At least one collection, forecast, or reporting stage did not complete successfully.'
             echo 'Data collection reports unexpected source failures, whole-sport failures, and expired known-missing exceptions as errors. Current known-missing failures remain in the refresh report.'
             echo
             echo '| Stage | Outcome |'
@@ -127,6 +134,7 @@ jobs:
             printf '| Licensed supplement | %s |\n' "$LICENSED_OUTCOME"
             printf '| Shadow forecasts | %s |\n' "$SHADOW_OUTCOME"
             printf '| Football forecasts | %s |\n' "$FOOTBALL_OUTCOME"
+            printf '| Live forecast scorecard | %s |\n' "$SCORECARD_OUTCOME"
             echo
             echo 'Inspect the failed stage logs and the `sports-refresh-evidence` artifact before retrying. Historical archives do not establish current fixture coverage.'
           } >> "$GITHUB_STEP_SUMMARY"
