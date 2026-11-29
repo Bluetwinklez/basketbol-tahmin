@@ -31,6 +31,10 @@ def checked(record):
     return record
 
 
+def _has_score(prediction):
+    return prediction.get('score_forecast') is not False
+
+
 def forecast_path(directory,fixture):
     identity=('provider:'+str(fixture['provider_event_id']) if fixture.get('provider_event_id') else fixture['event_id'])
     return Path(directory)/'forecasts'/(checksum([fixture['league'],identity])+'.json')
@@ -96,8 +100,11 @@ def freeze(directory,identity,fixture,predictions,datasets,now=None):
         if p['class_labels'] not in (['home','away'],['home','draw','away']): raise ValueError('Unknown class order')
         validate([0],[p['probabilities']])
         if len(p['class_labels'])!=len(p['probabilities']): raise ValueError('Class order mismatch')
-        if not np.isfinite([p['expected_home'],p['expected_away']]).all() or min(p['expected_home'],p['expected_away'])<0:
-            raise ValueError('Finite nonnegative score expectations required')
+        if _has_score(p):
+            if not np.isfinite([p['expected_home'],p['expected_away']]).all() or min(p['expected_home'],p['expected_away'])<0:
+                raise ValueError('Finite nonnegative score expectations required')
+        elif p['class_labels']!=['home','draw','away'] or any(k in p for k in ('expected_home','expected_away')):
+            raise ValueError('Probability-only records require football classes and no score expectations')
         for key in ('league','home','away'):
             if p[key]!=fixture[key]: raise ValueError('Prediction fixture mismatch')
         if p['information_cutoff_utc']!=clock.isoformat(): raise ValueError('Prediction information cutoff mismatch')
@@ -119,6 +126,7 @@ def freeze(directory,identity,fixture,predictions,datasets,now=None):
 def evaluate(directory,results,now=None,active=False):
     clock=timestamp(now or pd.Timestamp.now(tz='UTC'))
     protocol=checked(json.loads((Path(directory)/'protocol.json').read_text(encoding='utf8')))
+    policy=protocol.get('policy',{})
     snapshot_path=Path(directory)/'source_snapshot.json.gz'
     snapshot_verified=False
     if snapshot_path.exists():
@@ -155,6 +163,9 @@ def evaluate(directory,results,now=None,active=False):
             if not timestamp(record['recorded_at_utc'])<actual<captured<=clock:
                 raise ValueError('Invalid pregame/final evidence timing')
             if abs(actual-timestamp(f['start_utc']))>pd.Timedelta(hours=6): raise ValueError('Rescheduled fixture requires review')
+            lead=policy.get('utc_lead_days')
+            if lead is not None and (actual.date()-timestamp(record['recorded_at_utc']).date()).days!=lead:
+                raise ValueError('Actual kickoff no longer matches the frozen UTC-day horizon')
             if not result.get('source_url','').startswith('https://'): raise ValueError('Final source required')
             h,a=result['home_score'],result['away_score']
             if any(type(v) is not int or v<0 for v in (h,a)): raise ValueError('Integer final scores required')
@@ -162,12 +173,14 @@ def evaluate(directory,results,now=None,active=False):
             if len(labels)==2 and (h==a or min(h,a)<=0): raise ValueError('Basketball final must be positive and non-tied')
             outcome='home' if h>a else 'away' if a>h else 'draw'
             for variant,p in record['predictions'].items():
-                total=p['expected_home']+p['expected_away'];margin=p['expected_home']-p['expected_away']
+                errors={}
+                if _has_score(p):
+                    total=p['expected_home']+p['expected_away'];margin=p['expected_home']-p['expected_away']
+                    errors=dict(team_mae=(abs(p['expected_home']-h)+abs(p['expected_away']-a))/2,
+                                total_mae=abs(total-h-a),margin_mae=abs(margin-h+a))
                 rows.append(dict(event_id=f['event_id'],league=f['league'],day=actual.strftime('%Y-%m-%d'),
                                  variant=variant,y=labels.index(outcome),p=p['probabilities'],selected=p['eligible'],
-                                 team_mae=(abs(p['expected_home']-h)+abs(p['expected_away']-a))/2,
-                                 total_mae=abs(total-h-a),margin_mae=abs(margin-h+a),
-                                 source_url=result['source_url'],record_sha256=record['sha256']))
+                                 source_url=result['source_url'],record_sha256=record['sha256'],**errors))
         except ValueError as exc:
             rejected.append(dict(event_id=f['event_id'],reason=str(exc)));pending+=1
     groups=[]
@@ -177,8 +190,10 @@ def evaluate(directory,results,now=None,active=False):
         summary={v:dict(**metrics([r['y'] for r in group if r['variant']==v],
                                   [r['p'] for r in group if r['variant']==v],
                                   [r['selected'] for r in group if r['variant']==v]),
-                        score_errors={k:float(np.mean([r[k] for r in group if r['variant']==v]))
-                                      for k in ('team_mae','total_mae','margin_mae')}) for v in ('reference','candidate')}
+                        score_errors={k:float(np.mean([r[k] for r in group if r['variant']==v and k in r]))
+                                      for k in ('team_mae','total_mae','margin_mae')
+                                      if any(r['variant']==v and k in r for r in group)})
+                 for v in ('reference','candidate')}
         changes=comparisons['changes'];enough=comparisons['games']>=100 and comparisons['day_blocks']>=20
         ordered_days=sorted({r['day'] for r in group});boundary=ordered_days[len(ordered_days)//2]
         stability=[]
@@ -189,7 +204,8 @@ def evaluate(directory,results,now=None,active=False):
             stability.append(dict(period='later' if later else 'earlier',games=check['games'],
                                   accuracy_delta=check['changes']['accuracy']['delta'],
                                   log_loss_delta=check['changes']['log_loss']['delta']))
-        eligible=bool(active and snapshot_verified and enough and changes['accuracy']['day_block_95_interval'][0]>0 and
+        eligible=bool(policy.get('promotion_allowed',True) and active and snapshot_verified and enough and
+                      changes['accuracy']['day_block_95_interval'][0]>0 and
                       changes['log_loss']['day_block_95_interval'][1]<0 and changes['brier']['delta']<=0 and
                       summary['candidate']['coverage']>=.9*summary['reference']['coverage'] and
                       summary['candidate']['selected']['games']>=20 and
