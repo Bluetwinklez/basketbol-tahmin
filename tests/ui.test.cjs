@@ -426,3 +426,64 @@ test('performance page renders sport tabs, baselines, market availability, zero-
   assert.match(d.querySelector('#class-freq-body').textContent, /21\.0%/);
   assert.match(d.querySelector('#sport-meta').textContent, /Excluded 5 publisher finals/);
 });
+
+test('match records tolerate old scorecards and expose only verified pair downloads', async (t) => {
+  const {matchList, matchDetail} = require('./fixtures/match-scorecard.cjs');
+  const html = fs.readFileSync('src/bbtahmin/ui/performance.html', 'utf8');
+  const script = fs.readFileSync('src/bbtahmin/ui/performance.js', 'utf8');
+  const dom = new JSDOM(html, {url: 'http://127.0.0.1:8765/performance', runScripts: 'outside-only'});
+  t.after(() => dom.window.close());
+  const w = dom.window, d = w.document;
+  let detail = matchDetail, listing = matchList;
+  w.fetch = async path => {
+    const url = new URL(path, w.location.href);
+    const results = {
+      '/api/performance': {spec: 'live-scorecard-v1', sports: {football: {}}},
+      '/api/performance/matches': listing,
+      '/api/performance/match': detail,
+    };
+    assert.ok(results[url.pathname]);
+    return {ok: true, json: async () => structuredClone(results[url.pathname])};
+  };
+  w.eval(script);
+  await new Promise(setImmediate);
+  const explorer = d.querySelector('#match-explorer');
+  explorer.open = true;
+  explorer.dispatchEvent(new w.Event('toggle'));
+  await new Promise(setImmediate);
+  const button = d.querySelector('.match-result');
+  button.focus();
+  button.click();
+  await new Promise(setImmediate);
+  const dialog = d.querySelector('#match-dialog');
+  assert.equal(dialog.open, true);
+  assert.equal(d.activeElement.id, 'match-close');
+  assert.equal(dialog.querySelectorAll('.match-pair-grid .match-model').length, 2);
+  assert.match(dialog.textContent, /2025-12-03 06:45:00 UTC/);
+  assert.match(dialog.textContent, /Draw probability27.0%/);
+  assert.match(dialog.textContent, /Expected score \(home–away\)Unavailable/);
+  assert.match(dialog.textContent, /Native hash verified/);
+  assert.equal(dialog.querySelectorAll('.match-actions a').length, 1);
+  assert.equal(d.querySelectorAll('img').length, 0);
+  assert.equal(d.querySelectorAll('a[href^="javascript:"]').length, 0);
+  assert.match(d.querySelector('#match-coverage-body').textContent, /needs review/);
+  const skipReasons = ['Unknown publisher response', 'History incomplete <img src=x>', 'Verification timed out'];
+  for (const coverage of [d.querySelector('#match-coverage-body li'), dialog.querySelector('.match-coverage-note')]) {
+    assert.deepEqual([...coverage.querySelectorAll('p.muted')].map(p => p.textContent), skipReasons);
+    assert.equal(coverage.querySelector('img'), null);
+  }
+  dialog.dispatchEvent(new w.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+  assert.equal(dialog.open, false);
+  assert.equal(d.activeElement, button);
+  detail = {...matchDetail, pair: null, pair_state: 'pair_missing'};
+  button.click();
+  await new Promise(setImmediate);
+  assert.match(dialog.textContent, /No verified shadow pair is saved/);
+  assert.equal(dialog.querySelectorAll('.match-actions').length, 0);
+  d.querySelector('#match-close').click();
+  listing = {...matchList, matches: [], total: 0, coverage: null};
+  d.querySelector('#match-filters').dispatchEvent(new w.Event('submit', {cancelable: true}));
+  await new Promise(setImmediate);
+  assert.match(d.querySelector('#match-list-status').textContent, /No saved match records/);
+  assert.equal(d.querySelector('#match-coverage').hidden, true);
+});
