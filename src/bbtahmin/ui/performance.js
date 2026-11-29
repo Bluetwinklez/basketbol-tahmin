@@ -153,11 +153,41 @@ function renderClassFrequencies(sportData) {
         node("td", "", pct(item.top_pick_rate)),
         node("td", "", String(item.actual_n ?? 0)),
         node("td", "", pct(item.actual_rate)),
+        node("td", "", pct(item.forecast_mean)),
       );
       return tr;
     });
   section.hidden = rows.length === 0;
   $("class-freq-body").replaceChildren(...rows);
+}
+
+function renderScoreDiagnostics(sportData) {
+  const diagnostics = sportData?.total?.basketball_diagnostics;
+  const measures = [
+    ["Margin MAE", "margin_absolute_error", dec],
+    ["Total MAE", "total_absolute_error", dec],
+    ["80% margin interval coverage", "margin_in_80", pct],
+    ["80% total interval coverage", "total_in_80", pct],
+    ["80% margin interval mean width", "margin_width_80", dec],
+    ["80% total interval mean width", "total_width_80", dec],
+  ];
+  const rows = [];
+  for (const [label, key, format] of measures) {
+    const value = diagnostics?.score?.[key];
+    if (!value?.n) continue;
+    const row = node("tr");
+    row.append(node("td", "", label), node("td", "", String(value.n)),
+      node("td", "", format(value.mean)));
+    rows.push(row);
+  }
+  const picks = diagnostics?.winner_margin;
+  $("score-disagreement").textContent = picks?.compared
+    ? `Winner and margin disagreed in ${picks.different} of ${picks.compared} games. ` +
+      `On those games, the probability pick was right ${picks.probability_pick_correct} times ` +
+      `and the margin pick ${picks.margin_pick_correct} times.`
+    : "";
+  $("score-diagnostics-section").hidden = !rows.length && !picks?.compared;
+  $("score-diagnostics-body").replaceChildren(...rows);
 }
 
 function renderDefinitions() {
@@ -193,6 +223,7 @@ function renderSport() {
     $("calibration-body").replaceChildren();
     $("calibration-empty").hidden = false;
     $("class-freq-section").hidden = true;
+    renderScoreDiagnostics();
     return;
   }
 
@@ -209,6 +240,14 @@ function renderSport() {
     metaParts.push(
       `Excluded ${sportData.publisher_finals_excluded_no_verified_kickoff} publisher finals without verified kickoff`,
     );
+  }
+  const availability = sportData.availability?.total;
+  if (availability) {
+    metaParts.push(`Pending: ${availability.pending ?? 0}`);
+    if (availability.final_conflict) metaParts.push(`Disputed finals: ${availability.final_conflict}`);
+    if (availability.scored_without_observation) {
+      metaParts.push(`Scored without final observation time: ${availability.scored_without_observation}`);
+    }
   }
   $("sport-meta").textContent = metaParts.join(" · ");
 
@@ -253,6 +292,7 @@ function renderSport() {
   select.value = "total";
   renderCalibration(sportData);
   renderClassFrequencies(sportData);
+  renderScoreDiagnostics(sportData);
 }
 
 async function load() {
