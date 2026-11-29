@@ -223,7 +223,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():
             return self.send(dict(error='Invalid local host'), status=403)
-        path = urlsplit(self.path).path
+        request = urlsplit(self.path)
+        path = request.path
         assets = {'/football': ('football.html', 'text/html; charset=utf-8'),
                   '/football.js': ('football.js', 'text/javascript; charset=utf-8'),
                   '/performance': ('performance.html', 'text/html; charset=utf-8'),
@@ -246,6 +247,25 @@ class Handler(BaseHTTPRequestHandler):
             except (OSError, ValueError):
                 pass
             return self.send(dict(error='No live scorecard available'), status=404)
+        match_routes = {
+            '/api/performance/matches': ('list', None),
+            '/api/performance/match': ('detail', None),
+            '/api/performance/match/predictions.jsonl': ('predictions', 'verified-pair.jsonl'),
+            '/api/performance/match/final.jsonl': ('final', 'verified-final.jsonl'),
+        }
+        if path in match_routes:
+            from .match_detail import api, EvidenceError, NATIVE_ERRORS
+            mode, filename = match_routes[path]
+            try:
+                response = api(Path.cwd(), request.query, mode)
+            except EvidenceError as error:
+                return self.send(dict(code=error.code, error=str(error)), status=error.status)
+            except NATIVE_ERRORS:
+                return self.send(dict(code='record_corrupt',
+                                      error='The saved record could not be verified.'), status=409)
+            if filename:
+                return self.send(response, 'application/x-ndjson; charset=utf-8', filename=filename)
+            return self.send(response)
         if path == '/api/football/coverage':
             from .football.data import load
             from .football.coverage import league_coverage
