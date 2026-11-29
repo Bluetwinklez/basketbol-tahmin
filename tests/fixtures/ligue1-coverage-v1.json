@@ -1,0 +1,73 @@
+{
+  "spec": "ligue1-coverage-v1",
+  "synthetic": true,
+  "as_of_utc": "2026-12-03T13:00:00+00:00",
+  "source_checked_at_utc": "2026-12-03T12:01:00+00:00",
+  "window_start_utc": "2026-12-04T00:00:00+00:00",
+  "window_end_utc": "2026-12-05T00:00:00+00:00",
+  "experiment_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "run_state": "published",
+  "run_checked_at_utc": "2026-12-03T12:20:00+00:00",
+  "source_state": "healthy",
+  "source_errors": [],
+  "counts_by_status": {
+    "confirmation_missing": 1,
+    "identity_conflict": 1,
+    "pair_pending_final": 1
+  },
+  "counts_by_window": {
+    "inside": 1,
+    "unknown": 2
+  },
+  "fixtures": [
+    {
+      "fixture_key": "example-pair",
+      "league": "FR1",
+      "event_id": "example-pair",
+      "provider_event_id": "100000000",
+      "home": "Example North",
+      "away": "Example South",
+      "kickoff_utc": "2026-12-04T19:45:00+00:00",
+      "window_membership": "inside",
+      "status": "pair_pending_final",
+      "reason_code": null,
+      "reason_detail": null,
+      "forecast_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/100000000"
+    },
+    {
+      "fixture_key": "example-missing",
+      "league": "FR1",
+      "event_id": "example-missing",
+      "provider_event_id": null,
+      "home": "Example East",
+      "away": "Example West",
+      "kickoff_utc": null,
+      "window_membership": "unknown",
+      "status": "confirmation_missing",
+      "reason_code": "confirmation_missing",
+      "reason_detail": "No usable independent UTC kickoff in this snapshot",
+      "forecast_sha256": null,
+      "source_url": "https://example.org/archive"
+    },
+    {
+      "fixture_key": "example-conflict",
+      "league": "FR1",
+      "event_id": "example-conflict",
+      "provider_event_id": null,
+      "home": "Example Central",
+      "away": "Example River",
+      "kickoff_utc": null,
+      "window_membership": "unknown",
+      "status": "identity_conflict",
+      "reason_code": "identity_conflict",
+      "reason_detail": "Archive alias maps to multiple fixtures",
+      "forecast_sha256": null,
+      "source_url": null
+    }
+  ],
+  "kickoff_audit": {
+    "cutoff_utc": null,
+    "by_league": {}
+  }
+}
