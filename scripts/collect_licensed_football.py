@@ -2,7 +2,8 @@
 
 Scores come from CC BY-SA Wikipedia matrices. Existing CC0 fixture dates must
 also match a unique publisher final and its score. No dates or scores guessed;
-conflicts retain the entire prior league overlay. Originals remain untouched.
+unreviewed conflicts retain the entire prior league overlay. A reviewed score
+conflict excludes only the identified source row. Originals remain untouched.
 """
 import gzip
 import hashlib
@@ -28,7 +29,7 @@ WIKI_ALIASES={
     'TR1':{'Amedspor':'Amed SFK','Başakşehir':'Istanbul Basaksehir','Erzurumspor':'Erzurum BB','Gaziantep':'Gaziantep FK','Rizespor':'Caykur Rizespor','Çorum':'Çorum FK'}}
 
 
-def build(frame,source,reviews,now,aliases=None):
+def build(frame,source,reviews,now,aliases=None,*,score_reviews=None):
     now=timestamp(now)
     frame=frame.astype(object).where(pd.notna(frame),None)
     if source['license']!='CC-BY-SA-4.0' or timestamp(source['captured_at_utc'])>now:
@@ -54,10 +55,23 @@ def build(frame,source,reviews,now,aliases=None):
             skipped.append(dict(event_id=original['event_id'],reason='No exact licensed club/score pair'));continue
         if wiki.get('date') is not None and wiki['date'] != actual_date:
             raise ValueError(f'Licensed/publisher date conflict: {original["event_id"]}')
-        if [wiki['home_goals'],wiki['away_goals']]!=[observation['home_score'],observation['away_score']]:
-            raise ValueError(f'Licensed/publisher score conflict: {original["event_id"]}')
         if not timestamp(observation['start_utc'])<timestamp(observation['captured_at'])<=now:
             raise ValueError('Independent date evidence invalid')
+        licensed_score = [wiki['home_goals'], wiki['away_goals']]
+        publisher_score = [observation['home_score'], observation['away_score']]
+        if licensed_score != publisher_score:
+            reviewed = (score_reviews or {}).get(original['event_id'], {})
+            conflict = dict(date=actual_date, licensed_source_url=source['source_url'],
+                            publisher_url=observation['source_url'], licensed_score=licensed_score,
+                            publisher_score=publisher_score)
+            if (reviewed.get('observed_conflict') == conflict and
+                    (original['status'] != 'final'
+                     or [original['home_goals'], original['away_goals']] == publisher_score)):
+                skipped.append(dict(event_id=original['event_id'],
+                                    reason='Reviewed licensed score conflict',
+                                    official_source_url=reviewed['official_source_url'], **conflict))
+                continue
+            raise ValueError(f'Licensed/publisher score conflict: {original["event_id"]}')
         if original['status']=='final':
             if [int(original['home_goals']),int(original['away_goals'])]!=[wiki['home_goals'],wiki['away_goals']]:
                 raise ValueError('Existing archive final conflicts; explicit review required')
@@ -78,6 +92,7 @@ def main():
     before=load();before_final_ids=set(before.loc[before.status=='final','event_id'])
     checks=json.loads(Path('data/football_fixture_checks/latest.json').read_text(encoding='utf8'))
     aliases=json.loads(Path('data/football/provider_aliases.json').read_text(encoding='utf8'))['aliases']
+    score_reviews = json.loads((ROOT/'licensed_score_reviews.json').read_text(encoding='utf8'))
     if now-timestamp(checks['checked_at_utc'])>pd.Timedelta(hours=24):raise ValueError('Refresh independent fixture checks')
     reports=[];errors=[]
     refresh_status=ROOT/'licensed_source_refresh.json'
@@ -95,7 +110,7 @@ def main():
             raw=raw_path.read_bytes()
             if hashlib.sha256(raw).hexdigest()!=source['sha256'] or parse(raw)!=source['rows']:
                 raise ValueError('Licensed score extraction no longer matches its captured source')
-            rows,skipped=build(frame,source,checks['reviews'],now,aliases)
+            rows,skipped=build(frame,source,checks['reviews'],now,aliases,score_reviews=score_reviews)
             if rows:
                 # Preserve attribution-licensed derivatives apart from CC0 base.
                 save(rows,source['league'],source['season'],ROOT/'licensed_overlays',dict(
