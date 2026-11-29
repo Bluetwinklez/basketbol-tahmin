@@ -1,6 +1,6 @@
 {
   "spec": "live-scorecard-v1",
-  "data_cutoff_utc": "2026-11-29T09:23:38.364131+00:00",
+  "data_cutoff_utc": "2026-11-29T09:32:14.427570+00:00",
   "definitions": {
     "cohort": "One game per league and event ID, using the earliest checksum-verified frozen forecast. A timezone-aware start must be present and strictly later than the freeze. Basketball finals are joined by forecast checksum and fixture identity across saved settlement checks, including checks that reference earlier Argentina and prospective forecast records. Football uses publisher finals from the saved daily report joined to immutable forecasts by fixture identity and freeze time. Community publisher finals lack official verification. Football finals with date-only kickoff evidence and matches flagged for fixture review are excluded.",
     "cutoff": "Latest saved settlement check timestamp used, with each sport's cutoff reported separately. Basketball includes the per-record check timestamps, which can follow the report's start time.",
@@ -15,7 +15,7 @@
   },
   "sports": {
     "basketball": {
-      "cutoff_utc": "2026-11-29T09:22:50.002340+00:00",
+      "cutoff_utc": "2026-11-29T09:31:35.645036+00:00",
       "class_order": [
         "home",
         "away"
@@ -1016,7 +1016,7 @@
       }
     },
     "football": {
-      "cutoff_utc": "2026-11-29T09:23:38.364131+00:00",
+      "cutoff_utc": "2026-11-29T09:32:14.427570+00:00",
       "class_order": [
         "home",
         "draw",
@@ -1024,62 +1024,62 @@
       ],
       "total": {
         "model": {
-          "n": 208,
-          "accuracy": 0.5384615384615384,
-          "log_loss": 1.0124313477219462,
-          "brier": 0.6046043570886173,
+          "n": 212,
+          "accuracy": 0.5424528301886793,
+          "log_loss": 1.0093016916370445,
+          "brier": 0.602369740605665,
           "ci95": {
             "accuracy": [
-              0.47062934566152964,
-              0.6048988351255119
+              0.4752300320472357,
+              0.6081645117922457
             ],
             "log_loss": [
-              0.9593518434439787,
-              1.0650693501022679
+              0.9588789436379139,
+              1.059770063556881
             ],
             "brier": [
-              0.5673180789226447,
-              0.6418517079784953
+              0.5664830162752384,
+              0.6383522253901376
             ]
           }
         },
         "always_home": {
-          "n": 208,
-          "accuracy": 0.4326923076923077,
-          "log_loss": 19.594113531728162,
-          "brier": 1.1346153846153846,
+          "n": 212,
+          "accuracy": 0.4339622641509434,
+          "log_loss": 19.550250789572072,
+          "brier": 1.1320754716981132,
           "ci95": {
             "accuracy": [
-              0.367183906478037,
-              0.5006417771446404
+              0.36900766657365996,
+              0.5012674874538134
             ],
             "log_loss": [
-              17.103336387864413,
-              21.918838866001025
+              17.26938819745533,
+              21.994032138268615
             ],
             "brier": [
-              0.9903846153846154,
-              1.2692307692307692
+              1.0,
+              1.2735849056603774
             ]
           }
         },
         "expanding_rate": {
-          "n": 208,
-          "accuracy": 0.4326923076923077,
+          "n": 212,
+          "accuracy": 0.4339622641509434,
           "log_loss": 1.0986122886681078,
-          "brier": 0.6666666666666676,
+          "brier": 0.6666666666666674,
           "ci95": {
             "accuracy": [
-              0.367183906478037,
-              0.5006417771446404
+              0.36900766657365996,
+              0.5012674874538134
             ],
             "log_loss": [
               1.0986122886681078,
               1.0986122886681078
             ],
             "brier": [
-              0.6666666666666676,
-              0.6666666666666676
+              0.6666666666666674,
+              0.6666666666666674
             ]
           }
         },
@@ -1119,16 +1119,16 @@
           {
             "lower": 0.4,
             "upper": 0.5,
-            "n": 100,
-            "forecast_mean": 0.44515419719472143,
-            "observed_frequency": 0.5
+            "n": 103,
+            "forecast_mean": 0.4461240755999419,
+            "observed_frequency": 0.5048543689320388
           },
           {
             "lower": 0.5,
             "upper": 0.6,
-            "n": 50,
-            "forecast_mean": 0.543705716361142,
-            "observed_frequency": 0.62
+            "n": 51,
+            "forecast_mean": 0.5435434566906733,
+            "observed_frequency": 0.6274509803921569
           },
           {
             "lower": 0.6,
@@ -1161,22 +1161,22 @@
         ],
         "class_frequencies": {
           "home": {
-            "top_pick_n": 137,
-            "top_pick_rate": 0.6586538461538461,
-            "actual_n": 90,
-            "actual_rate": 0.4326923076923077
+            "top_pick_n": 138,
+            "top_pick_rate": 0.6509433962264151,
+            "actual_n": 92,
+            "actual_rate": 0.4339622641509434
           },
           "draw": {
             "top_pick_n": 0,
             "top_pick_rate": 0.0,
             "actual_n": 48,
-            "actual_rate": 0.23076923076923078
+            "actual_rate": 0.22641509433962265
           },
           "away": {
-            "top_pick_n": 71,
-            "top_pick_rate": 0.34134615384615385,
-            "actual_n": 70,
-            "actual_rate": 0.33653846153846156
+            "top_pick_n": 74,
+            "top_pick_rate": 0.3490566037735849,
+            "actual_n": 72,
+            "actual_rate": 0.33962264150943394
           }
         }
       },
@@ -1815,62 +1815,62 @@
         },
         "FR1": {
           "model": {
-            "n": 17,
-            "accuracy": 0.4117647058823529,
-            "log_loss": 1.1024255085387886,
-            "brier": 0.6730208564551835,
+            "n": 21,
+            "accuracy": 0.47619047619047616,
+            "log_loss": 1.0536891402880029,
+            "brier": 0.6374301568431757,
             "ci95": {
               "accuracy": [
-                0.2161105679021481,
-                0.6399455735700021
+                0.2834400610153417,
+                0.6763046541715557
               ],
               "log_loss": [
-                0.9475050839124955,
-                1.2465274268554256
+                0.9162366944467738,
+                1.1956527903667078
               ],
               "brier": [
-                0.560557647238328,
-                0.7771348354789928
+                0.5389019463208022,
+                0.738511126201595
               ]
             }
           },
           "always_home": {
-            "n": 17,
-            "accuracy": 0.29411764705882354,
-            "log_loss": 24.38031274934871,
-            "brier": 1.411764705882353,
+            "n": 21,
+            "accuracy": 0.3333333333333333,
+            "log_loss": 23.025850929940447,
+            "brier": 1.3333333333333333,
             "ci95": {
               "accuracy": [
-                0.1327998961029523,
-                0.5313311006653985
+                0.17194752605083477,
+                0.5462654802574476
               ],
               "log_loss": [
-                16.253541832899145,
-                30.475390936685887
+                16.447036378528896,
+                29.604665481352
               ],
               "brier": [
-                0.9411764705882353,
-                1.7647058823529411
+                0.9523809523809523,
+                1.7142857142857142
               ]
             }
           },
           "expanding_rate": {
-            "n": 17,
-            "accuracy": 0.29411764705882354,
-            "log_loss": 1.0986122886681096,
-            "brier": 0.6666666666666666,
+            "n": 21,
+            "accuracy": 0.3333333333333333,
+            "log_loss": 1.0986122886681098,
+            "brier": 0.6666666666666665,
             "ci95": {
               "accuracy": [
-                0.1327998961029523,
-                0.5313311006653985
+                0.17194752605083477,
+                0.5462654802574476
               ],
               "log_loss": [
-                1.0986122886681096,
-                1.0986122886681096
+                1.0986122886681098,
+                1.0986122886681098
               ],
               "brier": [
-                0.6666666666666666,
-                0.6666666666666666
+                0.6666666666666665,
+                0.6666666666666665
               ]
             }
           },
@@ -1910,16 +1910,16 @@
             {
               "lower": 0.4,
               "upper": 0.5,
-              "n": 8,
-              "forecast_mean": 0.44209983375520184,
-              "observed_frequency": 0.375
+              "n": 11,
+              "forecast_mean": 0.4520144306694075,
+              "observed_frequency": 0.45454545454545453
             },
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 3,
-              "forecast_mean": 0.5467263280947904,
-              "observed_frequency": 0.3333333333333333
+              "n": 4,
+              "forecast_mean": 0.5439023643629038,
+              "observed_frequency": 0.5
             },
             {
               "lower": 0.6,
@@ -1952,22 +1952,22 @@
           ],
           "class_frequencies": {
             "home": {
-              "top_pick_n": 15,
-              "top_pick_rate": 0.8823529411764706,
-              "actual_n": 5,
-              "actual_rate": 0.29411764705882354
+              "top_pick_n": 16,
+              "top_pick_rate": 0.7619047619047619,
+              "actual_n": 7,
+              "actual_rate": 0.3333333333333333
             },
             "draw": {
               "top_pick_n": 0,
               "top_pick_rate": 0.0,
               "actual_n": 3,
-              "actual_rate": 0.17647058823529413
+              "actual_rate": 0.14285714285714285
             },
             "away": {
-              "top_pick_n": 2,
-              "top_pick_rate": 0.11764705882352941,
-              "actual_n": 9,
-              "actual_rate": 0.5294117647058824
+              "top_pick_n": 5,
+              "top_pick_rate": 0.23809523809523808,
+              "actual_n": 11,
+              "actual_rate": 0.5238095238095238
             }
           }
         },
