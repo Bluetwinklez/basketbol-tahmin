@@ -1,0 +1,29 @@
+{
+  "started_at_utc": "2026-11-29T01:15:03.869930+00:00",
+  "providers": {
+    "nba_injuries": {
+      "status": "captured",
+      "result": {
+        "path": "data/observations/injuries/20261129T011500Z_0d778f0e844a.json",
+        "rows": 157,
+        "published_at_utc": "2026-11-29T01:15:00+00:00",
+        "sha256": "0d778f0e844af85ac2f0f1e9e2243529eb0d7343a91c88a4a49dc19fce45deb4"
+      }
+    },
+    "espn_scoreboard": {
+      "status": "captured",
+      "result": {
+        "live_games": 3,
+        "listed": 5
+      }
+    },
+    "iddaa_observed_odds": {
+      "status": "captured",
+      "result": {
+        "captured_at_utc": "2026-11-29T01:15:09.024627+00:00",
+        "events": 119,
+        "rejected": 0
+      }
+    }
+  }
+}
