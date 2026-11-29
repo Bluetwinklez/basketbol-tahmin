@@ -174,17 +174,61 @@ def test_native_pair_review_damage_and_settlement(tmp_path):
     published(tmp_path, pending=1)
     row = fixture(run(tmp_path, CLOCK), "a")
     assert row["status"] == "pair_pending_final" and row["forecast_sha256"] == digest
-    published(tmp_path, settled=[
+    published(tmp_path, day="2026-12-05", settled=[
         dict(league="FR1", event_id="a", record_sha256=digest, variant=variant)
         for variant in ("reference", "candidate")
     ])
-    assert fixture(run(tmp_path, CLOCK), "a")["status"] == "pair_settled"
+    assert fixture(run(tmp_path, "2026-12-05T13:00:00Z"), "a")["status"] == "pair_settled"
     published(tmp_path, pending=1, rejected=[dict(event_id="a", reason="Kickoff moved")])
     assert fixture(run(tmp_path, CLOCK), "a")["status"] == "fixture_under_review"
     assert path.read_bytes() == original
     frozen(tmp_path, fact, corrupted=True)
     invalid = fixture(run(tmp_path, CLOCK), "a")
     assert invalid["status"] == "identity_conflict" and invalid["forecast_sha256"] is None
+
+
+@pytest.mark.parametrize(("reason", "status", "code"), [
+    ("home: fewer than 10 prior matches; away: missing venue history; league prior used",
+     "history_blocked", "published_history_block"),
+    ("home: 1 unresolved past fixtures; refresh/review required; away: no prior completed history",
+     "history_blocked", "published_history_block"),
+    ("home: fewer than 10 prior matches; source: incomplete fixture data", "unknown", "published_skip"),
+    ("Unique archived fixture and fresh independent confirmation required", "unknown", "published_skip"),
+    ("Fixture confirmation expired before freeze", "confirmation_stale", "published_confirmation_expired"),
+    ("Previously frozen fixture changed", "identity_conflict", "published_fixture_changed"),
+])
+def test_published_skip_reason_uses_known_messages_without_guessing(tmp_path, reason, status, code):
+    archives(tmp_path, archive("current", event_aliases=["old"]))
+    confirmations(tmp_path, [check(observation("current"))])
+    published(tmp_path, skipped=[dict(event_id="old", reason=reason)])
+    result = fixture(run(tmp_path, CLOCK), "current")
+    assert (result["status"], result["reason_code"], result["published_skip_reasons"]) == (status, code, [reason])
+    if status == "identity_conflict":
+        assert result["provider_event_id"] is result["kickoff_utc"] is None
+
+
+def test_skip_reason_remains_visible_with_newer_stale_confirmation(tmp_path):
+    archives(tmp_path, archive("a"))
+    confirmations(tmp_path, [check(observation("a", captured_at="2026-12-02T12:00:00Z"))])
+    reason = "Fixture confirmation incomplete or fixture under review"
+    published(tmp_path, skipped=[dict(event_id="a", reason=reason)])
+    result = fixture(run(tmp_path, CLOCK), "a")
+    assert result["status"] == "confirmation_stale"
+    assert result["published_skip_reasons"] == [reason]
+
+
+def test_aggregate_pending_does_not_label_a_pair_when_snapshot_is_incomplete(tmp_path):
+    fact = observation("a")
+    archives(tmp_path, archive("a"))
+    confirmations(tmp_path, [check(fact)])
+    _, digest = frozen(tmp_path, fact)
+    published(tmp_path, pending=2)
+    assert fixture(run(tmp_path, CLOCK), "a")["status"] == "pair_verified"
+    published(tmp_path, pending=0, settled=[
+        dict(league="FR1", event_id="a", record_sha256=digest, variant=variant)
+        for variant in ("reference", "candidate")
+    ])
+    assert fixture(run(tmp_path, CLOCK), "a")["status"] == "pair_verified"
 
 
 def test_rescheduled_frozen_match_is_not_shown_as_verified(tmp_path):
@@ -247,7 +291,15 @@ def test_cli_is_read_only_and_refuses_overwrite(tmp_path):
 def test_ui_example_has_three_distinct_fixture_states():
     example = Path(__file__).parent / "fixtures" / "ligue1-coverage-v1.json"
     report = json.loads(example.read_bytes())
+    schema = json.loads((Path(__file__).parents[1] / "docs/ligue1-coverage.schema.json").read_bytes())
+    assert set(schema["required"]) <= report.keys()
+    fixture_schema = schema["$defs"]["fixture"]
     assert report["synthetic"] and report["spec"] == "ligue1-coverage-v1"
     assert report["counts_by_status"] == dict.fromkeys(
         ("pair_pending_final", "confirmation_missing", "identity_conflict"), 1)
     assert len({row["fixture_key"] for row in report["fixtures"]}) == 3
+    assert sum(report["counts_by_window"].values()) == len(report["fixtures"])
+    for row in report["fixtures"]:
+        assert set(fixture_schema["required"]) <= row.keys()
+        assert row["status"] in fixture_schema["properties"]["status"]["enum"]
+        assert isinstance(row["published_skip_reasons"], list)

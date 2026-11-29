@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ligue 1 coverage report v1",
+  "type": "object",
+  "required": [
+    "spec", "as_of_utc", "source_checked_at_utc", "window_start_utc", "window_end_utc",
+    "experiment_id", "run_state", "source_state", "counts_by_status", "fixtures"
+  ],
+  "properties": {
+    "spec": { "const": "ligue1-coverage-v1" },
+    "as_of_utc": { "$ref": "#/$defs/utc" },
+    "source_checked_at_utc": { "$ref": "#/$defs/nullable_utc" },
+    "window_start_utc": { "$ref": "#/$defs/utc" },
+    "window_end_utc": { "$ref": "#/$defs/utc" },
+    "experiment_id": { "$ref": "#/$defs/hash" },
+    "run_state": { "enum": ["published", "not_published", "unknown"] },
+    "run_checked_at_utc": { "$ref": "#/$defs/nullable_utc" },
+    "source_state": { "enum": ["healthy", "partial", "stale", "unknown"] },
+    "source_errors": { "type": "array", "items": { "type": "object" } },
+    "counts_by_status": { "$ref": "#/$defs/counts" },
+    "counts_by_window": { "$ref": "#/$defs/counts" },
+    "fixtures": { "type": "array", "items": { "$ref": "#/$defs/fixture" } },
+    "synthetic": { "type": "boolean" },
+    "kickoff_audit": {
+      "type": "object",
+      "required": ["cutoff_utc", "by_league"],
+      "properties": {
+        "cutoff_utc": { "$ref": "#/$defs/nullable_utc" },
+        "by_league": { "type": "object", "additionalProperties": { "$ref": "#/$defs/counts" } }
+      }
+    }
+  },
+  "$defs": {
+    "utc": { "type": "string", "format": "date-time", "pattern": "(?:Z|\\+00:00)$" },
+    "nullable_utc": { "anyOf": [{ "$ref": "#/$defs/utc" }, { "type": "null" }] },
+    "text_or_null": { "type": ["string", "null"], "minLength": 1 },
+    "hash": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "fixture": {
+      "type": "object",
+      "required": [
+        "fixture_key", "league", "event_id", "provider_event_id", "home", "away", "kickoff_utc",
+        "window_membership", "status", "reason_code", "reason_detail", "forecast_sha256", "source_url"
+      ],
+      "properties": {
+        "fixture_key": { "type": "string", "minLength": 1 },
+        "league": { "const": "FR1" },
+        "event_id": { "$ref": "#/$defs/text_or_null" },
+        "provider_event_id": { "$ref": "#/$defs/text_or_null" },
+        "home": { "type": "string", "minLength": 1 },
+        "away": { "type": "string", "minLength": 1 },
+        "kickoff_utc": { "$ref": "#/$defs/nullable_utc" },
+        "window_membership": { "enum": ["inside", "outside", "unknown"] },
+        "status": {
+          "enum": [
+            "pair_verified", "pair_pending_final", "pair_settled", "outside_window",
+            "confirmation_missing", "confirmation_stale", "source_error", "identity_conflict",
+            "fixture_under_review", "history_blocked", "unknown"
+          ]
+        },
+        "reason_code": { "$ref": "#/$defs/text_or_null" },
+        "reason_detail": { "$ref": "#/$defs/text_or_null" },
+        "forecast_sha256": { "$ref": "#/$defs/hash" },
+        "source_url": { "type": ["string", "null"], "format": "uri" },
+        "published_skip_reasons": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}

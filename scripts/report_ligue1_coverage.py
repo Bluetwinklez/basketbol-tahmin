@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 import gzip
 import json
 from pathlib import Path
+import re
 
 import pandas as pd
 
@@ -19,10 +20,13 @@ from bbtahmin.shadow import checked, forecast_path
 LEAGUE = "FR1"
 DAY = pd.Timedelta(days=1)
 PROVIDER_URL = "https://www.espn.com/soccer/game/_/gameId/"
-HISTORY_MESSAGES = (
-    "no prior completed history", "unresolved past fixtures",
-    "latest completed history is", "history older than", "insufficient history",
+HISTORY_REASON = re.compile(
+    r"[^:;]+: (?:no prior completed history|latest completed history is \d+ days old"
+    r"|\d+ unresolved past fixtures; refresh/review required|fewer than 10 prior matches"
+    r"|history older than 90 days|missing venue history; league prior used)",
+    re.IGNORECASE,
 )
+ISSUE_BOUNDARY = re.compile(r"; (?=[^:;]+: )")
 
 
 @dataclass
@@ -183,8 +187,31 @@ def observation_signature(row):
     return tuple(timestamp(row[key]) if key == "start_utc" else row.get(key) for key in RESULT_FIELDS)
 
 
+def published_skips(report, clock, event_ids):
+    if report is None or timestamp(report["training_cutoff_utc_exclusive"]) != clock.normalize():
+        return []
+    return sorted({item["reason"] for item in report["skipped"] if item["event_id"] in event_ids})
+
+
+def can_infer_pending(fixtures, report, cohort):
+    if report is None:
+        return False
+    cutoff = timestamp(cohort["checked_at_utc"])
+    events = {record["sha256"]: record["fixture"]["event_id"]
+              for fixture in fixtures.values() for record in fixture.records
+              if timestamp(record["recorded_at_utc"]) <= cutoff}
+    settled = defaultdict(list)
+    for row in cohort["rows"]:
+        if row["league"] != LEAGUE or events.get(row["record_sha256"]) != row["event_id"]:
+            return False
+        settled[row["record_sha256"]].append(row["variant"])
+    return (len(events) == report["verified_pairs"] == cohort["settled_games"] + cohort["pending"]
+            and len(settled) == cohort["settled_games"]
+            and all(sorted(variants) == ["candidate", "reference"] for variants in settled.values()))
+
+
 def describe_fixture(event, fixture, reviews, held_providers, report, cohort,
-                     source_errors, source_time, clock, window_start, window_end):
+                     source_errors, source_time, clock, window_start, window_end, pending_inferable):
     archive = fixture.archive or {}
     observations = fixture.observations
     observation = max(observations, key=lambda item: (
@@ -213,50 +240,54 @@ def describe_fixture(event, fixture, reviews, held_providers, report, cohort,
             or any(frozen[key] != observation[key] for key in ("home", "away"))
             or timestamp(frozen["start_utc"]) != kickoff):
         conflict.append("Confirmed fixture differs from the frozen provider identity, teams or kickoff")
-    if conflict:
-        identity = archive or identity
-        kickoff, membership = None, "unknown"
-
     evidence_ids = {event, *archive.get("event_aliases", []), *(item["event_id"] for item in observations)}
     if frozen:
         evidence_ids.add(frozen["event_id"])
+    skips = published_skips(report, clock, evidence_ids)
     review = next((reviews[key] for key in sorted(evidence_ids) if key in reviews), None)
     if review is None:
         review = held_providers.get(provider)
 
     status, code, detail = decision(
-        event, archive, observation, record, membership, conflict, review, report, cohort,
-        source_errors, source_time, clock,
+        archive, observation, record, membership, conflict, review, cohort,
+        source_errors, source_time, clock, skips, pending_inferable,
     )
+    if status == "identity_conflict":
+        identity = archive or identity
+        kickoff, membership = None, "unknown"
     return dict(fixture_key=event, league=LEAGUE, event_id=event,
-                provider_event_id=None if conflict else provider,
+                provider_event_id=None if status == "identity_conflict" else provider,
                 home=identity["home"], away=identity["away"],
                 kickoff_utc=kickoff.isoformat() if kickoff is not None else None,
                 window_membership=membership, status=status, reason_code=code, reason_detail=detail,
-                forecast_sha256=record["sha256"] if record and not conflict and review is None else None,
-                source_url=identity.get("source_url") if not conflict or archive else None)
+                forecast_sha256=record["sha256"] if record and status != "identity_conflict" and review is None else None,
+                source_url=identity.get("source_url") if status != "identity_conflict" or archive else None,
+                published_skip_reasons=skips)
 
 
-def decision(event, archive, observation, record, membership, conflicts, review, report, cohort,
-             source_errors, source_time, clock):
+def decision(archive, observation, record, membership, conflicts, review, cohort,
+             source_errors, source_time, clock, skips, pending_inferable):
     if conflicts:
         return "identity_conflict", "identity_conflict", "; ".join(sorted(set(conflicts)))
     if review is not None:
         return "fixture_under_review", "review_registry", review.get("note") or review.get("status")
     if record:
         frozen_event = record["fixture"]["event_id"]
+        cohort_time = timestamp(cohort["checked_at_utc"])
         rejected = [item["reason"] for item in cohort["rejected"] if item["event_id"] == frozen_event]
         if rejected:
             return "fixture_under_review", "settlement_rejected", "; ".join(rejected)
-        settled = {item["variant"] for item in cohort["rows"]
-                   if item["event_id"] == frozen_event and item["league"] == LEAGUE
-                   and item["record_sha256"] == record["sha256"]}
-        if settled == {"reference", "candidate"}:
+        settled = [item for item in cohort["rows"] if item["record_sha256"] == record["sha256"]]
+        if (timestamp(record["fixture"]["start_utc"]) < cohort_time
+                and sorted(item["variant"] for item in settled) == ["candidate", "reference"]
+                and all(item["event_id"] == frozen_event and item["league"] == LEAGUE for item in settled)):
             return "pair_settled", None, None
-        if (timestamp(record["recorded_at_utc"]) <= timestamp(cohort["checked_at_utc"])
-                and cohort["pending"] > 0 and cohort["settled_games"] + cohort["pending"] == report["verified_pairs"]):
+        if (pending_inferable and not settled and cohort["pending"] > 0
+                and timestamp(record["recorded_at_utc"]) <= cohort_time):
             return "pair_pending_final", None, None
         return "pair_verified", None, None
+    if skips == ["Previously frozen fixture changed"]:
+        return "identity_conflict", "published_fixture_changed", skips[0]
     if membership == "outside":
         return "outside_window", "outside_window", "Verified kickoff is outside the next UTC day"
 
@@ -274,13 +305,13 @@ def decision(event, archive, observation, record, membership, conflicts, review,
         return "fixture_under_review", "fixture_not_scheduled", f"Provider status: {observation['status']}"
     if not archive:
         return "unknown", "archive_missing", "Independent fixture has no matching archive row"
-    if report and timestamp(report["training_cutoff_utc_exclusive"]).normalize() == clock.normalize():
-        ids = {event, observation["event_id"]}
-        reasons = [item["reason"] for item in report["skipped"] if item["event_id"] in ids]
-        if reasons:
-            history = all(any(message in reason for message in HISTORY_MESSAGES) for reason in reasons)
-            return ("history_blocked" if history else "unknown",
-                    "published_history_block" if history else "published_skip", "; ".join(reasons))
+    if skips == ["Fixture confirmation expired before freeze"]:
+        return "confirmation_stale", "published_confirmation_expired", skips[0]
+    if skips:
+        issues = [issue for reason in skips for issue in ISSUE_BOUNDARY.split(reason)]
+        history = all(HISTORY_REASON.fullmatch(issue) for issue in issues)
+        return ("history_blocked" if history else "unknown",
+                "published_history_block" if history else "published_skip", "; ".join(skips))
     return "unknown", "no_pair_evidence", "No published pair or fixture-specific skip at this cutoff"
 
 
@@ -344,6 +375,7 @@ def run(root, as_of):
     add_observations(fixtures, aliases, source, clock)
     add_pairs(fixtures, aliases, trial, report, clock)
     provider_conflicts(fixtures)
+    pending_inferable = can_infer_pending(fixtures, report, cohort)
     first, last = day.date().isoformat(), (day + 8 * DAY).date().isoformat()
     rows = []
     for event, fixture in sorted(fixtures.items()):
@@ -355,7 +387,7 @@ def run(root, as_of):
         if not fixture.records and not any(first <= date < last for date in dates):
             continue
         rows.append(describe_fixture(event, fixture, {**reviews, **held}, held_providers,
-                                     report, cohort, errors, source_time, clock, start, end))
+                                     report, cohort, errors, source_time, clock, start, end, pending_inferable))
     rows.sort(key=lambda row: (row["kickoff_utc"] is None, row["kickoff_utc"] or "", row["fixture_key"]))
     return dict(
         spec="ligue1-coverage-v1", as_of_utc=clock.isoformat(),

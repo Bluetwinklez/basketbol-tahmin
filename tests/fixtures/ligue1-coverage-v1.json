@@ -32,6 +32,7 @@
       "status": "pair_pending_final",
       "reason_code": null,
       "reason_detail": null,
+      "published_skip_reasons": [],
       "forecast_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
       "source_url": "https://www.espn.com/soccer/game/_/gameId/100000000"
     },
@@ -47,6 +48,7 @@
       "status": "confirmation_missing",
       "reason_code": "confirmation_missing",
       "reason_detail": "No usable independent UTC kickoff in this snapshot",
+      "published_skip_reasons": ["Fixture confirmation incomplete or fixture under review"],
       "forecast_sha256": null,
       "source_url": "https://example.org/archive"
     },
@@ -62,6 +64,7 @@
       "status": "identity_conflict",
       "reason_code": "identity_conflict",
       "reason_detail": "Archive alias maps to multiple fixtures",
+      "published_skip_reasons": [],
       "forecast_sha256": null,
       "source_url": null
     }
