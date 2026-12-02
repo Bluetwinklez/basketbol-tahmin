@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-02T03:23:17.945778+00:00",
+  "fixture": {
+    "event_id": "EN2_e3c142587a4883254ae132d6",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2026-12-08",
+    "home": "west bromwich albion fc",
+    "away": "cardiff city fc",
+    "home_name": "West Bromwich Albion FC",
+    "away_name": "Cardiff City FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-08",
+    "verified_start_utc": "2026-12-08T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401880107",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2026-12-08T19:45:00+00:00",
+      "captured_at": "2026-12-02T03:22:45.281803+00:00",
+      "home_name": "West Bromwich Albion",
+      "away_name": "Cardiff City",
+      "provider_home_id": "383",
+      "provider_away_id": "347",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401880107",
+      "status": "scheduled",
+      "event_id": "EN2_e3c142587a4883254ae132d6",
+      "home": "west bromwich albion fc",
+      "away": "cardiff city fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "west bromwich albion fc",
+    "away": "cardiff city fc",
+    "expected_home_goals": 1.9819654555363355,
+    "expected_away_goals": 1.0624875772391689,
+    "probabilities": {
+      "home": 0.5870476867836878,
+      "draw": 0.21482489898703389,
+      "away": 0.19812741422927851
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8073936310681435,
+      "2.5": 0.5866951171552066,
+      "3.5": 0.36272636381811085
+    },
+    "both_teams_score": 0.5642291720651652,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-02",
+    "training_games": 1660,
+    "prior_team_games": {
+      "west bromwich albion fc": 139,
+      "cardiff city fc": 91
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "80705db06b99bd205fb2511afe753978fb0600646878b13264331e634b277c85",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-02T03:23:16.433910+00:00",
+    "information_cutoff_exclusive": "2026-12-02",
+    "teams": {
+      "west bromwich albion fc": {
+        "prior_finals": 250,
+        "active_season_finals": 18,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 4,
+        "unresolved_past_fixture_ids": []
+      },
+      "cardiff city fc": {
+        "prior_finals": 248,
+        "active_season_finals": 18,
+        "last_final_date": "2026-11-29",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "e55e87a2cc5a51868b4dee4b97ec876071aea6914b38b4a71e33585c6ee872b6"
+}
