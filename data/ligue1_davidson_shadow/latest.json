@@ -1,19 +1,24 @@
 {
   "spec": "ligue1-davidson-shadow-report-v1",
-  "checked_at_utc": "2026-12-02T03:23:16.110832+00:00",
+  "checked_at_utc": "2026-12-03T08:05:42.418909+00:00",
   "experiment_id": "fd9681e8b3fc59009c667a765153e93d11fba9c8d457218bd83b63a6666dabe1",
-  "training_cutoff_utc_exclusive": "2026-12-02T00:00:00+00:00",
-  "due_fixtures": 0,
+  "training_cutoff_utc_exclusive": "2026-12-03T00:00:00+00:00",
+  "due_fixtures": 1,
   "new_pairs": 0,
   "reused_pairs": 0,
-  "skipped": [],
+  "skipped": [
+    {
+      "event_id": "FR1_3e6add90a311d9a4897280fc",
+      "reason": "paris saint-germain fc: 1 unresolved past fixtures; refresh/review required"
+    }
+  ],
   "source_errors": [],
   "verified_pairs": 0,
   "experiments": [
     {
       "experiment_id": "fd9681e8b3fc59009c667a765153e93d11fba9c8d457218bd83b63a6666dabe1",
       "spec": "paired-forward-report-v1",
-      "checked_at_utc": "2026-12-02T03:23:16.110832+00:00",
+      "checked_at_utc": "2026-12-03T08:05:42.418909+00:00",
       "pending": 0,
       "settled_games": 0,
       "rejected": [],

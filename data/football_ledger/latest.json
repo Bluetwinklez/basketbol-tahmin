@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-02T03:23:16.433910+00:00",
-  "collection_checked_at_utc": "2026-12-02T03:19:06.137943+00:00",
+  "checked_at_utc": "2026-12-03T08:05:42.992229+00:00",
+  "collection_checked_at_utc": "2026-12-03T08:00:27.669977+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -7245,8 +7245,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T14:36:28.688802+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.02397115542182467
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.12473202470011624
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.1819635485631247
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.14966855762616035
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.14609666980610392,
+        "away_absolute_error": 0.18522899882160182,
+        "total_absolute_error": 0.33132566862770574,
+        "margin_absolute_error": 0.0391323290154979,
+        "total_in_80": true,
+        "log_loss": 0.5224189447697958,
+        "brier": 0.24837086199264188,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -7868,8 +7904,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T14:36:28.701462+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 0,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.5914803938376204
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.28171101909385815
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.09502810890677241
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.32228146838168703
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.419334526778042,
+        "away_absolute_error": 1.3815811418262856,
+        "total_absolute_error": 2.8009156686043273,
+        "margin_absolute_error": 0.0377533849517564,
+        "total_in_80": false,
+        "log_loss": 1.3755253434340156,
+        "brier": 0.8378172186689139,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -8060,8 +8132,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T14:36:28.713654+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1136157448122915
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.157494212456962
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.03811744327416849
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.3034525177485033
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.3300366272125108,
+        "away_absolute_error": 0.056786674836660556,
+        "total_absolute_error": 0.27324995237585004,
+        "margin_absolute_error": 0.38682330204917137,
+        "total_in_80": true,
+        "log_loss": 1.2772899426530047,
+        "brier": 0.798401885514247,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -8286,8 +8394,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T14:36:28.725720+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.059923617603071404
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.261752140384037
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.08447396836105538
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2689535527532916
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.2759774977739584,
+        "away_absolute_error": 0.9974352391051268,
+        "total_absolute_error": 0.7214577413311685,
+        "margin_absolute_error": 1.2734127368790853,
+        "total_in_80": true,
+        "log_loss": 0.60822832685007,
+        "brier": 0.31167563897814504,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -10148,8 +10292,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T14:36:28.738325+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06476970816673686
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2514619969317657
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.07778389544748228
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2708490334485955
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.18158826592470056,
+        "away_absolute_error": 0.15026713216828813,
+        "total_absolute_error": 0.3318553980929888,
+        "margin_absolute_error": 0.031321133756412434,
+        "total_in_80": true,
+        "log_loss": 0.5060624662806622,
+        "brier": 0.2380620728081399,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -11723,8 +11903,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T15:12:27.882218+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.08771998918507336
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.19818919628778076
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.05444457158716301
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2529966136050767
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.12289641294220988,
+        "away_absolute_error": 0.3343904700187845,
+        "total_absolute_error": 0.4572868829609944,
+        "margin_absolute_error": 0.21149405707657465,
+        "total_in_80": true,
+        "log_loss": 1.3059509501810365,
+        "brier": 0.8024847492057011,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -12473,8 +12689,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T15:12:27.903277+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06467559602940369
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2512145355115774
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.07790640314877437
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.22335921285504406
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.4243215187603908,
+        "away_absolute_error": 0.09346560117034253,
+        "total_absolute_error": 0.33085591759004807,
+        "margin_absolute_error": 0.5177871199307333,
+        "total_in_80": true,
+        "log_loss": 0.7235559757490125,
+        "brier": 0.3978799290651539,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -12762,8 +13014,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-26T14:36:28.771034+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.026073050310642415
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.13260633092339036
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.17179591927308813
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.12768284374620426
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.17962109309586105,
+        "away_absolute_error": 0.456201290672555,
+        "total_absolute_error": 0.2765801975766937,
+        "margin_absolute_error": 0.635822383768416,
+        "total_in_80": true,
+        "log_loss": 0.7701669104433656,
+        "brier": 0.436054187888674,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -17349,6 +17637,103 @@
     },
     {
       "fixture": {
+        "event_id": "EN2_616171984c8cc2660f8d4531",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-08",
+        "home": "queens park rangers fc",
+        "away": "wolverhampton wanderers fc",
+        "home_name": "Queens Park Rangers FC",
+        "away_name": "Wolverhampton Wanderers FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-08",
+        "verified_start_utc": "2026-12-08T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880109",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-08T19:45:00+00:00",
+          "captured_at": "2026-12-02T03:22:45.281803+00:00",
+          "home_name": "Queens Park Rangers",
+          "away_name": "Wolverhampton Wanderers",
+          "provider_home_id": "334",
+          "provider_away_id": "380",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880109",
+          "status": "scheduled",
+          "event_id": "EN2_616171984c8cc2660f8d4531",
+          "home": "queens park rangers fc",
+          "away": "wolverhampton wanderers fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "queens park rangers fc",
+        "away": "wolverhampton wanderers fc",
+        "expected_home_goals": 1.294540733700761,
+        "expected_away_goals": 1.339636226089178,
+        "probabilities": {
+          "home": 0.35857952638104795,
+          "draw": 0.26183285373539683,
+          "away": 0.37958761988355516
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.739145968765156,
+          "2.5": 0.4901161342580295,
+          "3.5": 0.27145325013837146
+        },
+        "both_teams_score": 0.5358133974910025,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 1660,
+        "prior_team_games": {
+          "queens park rangers fc": 137,
+          "wolverhampton wanderers fc": 18
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.843061+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "EN2_621420c693394ca291abd8e1",
         "league": "EN2",
         "season": "2026-27",
@@ -17896,6 +18281,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN2_6afaee3a94ba8f4b77ac623d",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-08",
+        "home": "wrexham afc",
+        "away": "charlton athletic fc",
+        "home_name": "Wrexham AFC",
+        "away_name": "Charlton Athletic FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-08",
+        "verified_start_utc": "2026-12-08T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880105",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-08T19:45:00+00:00",
+          "captured_at": "2026-12-02T03:22:45.281803+00:00",
+          "home_name": "Wrexham",
+          "away_name": "Charlton Athletic",
+          "provider_home_id": "352",
+          "provider_away_id": "372",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880105",
+          "status": "scheduled",
+          "event_id": "EN2_6afaee3a94ba8f4b77ac623d",
+          "home": "wrexham afc",
+          "away": "charlton athletic fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "wrexham afc",
+        "away": "charlton athletic fc",
+        "expected_home_goals": 1.5326868451474414,
+        "expected_away_goals": 0.9069108927208523,
+        "probabilities": {
+          "home": 0.5193290090783187,
+          "draw": 0.25762039851460944,
+          "away": 0.22305059240707156
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          0
+        ],
+        "over": {
+          "1.5": 0.7000811107313661,
+          "2.5": 0.4406018734514197,
+          "3.5": 0.22959355335410386
+        },
+        "both_teams_score": 0.4674716825311693,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 1660,
+        "prior_team_games": {
+          "wrexham afc": 64,
+          "charlton athletic fc": 64
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.858227+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -18519,6 +19001,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN2_75b95c3396e153d6d25dc3b3",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-08",
+        "home": "millwall fc",
+        "away": "sheffield united fc",
+        "home_name": "Millwall FC",
+        "away_name": "Sheffield United FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-08",
+        "verified_start_utc": "2026-12-08T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880110",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-08T19:45:00+00:00",
+          "captured_at": "2026-12-02T03:22:45.281803+00:00",
+          "home_name": "Millwall",
+          "away_name": "Sheffield United",
+          "provider_home_id": "391",
+          "provider_away_id": "398",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880110",
+          "status": "scheduled",
+          "event_id": "EN2_75b95c3396e153d6d25dc3b3",
+          "home": "millwall fc",
+          "away": "sheffield united fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "millwall fc",
+        "away": "sheffield united fc",
+        "expected_home_goals": 1.3722525561756587,
+        "expected_away_goals": 1.2989635218285218,
+        "probabilities": {
+          "home": 0.3871707026276402,
+          "draw": 0.2595877945516622,
+          "away": 0.3532415028206975
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.7460691046216545,
+          "2.5": 0.4992983768988436,
+          "3.5": 0.27957239840752196
+        },
+        "both_teams_score": 0.5428184341209943,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 1660,
+        "prior_team_games": {
+          "millwall fc": 139,
+          "sheffield united fc": 113
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.873324+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -19177,6 +19756,103 @@
     },
     {
       "fixture": {
+        "event_id": "EN2_845bc068ca90b7cc0a4c8eb3",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-08",
+        "home": "blackburn rovers fc",
+        "away": "norwich city fc",
+        "home_name": "Blackburn Rovers FC",
+        "away_name": "Norwich City FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-08",
+        "verified_start_utc": "2026-12-08T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880111",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-08T19:45:00+00:00",
+          "captured_at": "2026-12-02T03:22:45.281803+00:00",
+          "home_name": "Blackburn Rovers",
+          "away_name": "Norwich City",
+          "provider_home_id": "365",
+          "provider_away_id": "381",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880111",
+          "status": "scheduled",
+          "event_id": "EN2_845bc068ca90b7cc0a4c8eb3",
+          "home": "blackburn rovers fc",
+          "away": "norwich city fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "blackburn rovers fc",
+        "away": "norwich city fc",
+        "expected_home_goals": 1.3552820332195255,
+        "expected_away_goals": 1.3965324565181443,
+        "probabilities": {
+          "home": 0.36292900629669395,
+          "draw": 0.25529038865028675,
+          "away": 0.38178060505301936
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.7605893265898273,
+          "2.5": 0.5189817982848517,
+          "3.5": 0.29736209921173956
+        },
+        "both_teams_score": 0.5584838810532619,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 1660,
+        "prior_team_games": {
+          "blackburn rovers fc": 137,
+          "norwich city fc": 140
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.887935+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "EN2_86327a06c7919175b68492e4",
         "league": "EN2",
         "season": "2026-27",
@@ -19792,6 +20468,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN2_8e6ce0c173b66ec1f0141862",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-08",
+        "home": "west ham united fc",
+        "away": "middlesbrough fc",
+        "home_name": "West Ham United FC",
+        "away_name": "Middlesbrough FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-08",
+        "verified_start_utc": "2026-12-08T20:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880106",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-08T20:00:00+00:00",
+          "captured_at": "2026-12-02T03:22:45.281803+00:00",
+          "home_name": "West Ham United",
+          "away_name": "Middlesbrough",
+          "provider_home_id": "371",
+          "provider_away_id": "369",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880106",
+          "status": "scheduled",
+          "event_id": "EN2_8e6ce0c173b66ec1f0141862",
+          "home": "west ham united fc",
+          "away": "middlesbrough fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "west ham united fc",
+        "away": "middlesbrough fc",
+        "expected_home_goals": 1.7214627154088562,
+        "expected_away_goals": 1.4579993215918505,
+        "probabilities": {
+          "home": 0.43979029018209226,
+          "draw": 0.2330175337220087,
+          "away": 0.32719217609589907
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.8261008069648585,
+          "2.5": 0.6157934458805141,
+          "3.5": 0.3929053556573564
+        },
+        "both_teams_score": 0.6301022461918756,
+        "total_goals_80": [
+          1,
+          6
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 1660,
+        "prior_team_games": {
+          "west ham united fc": 18,
+          "middlesbrough fc": 140
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.902842+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -20775,6 +21548,103 @@
     },
     {
       "fixture": {
+        "event_id": "EN2_a00d95dbe75df94d662c7333",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-08",
+        "home": "swansea city afc",
+        "away": "bolton wanderers fc",
+        "home_name": "Swansea City AFC",
+        "away_name": "Bolton Wanderers FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-08",
+        "verified_start_utc": "2026-12-08T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880108",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-08T19:45:00+00:00",
+          "captured_at": "2026-12-02T03:22:45.281803+00:00",
+          "home_name": "Swansea City",
+          "away_name": "Bolton Wanderers",
+          "provider_home_id": "318",
+          "provider_away_id": "358",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880108",
+          "status": "scheduled",
+          "event_id": "EN2_a00d95dbe75df94d662c7333",
+          "home": "swansea city afc",
+          "away": "bolton wanderers fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "swansea city afc",
+        "away": "bolton wanderers fc",
+        "expected_home_goals": 2.005676176507966,
+        "expected_away_goals": 1.221357257639269,
+        "probabilities": {
+          "home": 0.555491729393494,
+          "draw": 0.21532615718229378,
+          "away": 0.22918211342421213
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          2,
+          1
+        ],
+        "over": {
+          "1.5": 0.8322923514943709,
+          "2.5": 0.6257095698277885,
+          "3.5": 0.40349305537538865
+        },
+        "both_teams_score": 0.6102760152740169,
+        "total_goals_80": [
+          1,
+          6
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 1660,
+        "prior_team_games": {
+          "swansea city afc": 137,
+          "bolton wanderers fc": 18
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.917335+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "EN2_a393bd88f0e2f56c145bc3c4",
         "league": "EN2",
         "season": "2026-27",
@@ -21100,6 +21970,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN2_ae29e338000cfd46d12017d2",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-08",
+        "home": "birmingham city fc",
+        "away": "watford fc",
+        "home_name": "Birmingham City FC",
+        "away_name": "Watford FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-08",
+        "verified_start_utc": "2026-12-08T20:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880112",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-08T20:00:00+00:00",
+          "captured_at": "2026-12-02T03:22:45.281803+00:00",
+          "home_name": "Birmingham City",
+          "away_name": "Watford",
+          "provider_home_id": "392",
+          "provider_away_id": "395",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880112",
+          "status": "scheduled",
+          "event_id": "EN2_ae29e338000cfd46d12017d2",
+          "home": "birmingham city fc",
+          "away": "watford fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "birmingham city fc",
+        "away": "watford fc",
+        "expected_home_goals": 1.7914913827385848,
+        "expected_away_goals": 0.7689206352041101,
+        "probabilities": {
+          "home": 0.6174054129111579,
+          "draw": 0.22649604259673375,
+          "away": 0.15609854449210842
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          0
+        ],
+        "over": {
+          "1.5": 0.724876652192996,
+          "2.5": 0.4715873149937272,
+          "3.5": 0.2554122939998114
+        },
+        "both_teams_score": 0.4470484441999388,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 1660,
+        "prior_team_games": {
+          "birmingham city fc": 91,
+          "watford fc": 137
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.931774+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -23732,6 +24699,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN2_e3c142587a4883254ae132d6",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-08",
+        "home": "west bromwich albion fc",
+        "away": "cardiff city fc",
+        "home_name": "West Bromwich Albion FC",
+        "away_name": "Cardiff City FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-08",
+        "verified_start_utc": "2026-12-08T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880107",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-08T19:45:00+00:00",
+          "captured_at": "2026-12-02T03:22:45.281803+00:00",
+          "home_name": "West Bromwich Albion",
+          "away_name": "Cardiff City",
+          "provider_home_id": "383",
+          "provider_away_id": "347",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880107",
+          "status": "scheduled",
+          "event_id": "EN2_e3c142587a4883254ae132d6",
+          "home": "west bromwich albion fc",
+          "away": "cardiff city fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "west bromwich albion fc",
+        "away": "cardiff city fc",
+        "expected_home_goals": 1.9819654555363355,
+        "expected_away_goals": 1.0624875772391689,
+        "probabilities": {
+          "home": 0.5870476867836878,
+          "draw": 0.21482489898703389,
+          "away": 0.19812741422927851
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.8073936310681435,
+          "2.5": 0.5866951171552066,
+          "3.5": 0.36272636381811085
+        },
+        "both_teams_score": 0.5642291720651652,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 1660,
+        "prior_team_games": {
+          "west bromwich albion fc": 139,
+          "cardiff city fc": 91
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.945778+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -27107,6 +28171,103 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-30T19:42:32.986164+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "ES1_5ebb45c96306a0dba5a1ec34",
+        "league": "ES1",
+        "season": "2026-27",
+        "date": "2026-12-07",
+        "home": "sevilla fc",
+        "away": "malaga cf",
+        "home_name": "Sevilla FC",
+        "away_name": "Málaga CF",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-06",
+        "verified_start_utc": "2026-12-07T20:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401882778",
+          "league": "ES1",
+          "season_year": 2026,
+          "start_utc": "2026-12-07T20:00:00+00:00",
+          "captured_at": "2026-12-02T03:22:45.679953+00:00",
+          "home_name": "Sevilla",
+          "away_name": "Málaga",
+          "provider_home_id": "243",
+          "provider_away_id": "99",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401882778",
+          "status": "scheduled",
+          "event_id": "ES1_5ebb45c96306a0dba5a1ec34",
+          "home": "sevilla fc",
+          "away": "malaga cf"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "ES1",
+        "home": "sevilla fc",
+        "away": "malaga cf",
+        "expected_home_goals": 1.9565764576677003,
+        "expected_away_goals": 1.040314736076857,
+        "probabilities": {
+          "home": 0.5868110785183106,
+          "draw": 0.2166410956163757,
+          "away": 0.19654782586531377
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.8003869100545827,
+          "2.5": 0.5761130555430584,
+          "3.5": 0.3520716090188133
+        },
+        "both_teams_score": 0.5552571509251872,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 1124,
+        "prior_team_games": {
+          "sevilla fc": 114,
+          "malaga cf": 14
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.753259+00:00",
       "status": "pending",
       "result": null,
       "fixture_review": null
@@ -52985,6 +54146,103 @@
     },
     {
       "fixture": {
+        "event_id": "PT1_bd5d001c4900d457220b306e",
+        "league": "PT1",
+        "season": "2026-27",
+        "date": "2026-12-07",
+        "home": "fc alverca",
+        "away": "moreirense fc",
+        "home_name": "FC Alverca",
+        "away_name": "Moreirense FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/pt.1.json",
+        "captured_at_utc": "2026-12-02T03:19:06.137943+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-06",
+        "verified_start_utc": "2026-12-07T20:15:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401885384",
+          "league": "PT1",
+          "season_year": 2026,
+          "start_utc": "2026-12-07T20:15:00+00:00",
+          "captured_at": "2026-12-02T03:22:46.478310+00:00",
+          "home_name": "Alverca",
+          "away_name": "Moreirense",
+          "provider_home_id": "21613",
+          "provider_away_id": "3696",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401885384",
+          "status": "scheduled",
+          "event_id": "PT1_bd5d001c4900d457220b306e",
+          "home": "fc alverca",
+          "away": "moreirense fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "PT1",
+        "home": "fc alverca",
+        "away": "moreirense fc",
+        "expected_home_goals": 1.4446042595794961,
+        "expected_away_goals": 1.0664285246911882,
+        "probabilities": {
+          "home": 0.45763941340966235,
+          "draw": 0.26351435616942537,
+          "away": 0.2788462304209124
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.7149590855490678,
+          "2.5": 0.4590138272476941,
+          "3.5": 0.24478484905656794
+        },
+        "both_teams_score": 0.5011092066513577,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-02",
+        "training_games": 921,
+        "prior_team_games": {
+          "fc alverca": 46,
+          "moreirense fc": 103
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-02T03:23:17.801634+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "PT1_c311720ab0332f139ead9dc3",
         "league": "PT1",
         "season": "2026-27",
@@ -57168,96 +58426,220 @@
       "reason": "Insufficient history (current coverage): cagliari calcio: 1 unresolved past fixtures; refresh/review required"
     },
     {
-      "event_id": "EN2_630219f280e4a2fbe2f55db0",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "EN2_9baae746333a38c370197557",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "EN2_a649b6ab264b10c28afe51d5",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "EN2_d5b93b2928278f601165f22e",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
       "event_id": "EN2_cbca8ac466f9b1176671cde5",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
     {
-      "record": "data/football_ledger/forecasts/EN2_616171984c8cc2660f8d4531.json",
+      "event_id": "DE1_120cd4709d9b356485764e31",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_217785cb8685ae1236f4528f",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_5ad402b2830058e65eb785b2",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_794499db17bf5acf3d6690a5",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_a50b87990fff12ecbb9eb8a9",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_b5e13b5d5f3e4f4ff1be74ea",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_ddf5a8718424d19d624b8641",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_f0de4fbb787c82a5e0ab8caf",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_f87c8edc8e2165bb47937983",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_0a21a8e2e998fff679c98117",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_0d660c4b6c3b13e40e1022ee",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_25ed61d6b4aa8cf8ad178fd8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_2652c84149dd0fe9d52315e9",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_38427a196650c0acdf9e8648",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_3acecf0b5bba1c8dd6ed27fa",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_8a4665c5be76cf60cb963f3e",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_928b5dd213c836fc63949ba3",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_c758d212cd2fd30cde385331",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_e2612d3b84c88190cfad323d",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_08075743d4f1cedbfa400e25",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_2147f3094b52d1417fea08f8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_291d4978388c0a58a0d930cd",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_31547acce5f23e5f3dfa2de8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_328dca349f3f33f387264d57",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_3893d1d469d276789ec3a317",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_3bdd45222d579ce1f7a5acce",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_429c178c00f10f9065ba7b57",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_8f24312f733bd32fe776d7af",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_b90e64d94e227c8f25103f4f",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_db99af15c88c44ed5e5302b8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_22acc686f73fdb4648c373b4",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_2dbace1ed2fb4cfd110435e6",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_3da1285b09dbe6e06bc148a9",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_5fcb0dcd6c8ad5674ab2337f",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_668439cd1a5e2b80ce5e6e2e",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_87f493741eca96d76e1cea48",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_b4ce381aacef7c38d71c44b3",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_dfa3b3af50da5e6b855940d7",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_1eefb8afd36bf79d72fb4e08",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_27aa3117636954ff993dfb92",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_f864f3bbdb24ff643389f337",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_630219f280e4a2fbe2f55db0.json",
       "reason": "Forecast was recorded after requested clock"
     },
     {
-      "record": "data/football_ledger/forecasts/EN2_6afaee3a94ba8f4b77ac623d.json",
+      "record": "data/football_ledger/forecasts/EN2_9baae746333a38c370197557.json",
       "reason": "Forecast was recorded after requested clock"
     },
     {
-      "record": "data/football_ledger/forecasts/EN2_75b95c3396e153d6d25dc3b3.json",
+      "record": "data/football_ledger/forecasts/EN2_a649b6ab264b10c28afe51d5.json",
       "reason": "Forecast was recorded after requested clock"
     },
     {
-      "record": "data/football_ledger/forecasts/EN2_845bc068ca90b7cc0a4c8eb3.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/EN2_8e6ce0c173b66ec1f0141862.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/EN2_a00d95dbe75df94d662c7333.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/EN2_ae29e338000cfd46d12017d2.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/EN2_e3c142587a4883254ae132d6.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/ES1_5ebb45c96306a0dba5a1ec34.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/PT1_bd5d001c4900d457220b306e.json",
+      "record": "data/football_ledger/forecasts/EN2_d5b93b2928278f601165f22e.json",
       "reason": "Forecast was recorded after requested clock"
     }
   ],
-  "pending": 136,
+  "pending": 138,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 374,
-    "winner_accuracy": 0.5641711229946524,
-    "log_loss": 0.9944506580123579,
-    "brier": 0.5922942893688949,
-    "total_mae": 1.4383965586265934,
-    "margin_mae": 1.4526081318715884,
-    "total_in_80": 0.8770053475935828,
-    "team_score_games": 374,
-    "home_score_mae": 1.0057829384965724,
-    "away_score_mae": 1.0218186855463653,
-    "team_score_mae": 1.013800812021469,
+    "games": 382,
+    "winner_accuracy": 0.5654450261780105,
+    "log_loss": 0.992182578421421,
+    "brier": 0.5905466250473516,
+    "total_mae": 1.422732566370434,
+    "margin_mae": 1.4303900203335125,
+    "total_in_80": 0.8769633507853403,
+    "team_score_games": 382,
+    "home_score_mae": 0.9927819152094552,
+    "away_score_mae": 1.0099883375470164,
+    "team_score_mae": 1.0013851263782358,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.7967914438502673,
-        "brier": 0.16354782836926432
+        "accuracy": 0.7984293193717278,
+        "brier": 0.1628249137839569
       },
       "over_2.5": {
-        "accuracy": 0.5267379679144385,
-        "brier": 0.24950765074328596
+        "accuracy": 0.5261780104712042,
+        "brier": 0.24862571422585977
       },
       "over_3.5": {
-        "accuracy": 0.6631016042780749,
-        "brier": 0.22547958758959366
+        "accuracy": 0.6701570680628273,
+        "brier": 0.22280334978290486
       },
       "both_teams_score": {
-        "accuracy": 0.5481283422459893,
-        "brier": 0.2460932147089741
+        "accuracy": 0.5445026178010471,
+        "brier": 0.2459636285374892
       }
     }
   },

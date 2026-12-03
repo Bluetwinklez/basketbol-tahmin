@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-03T08:05:45.362654+00:00",
+  "fixture": {
+    "event_id": "EN2_630219f280e4a2fbe2f55db0",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "lincoln city fc",
+    "away": "stoke city fc",
+    "home_name": "Lincoln City FC",
+    "away_name": "Stoke City FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-03T08:00:27.669977+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-09",
+    "verified_start_utc": "2026-12-09T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401880103",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2026-12-09T19:45:00+00:00",
+      "captured_at": "2026-12-03T08:04:42.641862+00:00",
+      "home_name": "Lincoln City",
+      "away_name": "Stoke City",
+      "provider_home_id": "314",
+      "provider_away_id": "336",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401880103",
+      "status": "scheduled",
+      "event_id": "EN2_630219f280e4a2fbe2f55db0",
+      "home": "lincoln city fc",
+      "away": "stoke city fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "lincoln city fc",
+    "away": "stoke city fc",
+    "expected_home_goals": 1.0304144702631794,
+    "expected_away_goals": 1.3465095971972036,
+    "probabilities": {
+      "home": 0.2864358366136702,
+      "draw": 0.2738396868707579,
+      "away": 0.43972447651557206
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.6865009068307566,
+      "2.5": 0.4242508360150212,
+      "3.5": 0.2164680010099843
+    },
+    "both_teams_score": 0.4758299780916512,
+    "total_goals_80": [
+      1,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-03",
+    "training_games": 1659,
+    "prior_team_games": {
+      "lincoln city fc": 18,
+      "stoke city fc": 137
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "c40a9b15fc76ae090eaa110fc9768805883aef69f641ea7323e8ae358e3e0adb",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-03T08:05:42.992229+00:00",
+    "information_cutoff_exclusive": "2026-12-03",
+    "teams": {
+      "lincoln city fc": {
+        "prior_finals": 18,
+        "active_season_finals": 18,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 5,
+        "unresolved_past_fixture_ids": []
+      },
+      "stoke city fc": {
+        "prior_finals": 294,
+        "active_season_finals": 18,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 5,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "aee46bc939d76659098d25d557dffaab0bf7b60382236bae2ac2e11fefac38d9"
+}
