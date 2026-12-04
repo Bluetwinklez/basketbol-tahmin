@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-03T08:05:42.992229+00:00",
-  "collection_checked_at_utc": "2026-12-03T08:00:27.669977+00:00",
+  "checked_at_utc": "2026-12-04T15:17:12.141742+00:00",
+  "collection_checked_at_utc": "2026-12-04T15:12:52.303039+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -6855,8 +6855,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-11-27T16:54:10.412577+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.10967104170188079
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.16289496139733134
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.04015135508172763
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.28897107721049403
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.2651141426104848,
+        "away_absolute_error": 0.033533354301293894,
+        "total_absolute_error": 0.2986474969117787,
+        "margin_absolute_error": 0.23158078830919093,
+        "total_in_80": true,
+        "log_loss": 1.268172493238166,
+        "brier": 0.7812123532131713,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -17927,6 +17963,103 @@
     },
     {
       "fixture": {
+        "event_id": "EN2_630219f280e4a2fbe2f55db0",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-09",
+        "home": "lincoln city fc",
+        "away": "stoke city fc",
+        "home_name": "Lincoln City FC",
+        "away_name": "Stoke City FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-03T08:00:27.669977+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-09",
+        "verified_start_utc": "2026-12-09T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880103",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-09T19:45:00+00:00",
+          "captured_at": "2026-12-03T08:04:42.641862+00:00",
+          "home_name": "Lincoln City",
+          "away_name": "Stoke City",
+          "provider_home_id": "314",
+          "provider_away_id": "336",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880103",
+          "status": "scheduled",
+          "event_id": "EN2_630219f280e4a2fbe2f55db0",
+          "home": "lincoln city fc",
+          "away": "stoke city fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "lincoln city fc",
+        "away": "stoke city fc",
+        "expected_home_goals": 1.0304144702631794,
+        "expected_away_goals": 1.3465095971972036,
+        "probabilities": {
+          "home": 0.2864358366136702,
+          "draw": 0.2738396868707579,
+          "away": 0.43972447651557206
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.6865009068307566,
+          "2.5": 0.4242508360150212,
+          "3.5": 0.2164680010099843
+        },
+        "both_teams_score": 0.4758299780916512,
+        "total_goals_80": [
+          1,
+          4
+        ],
+        "training_cutoff_exclusive": "2026-12-03",
+        "training_games": 1659,
+        "prior_team_games": {
+          "lincoln city fc": 18,
+          "stoke city fc": 137
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-03T08:05:45.362654+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "EN2_633dba8be9c60472b2a1a65a",
         "league": "EN2",
         "season": "2026-27",
@@ -21284,6 +21417,103 @@
     },
     {
       "fixture": {
+        "event_id": "EN2_9baae746333a38c370197557",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-09",
+        "home": "southampton fc",
+        "away": "burnley fc",
+        "home_name": "Southampton FC",
+        "away_name": "Burnley FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-03T08:00:27.669977+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-09",
+        "verified_start_utc": "2026-12-09T20:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880101",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-09T20:00:00+00:00",
+          "captured_at": "2026-12-03T08:04:42.641862+00:00",
+          "home_name": "Southampton",
+          "away_name": "Burnley",
+          "provider_home_id": "376",
+          "provider_away_id": "379",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880101",
+          "status": "scheduled",
+          "event_id": "EN2_9baae746333a38c370197557",
+          "home": "southampton fc",
+          "away": "burnley fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "southampton fc",
+        "away": "burnley fc",
+        "expected_home_goals": 2.2321296714226135,
+        "expected_away_goals": 0.9736536723267962,
+        "probabilities": {
+          "home": 0.6584881311285872,
+          "draw": 0.18973235202042746,
+          "away": 0.15177951685098542
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          2,
+          0
+        ],
+        "over": {
+          "1.5": 0.829551619034053,
+          "2.5": 0.6213019479238981,
+          "3.5": 0.39876750559515567
+        },
+        "both_teams_score": 0.5555269488615128,
+        "total_goals_80": [
+          1,
+          6
+        ],
+        "training_cutoff_exclusive": "2026-12-03",
+        "training_games": 1659,
+        "prior_team_games": {
+          "southampton fc": 96,
+          "burnley fc": 64
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-03T08:05:45.389350+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "EN2_9bf8b375239901c0602a7ad6",
         "league": "EN2",
         "season": "2026-27",
@@ -21874,6 +22104,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN2_a649b6ab264b10c28afe51d5",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-09",
+        "home": "derby county fc",
+        "away": "bristol city fc",
+        "home_name": "Derby County FC",
+        "away_name": "Bristol City FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-03T08:00:27.669977+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-09",
+        "verified_start_utc": "2026-12-09T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880104",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-09T19:45:00+00:00",
+          "captured_at": "2026-12-03T08:04:42.641862+00:00",
+          "home_name": "Derby County",
+          "away_name": "Bristol City",
+          "provider_home_id": "374",
+          "provider_away_id": "333",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880104",
+          "status": "scheduled",
+          "event_id": "EN2_a649b6ab264b10c28afe51d5",
+          "home": "derby county fc",
+          "away": "bristol city fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "derby county fc",
+        "away": "bristol city fc",
+        "expected_home_goals": 1.341657287364488,
+        "expected_away_goals": 1.1410596807424205,
+        "probabilities": {
+          "home": 0.4131268564978933,
+          "draw": 0.26947651384481147,
+          "away": 0.3173966296572953
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.7091373862457021,
+          "2.5": 0.4517459164789569,
+          "3.5": 0.2387358600003322
+        },
+        "both_teams_score": 0.5026236370149242,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-03",
+        "training_games": 1659,
+        "prior_team_games": {
+          "derby county fc": 110,
+          "bristol city fc": 139
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-03T08:05:45.415685+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -24365,6 +24692,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN2_d5b93b2928278f601165f22e",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-09",
+        "home": "preston north end fc",
+        "away": "portsmouth fc",
+        "home_name": "Preston North End FC",
+        "away_name": "Portsmouth FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-03T08:00:27.669977+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-09",
+        "verified_start_utc": "2026-12-09T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401880102",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-09T19:45:00+00:00",
+          "captured_at": "2026-12-03T08:04:42.641862+00:00",
+          "home_name": "Preston North End",
+          "away_name": "Portsmouth",
+          "provider_home_id": "394",
+          "provider_away_id": "385",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401880102",
+          "status": "scheduled",
+          "event_id": "EN2_d5b93b2928278f601165f22e",
+          "home": "preston north end fc",
+          "away": "portsmouth fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "preston north end fc",
+        "away": "portsmouth fc",
+        "expected_home_goals": 1.238854965218121,
+        "expected_away_goals": 1.201673069690856,
+        "probabilities": {
+          "home": 0.37203227670065186,
+          "draw": 0.27384184647513055,
+          "away": 0.3541258768242178
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.7002789519664298,
+          "2.5": 0.4408432459747472,
+          "3.5": 0.22978987473171242
+        },
+        "both_teams_score": 0.49670836260994233,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-03",
+        "training_games": 1659,
+        "prior_team_games": {
+          "preston north end fc": 137,
+          "portsmouth fc": 110
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-03T08:05:45.443958+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -58427,7 +58851,7 @@
     },
     {
       "event_id": "EN2_cbca8ac466f9b1176671cde5",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "DE1_120cd4709d9b356485764e31",
@@ -58594,52 +59018,212 @@
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
     {
-      "record": "data/football_ledger/forecasts/EN2_630219f280e4a2fbe2f55db0.json",
-      "reason": "Forecast was recorded after requested clock"
+      "event_id": "ES1_06b32299d20ee58850d8e1be",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
     {
-      "record": "data/football_ledger/forecasts/EN2_9baae746333a38c370197557.json",
-      "reason": "Forecast was recorded after requested clock"
+      "event_id": "ES1_0b06618e175ae2d3ab4917e4",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
     {
-      "record": "data/football_ledger/forecasts/EN2_a649b6ab264b10c28afe51d5.json",
-      "reason": "Forecast was recorded after requested clock"
+      "event_id": "ES1_107541cc5d2de09de460b4f8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
     {
-      "record": "data/football_ledger/forecasts/EN2_d5b93b2928278f601165f22e.json",
-      "reason": "Forecast was recorded after requested clock"
+      "event_id": "ES1_1b4c1a78346f4c52c359e9f3",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_5a8854b5d64c1472289f535f",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_9e1dd05d8b73539429d41046",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_9e594a5d631b302d6672afa8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_be0c6c0a46c71f4691e632a7",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_d723526d65af0b4c02639b0e",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_f117e6e5e8c90baf74dba512",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_d4074782c9894d7b133f5249",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_19bcf71417d7d36cf02b87f8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_253a3d6eb4c1fda15c611f99",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_2a0f84690108c3979ff380c6",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_47bccf8d15b9d6571ac7d210",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_5959903a529244996e4bacc0",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_b8ae7a066dc771a4075f9b71",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_cd9b78be16d6f39fe935ab45",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_d3cc7f22ee752d6b5de980b4",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_e7bc8ff73020bddac80dfa02",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_fcbb22ae2e0d0a1a5c225efe",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_3ad32d1499fc7a890c7937e1",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_4132f2970925fd2ec1070ee2",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_49c686c83aca91193afba7c0",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_ca36e933fbf00f09d9271989",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_da7d39c24721a9d69bf40956",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "PT1_06c20314abf4b18b7c1390ba",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "PT1_0a8828588850c69680a26b47",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "PT1_5d8f0df864950b3bb6cfac34",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "PT1_616f2b75c933e0bca3b92feb",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "PT1_9bef2498a16e8debbebe0254",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "PT1_a007897167413ddc8beef1af",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "PT1_ea7caed00c155cebbc963125",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "PT1_f8d314c0cab3e1e293b8ab79",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "PT1_fbf2e5bda4e779115fbc5949",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "TR1_12f86361c81aa25912352a98",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "TR1_3f385e0103a2470e3a996ba1",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "TR1_56096d2291cafdc94549ba1e",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "TR1_69d46c636a00b5bf256b27b7",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "TR1_7676b446c917a1c869212272",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "TR1_793cfea8c0134222f5b36366",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "TR1_bf619ee3ef74a158eb364b3c",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "TR1_bfcda5c8047bf02f8da6c10c",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "TR1_fde46b9b776b05aa972c7e86",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     }
   ],
-  "pending": 138,
+  "pending": 141,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 382,
-    "winner_accuracy": 0.5654450261780105,
-    "log_loss": 0.992182578421421,
-    "brier": 0.5905466250473516,
-    "total_mae": 1.422732566370434,
-    "margin_mae": 1.4303900203335125,
-    "total_in_80": 0.8769633507853403,
-    "team_score_games": 382,
-    "home_score_mae": 0.9927819152094552,
-    "away_score_mae": 1.0099883375470164,
-    "team_score_mae": 1.0013851263782358,
+    "games": 383,
+    "winner_accuracy": 0.5639686684073107,
+    "log_loss": 0.9929031787212035,
+    "brier": 0.5910444467919099,
+    "total_mae": 1.419797618408401,
+    "margin_mae": 1.4272599701193494,
+    "total_in_80": 0.8772845953002611,
+    "team_score_games": 383,
+    "home_score_mae": 0.9908819993541054,
+    "away_score_mae": 1.0074388467291426,
+    "team_score_mae": 0.999160423041624,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.7984293193717278,
-        "brier": 0.1628249137839569
+        "accuracy": 0.7989556135770235,
+        "brier": 0.16268613082812897
       },
       "over_2.5": {
-        "accuracy": 0.5261780104712042,
-        "brier": 0.24862571422585977
+        "accuracy": 0.5274151436031331,
+        "brier": 0.24840187414014558
       },
       "over_3.5": {
-        "accuracy": 0.6701570680628273,
-        "brier": 0.22280334978290486
+        "accuracy": 0.6710182767624021,
+        "brier": 0.2223264516244161
       },
       "both_teams_score": {
-        "accuracy": 0.5445026178010471,
-        "brier": 0.2459636285374892
+        "accuracy": 0.5430809399477807,
+        "brier": 0.24607591952619157
       }
     }
   },
