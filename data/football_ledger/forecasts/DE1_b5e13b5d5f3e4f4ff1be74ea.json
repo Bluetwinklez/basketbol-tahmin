@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-05T15:56:59.341613+00:00",
+  "fixture": {
+    "event_id": "DE1_b5e13b5d5f3e4f4ff1be74ea",
+    "league": "DE1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "vfb stuttgart",
+    "away": "1. fc union berlin",
+    "home_name": "VfB Stuttgart",
+    "away_name": "1. FC Union Berlin",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/de.1.json",
+    "captured_at_utc": "2026-12-05T15:51:35.837567+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-12T14:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401884708",
+      "league": "DE1",
+      "season_year": 2026,
+      "start_utc": "2026-12-12T14:30:00+00:00",
+      "captured_at": "2026-12-05T15:55:50.154866+00:00",
+      "home_name": "VfB Stuttgart",
+      "away_name": "1. FC Union Berlin",
+      "provider_home_id": "134",
+      "provider_away_id": "598",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401884708",
+      "status": "scheduled",
+      "event_id": "DE1_b5e13b5d5f3e4f4ff1be74ea",
+      "home": "vfb stuttgart",
+      "away": "1. fc union berlin"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "DE1",
+    "home": "vfb stuttgart",
+    "away": "1. fc union berlin",
+    "expected_home_goals": 2.3711749000913978,
+    "expected_away_goals": 0.9793842755484625,
+    "probabilities": {
+      "home": 0.6827324304725112,
+      "draw": 0.17791666817200383,
+      "away": 0.139350901355485
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      2,
+      0
+    ],
+    "over": {
+      "1.5": 0.8474487681319692,
+      "2.5": 0.6506260485863311,
+      "3.5": 0.4308039922703218
+    },
+    "both_teams_score": 0.5661515227799881,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-05",
+    "training_games": 902,
+    "prior_team_games": {
+      "vfb stuttgart": 100,
+      "1. fc union berlin": 101
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "d4c499c6b2b9d28322a3f809320d8ecc923dd532ed4c9696930edd2bb9333f91",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-05T15:56:57.035843+00:00",
+    "information_cutoff_exclusive": "2026-12-05",
+    "teams": {
+      "vfb stuttgart": {
+        "prior_finals": 487,
+        "active_season_finals": 11,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      },
+      "1. fc union berlin": {
+        "prior_finals": 249,
+        "active_season_finals": 11,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "4559b214b9f26897c1537b218314fae22d2aa4ae1ba5365c1c82f570da789ccd"
+}

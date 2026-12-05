@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-05T15:56:59.821261+00:00",
+  "fixture": {
+    "event_id": "NL1_f864f3bbdb24ff643389f337",
+    "league": "NL1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "fc utrecht",
+    "away": "fortuna sittard",
+    "home_name": "FC Utrecht",
+    "away_name": "Fortuna Sittard",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/nl.1.json",
+    "captured_at_utc": "2026-12-05T15:51:35.837567+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-12T15:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401875516",
+      "league": "NL1",
+      "season_year": 2026,
+      "start_utc": "2026-12-12T15:30:00+00:00",
+      "captured_at": "2026-12-05T15:55:50.795630+00:00",
+      "home_name": "FC Utrecht",
+      "away_name": "Fortuna Sittard",
+      "provider_home_id": "153",
+      "provider_away_id": "143",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401875516",
+      "status": "scheduled",
+      "event_id": "NL1_f864f3bbdb24ff643389f337",
+      "home": "fc utrecht",
+      "away": "fortuna sittard"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "NL1",
+    "home": "fc utrecht",
+    "away": "fortuna sittard",
+    "expected_home_goals": 1.7930099794483054,
+    "expected_away_goals": 1.612555813149536,
+    "probabilities": {
+      "home": 0.42477139430160005,
+      "draw": 0.22532174179124143,
+      "away": 0.3499068639071584
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8537879184864785,
+      "2.5": 0.6613325089982047,
+      "3.5": 0.44285932261364636
+    },
+    "both_teams_score": 0.6673522676882682,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-05",
+    "training_games": 920,
+    "prior_team_games": {
+      "fc utrecht": 102,
+      "fortuna sittard": 102
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "d4c499c6b2b9d28322a3f809320d8ecc923dd532ed4c9696930edd2bb9333f91",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-05T15:56:57.035843+00:00",
+    "information_cutoff_exclusive": "2026-12-05",
+    "teams": {
+      "fc utrecht": {
+        "prior_finals": 277,
+        "active_season_finals": 14,
+        "last_final_date": "2026-11-29",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      },
+      "fortuna sittard": {
+        "prior_finals": 278,
+        "active_season_finals": 14,
+        "last_final_date": "2026-11-29",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "2129a6f720ee6fe1763a6ccbc630b83573a4b6635f44f0fd5550a5be6324ad58"
+}

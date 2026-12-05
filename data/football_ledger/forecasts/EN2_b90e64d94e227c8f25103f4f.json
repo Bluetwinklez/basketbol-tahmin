@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-05T15:56:59.679725+00:00",
+  "fixture": {
+    "event_id": "EN2_b90e64d94e227c8f25103f4f",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "cardiff city fc",
+    "away": "southampton fc",
+    "home_name": "Cardiff City FC",
+    "away_name": "Southampton FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-05T15:51:35.837567+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-12T15:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401880098",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2026-12-12T15:00:00+00:00",
+      "captured_at": "2026-12-05T15:55:49.922582+00:00",
+      "home_name": "Cardiff City",
+      "away_name": "Southampton",
+      "provider_home_id": "347",
+      "provider_away_id": "376",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401880098",
+      "status": "scheduled",
+      "event_id": "EN2_b90e64d94e227c8f25103f4f",
+      "home": "cardiff city fc",
+      "away": "southampton fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "cardiff city fc",
+    "away": "southampton fc",
+    "expected_home_goals": 1.2363070322129777,
+    "expected_away_goals": 2.0073946173274577,
+    "probabilities": {
+      "home": 0.23216394196164494,
+      "draw": 0.21534693584461798,
+      "away": 0.552489122193737
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      2
+    ],
+    "over": {
+      "1.5": 0.8344141902493486,
+      "2.5": 0.6291420169754002,
+      "3.5": 0.4071947879575812
+    },
+    "both_teams_score": 0.6142260901978165,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-05",
+    "training_games": 1660,
+    "prior_team_games": {
+      "cardiff city fc": 91,
+      "southampton fc": 96
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "d4c499c6b2b9d28322a3f809320d8ecc923dd532ed4c9696930edd2bb9333f91",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-05T15:56:57.035843+00:00",
+    "information_cutoff_exclusive": "2026-12-05",
+    "teams": {
+      "cardiff city fc": {
+        "prior_finals": 248,
+        "active_season_finals": 18,
+        "last_final_date": "2026-11-29",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      },
+      "southampton fc": {
+        "prior_finals": 161,
+        "active_season_finals": 18,
+        "last_final_date": "2026-11-27",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "f83b94d6fb53a27ff4653d6bfc66fd053dc8f83c368a6907054f60b3406a89c4"
+}

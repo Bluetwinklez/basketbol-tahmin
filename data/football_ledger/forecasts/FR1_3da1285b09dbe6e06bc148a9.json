@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-05T15:56:59.763095+00:00",
+  "fixture": {
+    "event_id": "FR1_3da1285b09dbe6e06bc148a9",
+    "league": "FR1",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "aj auxerre",
+    "away": "toulouse fc",
+    "home_name": "AJ Auxerre",
+    "away_name": "Toulouse FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/fr.1.json",
+    "captured_at_utc": "2026-12-05T15:51:35.837567+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-11T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401876375",
+      "league": "FR1",
+      "season_year": 2026,
+      "start_utc": "2026-12-11T19:45:00+00:00",
+      "captured_at": "2026-12-05T15:55:50.512466+00:00",
+      "home_name": "AJ Auxerre",
+      "away_name": "Toulouse",
+      "provider_home_id": "172",
+      "provider_away_id": "179",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401876375",
+      "status": "scheduled",
+      "event_id": "FR1_3da1285b09dbe6e06bc148a9",
+      "home": "aj auxerre",
+      "away": "toulouse fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "FR1",
+    "home": "aj auxerre",
+    "away": "toulouse fc",
+    "expected_home_goals": 1.2792408419446066,
+    "expected_away_goals": 1.450693220947567,
+    "probabilities": {
+      "home": 0.33300530750030527,
+      "draw": 0.255448665419236,
+      "away": 0.41154602708045845
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7567203092788628,
+      "2.5": 0.513679602294057,
+      "3.5": 0.29251790073831807
+    },
+    "both_teams_score": 0.5525673999266824,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-05",
+    "training_games": 901,
+    "prior_team_games": {
+      "aj auxerre": 80,
+      "toulouse fc": 100
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "d4c499c6b2b9d28322a3f809320d8ecc923dd532ed4c9696930edd2bb9333f91",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-05T15:56:57.035843+00:00",
+    "information_cutoff_exclusive": "2026-12-05",
+    "teams": {
+      "aj auxerre": {
+        "prior_finals": 118,
+        "active_season_finals": 12,
+        "last_final_date": "2026-11-29",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      },
+      "toulouse fc": {
+        "prior_finals": 370,
+        "active_season_finals": 13,
+        "last_final_date": "2026-12-04",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "6b1c4fce9f5baa93568b7189d06ec3f5adeb3b3abff13d30a5630e597026837c"
+}
