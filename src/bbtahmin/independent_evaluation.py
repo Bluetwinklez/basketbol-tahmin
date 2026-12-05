@@ -18,11 +18,36 @@ PROVENANCE = ("source_version", "input_snapshot_id", "code_version", "policy_id"
 METRICS = ("accuracy", "log_loss", "brier")
 
 
+def _check_feature_evidence(row, cutoff, team_ids):
+    """Validate optional additional past-match evidence at the forecast freeze."""
+    if "feature_evidence" not in row:
+        return
+    supplied = row["feature_evidence"]
+    facts = supplied if isinstance(supplied, list) else [supplied]
+    if not facts:
+        raise ValueError("Empty feature evidence")
+    for fact in facts:
+        if not isinstance(fact, dict):
+            raise ValueError("Invalid feature evidence")
+        for field in ("feature", "competition", "team_id", "source_version", "source_event_id"):
+            _text(fact.get(field), field)
+        event = _timestamp(fact.get("event_utc"), "event_utc")
+        observed = _timestamp(fact.get("first_seen_utc"), "first_seen_utc")
+        if not event <= observed < cutoff:
+            raise ValueError("Historical feature must be observed before forecast cutoff")
+        if "provider_team_id" in fact or "provider" in fact:
+            alias = (row["sport"], _text(fact.get("provider"), "provider"),
+                     _text(fact.get("provider_team_id"), "provider_team_id"))
+            if team_ids.setdefault(alias, fact["team_id"]) != fact["team_id"]:
+                raise ValueError(f"Provider team identity conflict: {alias}")
+
+
 def _first_records(predictions):
     """Validate all rounds and retain the first reference freeze in each panel."""
     rounds = defaultdict(list)
     providers = {}
     seasons = {}
+    team_ids = {}
     for row in predictions:
         fixture, provider, _, _ = _fixture(row)
         sport, league, season, event_id = fixture
@@ -32,6 +57,7 @@ def _first_records(predictions):
         if provider is not None and providers.setdefault((sport, league, provider), canonical) != canonical:
             raise ValueError(f"Provider ID maps to multiple fixtures: {provider}")
         cutoff = _timestamp(row["cutoff_utc"], "cutoff_utc")
+        _check_feature_evidence(row, cutoff, team_ids)
         rounds[cutoff].append(row)
         for field in PROVENANCE:
             _text(row.get(field), field)
@@ -62,7 +88,7 @@ def _first_records(predictions):
             if "candidate" in variants:
                 candidate = variants["candidate"][1]
                 for field in ("source_version", "input_snapshot_id", "training_cutoff_utc",
-                              "latest_training_available_utc", "latest_training_match_date"):
+                              "latest_training_available_utc", "latest_training_match_date", "feature_evidence"):
                     if reference.get(field) != candidate.get(field):
                         raise ValueError(f"Pair differs in {field}: {key}")
             else:
