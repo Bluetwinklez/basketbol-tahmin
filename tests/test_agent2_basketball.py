@@ -1,6 +1,9 @@
 import numpy as np
 import pandas as pd
-from scripts.agent2_archive import OUT, interval, strengths
+from pathlib import Path
+from scripts.agent2_archive import interval, strengths
+
+OUT = Path(__file__).resolve().parents[1] / "docs/kanit/improvement/agent2-basketball"
 from bbtahmin.ozellik import build_features
 
 
@@ -36,3 +39,4 @@ def test_interval_only_and_paired_outputs():
     for code in ("ARG_LNB","KBL","E"):
         rows=pd.read_csv(OUT/(code+".csv"))
         assert rows.event_id.is_unique and rows[["p","candidate_p","lo","candidate_lo"]].notna().all().all()
+
