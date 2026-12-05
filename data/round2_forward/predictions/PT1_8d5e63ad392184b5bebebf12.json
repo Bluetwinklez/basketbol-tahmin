@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_8d5e63ad392184b5bebebf12",
+  "league": "PT1",
+  "home": "sporting clube de braga",
+  "away": "fc arouca",
+  "kickoff": "2026-12-05T20:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401885382",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-05T20:30:00+00:00",
+    "captured_at": "2026-11-29T09:22:56.107329+00:00",
+    "home_name": "Braga",
+    "away_name": "Arouca",
+    "provider_home_id": "2994",
+    "provider_away_id": "15784",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885382",
+    "status": "scheduled",
+    "event_id": "PT1_8d5e63ad392184b5bebebf12",
+    "home": "sporting clube de braga",
+    "away": "fc arouca"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.4748382435152732,
+    1.0153790477787483
+  ],
+  "reference": [
+    0.4776783910007643,
+    0.2619985461231627,
+    0.26032306287607315
+  ],
+  "candidate": [
+    0.4712698784742353,
+    0.27189954154365403,
+    0.2568305799821106
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-29",
+  "reference_at": "2026-11-29T09:23:40.450237+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.212327+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "event_id": "IT1_ee67177ee60e7ba043cbe137",
+  "league": "IT1",
+  "home": "venezia fc",
+  "away": "us sassuolo calcio",
+  "kickoff": "2026-12-07T17:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401875011",
+    "league": "IT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-07T17:30:00+00:00",
+    "captured_at": "2026-11-30T19:41:34.652103+00:00",
+    "home_name": "Venezia",
+    "away_name": "Sassuolo",
+    "provider_home_id": "17530",
+    "provider_away_id": "3997",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875011",
+    "status": "scheduled",
+    "event_id": "IT1_ee67177ee60e7ba043cbe137",
+    "home": "venezia fc",
+    "away": "us sassuolo calcio"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.2320778152945404,
+    1.33525769399482
+  ],
+  "reference": [
+    0.34298118524144394,
+    0.26544582730487054,
+    0.3915729874536855
+  ],
+  "candidate": [
+    0.3330061791454788,
+    0.286809046821686,
+    0.3801847740328351
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-30",
+  "reference_at": "2026-11-30T19:42:33.073703+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.204814+00:00"
+}

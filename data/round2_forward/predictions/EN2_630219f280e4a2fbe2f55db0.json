@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_630219f280e4a2fbe2f55db0",
+  "league": "EN2",
+  "home": "lincoln city fc",
+  "away": "stoke city fc",
+  "kickoff": "2026-12-09T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401880103",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-09T19:45:00+00:00",
+    "captured_at": "2026-12-03T08:04:42.641862+00:00",
+    "home_name": "Lincoln City",
+    "away_name": "Stoke City",
+    "provider_home_id": "314",
+    "provider_away_id": "336",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880103",
+    "status": "scheduled",
+    "event_id": "EN2_630219f280e4a2fbe2f55db0",
+    "home": "lincoln city fc",
+    "away": "stoke city fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.0304144702631794,
+    1.3465095971972036
+  ],
+  "reference": [
+    0.2864358366136702,
+    0.2738396868707579,
+    0.43972447651557206
+  ],
+  "candidate": [
+    0.28197543967509314,
+    0.28514750112992954,
+    0.4328770591949774
+  ],
+  "picks": [
+    "12",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-03",
+  "reference_at": "2026-12-03T08:05:45.362654+00:00",
+  "shot_snapshot": "EN2-644bcecd79bf6ca7ec051f862dbc24f43e5e2c26cde6755b1303328e34bdb3f2-14cd22b8b2048240.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_56d49b9798aa512dffb24989",
+        "EN2_4c3a1a98a4f8ee4a0b94cc85",
+        "EN2_87f5fcfc4d3f9b5bdd4f4747",
+        "EN2_ba26e2c7f7b26b791bf7519a",
+        "EN2_13a3f02c48da4a81721a3058",
+        "EN2_b3cbd82e57fc5f7c58e38e17",
+        "EN2_af855157f6411a70fa7970d3",
+        "EN2_a4f03cc259f69e49e84e143b"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.9375
+    },
+    {
+      "events": [
+        "EN2_8d5ff5ac580597f2dd285dfc",
+        "EN2_f8a77e4f0c771334f9506bbd",
+        "EN2_d7903f0a89ed66b7e5e44781",
+        "EN2_bb2c01da82fd0691f6304b8a",
+        "EN2_86656847b2d78c8c9f24b49b",
+        "EN2_d263da431e9d39ff82e01477",
+        "EN2_6f062c584b413ad641f4087e",
+        "EN2_3f5e3f4cda1a3bf88e805418"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.5625
+    }
+  ],
+  "frozen_utc": "2026-12-05T20:03:39.704941+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_5ebb45c96306a0dba5a1ec34",
+  "league": "ES1",
+  "home": "sevilla fc",
+  "away": "malaga cf",
+  "kickoff": "2026-12-07T20:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401882778",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-07T20:00:00+00:00",
+    "captured_at": "2026-12-02T03:22:45.679953+00:00",
+    "home_name": "Sevilla",
+    "away_name": "Málaga",
+    "provider_home_id": "243",
+    "provider_away_id": "99",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882778",
+    "status": "scheduled",
+    "event_id": "ES1_5ebb45c96306a0dba5a1ec34",
+    "home": "sevilla fc",
+    "away": "malaga cf"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.9565764576677003,
+    1.040314736076857
+  ],
+  "reference": [
+    0.5868110785183106,
+    0.2166410956163757,
+    0.19654782586531377
+  ],
+  "candidate": [
+    0.5803441101741379,
+    0.22527412492039986,
+    0.19438176490546213
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-02",
+  "reference_at": "2026-12-02T03:23:17.753259+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.196146+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "event_id": "IT1_c8bf856be2e602ccddeb4b40",
+  "league": "IT1",
+  "home": "genoa cfc",
+  "away": "torino fc",
+  "kickoff": "2026-12-06T11:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401875017",
+    "league": "IT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T11:30:00+00:00",
+    "captured_at": "2026-11-29T10:24:12.449128+00:00",
+    "home_name": "Genoa",
+    "away_name": "Torino",
+    "provider_home_id": "3263",
+    "provider_away_id": "239",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875017",
+    "status": "scheduled",
+    "event_id": "IT1_c8bf856be2e602ccddeb4b40",
+    "home": "genoa cfc",
+    "away": "torino fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.3029605899947139,
+    1.1352582016812958
+  ],
+  "reference": [
+    0.4039220669399295,
+    0.2728571233385657,
+    0.32322080972150474
+  ],
+  "candidate": [
+    0.3945956514359921,
+    0.2896465912917523,
+    0.3157577572722556
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-29",
+  "reference_at": "2026-11-29T13:49:37.123579+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.203806+00:00"
+}

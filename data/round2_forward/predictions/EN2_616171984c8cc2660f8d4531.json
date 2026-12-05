@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_616171984c8cc2660f8d4531",
+  "league": "EN2",
+  "home": "queens park rangers fc",
+  "away": "wolverhampton wanderers fc",
+  "kickoff": "2026-12-08T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401880109",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-08T19:45:00+00:00",
+    "captured_at": "2026-12-02T03:22:45.281803+00:00",
+    "home_name": "Queens Park Rangers",
+    "away_name": "Wolverhampton Wanderers",
+    "provider_home_id": "334",
+    "provider_away_id": "380",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880109",
+    "status": "scheduled",
+    "event_id": "EN2_616171984c8cc2660f8d4531",
+    "home": "queens park rangers fc",
+    "away": "wolverhampton wanderers fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.294540733700761,
+    1.339636226089178
+  ],
+  "reference": [
+    0.35857952638104795,
+    0.26183285373539683,
+    0.37958761988355516
+  ],
+  "candidate": [
+    0.34674447929656316,
+    0.2861963276359613,
+    0.3670591930674757
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-02",
+  "reference_at": "2026-12-02T03:23:17.843061+00:00",
+  "shot_snapshot": "EN2-644bcecd79bf6ca7ec051f862dbc24f43e5e2c26cde6755b1303328e34bdb3f2-14cd22b8b2048240.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_7b7367c2c56cf0592b2e823f",
+        "EN2_56c39286920a20da9067384e",
+        "EN2_a393bd88f0e2f56c145bc3c4",
+        "EN2_5e949510a303cb2945d92d32",
+        "EN2_13a3f02c48da4a81721a3058",
+        "EN2_f0563cd38f4e69e3a37777be",
+        "EN2_9bf8b375239901c0602a7ad6",
+        "EN2_42294780be4941ae71ea3016"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.3125
+    },
+    {
+      "events": [
+        "EN2_aa9683f0d792100fbbe09a16",
+        "EN2_4057e0fdf2ca10638c51dcd4",
+        "EN2_d4eb4e797be9ce54ec2da5cd",
+        "EN2_e59ac54d7018c96fcd35d77b",
+        "EN2_711a3ad87b0222d819a19e06",
+        "EN2_c0beab8d9e3d08b1d7164095",
+        "EN2_1811934d788562b588c6cb9e",
+        "EN2_a4f03cc259f69e49e84e143b"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 1.0
+    }
+  ],
+  "frozen_utc": "2026-12-05T20:03:39.667559+00:00"
+}
