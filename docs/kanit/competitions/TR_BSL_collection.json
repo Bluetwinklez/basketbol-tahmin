@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-06T14:05:18.826069+00:00",
+  "timestamp_utc": "2026-12-06T15:56:34.779585+00:00",
   "league": "TR_BSL",
   "games": 4131,
   "teams": 46,
@@ -22,11 +22,14 @@
     "2025-26": 261,
     "2026-27": 76
   },
-  "sources": [
-    "https://beinsports.com.tr/lig/basketbol-super-ligi/fikstur",
-    "https://beinsports.com.tr/lig/basketbol-super-ligi/puan-durumu"
+  "sources": [],
+  "errors": [
+    {
+      "source": "https://beinsports.com.tr/lig/basketbol-super-ligi/",
+      "error": "JSONDecodeError: Unterminated string starting at: line 1 column 484943 (char 484942)",
+      "retained_previous_snapshot": true
+    }
   ],
-  "errors": [],
   "gender": "Men",
   "coverage": "Finished non-tied games with positive scores from public pages; not a completeness guarantee. Aggregate-leg ties and unplayed games excluded.",
   "note": "Normalized numeric facts from public pages; no supported developer API contract. Nominal home/away, neutral venues not independently verified.",

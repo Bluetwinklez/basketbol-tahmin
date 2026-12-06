@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-06T15:53:28.932075+00:00",
+  "fixture": {
+    "event_id": "NL1_ca36e933fbf00f09d9271989",
+    "league": "NL1",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "az",
+    "away": "nec",
+    "home_name": "AZ",
+    "away_name": "NEC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/nl.1.json",
+    "captured_at_utc": "2026-12-06T15:53:24.546257+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-13",
+    "verified_start_utc": "2026-12-13T15:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401875519",
+      "league": "NL1",
+      "season_year": 2026,
+      "start_utc": "2026-12-13T15:45:00+00:00",
+      "captured_at": "2026-12-06T14:06:34.875462+00:00",
+      "home_name": "AZ Alkmaar",
+      "away_name": "NEC Nijmegen",
+      "provider_home_id": "140",
+      "provider_away_id": "147",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401875519",
+      "status": "scheduled",
+      "event_id": "NL1_ca36e933fbf00f09d9271989",
+      "home": "az",
+      "away": "nec"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "NL1",
+    "home": "az",
+    "away": "nec",
+    "expected_home_goals": 1.761744549448074,
+    "expected_away_goals": 1.4683687952740228,
+    "probabilities": {
+      "home": 0.44696710538624795,
+      "draw": 0.23048211178371847,
+      "away": 0.32255078283003363
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8326862616953201,
+      "2.5": 0.6263454537166263,
+      "3.5": 0.4041773879123868
+    },
+    "both_teams_score": 0.6375071839175641,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-06",
+    "training_games": 922,
+    "prior_team_games": {
+      "az": 103,
+      "nec": 103
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "97c5325c798d35c90b69bf3d57fe481fa2f2ffa87bd2d4c4bae9781c32c347a6",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-06T15:53:26.656854+00:00",
+    "information_cutoff_exclusive": "2026-12-06",
+    "teams": {
+      "az": {
+        "prior_finals": 117,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "nec": {
+        "prior_finals": 117,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "9608bd8eb0dc1d27474b1a27204b7d8e1186bff2a95d49d2912e5b93bd8f17d4"
+}

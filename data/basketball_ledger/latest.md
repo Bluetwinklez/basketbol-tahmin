@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-06T14:06:10.956061+00:00
+Checked: 2026-12-06T15:57:26.641322+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -25,7 +25,6 @@ Checked: 2026-12-06T14:06:10.956061+00:00
 | 13 Dec 08:00 | KBL | 서울 SK 나이츠 – 안양 정관장 레드부스터스 | 77.0–76.0 | 45.9% | not selected |
 | 13 Dec 08:00 | KBL | 울산 현대모비스 피버스 – 수원 KT 소닉붐 | 79.4–80.5 | 43.3% | not selected |
 | 13 Dec 10:30 | KBL | 부산 KCC 이지스 – 대구 한국가스공사 페가수스 | 79.7–80.0 | 58.1% | not selected |
-| 06 Dec 19:00 | ABA | Cedevita Olimpija – Crvena zvezda Meridianbet | 85.0–86.7 | 43.6% | not selected |
 | 06 Dec 21:00 | ABA | Spartak Office Shoes – Dubai Basketball | 79.2–86.1 | 27.3% | passed |
 | 06 Dec 22:00 | ABA | Bosna BH Telecom – U-BT Cluj-Napoca | 87.6–82.9 | 65.4% | passed |
 | 07 Dec 21:00 | ABA | Zadar – Mega Superbet | 85.8–76.1 | 75.9% | passed |
@@ -65,7 +64,6 @@ Checked: 2026-12-06T14:06:10.956061+00:00
 | 11 Dec 19:00 | UKR | CHERKASKI MAVPY (Cherkasy) – KHMELNYTSKYI (Khmelnytskyi) | 72.5–78.1 | 43.4% | not selected |
 | 12 Dec 15:00 | UKR | NIKO-BASKET (Mykolaiv) – PRYKARPATTIA-GOVERLA-KFV (Iv-Frankivsk) | 79.7–76.6 | 58.1% | not selected |
 | 13 Dec 16:00 | UKR | NIKO-BASKET (Mykolaiv) – KHMELNYTSKYI (Khmelnytskyi) | 83.9–77.2 | 58.2% | not selected |
-| 06 Dec 18:00 | TR_BSL | Biotekno Körfez Basket – Glint Çayırova Belediyesi | 86.8–84.5 | 55.0% | not selected |
 | 07 Dec 19:00 | TR_BSL | Pizzabulls Bordo Bandırma – Beşiktaş Fuzul | 82.9–84.5 | 38.9% | not selected |
 | 07 Dec 03:00 | ARG_LNB | QUIMSA – SAN LORENZO | 86.9–72.1 | 87.9% | passed |
 | 08 Dec 03:00 | ARG_LNB | SAN MARTÍN (C) – ATENAS (C) | 82.6–78.3 | 62.6% | not selected |
@@ -754,6 +752,8 @@ Settled: 450; pending: 147; winner accuracy: 69.6%.
 - data/basketball_ledger/forecasts/7d4133b621250bce377a7067b848db7437db26d77b4fe77b4acafb65edc4dace.json: Rescheduled fixture requires explicit review
 - data/basketball_ledger/forecasts/dca739cef13b0f5452a891e5fedb494b0ee4e6101be64ba09e903cdd340b32eb.json: Rescheduled fixture requires explicit review
 - data/basketball_ledger/forecasts/f1895f5f13dc17042d7a87a42446ddabf393b6bbb2c6c214cb93eedb7e50de4a.json: Rescheduled fixture requires explicit review
+
+Source refresh failed (TR_BSL): ValueError: TR_BSL current source refresh failed; previous observations retained: [{'source': 'https://beinsports.com.tr/lig/basketbol-super-ligi/', 'error': 'JSONDecodeError: Unterminated string starting at: line 1 column 484943 (char 484942)', 'retained_previous_snapshot': True}]
 
 Source refresh failed (NBA): RuntimeError: HTTP 403: https://site.api.espn.com/robots.txt
 
