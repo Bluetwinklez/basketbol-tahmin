@@ -29,7 +29,7 @@ def test_kutu_ozellikleri_gelecegi_kullanmaz(games, league, position):
     gun = hedef.tarih_utc.floor('D')
     gecmis = g[g.tarih_utc < gun]
     sorgu = g[g.mac_id == hedef.mac_id].assign(ev_skor=np.nan, dep_skor=np.nan)
-    kisa = pd.concat([gecmis, sorgu], ignore_index=True)
+    kisa = sorgu.reset_index(drop=True) if gecmis.empty else pd.concat([gecmis.astype({'ev_skor': float, 'dep_skor': float}), sorgu], ignore_index=True)
     k2 = kutu[kutu.mac_id.isin(gecmis.mac_id)]
     o2 = oyuncu[oyuncu.mac_id.isin(gecmis.mac_id)]
     kesik = kutu_ozellikleri(kisa, k2, o2).set_index('mac_id').loc[hedef.mac_id]

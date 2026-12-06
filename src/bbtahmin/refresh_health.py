@@ -148,6 +148,7 @@ def summarize_refresh_health(directory, today=None, *, warn_within_days=7):
             expired_count=len(expired),
             expired=expired,
             expiring_soon_count=len(expiring_soon),
+            expiring_soon=expiring_soon,
             earliest_review_by=earliest,
             days_until_earliest_review=days_until,
         ),

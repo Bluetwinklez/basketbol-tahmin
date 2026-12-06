@@ -630,3 +630,139 @@ test('football board renders KPI metrics, horizon control, sorting and readable 
   await new Promise(setImmediate);
   assert.deepEqual(posted, { refresh: false, days: 10 });
 });
+
+test('football coverage drawer lazily loads league coverage table', async (t) => {
+  const fbHtml = fs.readFileSync('src/bbtahmin/ui/football.html', 'utf8').replace('__CSRF_TOKEN__', 'fb-tok');
+  const fbScript = fs.readFileSync('src/bbtahmin/ui/football.js', 'utf8');
+  const dom = new JSDOM(fbHtml, { url: 'http://127.0.0.1:8765/football', runScripts: 'outside-only' });
+  t.after(() => dom.window.close());
+  const w = dom.window;
+  let coverageCalls = 0;
+  w.setInterval = () => 1;
+  w.fetch = async (url) => {
+    if (url === '/api/football/coverage') {
+      coverageCalls += 1;
+      return {
+        ok: true,
+        json: async () => ({
+          checked_at_utc: '2026-12-06T12:00:00Z',
+          leagues: [
+            { league: 'E0', name: 'Premier League', status: 'active', expected_active_season: '2026-27', historical_finals: 1000, active_season_finals: 140, last_completed_date: '2026-12-05' },
+          ],
+        }),
+      };
+    }
+    return {
+      ok: true,
+      json: async () => ({ sample: false, job: { status: 'idle', message: 'Ready' }, report: null }),
+    };
+  };
+  w.eval(fbScript);
+  await new Promise(setImmediate);
+  assert.equal(coverageCalls, 0);
+  const drawer = w.document.querySelector('#coverage-drawer');
+  drawer.open = true;
+  drawer.dispatchEvent(new w.Event('toggle'));
+  await new Promise(setImmediate);
+  assert.equal(coverageCalls, 1);
+  assert.match(w.document.querySelector('#coverage-summary').textContent, /1\/1 active leagues/);
+  assert.match(w.document.querySelector('#coverage-body').textContent, /Premier League/);
+});
+
+test('matchup simulator loads teams, escapes XSS, swaps teams, and submits both sports', async (t) => {
+  const simHtml = fs.readFileSync('src/bbtahmin/ui/simulate.html', 'utf8').replace('__CSRF_TOKEN__', 'sim-tok');
+  const simScript = fs.readFileSync('src/bbtahmin/ui/simulate.js', 'utf8');
+  const dom = new JSDOM(simHtml, { url: 'http://127.0.0.1:8765/simulate', runScripts: 'outside-only' });
+  t.after(() => dom.window.close());
+  const w = dom.window;
+  const posts = [];
+  w.fetch = async (url, init) => {
+    if (url.startsWith('/api/teams')) {
+      return {
+        ok: true,
+        json: async () => ({
+          sport: url.includes('football') ? 'football' : 'basketball',
+          league: url.includes('football') ? 'EN1' : 'E',
+          teams: [
+            { code: 'T1', name: '<img src=x onerror=alert(1)> Alpha' },
+            { code: 'T2', name: 'Beta' },
+          ],
+        }),
+      };
+    }
+    if (url === '/api/simulate') {
+      assert.equal(init.headers['X-App-Token'], 'sim-tok');
+      const body = JSON.parse(init.body);
+      posts.push(body);
+      if (body.sport === 'basketball') {
+        return {
+          ok: true,
+          json: async () => ({
+            spec: 'matchup-simulation-v1',
+            sport: 'basketball',
+            league: body.league,
+            league_name: 'EuroLeague',
+            home: body.home,
+            away: body.away,
+            kickoff_utc: '2026-12-06T18:00:00+00:00',
+            read_only: true,
+            prediction: { ev_kazanir: 0.64, ev_skor: 84.2, dep_skor: 78.1, toplam: 162.3, fark: 6.1, toplam_80: [145, 180], fark_80: [-6, 18], model: 'mov_elo', data_quality: { issues: [] } },
+            total_estimates: [{ line: 162.5, over: 0.49, under: 0.51 }],
+            market_comparison: { home_odds: 1.75, away_odds: 2.15, overround: 0.036, no_vig_home: 0.551, no_vig_away: 0.449, home_edge: 0.089, away_edge: -0.089 },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          spec: 'matchup-simulation-v1',
+          sport: 'football',
+          league: body.league,
+          league_name: 'Premier League',
+          home: body.home,
+          away: body.away,
+          date: '2026-12-06',
+          model_variant: body.model_variant,
+          read_only: true,
+          prediction: { model: 'football-opponent-v1', expected_home_goals: 1.8, expected_away_goals: 0.9, probabilities: { home: 0.56, draw: 0.25, away: 0.19 }, predicted_outcome: 'home', most_likely_score: [2, 1], over: { '1.5': 0.72, '2.5': 0.48, '3.5': 0.24 }, both_teams_score: 0.51, total_goals_80: [1, 4] },
+          double_chance: { '1X': 0.81, 'X2': 0.44, '12': 0.75 },
+        }),
+      };
+    }
+    return { ok: false, status: 404, json: async () => ({ error: 'Not found' }) };
+  };
+  w.eval(simScript);
+  await new Promise(setImmediate);
+  await new Promise(setImmediate);
+
+  const d = w.document;
+  assert.equal(d.querySelectorAll('img').length, 0);
+  assert.equal(d.querySelector('#sim-home').value, 'T1');
+  assert.equal(d.querySelector('#sim-away').value, 'T2');
+  d.querySelector('#sim-swap').click();
+  assert.equal(d.querySelector('#sim-home').value, 'T2');
+  assert.equal(d.querySelector('#sim-away').value, 'T1');
+
+  d.querySelector('#sim-home-odds').value = '1.75';
+  d.querySelector('#sim-away-odds').value = '2.15';
+  d.querySelector('#sim-form').dispatchEvent(new w.Event('submit', { cancelable: true }));
+  await new Promise(setImmediate);
+  await new Promise(setImmediate);
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].home_odds, 1.75);
+  assert.equal(d.querySelector('#sim-result').hidden, false);
+  assert.equal(d.querySelectorAll('img').length, 0);
+  assert.match(d.querySelector('#sim-details').textContent, /Market odds comparison/);
+
+  d.querySelector('#sim-tab-football').click();
+  await new Promise(setImmediate);
+  await new Promise(setImmediate);
+  d.querySelector('#sim-variant').value = 'baseline';
+  d.querySelector('#sim-form').dispatchEvent(new w.Event('submit', { cancelable: true }));
+  await new Promise(setImmediate);
+  await new Promise(setImmediate);
+  assert.equal(posts.length, 2);
+  assert.equal(posts[1].sport, 'football');
+  assert.equal(posts[1].model_variant, 'baseline');
+  assert.match(d.querySelector('#sim-metrics').textContent, /1X 81\.0%/);
+});

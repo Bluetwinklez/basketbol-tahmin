@@ -29,7 +29,10 @@ const football={sample:true,job:{status:'idle',message:'Ready'},leagues:{TR1:'Tu
     else if(url.pathname==='/api/refresh-health')body=JSON.stringify({spec:'refresh-health-summary-v1',sports:{},known_missing:{}});
     else if(url.pathname==='/api/performance/matches')body=JSON.stringify(matchList);
     else if(url.pathname==='/api/performance/match')body=JSON.stringify(matchDetail);
-    else {const names={'/':'index.html','/football':'football.html','/performance':'performance.html'};const name=names[url.pathname]||url.pathname.slice(1);const file=path.join('src/bbtahmin/ui',name);if(!fs.existsSync(file))return route.fulfill({status:404,body:'Not found'});body=fs.readFileSync(file,'utf8').replace('__CSRF_TOKEN__','test');type=name.endsWith('.css')?'text/css':name.endsWith('.js')?'text/javascript':'text/html';}
+    else if(url.pathname==='/api/football/coverage')body=JSON.stringify({checked_at_utc:'2026-10-23T12:00Z',leagues:[{league:'TR1',name:'Turkish Süper Lig',status:'active',expected_active_season:'2026-27',historical_finals:800,active_season_finals:80,last_completed_date:'2026-10-22'}]});
+    else if(url.pathname==='/api/teams')body=JSON.stringify({sport:url.searchParams.get('sport')||'basketball',league:url.searchParams.get('league')||'E',teams:[{code:'ULK',name:'Fenerbahçe Beko'},{code:'MAD',name:'Real Madrid'}]});
+    else if(url.pathname==='/api/simulate')body=JSON.stringify({spec:'matchup-simulation-v1',sport:'basketball',league:'E',league_name:'EuroLeague',home:'ULK',away:'MAD',kickoff_utc:'2099-10-25T18:00:00+00:00',read_only:true,prediction:{ev_kazanir:.62,ev_skor:85.4,dep_skor:79.8,toplam:165.2,fark:5.6,toplam_80:[148,182],fark_80:[-6,17],model:'mov_elo',data_quality:{issues:[]}},total_estimates:[{line:165.5,over:.49,under:.51}],market_comparison:null});
+    else {const names={'/':'index.html','/football':'football.html','/performance':'performance.html','/simulate':'simulate.html'};const name=names[url.pathname]||url.pathname.slice(1);const file=path.join('src/bbtahmin/ui',name);if(!fs.existsSync(file))return route.fulfill({status:404,body:'Not found'});body=fs.readFileSync(file,'utf8').replace('__CSRF_TOKEN__','test');type=name.endsWith('.css')?'text/css':name.endsWith('.js')?'text/javascript':'text/html';}
     return route.fulfill({status:200,contentType:type,body});
    });
    await page.goto('http://127.0.0.1:8765/');await page.waitForSelector('.match-card');
@@ -69,6 +72,12 @@ const football={sample:true,job:{status:'idle',message:'Ready'},leagues:{TR1:'Tu
    await page.keyboard.press('Escape');
    await page.waitForSelector('#match-dialog',{state:'hidden'});
    assert.equal(await match.evaluate(el=>document.activeElement===el),true);
+   await page.goto('http://127.0.0.1:8765/simulate');
+   await page.waitForSelector('#sim-submit:not([disabled])');
+   await page.locator('#sim-submit').click();
+   await page.waitForSelector('#sim-result:not([hidden])');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   await page.screenshot({path:path.join(directory,`simulate-${viewport.width}.png`),fullPage:true});
    assert.deepEqual(errors,[]);
    evidence.viewports.push(viewport);await page.close();
   }

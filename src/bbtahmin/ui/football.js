@@ -134,4 +134,38 @@ async function run(refresh) {
 }
 $('saved').addEventListener('click', () => run(false)); $('refresh').addEventListener('click', () => run(true));
 $('search').addEventListener('input', render); $('league').addEventListener('change', render); $('result-status').addEventListener('change', render); $('sort-order')?.addEventListener('change', render);
+let coverageLoaded = false;
+async function loadCoverage() {
+  if (coverageLoaded) return;
+  const summary = $('coverage-summary'), body = $('coverage-body');
+  if (!summary || !body) return;
+  summary.textContent = 'Loading league coverage…';
+  try {
+    const res = await fetch('/api/football/coverage', { cache: 'no-store' });
+    if (!res.ok) throw new Error('Coverage unavailable');
+    const data = await res.json();
+    const leagues = Array.isArray(data.leagues) ? data.leagues : [];
+    const active = leagues.filter(item => item.status === 'active').length;
+    summary.textContent = `${active}/${leagues.length} active leagues · checked ${data.checked_at_utc || ''}`;
+    body.replaceChildren();
+    for (const item of leagues) {
+      const tr = el('tr');
+      tr.append(
+        el('td', `${item.league} · ${item.name || ''}`),
+        el('td', item.status || '—'),
+        el('td', item.expected_active_season || '—'),
+        el('td', String(item.historical_finals ?? 0)),
+        el('td', String(item.active_season_finals ?? 0)),
+        el('td', item.last_completed_date || '—'),
+      );
+      body.append(tr);
+    }
+    coverageLoaded = true;
+  } catch (err) {
+    summary.textContent = `Coverage unavailable (${err.message || 'error'})`;
+  }
+}
+$('coverage-drawer')?.addEventListener('toggle', () => {
+  if ($('coverage-drawer').open) loadCoverage();
+});
 poll(); setInterval(poll, 3000);
