@@ -97,13 +97,21 @@ def collect(first=2020, last=None):
     seasons = {}
     for option in soup.select('select[id$="filter-season"] option'):
         label = option.get_text(strip=True)
-        if label in seasons: seasons[label] = None  # Ambiguous old seasons require manual review.
-        else: seasons[label] = option['value']
-    current_id = seasons.get(f'{active}-{active+1}')
+        seasons.setdefault(label,set()).add(option['value'])
+    current_ids = seasons.get(f'{active}-{active+1}',set())
+    current_id = next(iter(current_ids)) if len(current_ids)==1 else None
     records, fixtures, teams, sources, counts, errors = [], [], {}, [], [], []
     for year in range(first, last+1):
-        sid = seasons.get(f'{year}-{year+1}')
-        if sid is None: raise ValueError('Missing or ambiguous FBU senior season')
+        label = f'{year}-{year+1}'
+        candidates = seasons.get(label,set())
+        if len(candidates)!=1:
+            if year==active:
+                raise ValueError(f'Missing or ambiguous FBU senior season: {label}')
+            errors.append(dict(league='UKR',season=f'{year}-{str(year+1)[-2:]}',source=PAGE,
+                error='Missing or ambiguous FBU senior season',candidate_count=len(candidates),
+                retained_previous=True))
+            continue
+        sid = next(iter(candidates))
         season_html = initial_html if sid == current_id else initial(sid)
         selected = BeautifulSoup(season_html, 'html.parser').select_one('select[id$="filter-season"] option[selected]')
         if selected is None or selected.get('value') != sid: raise ValueError('FBU returned a different season')
@@ -118,6 +126,9 @@ def collect(first=2020, last=None):
             records += r; fixtures += f; sources.append(url)
             counts.append(dict(year=year, provider_season=sid, export_type=kind, finals=len(r), fixtures=len(f)))
         print('Ukraine', year, counts[-1], flush=True)
+    if errors and not counts:
+        raise ValueError('No unambiguous FBU senior season in requested range: '+
+                         ', '.join(error['season'] for error in errors))
     result = save('UKR', records, fixtures, teams, sources, errors)
     target = Path('docs/kanit/competitions/UKR_collection.json'); report = json.loads(target.read_text())
     report.update(counts=counts, source=PAGE, timezone='Europe/Kyiv',
