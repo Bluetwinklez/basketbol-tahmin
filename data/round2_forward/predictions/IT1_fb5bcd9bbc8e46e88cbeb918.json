@@ -1,0 +1,48 @@
+{
+  "event_id": "IT1_fb5bcd9bbc8e46e88cbeb918",
+  "league": "IT1",
+  "home": "ac milan",
+  "away": "parma calcio 1913",
+  "kickoff": "2026-12-06T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401874995",
+    "league": "IT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T19:45:00+00:00",
+    "captured_at": "2026-11-30T19:41:34.630300+00:00",
+    "home_name": "AC Milan",
+    "away_name": "Parma",
+    "provider_home_id": "103",
+    "provider_away_id": "115",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401874995",
+    "status": "scheduled",
+    "event_id": "IT1_fb5bcd9bbc8e46e88cbeb918",
+    "home": "ac milan",
+    "away": "parma calcio 1913"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.9239620222411915,
+    0.759722148295422
+  ],
+  "reference": [
+    0.6487444361097232,
+    0.2111462868845574,
+    0.14010927700571926
+  ],
+  "candidate": [
+    0.6514412521704182,
+    0.20786703970391776,
+    0.14069170812566412
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-30",
+  "reference_at": "2026-11-30T19:42:33.094940+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.205812+00:00"
+}

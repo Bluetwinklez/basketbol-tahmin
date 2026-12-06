@@ -95,3 +95,40 @@ def test_real_replay_probability_cannot_change_when_post_cutoff_score_changes():
     assert original == predict(history)
     history.loc[history.date < cutoff.isoformat(), "away_goals"] = 3
     assert original != predict(history)
+
+
+def evidence(**changes):
+    return dict(dict(feature="prior_shots_on_target", competition="cup", team_id="club-a",
+                     provider="test-feed", provider_team_id="id-a", source_version="test-v1",
+                     source_event_id="prior-game", event_utc="2026-11-27T18:00:00Z",
+                     first_seen_utc="2026-11-28T11:00:00Z"), **changes)
+
+
+@pytest.mark.parametrize("seen", ["2026-11-29T12:00:00Z", "2026-11-29T12:00:01Z"])
+def test_backfilled_schedule_fact_is_unavailable_at_freeze(seen):
+    fact = evidence(feature="cross_competition_rest", first_seen_utc=seen)
+    with pytest.raises(ValueError, match="observed before forecast"):
+        run([forecast(v, feature_evidence=fact) for v in ("reference", "candidate")])
+
+
+def test_provider_team_alias_can_cross_competitions_but_cannot_switch_clubs():
+    facts = [evidence(), evidence(competition="league", source_event_id="second-game")]
+    predictions = [forecast(v, feature_evidence=facts) for v in ("reference", "candidate")]
+    assert run(predictions)["panels"][0]["counts"]["missing_final"] == 1
+    facts[1]["team_id"] = "another-club"
+    with pytest.raises(ValueError, match="team identity conflict"):
+        run(predictions)
+
+
+def test_feature_snapshot_must_agree_between_roles():
+    with pytest.raises(ValueError, match="Pair differs in feature_evidence"):
+        run([forecast(feature_evidence=evidence()), forecast("candidate")])
+
+
+def test_timestamped_argentina_replay_at_kickoff_fails():
+    common = dict(sport="basketball", league="ARG_LNB", event_id="midnight-game",
+                  cutoff_kind="hypothetical_archive", kickoff_utc="2026-11-30T00:00:00Z",
+                  cutoff_utc="2026-11-30T00:00:00Z", lead_days=0,
+                  class_labels=["home", "away"], probabilities=[.5, .5])
+    with pytest.raises(ValueError, match="precede kickoff"):
+        run([forecast(v, **common) for v in ("reference", "candidate")])

@@ -1,0 +1,48 @@
+{
+  "event_id": "FR1_fe8dbd67926eb4b567b3b03c",
+  "league": "FR1",
+  "home": "es troyes ac",
+  "away": "olympique lyonnais",
+  "kickoff": "2026-12-06T14:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401876377",
+    "league": "FR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T14:00:00+00:00",
+    "captured_at": "2026-11-29T13:55:49.614104+00:00",
+    "home_name": "Troyes",
+    "away_name": "Lyon",
+    "provider_home_id": "170",
+    "provider_away_id": "167",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401876377",
+    "status": "scheduled",
+    "event_id": "FR1_fe8dbd67926eb4b567b3b03c",
+    "home": "es troyes ac",
+    "away": "olympique lyonnais"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.0501405236602366,
+    1.5647566626927443
+  ],
+  "reference": [
+    0.2546647617142379,
+    0.25282288155734867,
+    0.49251235672841337
+  ],
+  "candidate": [
+    0.250872359898661,
+    0.26394965010383115,
+    0.4851779899975079
+  ],
+  "picks": [
+    "12",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-29",
+  "reference_at": "2026-11-29T15:47:09.407228+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.200267+00:00"
+}

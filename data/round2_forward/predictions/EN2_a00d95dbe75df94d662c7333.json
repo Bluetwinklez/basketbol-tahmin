@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_a00d95dbe75df94d662c7333",
+  "league": "EN2",
+  "home": "swansea city afc",
+  "away": "bolton wanderers fc",
+  "kickoff": "2026-12-08T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401880108",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-08T19:45:00+00:00",
+    "captured_at": "2026-12-02T03:22:45.281803+00:00",
+    "home_name": "Swansea City",
+    "away_name": "Bolton Wanderers",
+    "provider_home_id": "318",
+    "provider_away_id": "358",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880108",
+    "status": "scheduled",
+    "event_id": "EN2_a00d95dbe75df94d662c7333",
+    "home": "swansea city afc",
+    "away": "bolton wanderers fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    2.005676176507966,
+    1.221357257639269
+  ],
+  "reference": [
+    0.555491729393494,
+    0.21532615718229378,
+    0.22918211342421213
+  ],
+  "candidate": [
+    0.5438336542468386,
+    0.23179406505766684,
+    0.2243722806954945
+  ],
+  "picks": [
+    "12",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-02",
+  "reference_at": "2026-12-02T03:23:17.917335+00:00",
+  "shot_snapshot": "EN2-644bcecd79bf6ca7ec051f862dbc24f43e5e2c26cde6755b1303328e34bdb3f2-14cd22b8b2048240.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_47ca59adb649df4bfdae3a82",
+        "EN2_56c39286920a20da9067384e",
+        "EN2_b82ad6f40143b1eca2eddc87",
+        "EN2_366f442672efc7a71d950857",
+        "EN2_0002b1aae56819e67ed84501",
+        "EN2_3a65fc7b5f4416c9021b7a1e",
+        "EN2_c704343bb0b5b2cc51726b00",
+        "EN2_d39ee51c268513fbbaa84e26"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.375
+    },
+    {
+      "events": [
+        "EN2_6eb3232d8b4aeedde44e5e22",
+        "EN2_35fd6315a93cc7af9053c43f",
+        "EN2_83eda3fdfb0546d3b8adf7cb",
+        "EN2_e868515ebf4e07b49bfffc1c",
+        "EN2_8f2e5244e1047a0ad7ecdf56",
+        "EN2_b4e15d0ede8538f35b73fcd2",
+        "EN2_9701f8f89f62e6ae9e137d02",
+        "EN2_6bdac22d0903431908679829"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.1875
+    }
+  ],
+  "frozen_utc": "2026-12-05T20:03:39.958112+00:00"
+}

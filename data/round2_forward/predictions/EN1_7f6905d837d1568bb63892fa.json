@@ -1,0 +1,81 @@
+{
+  "event_id": "EN1_7f6905d837d1568bb63892fa",
+  "league": "EN1",
+  "home": "everton fc",
+  "away": "fulham fc",
+  "kickoff": "2026-12-06T14:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401879212",
+    "league": "EN1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T14:00:00+00:00",
+    "captured_at": "2026-11-29T13:55:44.241593+00:00",
+    "home_name": "Everton",
+    "away_name": "Fulham",
+    "provider_home_id": "368",
+    "provider_away_id": "370",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401879212",
+    "status": "scheduled",
+    "event_id": "EN1_7f6905d837d1568bb63892fa",
+    "home": "everton fc",
+    "away": "fulham fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.2395887915150374,
+    1.0070326622417356
+  ],
+  "reference": [
+    0.41529700344810344,
+    0.2851539761440529,
+    0.2995490204078437
+  ],
+  "candidate": [
+    0.40909769244290656,
+    0.2958247798963492,
+    0.29507752766074435
+  ],
+  "picks": [
+    "12",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-29",
+  "reference_at": "2026-11-29T15:47:09.314400+00:00",
+  "shot_snapshot": "EN1-4ebfb0d47637d4c890b0cf4c7680054532120a09f6c15a6989bbd58ca5f387e4-2aa346e5c21f93be.json",
+  "shots": [
+    {
+      "events": [
+        "EN1_aa1945399a59e8ddd59d9d87",
+        "EN1_d92270c3ae1dad6a91bb733a",
+        "EN1_150902d8773699de1444f1c8",
+        "EN1_17d13b215a5ab42ec4b29185",
+        "EN1_e3b29026e2c4aacc013fb426",
+        "EN1_5a12260843bef919c27d0ac3",
+        "EN1_9bde785a6a4ec54399160a24",
+        "EN1_e20081e702db5b2026f21e68"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.0
+    },
+    {
+      "events": [
+        "EN1_1461decc8f4692c7189db2f6",
+        "EN1_ff7ff3bb4ca17fdade0995df",
+        "EN1_cc4f54b81e55e89b34a61fdc",
+        "EN1_00347c7e0feea1df3a1fe3b2",
+        "EN1_8e32d8d87545e1f63bc28a3f",
+        "EN1_a5519dbbd7f5cad8942eb231",
+        "EN1_9fde6a02be7ed45885f285dc",
+        "EN1_2429837f6fecc8c088b79b1d"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.5
+    }
+  ],
+  "frozen_utc": "2026-12-05T20:03:39.554049+00:00"
+}

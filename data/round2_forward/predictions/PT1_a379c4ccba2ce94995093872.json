@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_a379c4ccba2ce94995093872",
+  "league": "PT1",
+  "home": "gd estoril praia",
+  "away": "vitoria guimaraes",
+  "kickoff": "2026-12-06T18:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401885381",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T18:00:00+00:00",
+    "captured_at": "2026-11-30T19:41:35.111723+00:00",
+    "home_name": "Estoril",
+    "away_name": "Vitória de Guimaraes",
+    "provider_home_id": "12216",
+    "provider_away_id": "5309",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885381",
+    "status": "scheduled",
+    "event_id": "PT1_a379c4ccba2ce94995093872",
+    "home": "gd estoril praia",
+    "away": "vitoria guimaraes"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.2333668856006752,
+    1.438178798431788
+  ],
+  "reference": [
+    0.323575698263144,
+    0.258181044942676,
+    0.41824325679417984
+  ],
+  "candidate": [
+    0.3145125620723398,
+    0.27895889153218434,
+    0.4065285463954759
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-30",
+  "reference_at": "2026-11-30T19:42:33.153597+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.212327+00:00"
+}

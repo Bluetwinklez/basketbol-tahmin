@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_59b78771ee5b29467a63206b",
+  "league": "ES1",
+  "home": "athletic club",
+  "away": "real madrid cf",
+  "kickoff": "2026-12-06T15:15:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401882785",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T15:15:00+00:00",
+    "captured_at": "2026-11-29T13:55:48.337542+00:00",
+    "home_name": "Athletic Club",
+    "away_name": "Real Madrid",
+    "provider_home_id": "93",
+    "provider_away_id": "86",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882785",
+    "status": "scheduled",
+    "event_id": "ES1_59b78771ee5b29467a63206b",
+    "home": "athletic club",
+    "away": "real madrid cf"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.1367630044576116,
+    1.6729607915097535
+  ],
+  "reference": [
+    0.2589079018094374,
+    0.24218257693299666,
+    0.49890952125756594
+  ],
+  "candidate": [
+    0.2538993823370376,
+    0.256842397252998,
+    0.4892582204099643
+  ],
+  "picks": [
+    "12",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-29",
+  "reference_at": "2026-11-29T15:47:09.486298+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.194131+00:00"
+}
