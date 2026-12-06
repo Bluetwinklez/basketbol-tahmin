@@ -9,6 +9,19 @@ const entry = (code, i) => ({fixture:{event_id:code+'_1',league:code,home:'H',aw
 const basketball = {sample:false,job:{status:'idle',message:'Ready'},report_age_minutes:1,results:[],report:{checked_at_utc:'2026-10-23T12:00Z',upcoming:codes.map(entry),performance:{settled_games:1,pending_games:1,winner_accuracy:1,mean_score_mae:3.5},sources:{TR_BSL:{status:'failed',error:'Fixture source unavailable; prior snapshot retained'}},skipped:[]}};
 basketball.results=[{fixture:entry('TR_BSL',0).fixture,prediction:entry('TR_BSL',0).prediction,game:{status:'final',actual_home:85,actual_away:82,winner_correct:true,home_absolute_error:5,away_absolute_error:2,total_absolute_error:3,margin_absolute_error:7,total_in_80:true,margin_in_80:false}},{fixture:entry('UKR',0).fixture,prediction:entry('UKR',0).prediction,game:{status:'pending'}}];
 const football={sample:true,job:{status:'idle',message:'Ready'},leagues:{TR1:'Turkish Süper Lig',BE1:'Belgian Pro League',GR1:'Greek Super League',SC1:'Scottish Premiership'},report:{checked_at_utc:'2026-10-23T12:00Z',pending:1,publisher_performance:{games:1},source_errors:[],skipped:[],forecasts:['pending','publisher_final'].map((status,i)=>({status,fixture:{event_id:'football'+i,league:i?'BE1':'TR1',date:'2099-10-25',home_name:i?'Club Brugge':'Galatasaray',away_name:i?'Anderlecht':'Fenerbahçe',source_url:'https://github.com/openfootball/football.json'},prediction:{model:'fixture model',expected_home_goals:1.5,expected_away_goals:1,probabilities:{home:.45,draw:.3,away:.25},over:{'1.5':.7,'2.5':.4,'3.5':.2},both_teams_score:.5,total_goals_80:[0,5],issues:[]},result:i?{actual_home:2,actual_away:1,winner_correct:true,total_absolute_error:.5,margin_absolute_error:.5}:null}))}};
+async function assertNoPageOverflow(page, viewport) {
+ const sizes = await page.evaluate(() => {
+  const root = document.documentElement;
+  return { viewport: root.clientWidth, page: root.scrollWidth };
+ });
+ assert.ok(sizes.page <= sizes.viewport,
+  `${new URL(page.url()).pathname} at ${viewport.width}px: page width ${sizes.page}px exceeds viewport ${sizes.viewport}px`);
+ const nav = page.getByRole('navigation', {name: 'Sport', exact: true});
+ assert.equal(await nav.getByRole('link').count(), 4);
+ assert.equal(await nav.evaluate(element => element.scrollWidth <= element.clientWidth), true,
+  `${new URL(page.url()).pathname} at ${viewport.width}px: sport links exceed navigation width`);
+}
+
 (async()=>{
  const directory=process.env.VISUAL_OUTPUT||'.runtime/visual';fs.mkdirSync(directory,{recursive:true});
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
@@ -43,7 +56,7 @@ const football={sample:true,job:{status:'idle',message:'Ready'},leagues:{TR1:'Tu
    await page.fill('#search','no matching team');assert.equal(await page.locator('#empty').isVisible(),true);await page.fill('#search','');
    await page.selectOption('#league-filter','');await page.check('#passed-only');assert.equal(await page.locator('.match-card').count(),6);
    assert.match(await page.locator('#results-body').innerText(),/85.*82/);assert.match(await page.locator('#results-body').innerText(),/Pending/);
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   await assertNoPageOverflow(page,viewport);
    await page.goto('http://127.0.0.1:8765/football');await page.waitForSelector('.forecast-card');
    await page.selectOption('#result-status','pending');assert.equal(await page.locator('.forecast-card').count(),1);
    await page.selectOption('#result-status','publisher_final');assert.equal(await page.locator('.forecast-card').count(),1);
@@ -53,8 +66,8 @@ const football={sample:true,job:{status:'idle',message:'Ready'},leagues:{TR1:'Tu
    await page.locator('#saved').click();await page.waitForTimeout(3200);assert.match(await page.locator('#status').innerText(),/Controlled request error/);
    assert.equal(await page.locator('#saved').isDisabled(),false);
    await page.screenshot({path:path.join(directory,`football-${viewport.width}.png`),fullPage:true});
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);
-   await page.goto('http://127.0.0.1:8765/performance');
+   await assertNoPageOverflow(page,viewport);assert.deepEqual(errors,[]);
+   await page.goto('http://127.0.0.1:8765/performance');await assertNoPageOverflow(page,viewport);
    await page.locator('#match-explorer > summary').focus();
    await page.keyboard.press('Enter');
    const match=page.locator('.match-result');
@@ -76,12 +89,12 @@ const football={sample:true,job:{status:'idle',message:'Ready'},leagues:{TR1:'Tu
    await page.waitForSelector('#sim-submit:not([disabled])');
    await page.locator('#sim-submit').click();
    await page.waitForSelector('#sim-result:not([hidden])');
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   await assertNoPageOverflow(page,viewport);
    await page.screenshot({path:path.join(directory,`simulate-${viewport.width}.png`),fullPage:true});
    assert.deepEqual(errors,[]);
    evidence.viewports.push(viewport);await page.close();
   }
-  evidence.checks=['12 basketball leagues (including NBA) and domestic filters','selected and empty views','expanded details across polling','pending and final results','football status filters','persistent request errors','polling errors clear after recovery','no page overflow at 1440/390/320','keyboard match disclosure and dialog, visible focus, responsive comparison and focus return'];
+  evidence.checks=['12 basketball leagues (including NBA) and domestic filters','selected and empty views','expanded details across polling','pending and final results','football status filters','persistent request errors','polling errors clear after recovery','all four sport links fit and there is no page overflow on all routes at 1440/390/320','keyboard match disclosure and dialog, visible focus, responsive comparison and focus return'];
   fs.writeFileSync(path.join(directory,'validation.json'),JSON.stringify(evidence,null,2));console.log(JSON.stringify(evidence));
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
