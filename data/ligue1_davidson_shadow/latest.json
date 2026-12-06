@@ -1,10 +1,10 @@
 {
   "spec": "ligue1-davidson-shadow-report-v1",
-  "checked_at_utc": "2026-12-05T15:56:56.534889+00:00",
+  "checked_at_utc": "2026-12-06T14:07:29.398465+00:00",
   "experiment_id": "fd9681e8b3fc59009c667a765153e93d11fba9c8d457218bd83b63a6666dabe1",
-  "training_cutoff_utc_exclusive": "2026-12-05T00:00:00+00:00",
-  "due_fixtures": 3,
-  "new_pairs": 3,
+  "training_cutoff_utc_exclusive": "2026-12-06T00:00:00+00:00",
+  "due_fixtures": 0,
+  "new_pairs": 0,
   "reused_pairs": 0,
   "skipped": [],
   "source_errors": [],
@@ -13,12 +13,377 @@
     {
       "experiment_id": "fd9681e8b3fc59009c667a765153e93d11fba9c8d457218bd83b63a6666dabe1",
       "spec": "paired-forward-report-v1",
-      "checked_at_utc": "2026-12-05T15:56:56.534889+00:00",
-      "pending": 7,
-      "settled_games": 0,
+      "checked_at_utc": "2026-12-06T14:07:29.398465+00:00",
+      "pending": 3,
+      "settled_games": 4,
       "rejected": [],
-      "leagues": [],
-      "rows": [],
+      "leagues": [
+        {
+          "league": "FR1",
+          "summary": {
+            "reference": {
+              "all": {
+                "games": 4,
+                "accuracy": 0.25,
+                "log_loss": 1.3135139275761332,
+                "brier": 0.8161215163619258
+              },
+              "selected": {
+                "games": 2,
+                "accuracy": 0.5,
+                "log_loss": 1.1890541138659194,
+                "brier": 0.7017805039977603
+              },
+              "coverage": 0.5,
+              "confusion_actual_by_predicted": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "confidence_bins": [
+                {
+                  "lower": 0.5,
+                  "upper": 0.6,
+                  "games": 2,
+                  "mean_confidence": 0.5516978388359393,
+                  "accuracy": 0.0
+                },
+                {
+                  "lower": 0.6,
+                  "upper": 0.7,
+                  "games": 2,
+                  "mean_confidence": 0.6757579328724976,
+                  "accuracy": 0.5
+                }
+              ],
+              "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier.",
+              "score_errors": {
+                "team_mae": 0.8062778854297826,
+                "total_mae": 1.4367668577272568,
+                "margin_mae": 1.0462790090997203
+              }
+            },
+            "candidate": {
+              "all": {
+                "games": 4,
+                "accuracy": 0.25,
+                "log_loss": 1.431335482317515,
+                "brier": 0.8797776611526036
+              },
+              "selected": {
+                "games": 3,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.4298107205898853,
+                "brier": 0.8692510806189125
+              },
+              "coverage": 0.75,
+              "confusion_actual_by_predicted": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "confidence_bins": [
+                {
+                  "lower": 0.5,
+                  "upper": 0.6,
+                  "games": 1,
+                  "mean_confidence": 0.5227547109141606,
+                  "accuracy": 0.0
+                },
+                {
+                  "lower": 0.6,
+                  "upper": 0.7,
+                  "games": 1,
+                  "mean_confidence": 0.6709440437768937,
+                  "accuracy": 0.0
+                },
+                {
+                  "lower": 0.7,
+                  "upper": 0.8,
+                  "games": 2,
+                  "mean_confidence": 0.7219963345433763,
+                  "accuracy": 0.5
+                }
+              ],
+              "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier.",
+              "score_errors": {}
+            }
+          },
+          "paired": {
+            "games": 4,
+            "day_blocks": 1,
+            "changes": {
+              "accuracy": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "log_loss": {
+                "delta": 0.11782155474138188,
+                "day_block_95_interval": [
+                  0.11782155474138188,
+                  0.11782155474138188
+                ]
+              },
+              "brier": {
+                "delta": 0.06365614479067784,
+                "day_block_95_interval": [
+                  0.06365614479067784,
+                  0.06365614479067784
+                ]
+              }
+            },
+            "equal_coverage": [
+              {
+                "variant": "reference",
+                "requested_coverage": 0.25,
+                "coverage": 0.25,
+                "games": 1,
+                "accuracy": 0.0,
+                "log_loss": 1.9780101629296074,
+                "brier": 1.2391100077914845
+              },
+              {
+                "variant": "reference",
+                "requested_coverage": 0.5,
+                "coverage": 0.5,
+                "games": 2,
+                "accuracy": 0.5,
+                "log_loss": 1.1890541138659194,
+                "brier": 0.7017805039977603
+              },
+              {
+                "variant": "reference",
+                "requested_coverage": 0.75,
+                "coverage": 0.75,
+                "games": 3,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.2563874277491731,
+                "brier": 0.7726972554850638
+              },
+              {
+                "variant": "reference",
+                "requested_coverage": 1.0,
+                "coverage": 1.0,
+                "games": 4,
+                "accuracy": 0.25,
+                "log_loss": 1.3135139275761332,
+                "brier": 0.8161215163619258
+              },
+              {
+                "variant": "candidate",
+                "requested_coverage": 0.25,
+                "coverage": 0.25,
+                "games": 1,
+                "accuracy": 0.0,
+                "log_loss": 2.3424258418877972,
+                "brier": 1.3760293182057368
+              },
+              {
+                "variant": "candidate",
+                "requested_coverage": 0.5,
+                "coverage": 0.5,
+                "games": 2,
+                "accuracy": 0.5,
+                "log_loss": 1.337024262396037,
+                "brier": 0.7493630360884578
+              },
+              {
+                "variant": "candidate",
+                "requested_coverage": 0.75,
+                "coverage": 0.75,
+                "games": 3,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.4298107205898853,
+                "brier": 0.8692510806189125
+              },
+              {
+                "variant": "candidate",
+                "requested_coverage": 1.0,
+                "coverage": 1.0,
+                "games": 4,
+                "accuracy": 0.25,
+                "log_loss": 1.431335482317515,
+                "brier": 0.8797776611526036
+              }
+            ],
+            "replicates": 1000,
+            "seed": 20261025,
+            "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+          },
+          "temporal_stability": [
+            {
+              "period": "later",
+              "games": 4,
+              "accuracy_delta": 0.0,
+              "log_loss_delta": 0.11782155474138188
+            }
+          ],
+          "promotion_review_eligible": false,
+          "production_promoted": false,
+          "reason": "Sample checkpoints plus paired uncertainty, losses and coverage; independent temporal stability review still required. No automatic promotion."
+        }
+      ],
+      "rows": [
+        {
+          "event_id": "FR1_c5c6fc38f343d7720b57a229",
+          "league": "FR1",
+          "day": "2026-12-05",
+          "variant": "reference",
+          "y": 1,
+          "p": [
+            0.5601303711449841,
+            0.2488129037498445,
+            0.19105672510517152
+          ],
+          "selected": false,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876384",
+          "record_sha256": "c6472d71c56ae798c7fa7ff8cfc6219a539571d38a78031ccb5d4108295ac567",
+          "team_mae": 0.3932124504195925,
+          "total_mae": 0.43285063546502656,
+          "margin_mae": 0.786424900839185
+        },
+        {
+          "event_id": "FR1_c5c6fc38f343d7720b57a229",
+          "league": "FR1",
+          "day": "2026-12-05",
+          "variant": "candidate",
+          "y": 1,
+          "p": [
+            0.6709440437768937,
+            0.19881438325937006,
+            0.1302415729637364
+          ],
+          "selected": true,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876384",
+          "record_sha256": "c6472d71c56ae798c7fa7ff8cfc6219a539571d38a78031ccb5d4108295ac567"
+        },
+        {
+          "event_id": "FR1_c00ccb2752a452202236ea0e",
+          "league": "FR1",
+          "day": "2026-12-05",
+          "variant": "reference",
+          "y": 1,
+          "p": [
+            0.5432653065268945,
+            0.2265264809838371,
+            0.23020821248926832
+          ],
+          "selected": false,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876381",
+          "record_sha256": "2fc7c572094761ded963ab6d6f53c8297cfac1a3580c73cea1ca7bdb632ebd04",
+          "team_mae": 1.495297035064904,
+          "total_mae": 2.990594070129808,
+          "margin_mae": 0.7254870230904285
+        },
+        {
+          "event_id": "FR1_c00ccb2752a452202236ea0e",
+          "league": "FR1",
+          "day": "2026-12-05",
+          "variant": "candidate",
+          "y": 1,
+          "p": [
+            0.5227547109141606,
+            0.23789883290657698,
+            0.2393464561792624
+          ],
+          "selected": false,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876381",
+          "record_sha256": "2fc7c572094761ded963ab6d6f53c8297cfac1a3580c73cea1ca7bdb632ebd04"
+        },
+        {
+          "event_id": "FR1_5185654bf8788bbfeabfb09e",
+          "league": "FR1",
+          "day": "2026-12-05",
+          "variant": "reference",
+          "y": 0,
+          "p": [
+            0.6702543144559228,
+            0.1908793275559904,
+            0.13886635798808655
+          ],
+          "selected": true,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876382",
+          "record_sha256": "31a5e08be3b819b4b6766dfd1b07008b2b13629568de71c37ddfb3e80a9afc78",
+          "team_mae": 0.14863430759732232,
+          "total_mae": 0.04662231694906627,
+          "margin_mae": 0.29726861519464465
+        },
+        {
+          "event_id": "FR1_5185654bf8788bbfeabfb09e",
+          "league": "FR1",
+          "day": "2026-12-05",
+          "variant": "candidate",
+          "y": 0,
+          "p": [
+            0.717758094167431,
+            0.18115852189329454,
+            0.10108338393927459
+          ],
+          "selected": true,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876382",
+          "record_sha256": "31a5e08be3b819b4b6766dfd1b07008b2b13629568de71c37ddfb3e80a9afc78"
+        },
+        {
+          "event_id": "FR1_6ea36ff6d09c993e5d79e408",
+          "league": "FR1",
+          "day": "2026-12-05",
+          "variant": "reference",
+          "y": 2,
+          "p": [
+            0.6812615512890724,
+            0.18039420259273362,
+            0.13834424611819426
+          ],
+          "selected": true,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876385",
+          "record_sha256": "686d3171f86c61c78c276d0898fad9b4207eb6fd88fa5aca046c5d290decca49",
+          "team_mae": 1.1879677486373117,
+          "total_mae": 2.2770004083651267,
+          "margin_mae": 2.3759354972746234
+        },
+        {
+          "event_id": "FR1_6ea36ff6d09c993e5d79e408",
+          "league": "FR1",
+          "day": "2026-12-05",
+          "variant": "candidate",
+          "y": 2,
+          "p": [
+            0.7262345749193216,
+            0.17767117926895074,
+            0.09609424581172765
+          ],
+          "selected": true,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876385",
+          "record_sha256": "686d3171f86c61c78c276d0898fad9b4207eb6fd88fa5aca046c5d290decca49"
+        }
+      ],
       "source_snapshot_verified": true,
       "active_experiment": true,
       "production_default_changed": false

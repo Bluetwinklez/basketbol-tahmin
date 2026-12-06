@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-06T14:07:32.456775+00:00",
+  "fixture": {
+    "event_id": "TR1_3f385e0103a2470e3a996ba1",
+    "league": "TR1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "eyupspor",
+    "away": "galatasaray",
+    "home_name": "Eyüpspor",
+    "away_name": "Galatasaray",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/turkey/2026-27_tr1.txt",
+    "captured_at_utc": "2026-12-06T13:58:58.650366+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-13",
+    "verified_start_utc": "2026-12-12T16:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401888227",
+      "league": "TR1",
+      "season_year": 2026,
+      "start_utc": "2026-12-12T16:00:00+00:00",
+      "captured_at": "2026-12-06T14:06:38.471107+00:00",
+      "home_name": "Eyupspor",
+      "away_name": "Galatasaray",
+      "provider_home_id": "20729",
+      "provider_away_id": "432",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401888227",
+      "status": "scheduled",
+      "event_id": "TR1_3f385e0103a2470e3a996ba1",
+      "home": "eyupspor",
+      "away": "galatasaray"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "TR1",
+    "home": "eyupspor",
+    "away": "galatasaray",
+    "expected_home_goals": 0.7808059418843553,
+    "expected_away_goals": 2.540124337740207,
+    "probabilities": {
+      "home": 0.093018108351306,
+      "draw": 0.15215550164588823,
+      "away": 0.7548263900028059
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      0,
+      2
+    ],
+    "over": {
+      "1.5": 0.8439313895814834,
+      "2.5": 0.6447596001967804,
+      "3.5": 0.42428105812522526
+    },
+    "both_teams_score": 0.49922590928204963,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-06",
+    "training_games": 796,
+    "prior_team_games": {
+      "eyupspor": 60,
+      "galatasaray": 83
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "203a48e414745446c397e03efbc038fbc3246fd4e0436129f3b451b8eef317d4",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-06T14:07:29.879421+00:00",
+    "information_cutoff_exclusive": "2026-12-06",
+    "teams": {
+      "eyupspor": {
+        "prior_finals": 60,
+        "active_season_finals": 13,
+        "last_final_date": "2026-11-29",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      },
+      "galatasaray": {
+        "prior_finals": 205,
+        "active_season_finals": 13,
+        "last_final_date": "2026-11-30",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "4ef7ed868a0d4f4f0f1f0cdfe037bfcf497b890f1cc2ce637649ae6f77ea573e"
+}

@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-06T13:59:06.586082+00:00",
+  "fixture": {
+    "event_id": "EN1_0d660c4b6c3b13e40e1022ee",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "manchester city fc",
+    "away": "chelsea fc",
+    "home_name": "Manchester City FC",
+    "away_name": "Chelsea FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-06T13:58:58.650366+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-12T17:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401878742",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-12T17:30:00+00:00",
+      "captured_at": "2026-12-05T15:55:49.663843+00:00",
+      "home_name": "Manchester City",
+      "away_name": "Chelsea",
+      "provider_home_id": "382",
+      "provider_away_id": "363",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401878742",
+      "status": "scheduled",
+      "event_id": "EN1_0d660c4b6c3b13e40e1022ee",
+      "home": "manchester city fc",
+      "away": "chelsea fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "manchester city fc",
+    "away": "chelsea fc",
+    "expected_home_goals": 2.29256923623514,
+    "expected_away_goals": 1.1778494190592597,
+    "probabilities": {
+      "home": 0.6237167494537247,
+      "draw": 0.19201148220237346,
+      "away": 0.18427176834390188
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      2,
+      1
+    ],
+    "over": {
+      "1.5": 0.8609520709744105,
+      "2.5": 0.673646769012964,
+      "3.5": 0.45697083095877944
+    },
+    "both_teams_score": 0.6221571102533529,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-06",
+    "training_games": 1122,
+    "prior_team_games": {
+      "manchester city fc": 112,
+      "chelsea fc": 112
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "d9eae3a2175c0faa1fd24e3c00c0662c06db0fcfd91870f408edf00f8ca47565",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-06T13:59:04.656401+00:00",
+    "information_cutoff_exclusive": "2026-12-06",
+    "teams": {
+      "manchester city fc": {
+        "prior_finals": 241,
+        "active_season_finals": 13,
+        "last_final_date": "2026-12-02",
+        "days_since_last_final": 4,
+        "unresolved_past_fixture_ids": []
+      },
+      "chelsea fc": {
+        "prior_finals": 621,
+        "active_season_finals": 13,
+        "last_final_date": "2026-12-02",
+        "days_since_last_final": 4,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "21354104de6b8ff47906e13b6d85ce7a338fe7d91322e0f8bc84cdbd8365c05c"
+}
