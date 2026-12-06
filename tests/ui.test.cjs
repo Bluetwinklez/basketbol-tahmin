@@ -384,10 +384,55 @@ test('performance page renders sport tabs, baselines, market availability, zero-
   t.after(() => dom.window.close());
   const w = dom.window;
   w.fetch = async (url) => {
-    assert.equal(url, '/api/performance');
-    return { ok: true, json: async () => structuredClone(syntheticScorecard) };
+    if (url === '/api/performance') {
+      return { ok: true, json: async () => structuredClone(syntheticScorecard) };
+    }
+    if (url === '/api/experiments') {
+      return {
+        ok: true,
+        json: async () => ({
+          spec: 'paired-forward-status-v1',
+          active_experiment_id: 'abcdef1234567890',
+          settlement_checked_at_utc: '2026-12-06T01:40:00+00:00',
+          experiments: [
+            {
+              experiment_id: 'abcdef1234567890',
+              short_id: 'abcdef123456',
+              status: 'active',
+              frozen_pairs: 165,
+              settled_pairs: 12,
+              verdict: 'insufficient_sample',
+              leagues: {
+                E: { frozen_pairs: 12, settled_pairs: 4, accuracy_delta: 0.05, log_loss_delta: -0.012, n_still_needed: 996, verdict: 'insufficient_sample' },
+              },
+            },
+          ],
+        }),
+      };
+    }
+    if (url === '/api/refresh-health') {
+      return {
+        ok: true,
+        json: async () => ({
+          spec: 'refresh-health-summary-v1',
+          observed_at_utc: '2026-12-06T01:40:00+00:00',
+          exit_code: 0,
+          sports: {
+            basketball: {
+              status: 'partial',
+              known_missing_count: 1,
+              unexpected_count: 0,
+              skipped_auto_disabled: [{ league: 'PBA_GOV', failure_count: 32, last_failure: '2026-11-23' }],
+            },
+          },
+          known_missing: { total: 16, expired_count: 0, expiring_soon_count: 15, earliest_review_by: '2026-12-08', days_until_earliest_review: 2 },
+        }),
+      };
+    }
+    return { ok: false, status: 404, json: async () => ({ error: 'Not found' }) };
   };
   w.eval(perfScript);
+  await new Promise(setImmediate);
   await new Promise(setImmediate);
 
   const d = w.document;
@@ -425,6 +470,12 @@ test('performance page renders sport tabs, baselines, market availability, zero-
   assert.equal(d.querySelector('#score-diagnostics-section').hidden, true);
   assert.match(d.querySelector('#class-freq-body').textContent, /21\.0%/);
   assert.match(d.querySelector('#sport-meta').textContent, /Excluded 5 publisher finals/);
+  assert.match(d.querySelector('#perf-total-brier-ci').textContent, /3-class sum/);
+  assert.match(d.querySelector('#experiments-meta').textContent, /abcdef123456/);
+  assert.match(d.querySelector('#experiments-body').textContent, /\+5\.0pp/);
+  assert.match(d.querySelector('#refresh-health-meta').textContent, /2d left/);
+  assert.match(d.querySelector('#refresh-health-badge').textContent, /REVIEW DUE SOON/);
+  assert.match(d.querySelector('#refresh-health-grid').textContent, /PBA_GOV/);
 });
 
 test('match records tolerate old scorecards and expose only verified pair downloads', async (t) => {
@@ -441,6 +492,8 @@ test('match records tolerate old scorecards and expose only verified pair downlo
       '/api/performance': {spec: 'live-scorecard-v1', sports: {football: {}}},
       '/api/performance/matches': listing,
       '/api/performance/match': detail,
+      '/api/experiments': {spec: 'paired-forward-status-v1', experiments: []},
+      '/api/refresh-health': {spec: 'refresh-health-summary-v1', sports: {}, known_missing: {}},
     };
     assert.ok(results[url.pathname]);
     return {ok: true, json: async () => structuredClone(results[url.pathname])};
@@ -486,4 +539,94 @@ test('match records tolerate old scorecards and expose only verified pair downlo
   await new Promise(setImmediate);
   assert.match(d.querySelector('#match-list-status').textContent, /No saved match records/);
   assert.equal(d.querySelector('#match-coverage').hidden, true);
+});
+
+test('basketball board includes NBA, quick league toggles, sorting and results filter', async (t) => {
+  const a = await setup(t),
+    d = a.doc,
+    s = a.state();
+  const leagueValues = [...d.querySelectorAll('#run-leagues input')].map((el) => el.value);
+  assert.ok(leagueValues.includes('NBA'));
+  assert.equal(leagueValues.length, 12);
+
+  d.querySelector('#leagues-none').click();
+  assert.equal(d.querySelectorAll('#run-leagues input:checked').length, 0);
+  d.querySelector('#leagues-all').click();
+  assert.equal(d.querySelectorAll('#run-leagues input:checked').length, 12);
+
+  const high = entry('NBA', 'Celtics', true);
+  high.prediction.ev_kazanir = 0.88;
+  s.report.checked_at_utc = '2026-10-23T12:05:00Z';
+  s.report.upcoming = [entry('E', 'Zalgiris', true), high];
+  s.results = [
+    { fixture: high.fixture, prediction: high.prediction, game: { home: 'BOS', away: 'LAL', status: 'final', actual_home: 110, actual_away: 98, winner_correct: true, home_absolute_error: 2, away_absolute_error: 3, total_absolute_error: 5, margin_absolute_error: 1, total_in_80: true, margin_in_80: true } },
+    { fixture: entry('E', 'Zalgiris', true).fixture, prediction: entry('E', 'Zalgiris', true).prediction, game: { home: 'ZAL', away: 'ASV', status: 'pending' } },
+  ];
+  a.set(s);
+  await a.poll();
+
+  const sort = d.querySelector('#sort-order');
+  sort.value = 'confidence';
+  sort.dispatchEvent(new a.w.Event('input'));
+  assert.match(d.querySelector('.match-card').textContent, /Celtics/);
+
+  const resFilter = d.querySelector('#results-filter');
+  resFilter.value = 'final';
+  resFilter.dispatchEvent(new a.w.Event('change'));
+  assert.equal(d.querySelectorAll('#results-body tr').length, 1);
+  resFilter.value = 'pending';
+  resFilter.dispatchEvent(new a.w.Event('change'));
+  assert.equal(d.querySelectorAll('#results-body tr').length, 1);
+});
+
+test('football board renders KPI metrics, horizon control, sorting and readable issues', async (t) => {
+  const fbHtml = fs.readFileSync('src/bbtahmin/ui/football.html', 'utf8').replace('__CSRF_TOKEN__', 'test-token');
+  const fbScript = fs.readFileSync('src/bbtahmin/ui/football.js', 'utf8');
+  const dom = new JSDOM(fbHtml, { url: 'http://127.0.0.1:8765/football', runScripts: 'outside-only' });
+  t.after(() => dom.window.close());
+  const w = dom.window;
+  let posted = null;
+  w.setInterval = () => 1;
+  w.fetch = async (url, opts) => {
+    if (opts?.method === 'POST') {
+      posted = JSON.parse(opts.body);
+      return { ok: true, status: 202, json: async () => ({ status: 'running' }) };
+    }
+    return {
+      ok: true,
+      json: async () => ({
+        sample: false,
+        job: { status: 'idle', message: 'Ready' },
+        report: {
+          checked_at_utc: '2026-12-06T12:00Z',
+          pending: 2,
+          publisher_performance: { games: 0 },
+          source_errors: [{ league: 'DE2', error: 'Source file unavailable' }],
+          skipped: [{ league: 'TR1', reason: 'Unconfirmed kickoff' }],
+          forecasts: [
+            { status: 'pending', fixture: { event_id: 'f1', league: 'TR1', date: '2026-12-08', home_name: 'Alpha', away_name: 'Beta', source_url: '' }, prediction: { expected_home_goals: 1.2, expected_away_goals: 1.1, probabilities: { home: 0.4, draw: 0.3, away: 0.3 }, over: { '1.5': 0.6, '2.5': 0.4, '3.5': 0.2 }, both_teams_score: 0.5, total_goals_80: [0, 4], issues: [] }, result: null },
+            { status: 'fixture_review_required', fixture: { event_id: 'f2', league: 'DE1', date: '2026-12-09', home_name: 'Gamma', away_name: 'Delta', source_url: '' }, prediction: { expected_home_goals: 2.4, expected_away_goals: 0.6, probabilities: { home: 0.72, draw: 0.18, away: 0.1 }, over: { '1.5': 0.8, '2.5': 0.6, '3.5': 0.3 }, both_teams_score: 0.4, total_goals_80: [1, 5], issues: [] }, fixture_review: { observed_start_utc: '2026-12-10T18:00Z' }, result: null },
+          ],
+        },
+      }),
+    };
+  };
+  w.eval(fbScript);
+  await new Promise(setImmediate);
+  const d = w.document;
+  assert.equal(d.querySelector('#fb-metric-total').textContent, '2');
+  assert.equal(d.querySelector('#fb-metric-review').textContent, '1');
+  const issuesText = d.querySelector('#issues').textContent;
+  assert.match(issuesText, /DE2: Source file unavailable/);
+  assert.match(issuesText, /TR1: Unconfirmed kickoff/);
+  assert.doesNotMatch(issuesText, /\{/);
+
+  d.querySelector('#sort-order').value = 'confidence';
+  d.querySelector('#sort-order').dispatchEvent(new w.Event('change'));
+  assert.match(d.querySelector('#cards article').textContent, /Gamma - Delta/);
+
+  d.querySelector('#days').value = '10';
+  d.querySelector('#saved').click();
+  await new Promise(setImmediate);
+  assert.deepEqual(posted, { refresh: false, days: 10 });
 });

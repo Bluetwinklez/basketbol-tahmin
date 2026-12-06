@@ -1007,5 +1007,16 @@ footer {
   .match-pair-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .match-facts { font-size: 13px; }
 }
+.league-actions { margin-left: 10px; font-weight: 500; }
+.link-btn { background: none; border: 0; padding: 0 2px; color: var(--green); font-size: 11px; font-weight: 600; text-decoration: underline; }
+.results-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.results-controls select { padding: 7px 10px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; color: #355048; }
+.days-control { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+.days-control input { width: 52px; border: 0; background: transparent; color: #182c2b; font-weight: 600; }
+.health-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.health-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.health-card strong { font-size: 20px; letter-spacing: -0.5px; color: #182c2b; }
+.health-card small { font-size: 12px; color: var(--muted); }
+.health-sub { color: #8c5a18 !important; }
 
 

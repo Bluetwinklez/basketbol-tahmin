@@ -238,6 +238,17 @@ class Handler(BaseHTTPRequestHandler):
             if name in ('index.html','football.html'):
                 raw = raw.replace('__CSRF_TOKEN__', self.server.state.token)
             return self.send(raw.encode('utf8'), kind)
+        if path == '/api/health':
+            from .football.data import LEAGUES as FOOTBALL_LEAGUES
+            return self.send(dict(
+                status='ok',
+                now_utc=utc_now(),
+                scorecard_available=Path('docs/kanit/live_scorecard/scorecard.json').is_file(),
+                experiments_available=Path('docs/kanit/experiment_status/status.json').is_file(),
+                refresh_health_available=Path('data/refresh').is_dir(),
+                basketball_leagues_count=len(LEAGUES),
+                football_leagues_count=len(FOOTBALL_LEAGUES),
+            ))
         if path == '/api/performance':
             scorecard_path = Path('docs/kanit/live_scorecard/scorecard.json')
             try:
@@ -247,6 +258,41 @@ class Handler(BaseHTTPRequestHandler):
             except (OSError, ValueError):
                 pass
             return self.send(dict(error='No live scorecard available'), status=404)
+        if path in ('/api/performance/export.json', '/api/performance/export.md'):
+            scorecard_path = Path('docs/kanit/live_scorecard/scorecard.json')
+            if path.endswith('.json'):
+                try:
+                    scorecard = json.loads(scorecard_path.read_text('utf8'))
+                    if isinstance(scorecard, dict) and scorecard.get('spec') == 'live-scorecard-v1':
+                        return self.send(scorecard, filename='live-scorecard.json')
+                except (OSError, ValueError):
+                    pass
+                return self.send(dict(error='No live scorecard available'), status=404)
+            md_path = Path('docs/kanit/live_scorecard/scorecard.md')
+            try:
+                if md_path.is_file():
+                    return self.send(md_path.read_bytes(), 'text/markdown; charset=utf-8', filename='live-scorecard.md')
+            except OSError:
+                pass
+            return self.send(dict(error='No live scorecard markdown available'), status=404)
+        if path == '/api/experiments':
+            status_path = Path('docs/kanit/experiment_status/status.json')
+            try:
+                status_doc = json.loads(status_path.read_text('utf8'))
+                if isinstance(status_doc, dict) and status_doc.get('spec') == 'paired-forward-status-v1':
+                    return self.send(status_doc)
+            except (OSError, ValueError):
+                pass
+            return self.send(dict(error='No paired experiment status available'), status=404)
+        if path == '/api/refresh-health':
+            from .refresh_health import summarize_refresh_health
+            try:
+                summary = summarize_refresh_health(Path('data/refresh'))
+                if summary is not None:
+                    return self.send(summary)
+            except (OSError, ValueError):
+                pass
+            return self.send(dict(error='No source refresh health report available'), status=404)
         match_routes = {
             '/api/performance/matches': ('list', None),
             '/api/performance/match': ('detail', None),

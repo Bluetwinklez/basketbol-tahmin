@@ -57,12 +57,19 @@
         <summary>
           Run settings
           <span id="settings-summary"
-            >5 leagues · next 48 hours · 65% filter</span
+            >12 leagues · next 48 hours · 65% filter</span
           >
         </summary>
         <div class="settings-content">
           <fieldset>
-            <legend>Leagues to process</legend>
+            <legend>
+              Leagues to process
+              <span class="league-actions">
+                <button id="leagues-all" type="button" class="link-btn">All</button>
+                ·
+                <button id="leagues-none" type="button" class="link-btn">Clear</button>
+              </span>
+            </legend>
             <div id="run-leagues" class="league-options"></div>
           </fieldset>
           <label
@@ -135,6 +142,10 @@
               aria-label="Search teams" /></label
           ><select id="league-filter" aria-label="Filter displayed league">
             <option value="">All leagues</option></select
+          ><select id="sort-order" aria-label="Sort displayed matches">
+            <option value="time">Sort: Tipoff time</option>
+            <option value="confidence">Sort: Highest confidence</option>
+            <option value="league">Sort: League</option></select
           ><label class="toggle"
             ><input id="passed-only" type="checkbox" /> Passed recorded filter
             only</label
@@ -156,7 +167,14 @@
             <h2>Results & point errors</h2>
             <p>Only verified finals enter the accuracy calculation.</p>
           </div>
-          <span class="neutral-pill">PROSPECTIVE RECORD</span>
+          <div class="results-controls">
+            <select id="results-filter" aria-label="Filter result records">
+              <option value="all">All records</option>
+              <option value="final">Verified finals only</option>
+              <option value="pending">Pending only</option>
+            </select>
+            <span class="neutral-pill">PROSPECTIVE RECORD</span>
+          </div>
         </div>
         <div class="table-wrap">
           <table>

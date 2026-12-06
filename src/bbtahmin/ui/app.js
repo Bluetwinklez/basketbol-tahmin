@@ -1,5 +1,6 @@
 "use strict";
 const names = {
+  NBA: "NBA",
   ARG_LNB: 'Argentina Liga Nacional',
   ABA: 'ABA League',
   UKR: 'Ukraine SuperLeague',
@@ -83,10 +84,20 @@ function init() {
     option.value = code;
     $("league-filter").append(option);
   }
-  for (const id of ["search", "league-filter", "passed-only"])
-    $(id).addEventListener("input", renderCards);
+  for (const id of ["search", "league-filter", "passed-only", "sort-order"])
+    $(id)?.addEventListener("input", renderCards);
+  $("results-filter")?.addEventListener("change", renderResults);
   for (const id of ["hours", "threshold", "run-leagues"])
     $(id).addEventListener("input", settings);
+  $("leagues-all")?.addEventListener("click", () => {
+    for (const box of document.querySelectorAll("#run-leagues input")) box.checked = true;
+    settings();
+  });
+  $("leagues-none")?.addEventListener("click", () => {
+    for (const box of document.querySelectorAll("#run-leagues input")) box.checked = false;
+    settings();
+  });
+  settings();
   $("refresh-run").addEventListener("click", () => start(true));
   $("local-run").addEventListener("click", () => start(false));
   $("today").textContent =
@@ -215,6 +226,18 @@ function renderCards() {
         .toLocaleLowerCase()
         .includes(query),
   );
+  const sortBy = $("sort-order")?.value || "time";
+  entries.sort((a, b) => {
+    if (sortBy === "confidence") {
+      const ca = Math.max(a.prediction?.ev_kazanir ?? 0.5, 1 - (a.prediction?.ev_kazanir ?? 0.5));
+      const cb = Math.max(b.prediction?.ev_kazanir ?? 0.5, 1 - (b.prediction?.ev_kazanir ?? 0.5));
+      if (cb !== ca) return cb - ca;
+    } else if (sortBy === "league") {
+      const cmp = String(a.fixture?.league || "").localeCompare(String(b.fixture?.league || ""));
+      if (cmp !== 0) return cmp;
+    }
+    return String(a.fixture?.start_utc || "").localeCompare(String(b.fixture?.start_utc || ""));
+  });
   $("visible-count").textContent = entries.length;
   $("empty").hidden = entries.length > 0;
   $("forecast-grid").replaceChildren(...entries.map(card));
@@ -343,7 +366,13 @@ function card(entry) {
   return el;
 }
 function renderResults() {
-  const rows = snapshot?.results || [];
+  const filter = $("results-filter")?.value || "all";
+  const allRows = snapshot?.results || [];
+  const rows = allRows.filter((row) => {
+    if (filter === "final") return row.game?.status === "final";
+    if (filter === "pending") return row.game?.status !== "final";
+    return true;
+  });
   $("results-empty").hidden = rows.length > 0;
   $("results-body").replaceChildren(
     ...rows.map((row) => {
