@@ -19,9 +19,9 @@ FIBA={'ELW':('euroleague-women','Women','EuroLeague Women',211,208762),
       'FEC':('fiba-europe-cup','Men','FIBA Europe Cup',212,208765)}
 
 
-def fetch(url,refresh=False):
+def fetch(url,refresh=False,*,cache=True):
     path=ROOT/(hashlib.sha256(url.encode()).hexdigest()+'.html')
-    if refresh or not path.exists():
+    if not cache or refresh or not path.exists():
         for attempt in range(3):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'bbtahmin/0.3 research'}),timeout=25) as r:
@@ -45,7 +45,8 @@ def fetch(url,refresh=False):
                 if not retry:raise
                 time.sleep(delay)
         if len(raw)>6_000_000:raise ValueError('Response exceeds limit')
-        raw.decode('utf8')  # Validate before replacing a previously readable cache.
+        text=raw.decode('utf8')  # Validate before replacing a previously readable cache.
+        if not cache:return text
         path.parent.mkdir(parents=True,exist_ok=True)
         temp=None
         try:
@@ -108,7 +109,27 @@ def normalize_fiba(rows,code,year):
     return records,fixtures,teams
 
 
-def save(code,records,fixtures,teams,sources,errors):
+def atomic_write(path, writer):
+    """Do not truncate a valid snapshot if serialization fails."""
+    with tempfile.NamedTemporaryFile(dir=path.parent,suffix='.part',delete=False) as handle:
+        staged=Path(handle.name)
+    try:
+        writer(staged)
+        staged.replace(path)
+    finally:
+        staged.unlink(missing_ok=True)
+
+
+def write_parquet(path, frame):
+    atomic_write(path, lambda staged: frame.to_parquet(staged,index=False))
+
+
+def write_json(path, data):
+    atomic_write(path, lambda staged: staged.write_text(
+        json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8'))
+
+
+def save(code,records,fixtures,teams,sources,errors,*,retain_archive=False):
     root=Path('data/competitions');root.mkdir(parents=True,exist_ok=True)
     g=pd.DataFrame(records)
     path=root/f'{code}.parquet'
@@ -122,7 +143,8 @@ def save(code,records,fixtures,teams,sources,errors):
         from ..archive_checks import reconcile_results
         g=reconcile_results(g)
     g=g.drop_duplicates('mac_id',keep='last').sort_values(['tarih_utc','mac_id']).reset_index(drop=True)
-    temp=path.with_suffix('.part');g.to_parquet(temp,index=False);temp.replace(path)
+    if not (retain_archive and not records and path.exists()):
+        write_parquet(path,g)
     catalog=root/f'{code}_teams.json'
     previous=json.loads(catalog.read_text()) if catalog.exists() else {}
     for key,entry in teams.items():
@@ -130,15 +152,16 @@ def save(code,records,fixtures,teams,sources,errors):
         entry['aliases']=sorted(set(entry.get('aliases',[])+old.get('aliases',[])+([old['name']] if old.get('name') else [])))
         previous[key]=entry
     teams=previous
-    catalog.write_text(json.dumps(teams,ensure_ascii=False,indent=2))
-    if fixtures:pd.DataFrame(fixtures).drop_duplicates('mac_id').to_parquet(root/f'{code}_fixtures.parquet',index=False)
+    if not (retain_archive and not records and catalog.exists()):
+        write_json(catalog,teams)
+    if fixtures:write_parquet(root/f'{code}_fixtures.parquet',pd.DataFrame(fixtures).drop_duplicates('mac_id'))
     evidence=Path('docs/kanit/competitions');evidence.mkdir(parents=True,exist_ok=True)
     report=dict(timestamp_utc=pd.Timestamp.now(tz='UTC').isoformat(),league=code,games=len(g),
         teams=len(teams),seasons=g.groupby('sezon').size().to_dict(),sources=sources,errors=errors,
         gender=FIBA[code][1] if code in FIBA else 'Men',
         coverage=('Current-team cohort schedules; historical games between departed teams may be absent.' if code=='VTB' else 'Finished non-tied games with positive scores from public pages; not a completeness guarantee. Aggregate-leg ties and unplayed games excluded.'),
         note='Normalized numeric facts from public pages; no supported developer API contract. Nominal home/away, neutral venues not independently verified.')
-    (evidence/f'{code}_collection.json').write_text(json.dumps(report,indent=2))
+    write_json(evidence/f'{code}_collection.json',report)
     print(json.dumps(report,indent=2),flush=True)
     return g
 
