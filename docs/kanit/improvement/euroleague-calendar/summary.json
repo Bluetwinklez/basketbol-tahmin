@@ -1,0 +1,399 @@
+{
+  "base": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "prior": "90d791aa01238c97519177dbcc66b54d6e33fd5e",
+  "policy": "el-cross-calendar-rest-v1",
+  "snapshot": "3eb9ed794164c8c45b286a8d9e234c24964d5554a7e71adc9460a8526c502d34",
+  "input_sha256": {
+    "maclar.parquet": "b47d00dbc49469d0511f23e1f2282a123e40302cca080aa3e6dcd85e619262b4",
+    "E.parquet": "9c953470421af946637397894180b15fdae73b85bf05b1ba508ba28866b0bb8e",
+    "KBL.parquet": "b1ef69b9d01c958a983aea9d15d925c0002819ff5d5154f3b4f1f22de1f1ac36",
+    "calendar.json": "efe8f93ed1c7a4a450735a5c21d6c00116d761a9e7582d894bdd8950506c6486",
+    "history-files.json": "39f5be091c372dda59783507bb821b568f9219f326c11fdc3bcaa250f4ec98b1",
+    "E.csv": "804e63cbdfe05531a0045d404060aeafc7d5aff1137971b7f1e1a2a4cd1ef3a8",
+    "KBL.csv": "39312ef2884ee98a695c0f076acf92244eb46d6a7431d75c3331f71ec7674c40",
+    "frozen.jsonl": "63673860de960f88280da85508e7b3dc031a092254ae8bb9130824d17db2de67"
+  },
+  "beta": 0.0,
+  "fitted": false,
+  "complete_by_phase": [
+    0,
+    0,
+    0
+  ],
+  "by_season": {
+    "2022-23": {
+      "targets": 328,
+      "both_exact": 0,
+      "one_missing": 0,
+      "both_missing": 328,
+      "one_observed_external": 122,
+      "neither_observed_external": 194,
+      "both_observed_external": 12,
+      "changed_observed": 6,
+      "reversed_observed": 0,
+      "reference": {
+        "n": 328,
+        "correct": 201,
+        "log_loss": 0.6331477580771655,
+        "brier": 0.22159439111809978
+      },
+      "candidate": {
+        "n": 328,
+        "correct": 201,
+        "log_loss": 0.6331477580771655,
+        "brier": 0.22159439111809978
+      },
+      "matched": {
+        "n": 0,
+        "correct": null,
+        "log_loss": null,
+        "brier": null
+      },
+      "threshold65": {
+        "n": 162,
+        "correct": 118,
+        "log_loss": 0.5695664890733682,
+        "brier": 0.19136676567088615
+      },
+      "band60_70": {
+        "n": 108,
+        "correct": 65,
+        "log_loss": 0.6696000499174773,
+        "brier": 0.23832060947986553
+      }
+    },
+    "2023-24": {
+      "targets": 331,
+      "both_exact": 0,
+      "one_missing": 0,
+      "both_missing": 331,
+      "one_observed_external": 120,
+      "neither_observed_external": 199,
+      "both_observed_external": 12,
+      "changed_observed": 2,
+      "reversed_observed": 1,
+      "reference": {
+        "n": 331,
+        "correct": 236,
+        "log_loss": 0.5839620661570979,
+        "brier": 0.2000720138093435
+      },
+      "candidate": {
+        "n": 331,
+        "correct": 236,
+        "log_loss": 0.5839620661570979,
+        "brier": 0.2000720138093435
+      },
+      "matched": {
+        "n": 0,
+        "correct": null,
+        "log_loss": null,
+        "brier": null
+      },
+      "threshold65": {
+        "n": 173,
+        "correct": 130,
+        "log_loss": 0.5325483753317868,
+        "brier": 0.1782818549369759
+      },
+      "band60_70": {
+        "n": 109,
+        "correct": 82,
+        "log_loss": 0.5876809016661404,
+        "brier": 0.19860349043195497
+      }
+    },
+    "2024-25": {
+      "targets": 330,
+      "both_exact": 0,
+      "one_missing": 0,
+      "both_missing": 330,
+      "one_observed_external": 121,
+      "neither_observed_external": 197,
+      "both_observed_external": 12,
+      "changed_observed": 4,
+      "reversed_observed": 0,
+      "reference": {
+        "n": 330,
+        "correct": 211,
+        "log_loss": 0.6170871863229913,
+        "brier": 0.21570860490455865
+      },
+      "candidate": {
+        "n": 330,
+        "correct": 211,
+        "log_loss": 0.6170871863229913,
+        "brier": 0.21570860490455865
+      },
+      "matched": {
+        "n": 0,
+        "correct": null,
+        "log_loss": null,
+        "brier": null
+      },
+      "threshold65": {
+        "n": 162,
+        "correct": 118,
+        "log_loss": 0.5507077825972192,
+        "brier": 0.18634340914029113
+      },
+      "band60_70": {
+        "n": 110,
+        "correct": 71,
+        "log_loss": 0.648383645724306,
+        "brier": 0.22809172746202164
+      }
+    },
+    "2025-26": {
+      "targets": 402,
+      "both_exact": 0,
+      "one_missing": 0,
+      "both_missing": 402,
+      "one_observed_external": 152,
+      "neither_observed_external": 231,
+      "both_observed_external": 19,
+      "changed_observed": 6,
+      "reversed_observed": 2,
+      "reference": {
+        "n": 402,
+        "correct": 249,
+        "log_loss": 0.6331743197944186,
+        "brier": 0.22223284149259764
+      },
+      "candidate": {
+        "n": 402,
+        "correct": 249,
+        "log_loss": 0.6331743197944186,
+        "brier": 0.22223284149259764
+      },
+      "matched": {
+        "n": 0,
+        "correct": null,
+        "log_loss": null,
+        "brier": null
+      },
+      "threshold65": {
+        "n": 188,
+        "correct": 139,
+        "log_loss": 0.5595263301445399,
+        "brier": 0.18804564251227066
+      },
+      "band60_70": {
+        "n": 120,
+        "correct": 71,
+        "log_loss": 0.6756924150975274,
+        "brier": 0.2413599999152907
+      }
+    },
+    "2026-27": {
+      "targets": 150,
+      "both_exact": 0,
+      "one_missing": 0,
+      "both_missing": 150,
+      "one_observed_external": 62,
+      "neither_observed_external": 80,
+      "both_observed_external": 8,
+      "changed_observed": 4,
+      "reversed_observed": 0,
+      "reference": {
+        "n": 150,
+        "correct": 95,
+        "log_loss": 0.6365324352403996,
+        "brier": 0.22461363096817547
+      },
+      "candidate": {
+        "n": 150,
+        "correct": 95,
+        "log_loss": 0.6365324352403996,
+        "brier": 0.22461363096817547
+      },
+      "matched": {
+        "n": 0,
+        "correct": null,
+        "log_loss": null,
+        "brier": null
+      },
+      "threshold65": {
+        "n": 84,
+        "correct": 59,
+        "log_loss": 0.5804871440094942,
+        "brier": 0.19912679804856068
+      },
+      "band60_70": {
+        "n": 51,
+        "correct": 24,
+        "log_loss": 0.7422203454932822,
+        "brier": 0.27376326239938925
+      }
+    }
+  },
+  "total": {
+    "targets": 1541,
+    "both_exact": 0,
+    "one_missing": 0,
+    "both_missing": 1541,
+    "one_observed_external": 577,
+    "neither_observed_external": 901,
+    "both_observed_external": 63,
+    "changed_observed": 22,
+    "reversed_observed": 3
+  },
+  "conflicts": [],
+  "teams": {
+    "IST": "TBF BSL / Türkiye Kupası",
+    "ULK": "TBF BSL / Türkiye Kupası",
+    "BES": "TBF BSL / Türkiye Kupası",
+    "PAR": "ABA / KLS / KSS kupası",
+    "RED": "ABA / KLS / KSS kupası",
+    "DUB": "ABA / club senior fixtures / eligibility",
+    "BAR": "ACB / Copa / Supercopa",
+    "BAS": "ACB / Copa / Supercopa",
+    "MAD": "ACB / Copa / Supercopa",
+    "PAM": "ACB / Copa / Supercopa",
+    "ASV": "LNB / FFBB / Leaders Cup",
+    "MCO": "LNB / FFBB / Leaders Cup",
+    "PRS": "LNB / FFBB / Leaders Cup",
+    "MIL": "LBA / Coppa / Supercoppa",
+    "VIR": "LBA / Coppa / Supercoppa",
+    "BER": "BBL / Pokal",
+    "MUN": "BBL / Pokal",
+    "HTA": "Israeli league / State Cup / League Cup",
+    "TEL": "Israeli league / State Cup / League Cup",
+    "PAN": "GBL / HBF Cup / Super Cup",
+    "OLY": "GBL / HBF Cup / Super Cup",
+    "ZAL": "LKL / KMT"
+  },
+  "selection65_all": {
+    "n": 769,
+    "correct": 564,
+    "log_loss": 0.5560041236762097,
+    "brier": 0.18740057353952344
+  },
+  "full_fallback": {
+    "n": 1541,
+    "correct": 992,
+    "log_loss": 0.6194799622824874,
+    "brier": 0.21617150123386392
+  },
+  "frozen": {
+    "E": {
+      "n": 82,
+      "model": 48,
+      "baseline": 43,
+      "cells": {
+        "rate_only": 10,
+        "model_only": 15,
+        "both_correct": 33,
+        "both_wrong": 24
+      },
+      "band": [
+        9,
+        25
+      ],
+      "selected65": [
+        33,
+        48
+      ],
+      "errors": [
+        "E2026_131",
+        "E2026_70",
+        "E2026_72",
+        "E2026_100",
+        "E2026_141"
+      ],
+      "observed_reversals": 0
+    },
+    "KBL": {
+      "n": 45,
+      "model": 26,
+      "baseline": 26,
+      "cells": {
+        "both_wrong": 11,
+        "rate_only": 8,
+        "both_correct": 18,
+        "model_only": 8
+      },
+      "band": [
+        10,
+        14
+      ],
+      "selected65": [
+        4,
+        10
+      ],
+      "errors": [
+        "KBL_S49G01N68",
+        "KBL_S49G01N46",
+        "KBL_S49G01N53",
+        "KBL_S49G01N48",
+        "KBL_S49G01N83"
+      ],
+      "observed_reversals": 0
+    }
+  },
+  "leave_team_and_month_out_net_correct": {
+    "team": {
+      "ASV": 0,
+      "BAR": 0,
+      "BAS": 0,
+      "BER": 0,
+      "BES": 0,
+      "DUB": 0,
+      "HTA": 0,
+      "IST": 0,
+      "MAD": 0,
+      "MCO": 0,
+      "MIL": 0,
+      "MUN": 0,
+      "OLY": 0,
+      "PAM": 0,
+      "PAN": 0,
+      "PAR": 0,
+      "PRS": 0,
+      "RED": 0,
+      "TEL": 0,
+      "ULK": 0,
+      "VIR": 0,
+      "ZAL": 0
+    },
+    "month": {
+      "2022-10": 0,
+      "2022-11": 0,
+      "2022-12": 0,
+      "2023-01": 0,
+      "2023-02": 0,
+      "2023-03": 0,
+      "2023-04": 0,
+      "2023-05": 0,
+      "2023-10": 0,
+      "2023-11": 0,
+      "2023-12": 0,
+      "2024-01": 0,
+      "2024-02": 0,
+      "2024-03": 0,
+      "2024-04": 0,
+      "2024-05": 0,
+      "2024-10": 0,
+      "2024-11": 0,
+      "2024-12": 0,
+      "2025-01": 0,
+      "2025-02": 0,
+      "2025-03": 0,
+      "2025-04": 0,
+      "2025-05": 0,
+      "2025-09": 0,
+      "2025-10": 0,
+      "2025-11": 0,
+      "2025-12": 0,
+      "2026-01": 0,
+      "2026-02": 0,
+      "2026-03": 0,
+      "2026-04": 0,
+      "2026-05": 0,
+      "2026-09": 0,
+      "2026-10": 0,
+      "2026-11": 0,
+      "2026-12": 0
+    }
+  }
+}
