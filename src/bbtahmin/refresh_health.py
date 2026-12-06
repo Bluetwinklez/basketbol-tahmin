@@ -2,6 +2,7 @@
 import json
 import re
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 
 MATCH_FIELDS = {'collector', 'source', 'league', 'stage'}
@@ -95,3 +96,61 @@ def transitions(previous, current):
             baseline_failures=list(after.values()) if not comparable else [],
             comparison_available=observed and comparable)
     return dict(sports=result, note='Failure transitions only, not proof of complete data, source freshness or official result verification. A missing sport or failed whole-sport refresh cannot clear previous failures.')
+
+
+def summarize_refresh_health(directory, today=None, *, warn_within_days=7):
+    """Build a read-only summary from the latest refresh report and known_missing registry."""
+    directory = Path(directory)
+    if not directory.is_dir():
+        return None
+    today = today or datetime.now(timezone.utc).date()
+    known_path = directory / 'known_missing.json'
+    entries = load_known_missing(known_path) if known_path.is_file() else []
+    latest = next(saved_reports(directory), None)
+    if latest is None and not entries:
+        return None
+    observed_at, report = latest if latest is not None else (None, {})
+    sports = {}
+    for sport, payload in report.items():
+        if not isinstance(payload, dict):
+            continue
+        errors = payload.get('errors', [])
+        known = payload.get('known_missing', [])
+        unexpected = payload.get('unexpected', [])
+        skipped = payload.get('skipped_auto_disabled', [])
+        sports[sport] = dict(
+            status=payload.get('status', 'unknown'),
+            error_count=len(errors),
+            known_missing_count=len(known),
+            unexpected_count=len(unexpected),
+            unexpected=unexpected,
+            skipped_auto_disabled=skipped,
+            error=payload.get('error'),
+        )
+    expired = [entry for entry in entries if date.fromisoformat(entry['review_by']) < today]
+    expiring_soon = [
+        entry for entry in entries
+        if today <= date.fromisoformat(entry['review_by']) <= today + timedelta(days=warn_within_days)
+    ]
+    review_dates = sorted(entry['review_by'] for entry in entries)
+    earliest = review_dates[0] if review_dates else None
+    days_until = (date.fromisoformat(earliest) - today).days if earliest else None
+    code = (refresh_exit_code(report, entries, today)
+            if report and all(isinstance(v, dict) and 'status' in v and 'unexpected' in v for v in report.values())
+            else int(bool(expired)))
+    return dict(
+        spec='refresh-health-summary-v1',
+        observed_at_utc=observed_at.isoformat() if observed_at is not None else None,
+        exit_code=code,
+        sports=sports,
+        known_missing=dict(
+            total=len(entries),
+            expired_count=len(expired),
+            expired=expired,
+            expiring_soon_count=len(expiring_soon),
+            expiring_soon=expiring_soon,
+            earliest_review_by=earliest,
+            days_until_earliest_review=days_until,
+        ),
+        note='Operational collector status from saved refresh logs; does not certify data completeness or model accuracy.',
+    )
