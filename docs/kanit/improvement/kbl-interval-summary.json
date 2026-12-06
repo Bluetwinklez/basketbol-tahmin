@@ -1,0 +1,2667 @@
+{
+  "spec": "kbl-interval-research-report-v1",
+  "evidence_kind": "exploratory_retrospective",
+  "base_git_sha": "2a9a11c906d5fb9d05876927de1b591f35f2aafe",
+  "head_git_sha": "9924c992c138dec4288566e1cbd2d1a81b66f0f5",
+  "prediction_code_sha256": "cdda35b6ca15a14f879e9ef14bb9fef0f073300f28dd50895a6afe8ab33e11fb",
+  "protocol_sha256": "080db75cee2b334120b367db211b01934253414fce375f30cb0b087a5551c9a0",
+  "script_sha256": "5b42b854531bcf77de5331527764a5c45a44570e52107de45cb62c06aca194e2",
+  "runtime": {
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "archive_audit": {
+    "archive_path": "data/asia/KBL.parquet",
+    "archive_sha256": "1d3927d149f8a59d304d774f586a3007f8b3ed1809d81e18a975391e0a4331de",
+    "total_rows": 2594,
+    "earliest_kickoff_utc": "2017-01-01T04:59:00+00:00",
+    "latest_kickoff_utc": "2026-11-19T10:00:00+00:00",
+    "overtime_column_present": false,
+    "score_definition": "Overtime-inclusive final scores (positive non-tied integers)."
+  },
+  "protocol": {
+    "spec": "kbl-interval-research-protocol-v1",
+    "evidence_kind": "exploratory_retrospective",
+    "base_git_sha": "2a9a11c906d5fb9d05876927de1b591f35f2aafe",
+    "sport": "basketball",
+    "league": "KBL",
+    "class_labels": [
+      "home",
+      "away"
+    ],
+    "reference_production_path": "bbtahmin.tahmin._tahmin_et -> bbtahmin.asia_model.predict -> bbtahmin.asia_model.fit_fold(select=True)",
+    "score_definition": "Overtime-inclusive final scores (ev_skor > 0, dep_skor > 0, ev_skor != dep_skor); basketball has no ties.",
+    "nominal_coverage": 0.8,
+    "alpha": 0.2,
+    "candidate_method": "symmetric_split_conformal_80",
+    "order_statistic_rule": "1-indexed k = ceil((n + 1) * (1 - alpha)) on sorted absolute prior OOS residuals |y - y_hat|; endpoints inclusive (lower <= y <= upper).",
+    "calibration_window": "expanding_strictly_prior_oos_seasons",
+    "min_calibration_games": 50,
+    "fallback_codes": [
+      "empty_pool",
+      "insufficient_calibration_sample",
+      "k_exceeds_n",
+      "missing_time_evidence"
+    ],
+    "warmup_oos_seasons": [
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24"
+    ],
+    "target_seasons": [
+      "2024-25",
+      "2025-26",
+      "2026-27"
+    ],
+    "selection_threshold": 0.65,
+    "primary_metric": "total_80_winkler_interval_score",
+    "difference_sign": "candidate - reference",
+    "decision_gate": {
+      "min_matched_finals": 100,
+      "min_distinct_utc_days": 20,
+      "winkler_ci95_upper_lt_zero": true,
+      "narrower_total_width": true,
+      "min_observed_coverage": 0.77,
+      "max_coverage_drop_vs_reference": 0.03,
+      "margin_evaluated_separately": true,
+      "note": "Research-only KBL gate. Production promotion requires separate prospective forward evidence."
+    },
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 20261129,
+    "cutoff_kind": "hypothetical_archive",
+    "lead_days": 0
+  },
+  "seasons": {
+    "2024-25": {
+      "fold_meta": {
+        "previous_season": "2023-24",
+        "selected_learner": "score",
+        "extended_features": false,
+        "sigma_margin": 13.370847730876108,
+        "sigma_total": 16.49173527627648,
+        "bias_total": 2.7368962659554814,
+        "games": 268,
+        "distinct_utc_days": 139
+      },
+      "cutoff_range_utc": [
+        "2024-10-19T00:00:00+00:00",
+        "2025-04-08T00:00:00+00:00"
+      ],
+      "kickoff_range_utc": [
+        "2024-10-19T05:00:00+00:00",
+        "2025-04-08T10:00:00+00:00"
+      ],
+      "calibration": {
+        "total_half_width": 22.083642353344032,
+        "margin_half_width": 15.465204012118914,
+        "total_fallback_reason": null,
+        "margin_fallback_reason": null,
+        "total_pool_meta": {
+          "pool_n": 1292,
+          "missing_time_excluded": 0,
+          "duplicates_ignored": 0,
+          "not_prior_ignored": 0,
+          "order_index_k": 1035
+        },
+        "margin_pool_meta": {
+          "pool_n": 1292,
+          "missing_time_excluded": 0,
+          "duplicates_ignored": 0,
+          "not_prior_ignored": 0,
+          "order_index_k": 1035
+        }
+      },
+      "fallback_counts": {},
+      "excluded_from_candidate_only": 0,
+      "primary_all_pairs": {
+        "all": {
+          "games": 268,
+          "distinct_utc_days": 139,
+          "total_80": {
+            "mae": 13.522495889162675,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.7611940298507462,
+              "lower_miss_rate": 0.22761194029850745,
+              "upper_miss_rate": 0.011194029850746268,
+              "mean_width": 42.27001832371848,
+              "winkler_score": 62.21933817008929
+            },
+            "candidate": {
+              "observed_coverage": 0.7835820895522388,
+              "lower_miss_rate": 0.20522388059701493,
+              "upper_miss_rate": 0.011194029850746268,
+              "mean_width": 44.167284706688065,
+              "winkler_score": 61.958073635473426
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.26126453461588145,
+                "day_block_95_interval": [
+                  -0.7332553121823223,
+                  0.17858198335006673
+                ],
+                "day_blocks": 139
+              },
+              "mean_width": {
+                "delta": 1.8972663829695762,
+                "day_block_95_interval": [
+                  1.897266382969576,
+                  1.8972663829695764
+                ],
+                "day_blocks": 139
+              },
+              "observed_coverage": {
+                "delta": 0.022388059701492536,
+                "day_block_95_interval": [
+                  0.007245722806466803,
+                  0.041353383458646614
+                ],
+                "day_blocks": 139
+              },
+              "lower_miss_rate": {
+                "delta": -0.022388059701492536,
+                "day_block_95_interval": [
+                  -0.041353383458646614,
+                  -0.007245722806466806
+                ],
+                "day_blocks": 139
+              },
+              "upper_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 139
+              }
+            }
+          },
+          "margin_80": {
+            "mae": 9.974081824106817,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.8134328358208955,
+              "lower_miss_rate": 0.10820895522388059,
+              "upper_miss_rate": 0.07835820895522388,
+              "mean_width": 34.27086168432549,
+              "winkler_score": 48.67639199395161
+            },
+            "candidate": {
+              "observed_coverage": 0.7835820895522388,
+              "lower_miss_rate": 0.11940298507462686,
+              "upper_miss_rate": 0.09701492537313433,
+              "mean_width": 30.930408024237824,
+              "winkler_score": 48.68358814731008
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": 0.007196153358474947,
+                "day_block_95_interval": [
+                  -0.7580881535260561,
+                  0.7532226119924639
+                ],
+                "day_blocks": 139
+              },
+              "mean_width": {
+                "delta": -3.340453660087661,
+                "day_block_95_interval": [
+                  -3.3404536600876615,
+                  -3.3404536600876606
+                ],
+                "day_blocks": 139
+              },
+              "observed_coverage": {
+                "delta": -0.029850746268656716,
+                "day_block_95_interval": [
+                  -0.05204460966542751,
+                  -0.011362564322469989
+                ],
+                "day_blocks": 139
+              },
+              "lower_miss_rate": {
+                "delta": 0.011194029850746268,
+                "day_block_95_interval": [
+                  0.0,
+                  0.026119402985074626
+                ],
+                "day_blocks": 139
+              },
+              "upper_miss_rate": {
+                "delta": 0.018656716417910446,
+                "day_block_95_interval": [
+                  0.0037313432835820895,
+                  0.03717472118959108
+                ],
+                "day_blocks": 139
+              }
+            }
+          }
+        },
+        "earlier": {
+          "games": 130,
+          "distinct_utc_days": 69,
+          "total_80": {
+            "mae": 13.834685687304022,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.7461538461538462,
+              "lower_miss_rate": 0.24615384615384617,
+              "upper_miss_rate": 0.007692307692307693,
+              "mean_width": 42.27001832371849,
+              "winkler_score": 63.996210015260964
+            },
+            "candidate": {
+              "observed_coverage": 0.7692307692307693,
+              "lower_miss_rate": 0.2230769230769231,
+              "upper_miss_rate": 0.007692307692307693,
+              "mean_width": 44.167284706688065,
+              "winkler_score": 63.52525688317759
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.4709531320833968,
+                "day_block_95_interval": [
+                  -1.1378188412495343,
+                  0.2081509919057144
+                ],
+                "day_blocks": 69
+              },
+              "mean_width": {
+                "delta": 1.8972663829695762,
+                "day_block_95_interval": [
+                  1.8972663829695762,
+                  1.8972663829695762
+                ],
+                "day_blocks": 69
+              },
+              "observed_coverage": {
+                "delta": 0.023076923076923078,
+                "day_block_95_interval": [
+                  0.0,
+                  0.051470588235294115
+                ],
+                "day_blocks": 69
+              },
+              "lower_miss_rate": {
+                "delta": -0.023076923076923078,
+                "day_block_95_interval": [
+                  -0.051470588235294115,
+                  0.0
+                ],
+                "day_blocks": 69
+              },
+              "upper_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 69
+              }
+            }
+          },
+          "margin_80": {
+            "mae": 10.804823343996633,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.7692307692307693,
+              "lower_miss_rate": 0.12307692307692308,
+              "upper_miss_rate": 0.1076923076923077,
+              "mean_width": 34.27086168432549,
+              "winkler_score": 54.858159091274516
+            },
+            "candidate": {
+              "observed_coverage": 0.7538461538461538,
+              "lower_miss_rate": 0.12307692307692308,
+              "upper_miss_rate": 0.12307692307692308,
+              "mean_width": 30.93040802423783,
+              "winkler_score": 55.40249626428863
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": 0.5443371730141129,
+                "day_block_95_interval": [
+                  -0.5783458120892068,
+                  1.6704245339261705
+                ],
+                "day_blocks": 69
+              },
+              "mean_width": {
+                "delta": -3.340453660087661,
+                "day_block_95_interval": [
+                  -3.340453660087662,
+                  -3.34045366008766
+                ],
+                "day_blocks": 69
+              },
+              "observed_coverage": {
+                "delta": -0.015384615384615385,
+                "day_block_95_interval": [
+                  -0.03937007874015748,
+                  0.0
+                ],
+                "day_blocks": 69
+              },
+              "lower_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 69
+              },
+              "upper_miss_rate": {
+                "delta": 0.015384615384615385,
+                "day_block_95_interval": [
+                  0.0,
+                  0.03937007874015748
+                ],
+                "day_blocks": 69
+              }
+            }
+          }
+        },
+        "later": {
+          "games": 138,
+          "distinct_utc_days": 70,
+          "total_80": {
+            "mae": 13.228404050333873,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.7753623188405797,
+              "lower_miss_rate": 0.21014492753623187,
+              "upper_miss_rate": 0.014492753623188406,
+              "mean_width": 42.27001832371848,
+              "winkler_score": 60.54547338840584
+            },
+            "candidate": {
+              "observed_coverage": 0.7971014492753623,
+              "lower_miss_rate": 0.18840579710144928,
+              "upper_miss_rate": 0.014492753623188406,
+              "mean_width": 44.167284706688065,
+              "winkler_score": 60.48174159053474
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.06373179787112063,
+                "day_block_95_interval": [
+                  -0.6593293513755003,
+                  0.5139962168396762
+                ],
+                "day_blocks": 70
+              },
+              "mean_width": {
+                "delta": 1.8972663829695762,
+                "day_block_95_interval": [
+                  1.8972663829695762,
+                  1.8972663829695762
+                ],
+                "day_blocks": 70
+              },
+              "observed_coverage": {
+                "delta": 0.021739130434782608,
+                "day_block_95_interval": [
+                  0.0,
+                  0.05
+                ],
+                "day_blocks": 70
+              },
+              "lower_miss_rate": {
+                "delta": -0.021739130434782608,
+                "day_block_95_interval": [
+                  -0.05,
+                  0.0
+                ],
+                "day_blocks": 70
+              },
+              "upper_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 70
+              }
+            }
+          },
+          "margin_80": {
+            "mae": 9.191499232906265,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.855072463768116,
+              "lower_miss_rate": 0.09420289855072464,
+              "upper_miss_rate": 0.050724637681159424,
+              "mean_width": 34.27086168432549,
+              "winkler_score": 42.852988206618434
+            },
+            "candidate": {
+              "observed_coverage": 0.8115942028985508,
+              "lower_miss_rate": 0.11594202898550725,
+              "upper_miss_rate": 0.07246376811594203,
+              "mean_width": 30.930408024237828,
+              "winkler_score": 42.35418195015638
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.4988062564620537,
+                "day_block_95_interval": [
+                  -1.4599871345420659,
+                  0.6209685320068657
+                ],
+                "day_blocks": 70
+              },
+              "mean_width": {
+                "delta": -3.340453660087661,
+                "day_block_95_interval": [
+                  -3.340453660087662,
+                  -3.34045366008766
+                ],
+                "day_blocks": 70
+              },
+              "observed_coverage": {
+                "delta": -0.043478260869565216,
+                "day_block_95_interval": [
+                  -0.08088732114467409,
+                  -0.013986013986013986
+                ],
+                "day_blocks": 70
+              },
+              "lower_miss_rate": {
+                "delta": 0.021739130434782608,
+                "day_block_95_interval": [
+                  0.0,
+                  0.04958824218978957
+                ],
+                "day_blocks": 70
+              },
+              "upper_miss_rate": {
+                "delta": 0.021739130434782608,
+                "day_block_95_interval": [
+                  0.0,
+                  0.048968407479045684
+                ],
+                "day_blocks": 70
+              }
+            }
+          }
+        },
+        "second_period_start": "2025-01-10"
+      },
+      "secondary_candidate_only": {
+        "games": 268,
+        "distinct_utc_days": 139,
+        "total_80": {
+          "mae": 13.522495889162675,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.7611940298507462,
+            "lower_miss_rate": 0.22761194029850745,
+            "upper_miss_rate": 0.011194029850746268,
+            "mean_width": 42.27001832371848,
+            "winkler_score": 62.21933817008929
+          },
+          "candidate": {
+            "observed_coverage": 0.7835820895522388,
+            "lower_miss_rate": 0.20522388059701493,
+            "upper_miss_rate": 0.011194029850746268,
+            "mean_width": 44.167284706688065,
+            "winkler_score": 61.958073635473426
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.26126453461588145,
+              "day_block_95_interval": [
+                -0.7332553121823223,
+                0.17858198335006673
+              ],
+              "day_blocks": 139
+            },
+            "mean_width": {
+              "delta": 1.8972663829695762,
+              "day_block_95_interval": [
+                1.897266382969576,
+                1.8972663829695764
+              ],
+              "day_blocks": 139
+            },
+            "observed_coverage": {
+              "delta": 0.022388059701492536,
+              "day_block_95_interval": [
+                0.007245722806466803,
+                0.041353383458646614
+              ],
+              "day_blocks": 139
+            },
+            "lower_miss_rate": {
+              "delta": -0.022388059701492536,
+              "day_block_95_interval": [
+                -0.041353383458646614,
+                -0.007245722806466806
+              ],
+              "day_blocks": 139
+            },
+            "upper_miss_rate": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ],
+              "day_blocks": 139
+            }
+          }
+        },
+        "margin_80": {
+          "mae": 9.974081824106817,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.8134328358208955,
+            "lower_miss_rate": 0.10820895522388059,
+            "upper_miss_rate": 0.07835820895522388,
+            "mean_width": 34.27086168432549,
+            "winkler_score": 48.67639199395161
+          },
+          "candidate": {
+            "observed_coverage": 0.7835820895522388,
+            "lower_miss_rate": 0.11940298507462686,
+            "upper_miss_rate": 0.09701492537313433,
+            "mean_width": 30.930408024237824,
+            "winkler_score": 48.68358814731008
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": 0.007196153358474947,
+              "day_block_95_interval": [
+                -0.7580881535260561,
+                0.7532226119924639
+              ],
+              "day_blocks": 139
+            },
+            "mean_width": {
+              "delta": -3.340453660087661,
+              "day_block_95_interval": [
+                -3.3404536600876615,
+                -3.3404536600876606
+              ],
+              "day_blocks": 139
+            },
+            "observed_coverage": {
+              "delta": -0.029850746268656716,
+              "day_block_95_interval": [
+                -0.05204460966542751,
+                -0.011362564322469989
+              ],
+              "day_blocks": 139
+            },
+            "lower_miss_rate": {
+              "delta": 0.011194029850746268,
+              "day_block_95_interval": [
+                0.0,
+                0.026119402985074626
+              ],
+              "day_blocks": 139
+            },
+            "upper_miss_rate": {
+              "delta": 0.018656716417910446,
+              "day_block_95_interval": [
+                0.0037313432835820895,
+                0.03717472118959108
+              ],
+              "day_blocks": 139
+            }
+          }
+        }
+      },
+      "decision": {
+        "verdict": "bulgu_kararsiz",
+        "checks": {
+          "min_matched_finals": true,
+          "min_distinct_utc_days": true,
+          "winkler_ci95_upper_lt_zero": false,
+          "narrower_total_width": false,
+          "min_observed_coverage": true,
+          "max_coverage_drop_vs_reference": true,
+          "margin_not_significantly_worse": true
+        },
+        "games_still_needed_for_min_sample": 0,
+        "days_still_needed_for_min_sample": 0
+      }
+    },
+    "2025-26": {
+      "fold_meta": {
+        "previous_season": "2024-25",
+        "selected_learner": "ensemble",
+        "extended_features": false,
+        "sigma_margin": 13.067511563059488,
+        "sigma_total": 15.371163270187965,
+        "bias_total": -5.270557304813838,
+        "games": 270,
+        "distinct_utc_days": 154
+      },
+      "cutoff_range_utc": [
+        "2025-10-03T00:00:00+00:00",
+        "2026-04-08T00:00:00+00:00"
+      ],
+      "kickoff_range_utc": [
+        "2025-10-03T05:00:00+00:00",
+        "2026-04-08T10:00:00+00:00"
+      ],
+      "calibration": {
+        "total_half_width": 22.217550288769047,
+        "margin_half_width": 15.594324298662686,
+        "total_fallback_reason": null,
+        "margin_fallback_reason": null,
+        "total_pool_meta": {
+          "pool_n": 1560,
+          "missing_time_excluded": 0,
+          "duplicates_ignored": 0,
+          "not_prior_ignored": 0,
+          "order_index_k": 1249
+        },
+        "margin_pool_meta": {
+          "pool_n": 1560,
+          "missing_time_excluded": 0,
+          "duplicates_ignored": 0,
+          "not_prior_ignored": 0,
+          "order_index_k": 1249
+        }
+      },
+      "fallback_counts": {},
+      "excluded_from_candidate_only": 0,
+      "primary_all_pairs": {
+        "all": {
+          "games": 270,
+          "distinct_utc_days": 154,
+          "total_80": {
+            "mae": 13.591971616639468,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.7555555555555555,
+              "lower_miss_rate": 0.1,
+              "upper_miss_rate": 0.14444444444444443,
+              "mean_width": 39.3978767063021,
+              "winkler_score": 59.40877941312086
+            },
+            "candidate": {
+              "observed_coverage": 0.8222222222222222,
+              "lower_miss_rate": 0.07037037037037037,
+              "upper_miss_rate": 0.10740740740740741,
+              "mean_width": 44.4351005775381,
+              "winkler_score": 59.2406268353821
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.1681525777387736,
+                "day_block_95_interval": [
+                  -1.1654867180119215,
+                  0.8840277727268094
+                ],
+                "day_blocks": 154
+              },
+              "mean_width": {
+                "delta": 5.0372238712359945,
+                "day_block_95_interval": [
+                  5.037223871235994,
+                  5.037223871235995
+                ],
+                "day_blocks": 154
+              },
+              "observed_coverage": {
+                "delta": 0.06666666666666667,
+                "day_block_95_interval": [
+                  0.038461538461538464,
+                  0.0978332649712879
+                ],
+                "day_blocks": 154
+              },
+              "lower_miss_rate": {
+                "delta": -0.02962962962962963,
+                "day_block_95_interval": [
+                  -0.049818044645630846,
+                  -0.011152416356877323
+                ],
+                "day_blocks": 154
+              },
+              "upper_miss_rate": {
+                "delta": -0.037037037037037035,
+                "day_block_95_interval": [
+                  -0.060084056108791084,
+                  -0.018115942028985508
+                ],
+                "day_blocks": 154
+              }
+            }
+          },
+          "margin_80": {
+            "mae": 9.513242354666659,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.837037037037037,
+              "lower_miss_rate": 0.07407407407407407,
+              "upper_miss_rate": 0.08888888888888889,
+              "mean_width": 33.49337980282211,
+              "winkler_score": 45.19735380492566
+            },
+            "candidate": {
+              "observed_coverage": 0.8148148148148148,
+              "lower_miss_rate": 0.08148148148148149,
+              "upper_miss_rate": 0.1037037037037037,
+              "mean_width": 31.18864859732537,
+              "winkler_score": 44.85275065758618
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.34460314733949016,
+                "day_block_95_interval": [
+                  -0.8265102819846503,
+                  0.17528622649892725
+                ],
+                "day_blocks": 154
+              },
+              "mean_width": {
+                "delta": -2.30473120549674,
+                "day_block_95_interval": [
+                  -2.3047312054967404,
+                  -2.3047312054967395
+                ],
+                "day_blocks": 154
+              },
+              "observed_coverage": {
+                "delta": -0.022222222222222223,
+                "day_block_95_interval": [
+                  -0.040892193308550186,
+                  -0.00727206851119895
+                ],
+                "day_blocks": 154
+              },
+              "lower_miss_rate": {
+                "delta": 0.007407407407407408,
+                "day_block_95_interval": [
+                  0.0,
+                  0.018451892852261845
+                ],
+                "day_blocks": 154
+              },
+              "upper_miss_rate": {
+                "delta": 0.014814814814814815,
+                "day_block_95_interval": [
+                  0.003533257850992883,
+                  0.03007802525180875
+                ],
+                "day_blocks": 154
+              }
+            }
+          }
+        },
+        "earlier": {
+          "games": 134,
+          "distinct_utc_days": 77,
+          "total_80": {
+            "mae": 13.580968504453843,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.746268656716418,
+              "lower_miss_rate": 0.12686567164179105,
+              "upper_miss_rate": 0.12686567164179105,
+              "mean_width": 39.39787670630211,
+              "winkler_score": 58.405768691939
+            },
+            "candidate": {
+              "observed_coverage": 0.8208955223880597,
+              "lower_miss_rate": 0.09701492537313433,
+              "upper_miss_rate": 0.08208955223880597,
+              "mean_width": 44.43510057753809,
+              "winkler_score": 58.14824753640066
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.25752115553834315,
+                "day_block_95_interval": [
+                  -1.6157530412841183,
+                  1.0965628295835876
+                ],
+                "day_blocks": 77
+              },
+              "mean_width": {
+                "delta": 5.0372238712359945,
+                "day_block_95_interval": [
+                  5.037223871235993,
+                  5.037223871235995
+                ],
+                "day_blocks": 77
+              },
+              "observed_coverage": {
+                "delta": 0.07462686567164178,
+                "day_block_95_interval": [
+                  0.0317397825271841,
+                  0.12214152342248336
+                ],
+                "day_blocks": 77
+              },
+              "lower_miss_rate": {
+                "delta": -0.029850746268656716,
+                "day_block_95_interval": [
+                  -0.06060606060606061,
+                  -0.007194244604316547
+                ],
+                "day_blocks": 77
+              },
+              "upper_miss_rate": {
+                "delta": -0.04477611940298507,
+                "day_block_95_interval": [
+                  -0.08130081300813008,
+                  -0.014598540145985401
+                ],
+                "day_blocks": 77
+              }
+            }
+          },
+          "margin_80": {
+            "mae": 9.094217178695745,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.8432835820895522,
+              "lower_miss_rate": 0.06716417910447761,
+              "upper_miss_rate": 0.08955223880597014,
+              "mean_width": 33.493379802822105,
+              "winkler_score": 44.14498607654882
+            },
+            "candidate": {
+              "observed_coverage": 0.8283582089552238,
+              "lower_miss_rate": 0.07462686567164178,
+              "upper_miss_rate": 0.09701492537313433,
+              "mean_width": 31.188648597325372,
+              "winkler_score": 43.76077685306388
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.38420922348495623,
+                "day_block_95_interval": [
+                  -1.0812170065549596,
+                  0.32239307789848476
+                ],
+                "day_blocks": 77
+              },
+              "mean_width": {
+                "delta": -2.3047312054967404,
+                "day_block_95_interval": [
+                  -2.304731205496741,
+                  -2.3047312054967395
+                ],
+                "day_blocks": 77
+              },
+              "observed_coverage": {
+                "delta": -0.014925373134328358,
+                "day_block_95_interval": [
+                  -0.03906632965686274,
+                  0.0
+                ],
+                "day_blocks": 77
+              },
+              "lower_miss_rate": {
+                "delta": 0.007462686567164179,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0234375
+                ],
+                "day_blocks": 77
+              },
+              "upper_miss_rate": {
+                "delta": 0.007462686567164179,
+                "day_block_95_interval": [
+                  0.0,
+                  0.023809523809523808
+                ],
+                "day_blocks": 77
+              }
+            }
+          }
+        },
+        "later": {
+          "games": 136,
+          "distinct_utc_days": 77,
+          "total_80": {
+            "mae": 13.602812918351777,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.7647058823529411,
+              "lower_miss_rate": 0.07352941176470588,
+              "upper_miss_rate": 0.16176470588235295,
+              "mean_width": 39.3978767063021,
+              "winkler_score": 60.39703997663828
+            },
+            "candidate": {
+              "observed_coverage": 0.8235294117647058,
+              "lower_miss_rate": 0.04411764705882353,
+              "upper_miss_rate": 0.1323529411764706,
+              "mean_width": 44.435100577538094,
+              "winkler_score": 60.31694173290792
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.08009824373037422,
+                "day_block_95_interval": [
+                  -1.650706086875672,
+                  1.423746917897512
+                ],
+                "day_blocks": 77
+              },
+              "mean_width": {
+                "delta": 5.0372238712359945,
+                "day_block_95_interval": [
+                  5.037223871235993,
+                  5.037223871235995
+                ],
+                "day_blocks": 77
+              },
+              "observed_coverage": {
+                "delta": 0.058823529411764705,
+                "day_block_95_interval": [
+                  0.024188709677419356,
+                  0.09791666666666658
+                ],
+                "day_blocks": 77
+              },
+              "lower_miss_rate": {
+                "delta": -0.029411764705882353,
+                "day_block_95_interval": [
+                  -0.057971014492753624,
+                  -0.006993006993006993
+                ],
+                "day_blocks": 77
+              },
+              "upper_miss_rate": {
+                "delta": -0.029411764705882353,
+                "day_block_95_interval": [
+                  -0.058823529411764705,
+                  -0.007042253521126761
+                ],
+                "day_blocks": 77
+              }
+            }
+          },
+          "margin_80": {
+            "mae": 9.926105395696824,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.8308823529411765,
+              "lower_miss_rate": 0.08088235294117647,
+              "upper_miss_rate": 0.08823529411764706,
+              "mean_width": 33.49337980282211,
+              "winkler_score": 46.23424553729695
+            },
+            "candidate": {
+              "observed_coverage": 0.8014705882352942,
+              "lower_miss_rate": 0.08823529411764706,
+              "upper_miss_rate": 0.11029411764705882,
+              "mean_width": 31.18864859732537,
+              "winkler_score": 45.92866602380667
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.3055795134902809,
+                "day_block_95_interval": [
+                  -1.0028826359381493,
+                  0.4722819802997718
+                ],
+                "day_blocks": 77
+              },
+              "mean_width": {
+                "delta": -2.30473120549674,
+                "day_block_95_interval": [
+                  -2.304731205496741,
+                  -2.3047312054967395
+                ],
+                "day_blocks": 77
+              },
+              "observed_coverage": {
+                "delta": -0.029411764705882353,
+                "day_block_95_interval": [
+                  -0.05926082862523541,
+                  -0.006944444444444444
+                ],
+                "day_blocks": 77
+              },
+              "lower_miss_rate": {
+                "delta": 0.007352941176470588,
+                "day_block_95_interval": [
+                  0.0,
+                  0.022727272727272728
+                ],
+                "day_blocks": 77
+              },
+              "upper_miss_rate": {
+                "delta": 0.022058823529411766,
+                "day_block_95_interval": [
+                  0.0,
+                  0.050359712230215826
+                ],
+                "day_blocks": 77
+              }
+            }
+          }
+        },
+        "second_period_start": "2026-01-02"
+      },
+      "secondary_candidate_only": {
+        "games": 270,
+        "distinct_utc_days": 154,
+        "total_80": {
+          "mae": 13.591971616639468,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.7555555555555555,
+            "lower_miss_rate": 0.1,
+            "upper_miss_rate": 0.14444444444444443,
+            "mean_width": 39.3978767063021,
+            "winkler_score": 59.40877941312086
+          },
+          "candidate": {
+            "observed_coverage": 0.8222222222222222,
+            "lower_miss_rate": 0.07037037037037037,
+            "upper_miss_rate": 0.10740740740740741,
+            "mean_width": 44.4351005775381,
+            "winkler_score": 59.2406268353821
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.1681525777387736,
+              "day_block_95_interval": [
+                -1.1654867180119215,
+                0.8840277727268094
+              ],
+              "day_blocks": 154
+            },
+            "mean_width": {
+              "delta": 5.0372238712359945,
+              "day_block_95_interval": [
+                5.037223871235994,
+                5.037223871235995
+              ],
+              "day_blocks": 154
+            },
+            "observed_coverage": {
+              "delta": 0.06666666666666667,
+              "day_block_95_interval": [
+                0.038461538461538464,
+                0.0978332649712879
+              ],
+              "day_blocks": 154
+            },
+            "lower_miss_rate": {
+              "delta": -0.02962962962962963,
+              "day_block_95_interval": [
+                -0.049818044645630846,
+                -0.011152416356877323
+              ],
+              "day_blocks": 154
+            },
+            "upper_miss_rate": {
+              "delta": -0.037037037037037035,
+              "day_block_95_interval": [
+                -0.060084056108791084,
+                -0.018115942028985508
+              ],
+              "day_blocks": 154
+            }
+          }
+        },
+        "margin_80": {
+          "mae": 9.513242354666659,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.837037037037037,
+            "lower_miss_rate": 0.07407407407407407,
+            "upper_miss_rate": 0.08888888888888889,
+            "mean_width": 33.49337980282211,
+            "winkler_score": 45.19735380492566
+          },
+          "candidate": {
+            "observed_coverage": 0.8148148148148148,
+            "lower_miss_rate": 0.08148148148148149,
+            "upper_miss_rate": 0.1037037037037037,
+            "mean_width": 31.18864859732537,
+            "winkler_score": 44.85275065758618
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.34460314733949016,
+              "day_block_95_interval": [
+                -0.8265102819846503,
+                0.17528622649892725
+              ],
+              "day_blocks": 154
+            },
+            "mean_width": {
+              "delta": -2.30473120549674,
+              "day_block_95_interval": [
+                -2.3047312054967404,
+                -2.3047312054967395
+              ],
+              "day_blocks": 154
+            },
+            "observed_coverage": {
+              "delta": -0.022222222222222223,
+              "day_block_95_interval": [
+                -0.040892193308550186,
+                -0.00727206851119895
+              ],
+              "day_blocks": 154
+            },
+            "lower_miss_rate": {
+              "delta": 0.007407407407407408,
+              "day_block_95_interval": [
+                0.0,
+                0.018451892852261845
+              ],
+              "day_blocks": 154
+            },
+            "upper_miss_rate": {
+              "delta": 0.014814814814814815,
+              "day_block_95_interval": [
+                0.003533257850992883,
+                0.03007802525180875
+              ],
+              "day_blocks": 154
+            }
+          }
+        }
+      },
+      "decision": {
+        "verdict": "bulgu_kararsiz",
+        "checks": {
+          "min_matched_finals": true,
+          "min_distinct_utc_days": true,
+          "winkler_ci95_upper_lt_zero": false,
+          "narrower_total_width": false,
+          "min_observed_coverage": true,
+          "max_coverage_drop_vs_reference": true,
+          "margin_not_significantly_worse": true
+        },
+        "games_still_needed_for_min_sample": 0,
+        "days_still_needed_for_min_sample": 0
+      }
+    },
+    "2026-27": {
+      "fold_meta": {
+        "previous_season": "2025-26",
+        "selected_learner": "elo",
+        "extended_features": true,
+        "sigma_margin": 12.407609542949483,
+        "sigma_total": 17.163553049801983,
+        "bias_total": -3.724794842794833,
+        "games": 77,
+        "distinct_utc_days": 48
+      },
+      "cutoff_range_utc": [
+        "2026-10-03T00:00:00+00:00",
+        "2026-11-19T00:00:00+00:00"
+      ],
+      "kickoff_range_utc": [
+        "2026-10-03T05:00:00+00:00",
+        "2026-11-19T10:00:00+00:00"
+      ],
+      "calibration": {
+        "total_half_width": 22.06566490523761,
+        "margin_half_width": 15.465204012118914,
+        "total_fallback_reason": null,
+        "margin_fallback_reason": null,
+        "total_pool_meta": {
+          "pool_n": 1830,
+          "missing_time_excluded": 0,
+          "duplicates_ignored": 0,
+          "not_prior_ignored": 0,
+          "order_index_k": 1465
+        },
+        "margin_pool_meta": {
+          "pool_n": 1830,
+          "missing_time_excluded": 0,
+          "duplicates_ignored": 0,
+          "not_prior_ignored": 0,
+          "order_index_k": 1465
+        }
+      },
+      "fallback_counts": {},
+      "excluded_from_candidate_only": 0,
+      "primary_all_pairs": {
+        "all": {
+          "games": 77,
+          "distinct_utc_days": 48,
+          "total_80": {
+            "mae": 13.248307915143759,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.7922077922077922,
+              "lower_miss_rate": 0.025974025974025976,
+              "upper_miss_rate": 0.18181818181818182,
+              "mean_width": 43.99195656256309,
+              "winkler_score": 60.59731426135811
+            },
+            "candidate": {
+              "observed_coverage": 0.7922077922077922,
+              "lower_miss_rate": 0.025974025974025976,
+              "upper_miss_rate": 0.18181818181818182,
+              "mean_width": 44.131329810475215,
+              "winkler_score": 60.59188413481607
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.0054301265420316925,
+                "day_block_95_interval": [
+                  -0.06674211871849282,
+                  0.05438956016083777
+                ],
+                "day_blocks": 48
+              },
+              "mean_width": {
+                "delta": 0.13937324791214678,
+                "day_block_95_interval": [
+                  0.13937324791214678,
+                  0.13937324791214678
+                ],
+                "day_blocks": 48
+              },
+              "observed_coverage": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 48
+              },
+              "lower_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 48
+              },
+              "upper_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 48
+              }
+            }
+          },
+          "margin_80": {
+            "mae": 8.553096350490978,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.8701298701298701,
+              "lower_miss_rate": 0.03896103896103896,
+              "upper_miss_rate": 0.09090909090909091,
+              "mean_width": 31.80198286886608,
+              "winkler_score": 42.74700753598697
+            },
+            "candidate": {
+              "observed_coverage": 0.8701298701298701,
+              "lower_miss_rate": 0.03896103896103896,
+              "upper_miss_rate": 0.09090909090909091,
+              "mean_width": 30.930408024237828,
+              "winkler_score": 42.441390382675756
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.3056171533112017,
+                "day_block_95_interval": [
+                  -0.615303821143587,
+                  0.011799375467083161
+                ],
+                "day_blocks": 48
+              },
+              "mean_width": {
+                "delta": -0.8715748446282419,
+                "day_block_95_interval": [
+                  -0.8715748446282419,
+                  -0.8715748446282419
+                ],
+                "day_blocks": 48
+              },
+              "observed_coverage": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 48
+              },
+              "lower_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 48
+              },
+              "upper_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 48
+              }
+            }
+          }
+        },
+        "earlier": {
+          "games": 40,
+          "distinct_utc_days": 24,
+          "total_80": {
+            "mae": 14.621628975695131,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.75,
+              "lower_miss_rate": 0.025,
+              "upper_miss_rate": 0.225,
+              "mean_width": 43.991956562563075,
+              "winkler_score": 65.84528697803286
+            },
+            "candidate": {
+              "observed_coverage": 0.75,
+              "lower_miss_rate": 0.025,
+              "upper_miss_rate": 0.225,
+              "mean_width": 44.13132981047522,
+              "winkler_score": 65.81044366605482
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.034843311978036695,
+                "day_block_95_interval": [
+                  -0.12707560839048676,
+                  0.04434603342659216
+                ],
+                "day_blocks": 24
+              },
+              "mean_width": {
+                "delta": 0.13937324791214678,
+                "day_block_95_interval": [
+                  0.13937324791214678,
+                  0.13937324791214678
+                ],
+                "day_blocks": 24
+              },
+              "observed_coverage": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              },
+              "lower_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              },
+              "upper_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              }
+            }
+          },
+          "margin_80": {
+            "mae": 9.23316633977876,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.825,
+              "lower_miss_rate": 0.075,
+              "upper_miss_rate": 0.1,
+              "mean_width": 31.80198286886607,
+              "winkler_score": 45.534267161725786
+            },
+            "candidate": {
+              "observed_coverage": 0.825,
+              "lower_miss_rate": 0.075,
+              "upper_miss_rate": 0.1,
+              "mean_width": 30.930408024237828,
+              "winkler_score": 45.425320306147256
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.10894685557853023,
+                "day_block_95_interval": [
+                  -0.5086640351673269,
+                  0.30622899946397686
+                ],
+                "day_blocks": 24
+              },
+              "mean_width": {
+                "delta": -0.8715748446282419,
+                "day_block_95_interval": [
+                  -0.8715748446282419,
+                  -0.8715748446282419
+                ],
+                "day_blocks": 24
+              },
+              "observed_coverage": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              },
+              "lower_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              },
+              "upper_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              }
+            }
+          }
+        },
+        "later": {
+          "games": 37,
+          "distinct_utc_days": 24,
+          "total_80": {
+            "mae": 11.763636498331465,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.8378378378378378,
+              "lower_miss_rate": 0.02702702702702703,
+              "upper_miss_rate": 0.13513513513513514,
+              "mean_width": 43.99195656256307,
+              "winkler_score": 54.92383024333134
+            },
+            "candidate": {
+              "observed_coverage": 0.8378378378378378,
+              "lower_miss_rate": 0.02702702702702703,
+              "upper_miss_rate": 0.13513513513513514,
+              "mean_width": 44.13132981047521,
+              "winkler_score": 54.950198155098505
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": 0.026367911767162903,
+                "day_block_95_interval": [
+                  -0.0624071001763231,
+                  0.10170480253048549
+                ],
+                "day_blocks": 24
+              },
+              "mean_width": {
+                "delta": 0.13937324791214678,
+                "day_block_95_interval": [
+                  0.13937324791214678,
+                  0.13937324791214678
+                ],
+                "day_blocks": 24
+              },
+              "observed_coverage": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              },
+              "lower_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              },
+              "upper_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              }
+            }
+          },
+          "margin_80": {
+            "mae": 7.8178855512609475,
+            "nominal_coverage": 0.8,
+            "reference": {
+              "observed_coverage": 0.918918918918919,
+              "lower_miss_rate": 0.0,
+              "upper_miss_rate": 0.08108108108108109,
+              "mean_width": 31.801982868866084,
+              "winkler_score": 39.73375388653961
+            },
+            "candidate": {
+              "observed_coverage": 0.918918918918919,
+              "lower_miss_rate": 0.0,
+              "upper_miss_rate": 0.08108108108108109,
+              "mean_width": 30.930408024237824,
+              "winkler_score": 39.21552019513901
+            },
+            "paired_candidate_minus_reference": {
+              "winkler_score": {
+                "delta": -0.5182336914005763,
+                "day_block_95_interval": [
+                  -0.8715748446282419,
+                  0.0
+                ],
+                "day_blocks": 24
+              },
+              "mean_width": {
+                "delta": -0.8715748446282419,
+                "day_block_95_interval": [
+                  -0.8715748446282419,
+                  -0.8715748446282419
+                ],
+                "day_blocks": 24
+              },
+              "observed_coverage": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              },
+              "lower_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              },
+              "upper_miss_rate": {
+                "delta": 0.0,
+                "day_block_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "day_blocks": 24
+              }
+            }
+          }
+        },
+        "second_period_start": "2026-10-27"
+      },
+      "secondary_candidate_only": {
+        "games": 77,
+        "distinct_utc_days": 48,
+        "total_80": {
+          "mae": 13.248307915143759,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.7922077922077922,
+            "lower_miss_rate": 0.025974025974025976,
+            "upper_miss_rate": 0.18181818181818182,
+            "mean_width": 43.99195656256309,
+            "winkler_score": 60.59731426135811
+          },
+          "candidate": {
+            "observed_coverage": 0.7922077922077922,
+            "lower_miss_rate": 0.025974025974025976,
+            "upper_miss_rate": 0.18181818181818182,
+            "mean_width": 44.131329810475215,
+            "winkler_score": 60.59188413481607
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.0054301265420316925,
+              "day_block_95_interval": [
+                -0.06674211871849282,
+                0.05438956016083777
+              ],
+              "day_blocks": 48
+            },
+            "mean_width": {
+              "delta": 0.13937324791214678,
+              "day_block_95_interval": [
+                0.13937324791214678,
+                0.13937324791214678
+              ],
+              "day_blocks": 48
+            },
+            "observed_coverage": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ],
+              "day_blocks": 48
+            },
+            "lower_miss_rate": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ],
+              "day_blocks": 48
+            },
+            "upper_miss_rate": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ],
+              "day_blocks": 48
+            }
+          }
+        },
+        "margin_80": {
+          "mae": 8.553096350490978,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.8701298701298701,
+            "lower_miss_rate": 0.03896103896103896,
+            "upper_miss_rate": 0.09090909090909091,
+            "mean_width": 31.80198286886608,
+            "winkler_score": 42.74700753598697
+          },
+          "candidate": {
+            "observed_coverage": 0.8701298701298701,
+            "lower_miss_rate": 0.03896103896103896,
+            "upper_miss_rate": 0.09090909090909091,
+            "mean_width": 30.930408024237828,
+            "winkler_score": 42.441390382675756
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.3056171533112017,
+              "day_block_95_interval": [
+                -0.615303821143587,
+                0.011799375467083161
+              ],
+              "day_blocks": 48
+            },
+            "mean_width": {
+              "delta": -0.8715748446282419,
+              "day_block_95_interval": [
+                -0.8715748446282419,
+                -0.8715748446282419
+              ],
+              "day_blocks": 48
+            },
+            "observed_coverage": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ],
+              "day_blocks": 48
+            },
+            "lower_miss_rate": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ],
+              "day_blocks": 48
+            },
+            "upper_miss_rate": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ],
+              "day_blocks": 48
+            }
+          }
+        }
+      },
+      "decision": {
+        "verdict": "bulgu_kararsiz",
+        "checks": {
+          "min_matched_finals": false,
+          "min_distinct_utc_days": true,
+          "winkler_ci95_upper_lt_zero": false,
+          "narrower_total_width": false,
+          "min_observed_coverage": true,
+          "max_coverage_drop_vs_reference": true,
+          "margin_not_significantly_worse": true
+        },
+        "games_still_needed_for_min_sample": 23,
+        "days_still_needed_for_min_sample": 0
+      }
+    }
+  },
+  "completed_2024_2026": {
+    "primary_all_pairs": {
+      "all": {
+        "games": 538,
+        "distinct_utc_days": 293,
+        "total_80": {
+          "mae": 13.557362889940991,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.758364312267658,
+            "lower_miss_rate": 0.16356877323420074,
+            "upper_miss_rate": 0.07806691449814127,
+            "mean_width": 40.82860896181807,
+            "winkler_score": 60.80883470469622
+          },
+          "candidate": {
+            "observed_coverage": 0.8029739776951673,
+            "lower_miss_rate": 0.137546468401487,
+            "upper_miss_rate": 0.05947955390334572,
+            "mean_width": 44.30169044112953,
+            "winkler_score": 60.59429921907071
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.21453548562551134,
+              "day_block_95_interval": [
+                -0.7612930920043893,
+                0.3345098047510213
+              ],
+              "day_blocks": 293
+            },
+            "mean_width": {
+              "delta": 3.4730814793114586,
+              "day_block_95_interval": [
+                3.2823691254571927,
+                3.676590409547892
+              ],
+              "day_blocks": 293
+            },
+            "observed_coverage": {
+              "delta": 0.04460966542750929,
+              "day_block_95_interval": [
+                0.02752167557213429,
+                0.06297924833230174
+              ],
+              "day_blocks": 293
+            },
+            "lower_miss_rate": {
+              "delta": -0.026022304832713755,
+              "day_block_95_interval": [
+                -0.03932584269662921,
+                -0.014099751011515768
+              ],
+              "day_blocks": 293
+            },
+            "upper_miss_rate": {
+              "delta": -0.01858736059479554,
+              "day_block_95_interval": [
+                -0.03019010593144773,
+                -0.007518444328457167
+              ],
+              "day_blocks": 293
+            }
+          }
+        },
+        "margin_80": {
+          "mae": 9.742805510447258,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.8252788104089219,
+            "lower_miss_rate": 0.09107806691449814,
+            "upper_miss_rate": 0.08364312267657993,
+            "mean_width": 33.88067560996506,
+            "winkler_score": 46.930406285704386
+          },
+          "candidate": {
+            "observed_coverage": 0.7992565055762082,
+            "lower_miss_rate": 0.10037174721189591,
+            "upper_miss_rate": 0.10037174721189591,
+            "mean_width": 31.060008311846815,
+            "winkler_score": 46.76104888666797
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.1693573990364146,
+              "day_block_95_interval": [
+                -0.6283690317259154,
+                0.2878189931847994
+              ],
+              "day_blocks": 293
+            },
+            "mean_width": {
+              "delta": -2.8206672981182397,
+              "day_block_95_interval": [
+                -2.8835742221746563,
+                -2.753539392870063
+              ],
+              "day_blocks": 293
+            },
+            "observed_coverage": {
+              "delta": -0.026022304832713755,
+              "day_block_95_interval": [
+                -0.041277737025490556,
+                -0.013409320674270898
+              ],
+              "day_blocks": 293
+            },
+            "lower_miss_rate": {
+              "delta": 0.00929368029739777,
+              "day_block_95_interval": [
+                0.001876172607879925,
+                0.018249009194144565
+              ],
+              "day_blocks": 293
+            },
+            "upper_miss_rate": {
+              "delta": 0.016728624535315983,
+              "day_block_95_interval": [
+                0.007232946644818874,
+                0.02857691253084724
+              ],
+              "day_blocks": 293
+            }
+          }
+        }
+      },
+      "earlier": {
+        "games": 282,
+        "distinct_utc_days": 146,
+        "total_80": {
+          "mae": 13.4397743849318,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.7695035460992907,
+            "lower_miss_rate": 0.2198581560283688,
+            "upper_miss_rate": 0.010638297872340425,
+            "mean_width": 42.12742973278292,
+            "winkler_score": 61.85765767411428
+          },
+          "candidate": {
+            "observed_coverage": 0.7907801418439716,
+            "lower_miss_rate": 0.19858156028368795,
+            "upper_miss_rate": 0.010638297872340425,
+            "mean_width": 44.1805805300636,
+            "winkler_score": 61.770126183206735
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.08753149090756128,
+              "day_block_95_interval": [
+                -0.549228535932626,
+                0.37311536706498993
+              ],
+              "day_blocks": 146
+            },
+            "mean_width": {
+              "delta": 2.053150797280675,
+              "day_block_95_interval": [
+                1.9434422283852588,
+                2.1974330986400483
+              ],
+              "day_blocks": 146
+            },
+            "observed_coverage": {
+              "delta": 0.02127659574468085,
+              "day_block_95_interval": [
+                0.006920415224913495,
+                0.039430068848147266
+              ],
+              "day_blocks": 146
+            },
+            "lower_miss_rate": {
+              "delta": -0.02127659574468085,
+              "day_block_95_interval": [
+                -0.03943006884814729,
+                -0.006920415224913495
+              ],
+              "day_blocks": 146
+            },
+            "upper_miss_rate": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ],
+              "day_blocks": 146
+            }
+          }
+        },
+        "margin_80": {
+          "mae": 10.077748124178814,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.8156028368794326,
+            "lower_miss_rate": 0.10638297872340426,
+            "upper_miss_rate": 0.07801418439716312,
+            "mean_width": 34.23226329304518,
+            "winkler_score": 49.25728692909998
+          },
+          "candidate": {
+            "observed_coverage": 0.7836879432624113,
+            "lower_miss_rate": 0.11702127659574468,
+            "upper_miss_rate": 0.09929078014184398,
+            "mean_width": 30.9432284782209,
+            "winkler_score": 49.25993896084152
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": 0.002652031741534135,
+              "day_block_95_interval": [
+                -0.7319000718641329,
+                0.7292009529486967
+              ],
+              "day_blocks": 146
+            },
+            "mean_width": {
+              "delta": -3.2890348148242823,
+              "day_block_95_interval": [
+                -3.3252224475201477,
+                -3.241442954145792
+              ],
+              "day_blocks": 146
+            },
+            "observed_coverage": {
+              "delta": -0.031914893617021274,
+              "day_block_95_interval": [
+                -0.053763440860215055,
+                -0.013744527609094767
+              ],
+              "day_blocks": 146
+            },
+            "lower_miss_rate": {
+              "delta": 0.010638297872340425,
+              "day_block_95_interval": [
+                0.0,
+                0.024734982332155476
+              ],
+              "day_blocks": 146
+            },
+            "upper_miss_rate": {
+              "delta": 0.02127659574468085,
+              "day_block_95_interval": [
+                0.006968036198219125,
+                0.03929367043847237
+              ],
+              "day_blocks": 146
+            }
+          }
+        }
+      },
+      "later": {
+        "games": 256,
+        "distinct_utc_days": 147,
+        "total_80": {
+          "mae": 13.686893977490179,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.74609375,
+            "lower_miss_rate": 0.1015625,
+            "upper_miss_rate": 0.15234375,
+            "mean_width": 39.3978767063021,
+            "winkler_score": 59.653490652446635
+          },
+          "candidate": {
+            "observed_coverage": 0.81640625,
+            "lower_miss_rate": 0.0703125,
+            "upper_miss_rate": 0.11328125,
+            "mean_width": 44.43510057753811,
+            "winkler_score": 59.299052328889644
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.3544383235570032,
+              "day_block_95_interval": [
+                -1.3634572339674438,
+                0.6926737795735093
+              ],
+              "day_blocks": 147
+            },
+            "mean_width": {
+              "delta": 5.0372238712359945,
+              "day_block_95_interval": [
+                5.037223871235994,
+                5.037223871235995
+              ],
+              "day_blocks": 147
+            },
+            "observed_coverage": {
+              "delta": 0.0703125,
+              "day_block_95_interval": [
+                0.040318165764068756,
+                0.1044296065380402
+              ],
+              "day_blocks": 147
+            },
+            "lower_miss_rate": {
+              "delta": -0.03125,
+              "day_block_95_interval": [
+                -0.05373019972451791,
+                -0.012
+              ],
+              "day_blocks": 147
+            },
+            "upper_miss_rate": {
+              "delta": -0.0390625,
+              "day_block_95_interval": [
+                -0.06428841991341991,
+                -0.01686891934302756
+              ],
+              "day_blocks": 147
+            }
+          }
+        },
+        "margin_80": {
+          "mae": 9.373845287508589,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.8359375,
+            "lower_miss_rate": 0.07421875,
+            "upper_miss_rate": 0.08984375,
+            "mean_width": 33.49337980282211,
+            "winkler_score": 44.36720182696392
+          },
+          "candidate": {
+            "observed_coverage": 0.81640625,
+            "lower_miss_rate": 0.08203125,
+            "upper_miss_rate": 0.1015625,
+            "mean_width": 31.18864859732537,
+            "winkler_score": 44.00836528933617
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.35883653762774875,
+              "day_block_95_interval": [
+                -0.8588917342699168,
+                0.15641536800464975
+              ],
+              "day_blocks": 147
+            },
+            "mean_width": {
+              "delta": -2.30473120549674,
+              "day_block_95_interval": [
+                -2.3047312054967404,
+                -2.3047312054967395
+              ],
+              "day_blocks": 147
+            },
+            "observed_coverage": {
+              "delta": -0.01953125,
+              "day_block_95_interval": [
+                -0.037815126050420166,
+                -0.004048582995951417
+              ],
+              "day_blocks": 147
+            },
+            "lower_miss_rate": {
+              "delta": 0.0078125,
+              "day_block_95_interval": [
+                0.0,
+                0.01976480644958905
+              ],
+              "day_blocks": 147
+            },
+            "upper_miss_rate": {
+              "delta": 0.01171875,
+              "day_block_95_interval": [
+                0.0,
+                0.026119402985074626
+              ],
+              "day_blocks": 147
+            }
+          }
+        }
+      },
+      "second_period_start": "2025-10-10"
+    },
+    "secondary_candidate_only": {
+      "games": 538,
+      "distinct_utc_days": 293,
+      "total_80": {
+        "mae": 13.557362889940991,
+        "nominal_coverage": 0.8,
+        "reference": {
+          "observed_coverage": 0.758364312267658,
+          "lower_miss_rate": 0.16356877323420074,
+          "upper_miss_rate": 0.07806691449814127,
+          "mean_width": 40.82860896181807,
+          "winkler_score": 60.80883470469622
+        },
+        "candidate": {
+          "observed_coverage": 0.8029739776951673,
+          "lower_miss_rate": 0.137546468401487,
+          "upper_miss_rate": 0.05947955390334572,
+          "mean_width": 44.30169044112953,
+          "winkler_score": 60.59429921907071
+        },
+        "paired_candidate_minus_reference": {
+          "winkler_score": {
+            "delta": -0.21453548562551134,
+            "day_block_95_interval": [
+              -0.7612930920043893,
+              0.3345098047510213
+            ],
+            "day_blocks": 293
+          },
+          "mean_width": {
+            "delta": 3.4730814793114586,
+            "day_block_95_interval": [
+              3.2823691254571927,
+              3.676590409547892
+            ],
+            "day_blocks": 293
+          },
+          "observed_coverage": {
+            "delta": 0.04460966542750929,
+            "day_block_95_interval": [
+              0.02752167557213429,
+              0.06297924833230174
+            ],
+            "day_blocks": 293
+          },
+          "lower_miss_rate": {
+            "delta": -0.026022304832713755,
+            "day_block_95_interval": [
+              -0.03932584269662921,
+              -0.014099751011515768
+            ],
+            "day_blocks": 293
+          },
+          "upper_miss_rate": {
+            "delta": -0.01858736059479554,
+            "day_block_95_interval": [
+              -0.03019010593144773,
+              -0.007518444328457167
+            ],
+            "day_blocks": 293
+          }
+        }
+      },
+      "margin_80": {
+        "mae": 9.742805510447258,
+        "nominal_coverage": 0.8,
+        "reference": {
+          "observed_coverage": 0.8252788104089219,
+          "lower_miss_rate": 0.09107806691449814,
+          "upper_miss_rate": 0.08364312267657993,
+          "mean_width": 33.88067560996506,
+          "winkler_score": 46.930406285704386
+        },
+        "candidate": {
+          "observed_coverage": 0.7992565055762082,
+          "lower_miss_rate": 0.10037174721189591,
+          "upper_miss_rate": 0.10037174721189591,
+          "mean_width": 31.060008311846815,
+          "winkler_score": 46.76104888666797
+        },
+        "paired_candidate_minus_reference": {
+          "winkler_score": {
+            "delta": -0.1693573990364146,
+            "day_block_95_interval": [
+              -0.6283690317259154,
+              0.2878189931847994
+            ],
+            "day_blocks": 293
+          },
+          "mean_width": {
+            "delta": -2.8206672981182397,
+            "day_block_95_interval": [
+              -2.8835742221746563,
+              -2.753539392870063
+            ],
+            "day_blocks": 293
+          },
+          "observed_coverage": {
+            "delta": -0.026022304832713755,
+            "day_block_95_interval": [
+              -0.041277737025490556,
+              -0.013409320674270898
+            ],
+            "day_blocks": 293
+          },
+          "lower_miss_rate": {
+            "delta": 0.00929368029739777,
+            "day_block_95_interval": [
+              0.001876172607879925,
+              0.018249009194144565
+            ],
+            "day_blocks": 293
+          },
+          "upper_miss_rate": {
+            "delta": 0.016728624535315983,
+            "day_block_95_interval": [
+              0.007232946644818874,
+              0.02857691253084724
+            ],
+            "day_blocks": 293
+          }
+        }
+      }
+    },
+    "decision": {
+      "verdict": "bulgu_kararsiz",
+      "checks": {
+        "min_matched_finals": true,
+        "min_distinct_utc_days": true,
+        "winkler_ci95_upper_lt_zero": false,
+        "narrower_total_width": false,
+        "min_observed_coverage": true,
+        "max_coverage_drop_vs_reference": true,
+        "margin_not_significantly_worse": true
+      },
+      "games_still_needed_for_min_sample": 0,
+      "days_still_needed_for_min_sample": 0
+    }
+  },
+  "pooled_2024_2027": {
+    "primary_all_pairs": {
+      "all": {
+        "games": 615,
+        "distinct_utc_days": 341,
+        "total_80": {
+          "mae": 13.51866820203955,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.7626016260162601,
+            "lower_miss_rate": 0.14634146341463414,
+            "upper_miss_rate": 0.0910569105691057,
+            "mean_width": 41.22467036874062,
+            "winkler_score": 60.78235165731893
+          },
+          "candidate": {
+            "observed_coverage": 0.8016260162601626,
+            "lower_miss_rate": 0.12357723577235773,
+            "upper_miss_rate": 0.07479674796747968,
+            "mean_width": 44.2803607361533,
+            "winkler_score": 60.59399684266811
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.1883548146508318,
+              "day_block_95_interval": [
+                -0.6704223992433593,
+                0.2764892116643738
+              ],
+              "day_blocks": 341
+            },
+            "mean_width": {
+              "delta": 3.055690367412683,
+              "day_block_95_interval": [
+                2.8321145514229675,
+                3.262428046522449
+              ],
+              "day_blocks": 341
+            },
+            "observed_coverage": {
+              "delta": 0.03902439024390244,
+              "day_block_95_interval": [
+                0.02495633314293756,
+                0.05501656286255113
+              ],
+              "day_blocks": 341
+            },
+            "lower_miss_rate": {
+              "delta": -0.022764227642276424,
+              "day_block_95_interval": [
+                -0.03459637561779242,
+                -0.011666181364392682
+              ],
+              "day_blocks": 341
+            },
+            "upper_miss_rate": {
+              "delta": -0.016260162601626018,
+              "day_block_95_interval": [
+                -0.026567333821070235,
+                -0.0066555740432612314
+              ],
+              "day_blocks": 341
+            }
+          }
+        },
+        "margin_80": {
+          "mae": 9.593850054647854,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.8308943089430895,
+            "lower_miss_rate": 0.08455284552845528,
+            "upper_miss_rate": 0.08455284552845528,
+            "mean_width": 33.620416518803076,
+            "winkler_score": 46.406631157690995
+          },
+          "candidate": {
+            "observed_coverage": 0.808130081300813,
+            "lower_miss_rate": 0.09268292682926829,
+            "upper_miss_rate": 0.0991869918699187,
+            "mean_width": 31.043781934373822,
+            "winkler_score": 46.22021359429821
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.18641756339277005,
+              "day_block_95_interval": [
+                -0.5779694245583772,
+                0.2227389633116451
+              ],
+              "day_blocks": 341
+            },
+            "mean_width": {
+              "delta": -2.576634584429248,
+              "day_block_95_interval": [
+                -2.6629697344864014,
+                -2.477746356196758
+              ],
+              "day_blocks": 341
+            },
+            "observed_coverage": {
+              "delta": -0.022764227642276424,
+              "day_block_95_interval": [
+                -0.03482823975361289,
+                -0.011685171347698194
+              ],
+              "day_blocks": 341
+            },
+            "lower_miss_rate": {
+              "delta": 0.008130081300813009,
+              "day_block_95_interval": [
+                0.0016474464579901153,
+                0.016105013836123998
+              ],
+              "day_blocks": 341
+            },
+            "upper_miss_rate": {
+              "delta": 0.014634146341463415,
+              "day_block_95_interval": [
+                0.006339144215530904,
+                0.02419952992174742
+              ],
+              "day_blocks": 341
+            }
+          }
+        }
+      },
+      "earlier": {
+        "games": 322,
+        "distinct_utc_days": 170,
+        "total_80": {
+          "mae": 13.298166386463272,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.7701863354037267,
+            "lower_miss_rate": 0.2111801242236025,
+            "upper_miss_rate": 0.018633540372670808,
+            "mean_width": 41.78835482266108,
+            "winkler_score": 60.92607744889993
+          },
+          "candidate": {
+            "observed_coverage": 0.8012422360248447,
+            "lower_miss_rate": 0.18633540372670807,
+            "upper_miss_rate": 0.012422360248447204,
+            "mean_width": 44.2121979272654,
+            "winkler_score": 60.96904756165354
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": 0.04297011275360897,
+              "day_block_95_interval": [
+                -0.44648652537791184,
+                0.5076932303447356
+              ],
+              "day_blocks": 170
+            },
+            "mean_width": {
+              "delta": 2.423843104604317,
+              "day_block_95_interval": [
+                2.230702670415245,
+                2.615887914302814
+              ],
+              "day_blocks": 170
+            },
+            "observed_coverage": {
+              "delta": 0.031055900621118012,
+              "day_block_95_interval": [
+                0.012345679012345678,
+                0.05421927325917086
+              ],
+              "day_blocks": 170
+            },
+            "lower_miss_rate": {
+              "delta": -0.024844720496894408,
+              "day_block_95_interval": [
+                -0.043478260869565216,
+                -0.009259259259259259
+              ],
+              "day_blocks": 170
+            },
+            "upper_miss_rate": {
+              "delta": -0.006211180124223602,
+              "day_block_95_interval": [
+                -0.01557632398753894,
+                0.0
+              ],
+              "day_blocks": 170
+            }
+          }
+        },
+        "margin_80": {
+          "mae": 9.77359296617317,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.8322981366459627,
+            "lower_miss_rate": 0.09627329192546584,
+            "upper_miss_rate": 0.07142857142857142,
+            "mean_width": 34.14047652407337,
+            "winkler_score": 47.65665628334869
+          },
+          "candidate": {
+            "observed_coverage": 0.8043478260869565,
+            "lower_miss_rate": 0.10559006211180125,
+            "upper_miss_rate": 0.09006211180124224,
+            "mean_width": 30.973715449538222,
+            "winkler_score": 47.44425236032449
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.21240392302419112,
+              "day_block_95_interval": [
+                -0.816482138612196,
+                0.4313734329208818
+              ],
+              "day_blocks": 170
+            },
+            "mean_width": {
+              "delta": -3.166761074535146,
+              "day_block_95_interval": [
+                -3.230468906671913,
+                -3.1034146367455735
+              ],
+              "day_blocks": 170
+            },
+            "observed_coverage": {
+              "delta": -0.027950310559006212,
+              "day_block_95_interval": [
+                -0.04672897196261682,
+                -0.012012012012012012
+              ],
+              "day_blocks": 170
+            },
+            "lower_miss_rate": {
+              "delta": 0.009316770186335404,
+              "day_block_95_interval": [
+                0.0,
+                0.02147239263803681
+              ],
+              "day_blocks": 170
+            },
+            "upper_miss_rate": {
+              "delta": 0.018633540372670808,
+              "day_block_95_interval": [
+                0.0060785668232476745,
+                0.03395324504070633
+              ],
+              "day_blocks": 170
+            }
+          }
+        }
+      },
+      "later": {
+        "games": 293,
+        "distinct_utc_days": 171,
+        "total_80": {
+          "mae": 13.760994429396417,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.7542662116040956,
+            "lower_miss_rate": 0.07508532423208192,
+            "upper_miss_rate": 0.17064846416382254,
+            "mean_width": 40.60519462074611,
+            "winkler_score": 60.62440044609339
+          },
+          "candidate": {
+            "observed_coverage": 0.8020477815699659,
+            "lower_miss_rate": 0.05460750853242321,
+            "upper_miss_rate": 0.14334470989761092,
+            "mean_width": 44.35527003465808,
+            "winkler_score": 60.181825062759195
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.44257538333421037,
+              "day_block_95_interval": [
+                -1.3511764599357377,
+                0.38847946003850325
+              ],
+              "day_blocks": 171
+            },
+            "mean_width": {
+              "delta": 3.7500754139119796,
+              "day_block_95_interval": [
+                3.364230763827437,
+                4.093482744834685
+              ],
+              "day_blocks": 171
+            },
+            "observed_coverage": {
+              "delta": 0.04778156996587031,
+              "day_block_95_interval": [
+                0.026753623188405795,
+                0.0726643598615917
+              ],
+              "day_blocks": 171
+            },
+            "lower_miss_rate": {
+              "delta": -0.020477815699658702,
+              "day_block_95_interval": [
+                -0.03806310759597957,
+                -0.00653436131734248
+              ],
+              "day_blocks": 171
+            },
+            "upper_miss_rate": {
+              "delta": -0.027303754266211604,
+              "day_block_95_interval": [
+                -0.04693140794223827,
+                -0.010599773552978656
+              ],
+              "day_blocks": 171
+            }
+          }
+        },
+        "margin_80": {
+          "mae": 9.396316889080783,
+          "nominal_coverage": 0.8,
+          "reference": {
+            "observed_coverage": 0.8293515358361775,
+            "lower_miss_rate": 0.07167235494880546,
+            "upper_miss_rate": 0.09897610921501707,
+            "mean_width": 33.04888299765278,
+            "winkler_score": 45.03288340867467
+          },
+          "candidate": {
+            "observed_coverage": 0.8122866894197952,
+            "lower_miss_rate": 0.07849829351535836,
+            "upper_miss_rate": 0.10921501706484642,
+            "mean_width": 31.120783327264824,
+            "winkler_score": 44.8750242336823
+          },
+          "paired_candidate_minus_reference": {
+            "winkler_score": {
+              "delta": -0.15785917499236887,
+              "day_block_95_interval": [
+                -0.5930716736120524,
+                0.2721825313293016
+              ],
+              "day_blocks": 171
+            },
+            "mean_width": {
+              "delta": -1.9280996703879536,
+              "day_block_95_interval": [
+                -2.0285838293651737,
+                -1.8151979595961958
+              ],
+              "day_blocks": 171
+            },
+            "observed_coverage": {
+              "delta": -0.017064846416382253,
+              "day_block_95_interval": [
+                -0.033783783783783786,
+                -0.0035084652189915364
+              ],
+              "day_blocks": 171
+            },
+            "lower_miss_rate": {
+              "delta": 0.006825938566552901,
+              "day_block_95_interval": [
+                0.0,
+                0.01730103806228374
+              ],
+              "day_blocks": 171
+            },
+            "upper_miss_rate": {
+              "delta": 0.010238907849829351,
+              "day_block_95_interval": [
+                0.0,
+                0.024650064699148943
+              ],
+              "day_blocks": 171
+            }
+          }
+        }
+      },
+      "second_period_start": "2025-11-03"
+    },
+    "decision": {
+      "verdict": "bulgu_kararsiz",
+      "checks": {
+        "min_matched_finals": true,
+        "min_distinct_utc_days": true,
+        "winkler_ci95_upper_lt_zero": false,
+        "narrower_total_width": false,
+        "min_observed_coverage": true,
+        "max_coverage_drop_vs_reference": true,
+        "margin_not_significantly_worse": true
+      },
+      "games_still_needed_for_min_sample": 0,
+      "days_still_needed_for_min_sample": 0
+    }
+  },
+  "exchange_counts": {
+    "prediction_rows": 1230,
+    "final_rows": 615
+  },
+  "limitations": "Completed KBL seasons 2024-25 and 2025-26 were previously inspected in repository research; results are labeled exploratory_retrospective. Archive cutoffs use hypothetical UTC day starts (lead_days=0); true historical publication timestamps are unverified. Production defaults and active shadow cohorts were not modified.",
+  "output_artifacts": {
+    "predictions_path": ".runtime/kbl_intervals/predictions.jsonl",
+    "predictions_sha256": "e456228be1b25b0ccda10b748478f1627b30aabdd688dd58b7249fcd7ea77a57",
+    "predictions_rows": 1230,
+    "finals_path": ".runtime/kbl_intervals/finals.jsonl",
+    "finals_sha256": "b041c14d8b84178aeece12f9531ff2f7bcc2493a4e3d5e60aa2e89e50c44e8dd",
+    "finals_rows": 615
+  }
+}

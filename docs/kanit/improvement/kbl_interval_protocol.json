@@ -1,0 +1,54 @@
+{
+  "spec": "kbl-interval-research-protocol-v1",
+  "evidence_kind": "exploratory_retrospective",
+  "base_git_sha": "2a9a11c906d5fb9d05876927de1b591f35f2aafe",
+  "sport": "basketball",
+  "league": "KBL",
+  "class_labels": [
+    "home",
+    "away"
+  ],
+  "reference_production_path": "bbtahmin.tahmin._tahmin_et -> bbtahmin.asia_model.predict -> bbtahmin.asia_model.fit_fold(select=True)",
+  "score_definition": "Overtime-inclusive final scores (ev_skor > 0, dep_skor > 0, ev_skor != dep_skor); basketball has no ties.",
+  "nominal_coverage": 0.8,
+  "alpha": 0.2,
+  "candidate_method": "symmetric_split_conformal_80",
+  "order_statistic_rule": "1-indexed k = ceil((n + 1) * (1 - alpha)) on sorted absolute prior OOS residuals |y - y_hat|; endpoints inclusive (lower <= y <= upper).",
+  "calibration_window": "expanding_strictly_prior_oos_seasons",
+  "min_calibration_games": 50,
+  "fallback_codes": [
+    "empty_pool",
+    "insufficient_calibration_sample",
+    "k_exceeds_n",
+    "missing_time_evidence"
+  ],
+  "warmup_oos_seasons": [
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24"
+  ],
+  "target_seasons": [
+    "2024-25",
+    "2025-26",
+    "2026-27"
+  ],
+  "selection_threshold": 0.65,
+  "primary_metric": "total_80_winkler_interval_score",
+  "difference_sign": "candidate - reference",
+  "decision_gate": {
+    "min_matched_finals": 100,
+    "min_distinct_utc_days": 20,
+    "winkler_ci95_upper_lt_zero": true,
+    "narrower_total_width": true,
+    "min_observed_coverage": 0.77,
+    "max_coverage_drop_vs_reference": 0.03,
+    "margin_evaluated_separately": true,
+    "note": "Research-only KBL gate. Production promotion requires separate prospective forward evidence."
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261129,
+  "cutoff_kind": "hypothetical_archive",
+  "lead_days": 0
+}
