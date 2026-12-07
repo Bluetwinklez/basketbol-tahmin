@@ -123,6 +123,29 @@ def freeze(directory,identity,fixture,predictions,datasets,now=None):
                              recorded_at_utc=clock.isoformat(),fixture=fixture,predictions=predictions,datasets=datasets))
 
 
+def validate_final(record, result, clock, policy):
+    """Return the verified start and final scores, before callers freeze evidence."""
+    f = record['fixture']
+    if result.get('status') != 'final':
+        raise ValueError('Final status required')
+    if any(result[k]!=f[k] for k in ('league','home','away')): raise ValueError('Final team identity mismatch')
+    if f.get('provider_event_id') and result.get('provider_event_id') != f['provider_event_id']:
+        raise ValueError('Final publisher identity mismatch')
+    actual=timestamp(result['start_utc']);captured=timestamp(result['captured_at'])
+    if not timestamp(record['recorded_at_utc'])<actual<captured<=clock:
+        raise ValueError('Invalid pregame/final evidence timing')
+    if abs(actual-timestamp(f['start_utc']))>pd.Timedelta(hours=6): raise ValueError('Rescheduled fixture requires review')
+    lead=policy.get('utc_lead_days')
+    if lead is not None and (actual.date()-timestamp(record['recorded_at_utc']).date()).days!=lead:
+        raise ValueError('Actual kickoff no longer matches the frozen UTC-day horizon')
+    if not result.get('source_url','').startswith('https://'): raise ValueError('Final source required')
+    h,a=result['home_score'],result['away_score']
+    if any(type(v) is not int or v<0 for v in (h,a)): raise ValueError('Integer final scores required')
+    labels=record['predictions']['reference']['class_labels']
+    if len(labels)==2 and (h==a or min(h,a)<=0): raise ValueError('Basketball final must be positive and non-tied')
+    return actual, h, a, labels
+
+
 def evaluate(directory,results,now=None,active=False):
     clock=timestamp(now or pd.Timestamp.now(tz='UTC'))
     protocol=checked(json.loads((Path(directory)/'protocol.json').read_text(encoding='utf8')))
@@ -156,21 +179,7 @@ def evaluate(directory,results,now=None,active=False):
         if result is None and f.get('provider_event_id'):result=provider_index.get((f['league'],f['provider_event_id']))
         if not result or result.get('status')!='final': pending+=1;continue
         try:
-            if any(result[k]!=f[k] for k in ('league','home','away')): raise ValueError('Final team identity mismatch')
-            if f.get('provider_event_id') and result.get('provider_event_id') != f['provider_event_id']:
-                raise ValueError('Final publisher identity mismatch')
-            actual=timestamp(result['start_utc']);captured=timestamp(result['captured_at'])
-            if not timestamp(record['recorded_at_utc'])<actual<captured<=clock:
-                raise ValueError('Invalid pregame/final evidence timing')
-            if abs(actual-timestamp(f['start_utc']))>pd.Timedelta(hours=6): raise ValueError('Rescheduled fixture requires review')
-            lead=policy.get('utc_lead_days')
-            if lead is not None and (actual.date()-timestamp(record['recorded_at_utc']).date()).days!=lead:
-                raise ValueError('Actual kickoff no longer matches the frozen UTC-day horizon')
-            if not result.get('source_url','').startswith('https://'): raise ValueError('Final source required')
-            h,a=result['home_score'],result['away_score']
-            if any(type(v) is not int or v<0 for v in (h,a)): raise ValueError('Integer final scores required')
-            labels=record['predictions']['reference']['class_labels']
-            if len(labels)==2 and (h==a or min(h,a)<=0): raise ValueError('Basketball final must be positive and non-tied')
+            actual,h,a,labels=validate_final(record,result,clock,policy)
             outcome='home' if h>a else 'away' if a>h else 'draw'
             for variant,p in record['predictions'].items():
                 errors={}
