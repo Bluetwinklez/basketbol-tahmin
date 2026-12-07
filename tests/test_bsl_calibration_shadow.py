@@ -80,3 +80,39 @@ def test_settle_by_stable_provider_and_reject_late_pair(tmp_path):
         shadow.freeze(directory,key,fixture,pair,{},now=final_clock)
     saved=shadow.checked(json.loads(shadow.forecast_path(directory,fixture).read_text()))
     assert saved['recorded_at_utc']==CAPTURE.isoformat()
+
+
+def test_round_api_uses_same_id_with_precise_source_and_rejects_wrong_round():
+    fixture = dict(item(10, '2026-12-11T16:00', 'preMatch'), round=11)
+    text = json.dumps({'Data':[fixture]})
+    rows, finals = experiment.round_observations(text, 2026, CAPTURE, {}, 3986, 11)
+    assert not finals
+    assert rows[0]['event_id'] == 'TR_BSL_BID2026_10'
+    assert rows[0]['source_url'] == 'https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0'
+    with pytest.raises(ValueError, match='wrong beIN round'):
+        experiment.round_observations(text, 2026, CAPTURE, {}, 3986, 10)
+    with pytest.raises(ValueError, match='Invalid publisher'):
+        experiment.round_source('3986&extra=', 11)
+
+
+def test_round_rollover_keeps_previous_final_and_ignores_bad_next_round(monkeypatch):
+    fixture = item(1, '2026-12-11T16:00','preMatch')
+    previous = dict(item(2,'2026-12-06T16:00','matchEnded',
+                         {'homeScore': 91, 'awayScore': 73}), round=10)
+    partial = dict(item(9,'2026-12-19T16:00','preMatch'), round=11)
+    current = {'data':[fixture], 'orgData': {'activeRound':{'round':11, 'stageId':8},
+        'activeSeason': {'id':3986, 'beinSportsFixtureWeekList': [
+            {'round':n, 'stageId':8} for n in range(9,13) ]}}}
+    monkeypatch.setattr(experiment, 'current_utc', lambda: CAPTURE)
+    monkeypatch.setattr(turkey, 'next_data', lambda _html, _year: current)
+    texts = {experiment.round_source(3986, 10):json.dumps({'Data':[previous]}),
+             experiment.round_source(3986, 12):json.dumps({'Data':[partial]})}
+    monkeypatch.setattr(turkey, 'fetch', lambda url, **_: texts.get(url,'mock-html'))
+    _, upcoming, finals, coverage, errors = experiment.collect({})
+    assert [row['provider_event_id'] for row in upcoming] == ['1']
+    assert [(row['provider_event_id'], row['home_score']) for row in finals] == [('2',91)]
+    assert len(finals[0]['source_sha256']) == 64
+    assert {r['round'] for r in coverage} == {10,11}
+    assert [(r['round'], r['error']) for r in errors] == [(12,'ValueError')]
+    with pytest.raises(ValueError, match='not in the active'):
+        experiment.collect({}, [14])

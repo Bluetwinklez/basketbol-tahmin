@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from http.client import IncompleteRead
 from pathlib import Path
 
 import pandas as pd
@@ -30,7 +31,7 @@ def utc_provider(value):
     return point.tz_localize('UTC') if point.tzinfo is None else point.tz_convert('UTC')
 
 
-def observations(payload, year, captured, registry):
+def observations(payload, year, captured, registry, source=None):
     # Reuse the established competition and provider-to-canonical team mapping.
     normalized = turkey.fixtures(payload, year, captured.isoformat(), registry)
     raw = {str(row['id']): row for row in payload['data']}
@@ -42,7 +43,7 @@ def observations(payload, year, captured, registry):
         row = raw[provider_id]
         fact = dict(event_id=item['mac_id'], provider_event_id=provider_id, league='TR_BSL',
                     home=item['ev'], away=item['dep'], start_utc=item['tarih_utc'].isoformat(),
-                    captured_at=captured.isoformat(), source_url=item['source_url'])
+                    captured_at=captured.isoformat(), source_url=source or item['source_url'])
         status = row['liteMatchStatus']
         if status == 'preMatch' and item['tarih_utc'] > captured:
             scheduled.append(dict(fact, status='scheduled'))
@@ -62,27 +63,90 @@ def observations(payload, year, captured, registry):
     return scheduled, finals
 
 
-def run(root=ROOT):
+def round_source(season_id, round_no):
+    if type(season_id) is not int or season_id < 1 or type(round_no) is not int or round_no < 1:
+        raise ValueError('Invalid publisher season or round')
+    return f'https://beinsports.com.tr/api/fixture?a=l&o=393&s={season_id}&r={round_no}&st=0'
+
+
+def round_observations(text, year, captured, registry, season_id, round_no):
+    source = round_source(season_id, round_no)
+    rows = json.loads(text)['Data']
+    if not isinstance(rows, list) or not rows or any(
+        not isinstance(row, dict) or type(row.get('round')) is not int or row['round'] != round_no for row in rows
+    ):
+        raise ValueError('Missing or wrong beIN round')
+    return observations({'data': rows}, year, captured, registry, source)
+
+
+def current_utc():
+    return pd.Timestamp.now(tz='UTC')
+
+
+def collect(registry, rounds=()):
     source = turkey.CURRENT + 'fikstur'
     html = turkey.fetch(source, refresh=True)
-    captured = pd.Timestamp.now(tz='UTC')
+    captured = current_utc()
     year = captured.year if captured.month >= 7 else captured.year - 1
+    payload = turkey.next_data(html, year)
+    upcoming, finals = observations(payload, year, captured, registry)
+    metadata = payload['orgData']
+    active = metadata['activeRound']
+    season = metadata['activeSeason']
+    current = active['round']
+    allowed = {entry['round'] for entry in season.get('beinSportsFixtureWeekList', ())
+               if entry['stageId'] == active['stageId']}
+    selected = ({current - 1, current + 1} & allowed) | set(rounds)
+    if not selected <= allowed:
+        raise ValueError('Requested round is not in the active season and competition stage')
+    seen = {str(row['id']) for row in payload['data']}
+    coverage = [dict(round=current, source_url=source, source_rows=len(payload['data']),
+                     scheduled=len(upcoming), finals=len(finals))]
+    source_errors = []
+    for number in sorted(selected - {current}):
+        url = round_source(season['id'], number)
+        try:
+            text = turkey.fetch(url, refresh=True)
+            observed_at = current_utc()
+            more, ended = round_observations(text, year, observed_at, registry, season['id'], number)
+            ids = {str(row['id']) for row in json.loads(text)['Data']}
+            if ids & seen:
+                raise ValueError('Duplicate publisher ID across rounds')
+        except (OSError, IncompleteRead, KeyError, TypeError, ValueError) as exc:
+            source_errors.append(dict(round=number, source_url=url, error=type(exc).__name__))
+            continue
+        seen.update(ids)
+        digest = hashlib.sha256(text.encode('utf8')).hexdigest()
+        upcoming.extend(dict(row, source_sha256=digest) for row in more)
+        finals.extend(dict(row, source_sha256=digest) for row in ended)
+        coverage.append(dict(round=number, source_url=url, source_rows=len(ids),
+                             scheduled=len(more), finals=len(ended), fetched_sha256=digest))
+    return captured, upcoming, finals, coverage, source_errors
+
+
+def run(root=ROOT, rounds=()):
     hashes = {p.as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in INPUTS}
     registry = json.loads(INPUTS[-1].read_text(encoding='utf8'))
-    raw = turkey.next_data(html, year)
-    upcoming, finals = observations(raw, year, captured, registry)
+    captured, upcoming, finals, coverage, source_errors = collect(registry, rounds)
     directory, experiment = shadow.register(root, dict(POLICY,
+        version='bsl-calibration-forward-v2-rounds',
         capture_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()))
+    all_directories = sorted((Path(root)/'experiments').iterdir())
+    prior = {}
+    for exp_dir in all_directories:
+        for path in (exp_dir/'forecasts').glob('*.json'):
+            saved = shadow.checked(json.loads(path.read_text(encoding='utf8')))
+            item = saved['fixture']
+            prior[(item['league'], item['provider_event_id'])] = item
     new, skipped = 0, []
     for fixture in sorted(upcoming, key=lambda row: (row['start_utc'], row['event_id'])):
         start = timestamp(fixture['start_utc'])
         if start > captured + pd.Timedelta(days=7):
             continue
-        previous = shadow.forecast_path(directory, fixture)
-        if previous.exists():
-            saved = shadow.checked(json.loads(previous.read_text(encoding='utf8')))
-            if any(saved['fixture'][k] != fixture[k] for k in ('league','home','away','start_utc')):
-                skipped.append(dict(event_id=fixture['event_id'],reason='Fixture changed; original retained'))
+        previous = prior.get((fixture['league'], fixture['provider_event_id']))
+        if previous:
+            if any(previous[k] != fixture[k] for k in ('home','away','start_utc')):
+                skipped.append(dict(event_id=fixture['event_id'], reason='Fixture changed; original retained'))
             continue
         cutoff = pd.Timestamp.now(tz='UTC')
         if cutoff >= start:
@@ -108,15 +172,16 @@ def run(root=ROOT):
             pair[label].update(training_cutoff_utc=model['training_cutoff'],
                                available_inputs_cutoff_utc=cutoff.isoformat())
         shadow.freeze(directory, experiment, fixture, pair, hashes, now=clock)
+        prior[(fixture['league'], fixture['provider_event_id'])] = fixture
         new += 1
-    # The fixture page covers one round. Retain timestamped finals matching a
-    # frozen event so a later round change does not undo the comparison.
+    # Settle both protocol versions with verifiable same-publisher finals.
     for experiment_dir in sorted((Path(root)/'experiments').iterdir()):
         records = [shadow.checked(json.loads(p.read_text(encoding='utf8')))
                    for p in (experiment_dir/'forecasts').glob('*.json')]
-        ids = {r['fixture']['provider_event_id'] for r in records}
+        fixtures = {r['fixture']['provider_event_id']: r['fixture'] for r in records}
         for result in finals:
-            if result['provider_event_id'] not in ids:
+            fixture = fixtures.get(result['provider_event_id'])
+            if not fixture or any(fixture[k] != result[k] for k in ('league', 'home', 'away')):
                 continue
             key = shadow.checksum([result['league'], result['provider_event_id']])
             evidence = experiment_dir/'finals'/(key+'.json')
@@ -138,7 +203,8 @@ def run(root=ROOT):
         report=shadow.evaluate(experiment_dir,preserved,active=experiment_dir==directory)
         reports.append(dict(experiment_id=experiment_dir.name,**report))
     summary=dict(new_forecasts=new, scheduled_source_rows=len(upcoming),
-                 published_timestamped_finals=len(finals), experiments=reports, skipped=skipped)
+                 published_timestamped_finals=len(finals), coverage=coverage, source_errors=source_errors,
+                 experiments=reports, skipped=skipped)
     write_json(Path(root)/'latest.json',summary)
     return summary
 
@@ -146,5 +212,7 @@ def run(root=ROOT):
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT)
+    parser.add_argument('--round', type=int, action='append', default=[],
+                        help='Also check a known round in the active competition stage')
     args=parser.parse_args()
-    print(json.dumps(run(args.output),ensure_ascii=False,indent=2))
+    print(json.dumps(run(args.output, args.round),ensure_ascii=False,indent=2))

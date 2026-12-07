@@ -1,13 +1,52 @@
 {
-  "new_forecasts": 1,
-  "scheduled_source_rows": 1,
-  "published_timestamped_finals": 7,
+  "new_forecasts": 8,
+  "scheduled_source_rows": 9,
+  "published_timestamped_finals": 15,
+  "coverage": [
+    {
+      "round": 10,
+      "source_url": "https://beinsports.com.tr/lig/basketbol-super-ligi/fikstur",
+      "source_rows": 8,
+      "scheduled": 1,
+      "finals": 7
+    },
+    {
+      "round": 9,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=9&st=0",
+      "source_rows": 8,
+      "scheduled": 0,
+      "finals": 8,
+      "fetched_sha256": "0fb4cba2e05844f96cb4cfdc7863f9a23bf977146ab9bc1a35ee3a5bf7e3b41f"
+    },
+    {
+      "round": 11,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "source_rows": 8,
+      "scheduled": 8,
+      "finals": 0,
+      "fetched_sha256": "c5c895e13b37bd7601edfa97117706109483e9670f641e4248630a767bed94c0"
+    }
+  ],
+  "source_errors": [],
   "experiments": [
     {
       "experiment_id": "568d849aae72a53875822225019e1a951195a08be08bed7bcceec7040ad4012c",
       "spec": "paired-forward-report-v1",
-      "checked_at_utc": "2026-12-07T01:46:16.296329+00:00",
+      "checked_at_utc": "2026-12-07T07:45:04.483930+00:00",
       "pending": 1,
+      "settled_games": 0,
+      "rejected": [],
+      "leagues": [],
+      "rows": [],
+      "source_snapshot_verified": true,
+      "active_experiment": false,
+      "production_default_changed": false
+    },
+    {
+      "experiment_id": "c402017fe4292a4669b2b030b4f9a4ef0f96740d57779a1d77d4f42426846981",
+      "spec": "paired-forward-report-v1",
+      "checked_at_utc": "2026-12-07T07:45:04.486332+00:00",
+      "pending": 8,
       "settled_games": 0,
       "rejected": [],
       "leagues": [],
