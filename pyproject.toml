@@ -20,3 +20,8 @@ bbtahmin = ["ui/*.html", "ui/*.css", "ui/*.js"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.ruff.lint]
+# Only rules that indicate real defects: syntax errors, invalid comparisons,
+# misplaced statements and undefined names. Style rules are deliberately off.
+select = ["E9", "F63", "F7", "F82"]
