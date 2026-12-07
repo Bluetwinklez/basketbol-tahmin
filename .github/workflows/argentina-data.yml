@@ -5,18 +5,23 @@ on:
     paths: [src/bbtahmin/veri/argentina.py, scripts/collect_argentina.py, .github/workflows/argentina-data.yml]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: argentina-data-extension
   cancel-in-progress: false
 jobs:
+  # Collection installs dependencies and parses untrusted public responses, so it runs
+  # without a write token and hands one commit to the publish job as a git bundle.
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      has_commit: ${{ steps.persist.outputs.has_commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref }}
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
@@ -25,7 +30,8 @@ jobs:
       - run: python scripts/collect_argentina.py
       - run: python scripts/evaluate_regional.py --ligler ARG_LNB --cikti docs/kanit/argentina_models
       - run: python -m bbtahmin gunluk --ligler ARG_LNB --saat 168 --cikti data/argentina_ledger
-      - name: Persist data and factual validation evidence
+      - name: Commit data and factual validation evidence
+        id: persist
         if: always()
         run: |
           git config user.name 'github-actions[bot]'
@@ -34,5 +40,68 @@ jobs:
             if [ -e "$path" ]; then git add -- "$path"; fi
           done
           if git diff --cached --quiet; then exit 0; fi
+          base=$(git rev-parse HEAD)
           git commit -m 'Collect Argentina LNB history and record independent evaluation'
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          mkdir -p "$RUNNER_TEMP/data-commit"
+          git branch -f data-refresh HEAD
+          git bundle create "$RUNNER_TEMP/data-commit/commit.bundle" "$base..data-refresh"
+          echo "$base" > "$RUNNER_TEMP/data-commit/base.txt"
+          echo has_commit=true >> "$GITHUB_OUTPUT"
+      - name: Hand the data commit to the publish job
+        if: always() && steps.persist.outputs.has_commit == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: argentina-data-commit
+          path: ${{ runner.temp }}/data-commit/
+          retention-days: 14
+          if-no-files-found: error
+
+  # Only this job can write. It runs no dependencies and only the branch's own checker:
+  # the commit may touch Argentina data and evidence paths only, add regular files only and
+  # never rewrite a frozen record; the replayed result is checked again before the push.
+  publish:
+    needs: collect
+    if: always() && needs.collect.outputs.has_commit == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: argentina-data-commit
+          path: ${{ runner.temp }}/data-commit
+      - name: Verify and publish the data commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/data-commit"
+          # Copy the checker before any bundle content reaches the working tree.
+          verify="$RUNNER_TEMP/verify-data-commit.sh"
+          cp .github/scripts/verify-data-commit.sh "$verify"
+          base=$(tr -d '[:space:]' < "$dir/base.txt")
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::Invalid base commit'; exit 1; }
+          git fetch --no-tags --depth=1 origin "$base"
+          git bundle verify "$dir/commit.bundle"
+          git fetch --no-tags "$dir/commit.bundle" data-refresh:refs/data-refresh
+          commit=$(git rev-parse refs/data-refresh)
+          [ "$(git rev-parse "$commit^")" = "$base" ] || { echo '::error::Bundle must hold exactly one commit on its base'; exit 1; }
+          bash "$verify" argentina "$base" "$commit"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            target=$(git rev-parse HEAD)
+            git -c core.hooksPath=/dev/null cherry-pick --no-commit "$commit"
+            if git diff --cached --quiet; then echo 'Nothing new to publish.'; exit 0; fi
+            git -c core.hooksPath=/dev/null commit --no-verify -q -m 'Collect Argentina LNB history and record independent evaluation'
+            bash "$verify" argentina "$target" HEAD
+            if git -c core.hooksPath=/dev/null push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep $((attempt * 15))
+          done
+          echo '::error::Could not push the data commit; the argentina-data-commit artifact holds it for recovery.'
+          exit 1

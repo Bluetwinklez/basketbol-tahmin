@@ -105,3 +105,12 @@ def test_pull_request_profile_checks_data_only_and_escapes_paths(repo):
     result = change(repo, 'any')
     assert result.returncode == 1
     assert '\n::warning::' not in result.stdout
+
+
+def test_argentina_profile_allows_only_its_own_paths(repo):
+    write(repo, 'data/competitions/ARG_LNB_2026.json')
+    write(repo, 'docs/kanit/argentina_models/report.md')
+    write(repo, 'data/argentina_ledger/forecasts/x.json')
+    assert change(repo, 'argentina').returncode == 0
+    write(repo, 'data/schedules/NBA.json', '{"x": 3}\n')
+    assert 'outside the data allowlist' in change(repo, 'argentina').stdout

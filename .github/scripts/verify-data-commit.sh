@@ -5,6 +5,7 @@
 #
 #   sports        data/ and the generated docs/kanit evidence folders only
 #   observations  data/observations/ only
+#   argentina     Argentina LNB history, ledger and evaluation evidence only
 #   any           any path (pull requests); the rules below then apply to data/ only
 #
 # Fails when the change from <from> to <to>:
@@ -19,11 +20,12 @@
 # and must not inject workflow commands into the log.
 set -euo pipefail
 
-[ $# -eq 3 ] || { echo "usage: $0 sports|observations|any FROM TO" >&2; exit 2; }
+[ $# -eq 3 ] || { echo "usage: $0 sports|observations|argentina|any FROM TO" >&2; exit 2; }
 profile=$1 from=$2 to=$3
 case "$profile" in
   sports) allow='^(data/|docs/kanit/competitions/|docs/kanit/asia_data/|docs/kanit/live_scorecard/)' ;;
   observations) allow='^data/observations/' ;;
+  argentina) allow='^(data/competitions/ARG_LNB|docs/kanit/competitions/ARG_LNB|docs/kanit/argentina_models/|data/argentina_ledger/)' ;;
   any) allow='' ;;
   *) echo "unknown allowlist: $profile" >&2; exit 2 ;;
 esac
