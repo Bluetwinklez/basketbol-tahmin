@@ -6,6 +6,7 @@ import hashlib,json,re,urllib.request
 from pathlib import Path
 import pandas as pd
 from .quality import timestamp
+from .veri.public_bytes import JSON_LIMIT,read_limited
 
 URL='https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json'
 ESPN='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard'
@@ -69,7 +70,7 @@ def capture(provider='espn'):
     if provider not in ('espn','nba'):raise ValueError('Unknown live provider')
     url=ESPN if provider=='espn' else URL
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'bbtahmin/0.4 research'}),timeout=25) as r:
-        payload=json.load(r)
+        payload=json.loads(read_limited(r,JSON_LIMIT))
     captured=pd.Timestamp.now(tz='UTC');rows=(parse_espn if provider=='espn' else parse)(payload,captured)
     listed=len(payload.get('events',[])) if provider=='espn' else len(payload.get('scoreboard',{}).get('games',[]))
     report=dict(captured_at_utc=captured.isoformat(),source_url=url,provider=provider,live_games=rows,

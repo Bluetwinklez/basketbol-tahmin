@@ -18,6 +18,7 @@ NON_PREDICTION = {
     '__init__.py': 'Package marker.',
     '__main__.py': 'CLI dispatch.',
     'app.py': 'Web server and UI endpoints.',
+    'atomic.py': 'Create-once file writer for frozen records; no model logic.',
     'backtest.py': 'Historical training/evaluation runner and artifact writer.',
     'bulletin.py': 'Market event listing and forecast adapter.',
     'context_import.py': 'Observation archive ingestion.',

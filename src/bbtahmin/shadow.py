@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .atomic import create_exclusive
 from .experiment_metrics import metrics, paired, validate
 from .prospective import canonical, prediction_fingerprint, prediction_source_paths
 from .quality import timestamp
@@ -41,10 +42,8 @@ def forecast_path(directory,fixture):
 
 
 def save_new(path,payload):
-    record=dict(payload,sha256=checksum(payload));path=Path(path)
-    path.parent.mkdir(parents=True,exist_ok=True)
-    with path.open('x',encoding='utf8') as stream:
-        json.dump(record,stream,ensure_ascii=False,indent=2,allow_nan=False)
+    record=dict(payload,sha256=checksum(payload))
+    create_exclusive(path,json.dumps(record,ensure_ascii=False,indent=2,allow_nan=False))
     return record
 
 
@@ -83,7 +82,7 @@ def register(root,policy,*,source_root=Path('.')):
     if not target.exists():
         save_new(target,payload)
     if encoded is not None:
-        with snapshot_path.open('xb') as stream:stream.write(encoded)
+        create_exclusive(snapshot_path,encoded)
     return directory,identity
 
 

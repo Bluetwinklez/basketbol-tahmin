@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from ..atomic import create_exclusive
 from .data import ROOT, load, write_json
 from .model import GoalModel, metrics, score
 from .health import assess as assess_history
@@ -119,7 +120,7 @@ def run(days=7, output='rapor/football', root=ROOT, now=None, model_variant=None
                          selection_policy='Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.')
             record=dict(payload,payload_sha256=digest(payload))
             encoded=json.dumps(record,ensure_ascii=False,indent=2,allow_nan=False)
-            with path.open('x',encoding='utf8') as f: f.write(encoded)
+            create_exclusive(path,encoded)
         except (ValueError, OSError) as exc: skipped.append(dict(event_id=g['event_id'],reason=str(exc)))
     rows={g['event_id']:g for g in frame.to_dict('records')}
     for g in list(rows.values()):

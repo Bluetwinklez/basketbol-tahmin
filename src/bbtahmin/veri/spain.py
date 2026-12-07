@@ -8,6 +8,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 import pandas as pd
 from .regional import save
+from .public_bytes import JSON_LIMIT,read_limited
 
 CALENDAR='https://baloncestoenvivo.feb.es/calendario.aspx?g=4&t={year}'
 API='https://intrafeb.feb.es/LiveStats.API/api/v1/TeamStats/'
@@ -59,7 +60,7 @@ def collect(years=(2022,2023,2024,2025,2026)):
     cache=Path('data/raw/expansion/feb_facts');cache.mkdir(parents=True,exist_ok=True)
     for year in years:
         url=CALENDAR.format(year=year)
-        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'BBTahminResearch/0.4'}),timeout=25) as r:html=r.read().decode('utf8')
+        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'BBTahminResearch/0.4'}),timeout=25) as r:html=read_limited(r,JSON_LIMIT).decode('utf8')
         match=re.search(JWT,html)
         if not match:raise ValueError('Published public-widget token unavailable')
         token=match[0];games=selected_games(html);before=len(rows)
@@ -69,7 +70,7 @@ def collect(years=(2022,2023,2024,2025,2026)):
             if path.exists():payload=json.loads(path.read_text())
             else:
                 time.sleep(max(0.,1.1-(time.monotonic()-last)))
-                with urllib.request.urlopen(urllib.request.Request(endpoint,headers={'Authorization':'Bearer '+token,'User-Agent':'BBTahminResearch/0.4'}),timeout=25) as r:payload=json.load(r)
+                with urllib.request.urlopen(urllib.request.Request(endpoint,headers={'Authorization':'Bearer '+token,'User-Agent':'BBTahminResearch/0.4'}),timeout=25) as r:payload=json.loads(read_limited(r,JSON_LIMIT))
                 last=time.monotonic()
                 # Sanitize cached header: no public token, referees, or non-match administrative data.
                 header=payload.get('HEADER') or {}
