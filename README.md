@@ -71,6 +71,6 @@ npm ci --no-audit --no-fund
 npm run test:ui
 ```
 
-The optional read-only local MCP server is available with `python -m pip install -e '.[mcp]'` and `bbtahmin-mcp`. Use `requirements.txt` for a portable install. `requirements-lock.txt` records an older Windows environment.
+The optional read-only local MCP server is available with `python -m pip install -e '.[mcp]'` and `bbtahmin-mcp`. For a reproducible install use the hash-pinned lock: `python -m pip install --require-hashes -r requirements-lock.txt` and then `python -m pip install --no-deps -e .`. `requirements.txt` lists the direct runtime pins; `requirements-dev.txt` adds pytest.
 
 Code is [MIT licensed](LICENSE). The archives retain their separate [source licenses and attributions](data/KAYNAKLAR.md). Raw caches, local bulletin history and local reports are ignored by Git. [Security policy](SECURITY.md) · [Security audit](SECURITY_AUDIT.md)

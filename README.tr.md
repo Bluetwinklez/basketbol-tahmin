@@ -71,6 +71,6 @@ npm ci --no-audit --no-fund
 npm run test:ui
 ```
 
-İsteğe bağlı salt okunur yerel MCP sunucusunu `python -m pip install -e '.[mcp]'` ile kurup `bbtahmin-mcp` ile açabilirsiniz. Taşınabilir kurulum için `requirements.txt` kullanın. `requirements-lock.txt` eski bir Windows ortamının kaydıdır.
+İsteğe bağlı salt okunur yerel MCP sunucusunu `python -m pip install -e '.[mcp]'` ile kurup `bbtahmin-mcp` ile açabilirsiniz. Tekrarlanabilir kurulum için hash'li kilit dosyasını kullanın: `python -m pip install --require-hashes -r requirements-lock.txt`, ardından `python -m pip install --no-deps -e .`. `requirements.txt` doğrudan çalışma zamanı sabitlemelerini, `requirements-dev.txt` ise ek olarak pytest'i içerir.
 
 Kod [MIT lisanslıdır](LICENSE). Arşivlerin [kaynak lisansları ve atıfları](data/KAYNAKLAR.md) ayrıdır. Ham önbellekler, yerel bülten geçmişi ve yerel raporlar Git’e dahil edilmez. [Güvenlik politikası](SECURITY.md) · [Güvenlik denetimi](SECURITY_AUDIT.md)

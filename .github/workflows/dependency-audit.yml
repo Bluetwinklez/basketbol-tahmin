@@ -37,7 +37,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
-      - name: Audit pinned Windows dependency versions
+      - name: Audit the hash-pinned lock
         if: always()
         run: pip-audit --disable-pip --no-deps -r requirements-lock.txt
   node-audit:
