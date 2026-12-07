@@ -19,6 +19,13 @@ PER_MINUTE = 10
 # not replace a good cached copy, and a later run must ask again instead of failing forever.
 LASTING = frozenset({200, 404, 410})
 
+
+class HTTPStatusError(RuntimeError):
+    def __init__(self, status, message):
+        super().__init__(message)
+        self.status = status
+
+
 class CachedHTTP:
     def __init__(self):
         self.calls = deque()
@@ -39,21 +46,18 @@ class CachedHTTP:
                 status = meta['status']
             except (ValueError, KeyError, TypeError):
                 status = None  # unreadable metadata from an interrupted write: fetch again
-            if status == 200 or (status == 404 and url.endswith('/robots.txt')):
+            if status == 200:
                 self.events.append(dict(url=url, cached=True, status=status))
                 self.last_url = meta.get('url', url)
                 return path.read_bytes()
             if status in LASTING:
-                raise RuntimeError(f"Önbellekte HTTP {status}: {url}")
+                raise HTTPStatusError(status, f"Önbellekte HTTP {status}: {url}")
         if urlparse(url).netloc in self.blocked:
             raise RuntimeError(f'HTTP 429 sonrası bu oturumda kaynak durduruldu: {url}')
         if robots:
             origin = f'{urlparse(url).scheme}://{urlparse(url).netloc}'
             if origin not in self.robots:
-                raw = self.get(origin+'/robots.txt', nba=nba, robots=False)
-                parser = RobotFileParser()
-                parser.parse(raw.decode('utf8', errors='replace').splitlines())
-                self.robots[origin] = parser
+                self.robots[origin] = self._robots(origin, nba)
             if not self.robots[origin].can_fetch(AGENT, url):
                 raise RuntimeError(f'robots.txt engeli: {url}')
         if nba:
@@ -87,13 +91,31 @@ class CachedHTTP:
                 os.chmod(staged, 0o644)
                 os.replace(staged, path)
                 replace_atomic(meta_path, json.dumps(meta,indent=2).encode('utf8'))
-            if status == 404 and url.endswith('/robots.txt'):
-                return b''
             if status != 200:
-                raise RuntimeError(f"HTTP {status}: {url}")
+                raise HTTPStatusError(status, f"HTTP {status}: {url}")
             return path.read_bytes()
         finally:
             try:
                 os.unlink(staged)
             except OSError:
                 pass
+
+    def _robots(self, origin, nba):
+        """Read an origin's robots.txt with RFC 9309 status rules.
+
+        A 4xx other than 429 means the file is unavailable and no rules apply; API hosts such
+        as site.api.espn.com answer every unrouted path, robots.txt included, with 403. A 429,
+        a 5xx or a transport failure leaves the rules unknown, so nothing on the origin is
+        fetched in this session.
+        """
+        parser = RobotFileParser()
+        try:
+            raw = self.get(origin+'/robots.txt', nba=nba, robots=False)
+        except HTTPStatusError as exc:
+            if not (400 <= exc.status < 500 and exc.status != 429):
+                raise
+            parser.allow_all = True
+            parser.modified()
+            return parser
+        parser.parse(raw.decode('utf8', errors='replace').splitlines())
+        return parser

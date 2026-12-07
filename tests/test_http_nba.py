@@ -1,4 +1,5 @@
 import os
+import pytest
 import json
 from pathlib import Path
 from bbtahmin.veri.http import CachedHTTP
@@ -199,3 +200,47 @@ def test_fetch_script_refuses_an_oversized_body(tmp_path):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def _fake_site(robots_status,robots_body,calls):
+    def fake_run(args,**kwargs):
+        url=args[2];calls.append(url)
+        status,body=(robots_status,robots_body) if url.endswith('/robots.txt') else (200,b'page')
+        Path(args[3]).write_bytes(body)
+        class Result:
+            returncode=0
+            stdout=json.dumps({'status':status,'url':url})
+        return Result()
+    return fake_run
+
+
+@pytest.mark.parametrize('status',[401,403,404,410])
+def test_unavailable_robots_file_means_no_rules(tmp_path,monkeypatch,status):
+    # RFC 9309 2.3.1.3: site.api.espn.com answers every unrouted path with 403.
+    monkeypatch.chdir(tmp_path)
+    calls=[]
+    monkeypatch.setattr('subprocess.run',_fake_site(status,b'<h1>Access Denied</h1>',calls))
+    assert CachedHTTP().get('https://example.test/apis/schedule')==b'page'
+    assert CachedHTTP().get('https://example.test/apis/schedule',refresh=True)==b'page'
+    assert calls.count('https://example.test/robots.txt')==(1 if status in (404,410) else 2)
+
+
+@pytest.mark.parametrize('status',[429,500,503])
+def test_unreachable_robots_file_stops_the_origin(tmp_path,monkeypatch,status):
+    monkeypatch.chdir(tmp_path)
+    calls=[]
+    monkeypatch.setattr('subprocess.run',_fake_site(status,b'busy',calls))
+    with pytest.raises(RuntimeError,match=f'HTTP {status}'):
+        CachedHTTP().get('https://example.test/apis/schedule')
+    assert calls==['https://example.test/robots.txt']
+
+
+def test_robots_rules_are_obeyed(tmp_path,monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    calls=[]
+    monkeypatch.setattr('subprocess.run',_fake_site(200,b'User-agent: *\nDisallow: /private/\n',calls))
+    http=CachedHTTP()
+    assert http.get('https://example.test/public')==b'page'
+    with pytest.raises(RuntimeError,match='robots.txt engeli'):
+        http.get('https://example.test/private/x')
+    assert calls==['https://example.test/robots.txt','https://example.test/public']
