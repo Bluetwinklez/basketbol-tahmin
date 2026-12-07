@@ -5,6 +5,8 @@ to supply exact final tipoff timestamps; pending forecasts need full match data.
 """
 import json
 import re
+from http.client import IncompleteRead
+from urllib.error import URLError
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -12,7 +14,7 @@ import pandas as pd
 from bs4 import BeautifulSoup
 
 from ..takim_ad import anahtar
-from .competitions import fetch, save
+from .competitions import fetch, save, write_json
 
 ARCHIVE = 'https://bsl.tblstat.net'
 CURRENT = 'https://beinsports.com.tr/lig/basketbol-super-ligi/'
@@ -105,7 +107,11 @@ def identity(home, away, when):
 
 def fixtures(payload, year, captured, identities=None):
     result = []
-    for row in payload['data']:
+    data = payload['data']
+    if not isinstance(data,list) or not data:
+        raise ValueError('Empty or invalid beIN fixture list')
+    seen = set()
+    for row in data:
         if row['league']['id'] != 393 or row['league']['sportId'] != 23: raise ValueError('Mixed beIN competition')
         h, a = row['homeTeam'], row['awayTeam']
         if h['id'] not in BEIN_IDS or a['id'] not in BEIN_IDS: raise ValueError('Unverified beIN team mapping')
@@ -116,7 +122,9 @@ def fixtures(payload, year, captured, identities=None):
         when = when.tz_localize('UTC') if when.tzinfo is None else when.tz_convert('UTC')
         if not year <= when.year <= year+1: raise ValueError('beIN date outside season')
         provider_id=str(row['id'])
-        if not provider_id.isdecimal(): raise ValueError('Invalid beIN fixture ID')
+        if not provider_id.isascii() or not provider_id.isdecimal() or provider_id in seen or home == away:
+            raise ValueError('Invalid or duplicate beIN fixture identity')
+        seen.add(provider_id)
         stable_key=f'{year}:{provider_id}'
         event_id=(identities or {}).get(stable_key, f'TR_BSL_BID{year}_{provider_id}')
         result.append(dict(mac_id=event_id, lig='TR_BSL', sezon=f'{year}-{str(year+1)[-2:]}',
@@ -157,6 +165,43 @@ def recent_results(payload, year, captured):
     return list(result.values())
 
 
+def standings_rows(payload,year,captured):
+    """Validate the table splits before using results or publishing standings."""
+    data=payload['data']
+    if not isinstance(data,dict) or data.get('statusCode')!='ok' or str(data.get('errCode'))!='0':
+        raise ValueError('Invalid beIN standings response status')
+    round_number=data['round']
+    if type(round_number) is not int or round_number < 0:
+        raise ValueError('Invalid beIN standings round')
+    tables={}; inventories={}
+    fields={'homeTeamName','awayTeamName','homeTeamScore','awayTeamScore','homeTeamLogo','awayTeamLogo','niceDate'}
+    for split in ('general','home','away'):
+        entries=data[split]
+        if not isinstance(entries,list) or len(entries)<8:
+            raise ValueError(f'Incomplete beIN standings table: {split}')
+        rows=[]; team_ids=set()
+        for entry in entries:
+            provider_id=entry['team']['id']
+            if entry['sportId']!=23 or provider_id not in BEIN_IDS or provider_id in team_ids:
+                raise ValueError(f'Invalid beIN standings team: {split}')
+            team_ids.add(provider_id)
+            stats={k:entry[k] for k in ('position','played','won','lost','point')}
+            if any(type(n) is not int for n in stats.values()) or stats['position'] < 1 or min(
+                    stats['played'],stats['won'],stats['lost']) < 0:
+                raise ValueError(f'Invalid beIN standings statistics: {split}')
+            matches=entry['lastMatches']
+            if (not isinstance(matches,list) or (stats['played'] and not matches)
+                    or any(not isinstance(m,dict) or not fields <= m.keys() for m in matches)):
+                raise ValueError(f'Incomplete beIN recent results: {split}')
+            rows.append(dict(team_id=f'TR_BSL_{BEIN_IDS[provider_id]}',name=entry['team']['name'].strip(),**stats))
+        inventories[split]=team_ids
+        tables[split]=rows
+    if not inventories['general']==inventories['home']==inventories['away']:
+        raise ValueError('Mismatched beIN standings team coverage')
+    return dict(league='TR_BSL',season=f'{year}-{str(year+1)[-2:]}',round=round_number,
+        captured_at_utc=captured,source_url=CURRENT+'puan-durumu',tables=tables)
+
+
 def collect(first=2016, last=None):
     now = pd.Timestamp.now(tz='UTC'); active = now.year if now.month>=7 else now.year-1
     last = active if last is None else last
@@ -178,38 +223,53 @@ def collect(first=2016, last=None):
             teams[key]=dict(name=name,aliases=sorted(set(old.get('aliases',[])+[old.get('name',name)])))
         print('Turkey',year,len(r),flush=True)
     scheduled = []
+    standings_snapshot = None
     registry_path=Path('data/competitions/TR_BSL_fixture_ids.json')
-    registry={}
     previous_path=Path('data/competitions/TR_BSL_fixtures.parquet')
     if first <= active <= last:
+        captured=now.isoformat()
+        source=CURRENT+'fikstur'
         try:
-            current = next_data(fetch(CURRENT+'fikstur',refresh=True),active)
-            standings = next_data(fetch(CURRENT+'puan-durumu',refresh=True),active)
-            registry=json.loads(registry_path.read_text()) if registry_path.exists() else {}
+            current=next_data(fetch(source,refresh=True,cache=False),active)
+            candidate_fixtures=fixtures(current,active,captured)
+            source=CURRENT+'puan-durumu'
+            standings=next_data(fetch(source,refresh=True,cache=False),active)
+            candidate_table=standings_rows(standings,active,captured)
+            candidate_results=recent_results(standings,active,captured)
+        except (URLError,TimeoutError,ConnectionError,IncompleteRead) as exc:
+            errors.append(dict(source=source,category='transport',error=f'{type(exc).__name__}: {exc}',
+                               retained_previous_snapshot=True))
+        except (KeyError,TypeError,AttributeError,ValueError) as exc:
+            errors.append(dict(source=source,category='provider_payload',error=f'{type(exc).__name__}: {exc}',
+                               retained_previous_snapshot=True))
+        else:
+            # Local snapshot problems are not source outages.
+            registry=json.loads(registry_path.read_text(encoding='utf8')) if registry_path.exists() else {}
             if previous_path.exists():
                 previous=pd.read_parquet(previous_path)
                 if 'source_event_id' in previous:
                     for item in previous.to_dict('records'):
                         provider=str(item['source_event_id']);season_year=str(item['sezon'])[:4]
                         registry.setdefault(f'{season_year}:{provider}',item['mac_id'])
-            records += recent_results(standings,active,now.isoformat())
-            scheduled=fixtures(current,active,now.isoformat(),registry);sources += [CURRENT+'fikstur',CURRENT+'puan-durumu']
-            for row in scheduled:
-                for key,name in [(row['ev'],row['home_name']),(row['dep'],row['away_name'])]:
-                    old=teams.get(key,{})
-                    teams[key]=dict(name=name,aliases=sorted(set(old.get('aliases',[])+[old.get('name',name)])))
-        except Exception as exc:
-            errors.append(dict(source=CURRENT, error=f'{type(exc).__name__}: {exc}', retained_previous_snapshot=True))
-    result=save('TR_BSL',records,scheduled,teams,sources,errors)
-    if scheduled:
-        for item in scheduled: registry[f"{item['sezon'][:4]}:{item['source_event_id']}"]=item['mac_id']
-        temporary=registry_path.with_suffix('.part')
-        temporary.write_text(json.dumps(registry,indent=2));temporary.replace(registry_path)
+            for row in candidate_fixtures:
+                key=f"{active}:{row['source_event_id']}"
+                row['mac_id']=registry.setdefault(key,row['mac_id'])
+                for team,name in ((row['ev'],row['home_name']),(row['dep'],row['away_name'])):
+                    old=teams.get(team,{})
+                    teams[team]=dict(name=name,aliases=sorted(set(old.get('aliases',[])+[old.get('name',name)])))
+            records += candidate_results
+            scheduled=candidate_fixtures
+            standings_snapshot=candidate_table
+            sources += [CURRENT+'fikstur',CURRENT+'puan-durumu']
+    result=save('TR_BSL',records,scheduled,teams,sources,errors,retain_archive=bool(errors))
+    if standings_snapshot is not None:
+        write_json(registry_path,registry)
+        write_json(previous_path.with_name('TR_BSL_standings.json'),standings_snapshot)
     target=Path('docs/kanit/competitions/TR_BSL_collection.json');report=json.loads(target.read_text())
     report.update(current_sources='beIN publisher fixtures and standings; historical TBLStat numerical facts',
         source_team_identity_map=BEIN_IDS, unknown_provider_teams=[12998],
         current_result_rule='Standings results have day precision; cannot automatically settle exact-time forecasts.',
         current_coverage='Current published fixture week; standings lastMatches can be a rolling window. Historical coverage not guaranteed complete.')
-    target.write_text(json.dumps(report,indent=2))
+    write_json(target,report)
     return result
 
