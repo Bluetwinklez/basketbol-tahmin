@@ -1,4 +1,8 @@
 import io
+import os
+import socket
+import threading
+import urllib.request
 
 import pytest
 
@@ -57,3 +61,38 @@ def test_nba_release_download_rejects_a_non_parquet_body_and_keeps_the_cache(tmp
     with pytest.raises(Exception):
         nba_kutu._indir("espn_nba_team_boxscores", "team_box", 2026, yenile=True)
     assert (tmp_path / "team_box_2026.parquet").read_bytes() == good.getvalue()
+
+
+def _serve_once(body, announced):
+    server = socket.socket()
+    server.bind(("127.0.0.1", 0))
+    server.listen(1)
+
+    def answer():
+        conn, _ = server.accept()
+        with conn:
+            conn.recv(4096)
+            conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\nConnection: close\r\n\r\n" % announced + body)
+        server.close()
+
+    threading.Thread(target=answer, daemon=True).start()
+    return f"http://127.0.0.1:{server.getsockname()[1]}/"
+
+
+def test_read_limited_rejects_a_body_cut_short_of_content_length():
+    url = _serve_once(b"x" * 16, 1000)
+    with urllib.request.urlopen(url, timeout=5) as response:
+        with pytest.raises(ValueError, match="ended after 16 bytes; 984 announced bytes are missing"):
+            read_limited(response, 10_000)
+
+
+def test_read_limited_accepts_a_complete_http_body():
+    url = _serve_once(b"x" * 16, 16)
+    with urllib.request.urlopen(url, timeout=5) as response:
+        assert read_limited(response, 10_000) == b"x" * 16
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX permission bits")
+def test_replace_atomic_writes_ordinary_permissions(tmp_path):
+    target = replace_atomic(tmp_path / "a.bin", b"x")
+    assert target.stat().st_mode & 0o777 == 0o644

@@ -26,6 +26,9 @@ def create_exclusive(path, data, encoding="utf8"):
             stream.write(raw)
             stream.flush()
             os.fsync(stream.fileno())
+        # mkstemp creates 0600 files and the link keeps that mode; frozen records are
+        # ordinary repository data.
+        os.chmod(staged, 0o644)
         try:
             # A hard link creates the name atomically and refuses to replace an existing file.
             os.link(staged, path)
@@ -35,9 +38,11 @@ def create_exclusive(path, data, encoding="utf8"):
             # Filesystems without hard links: exclusive create of the fully prepared bytes.
             _write_new(path, raw)
     finally:
+        # Once the target exists the record is frozen; a staging file that cannot be removed
+        # (for example held open by a virus scanner) must not report the write as failed.
         try:
             os.unlink(staged)
-        except FileNotFoundError:
+        except OSError:
             pass
     return path
 

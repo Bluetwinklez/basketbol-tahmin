@@ -14,10 +14,18 @@ FILE_LIMIT = 64_000_000
 
 
 def read_limited(response, limit, label='Response'):
-    """Read at most ``limit`` bytes; raise instead of silently truncating."""
+    """Read at most ``limit`` bytes; raise instead of silently truncating.
+
+    ``HTTPResponse.read(amt)`` returns what arrived when the server closes the connection
+    before ``Content-Length`` bytes, where a plain ``read()`` raised ``IncompleteRead``. A
+    short body would then be cached as if complete, so the remaining length is checked.
+    """
     raw = response.read(limit + 1)
     if len(raw) > limit:
         raise ValueError(f'{label} exceeds {limit} bytes')
+    remaining = getattr(response, 'length', None)
+    if isinstance(remaining, int) and remaining > 0:
+        raise ValueError(f'{label} ended after {len(raw)} bytes; {remaining} announced bytes are missing')
     return raw
 
 
@@ -29,9 +37,14 @@ def replace_atomic(path, raw):
     try:
         with os.fdopen(fd, 'wb') as stream:
             stream.write(raw)
+        # mkstemp creates 0600 files; a cache file is ordinary repository data.
+        os.chmod(staged, 0o644)
         os.replace(staged, path)
     finally:
-        Path(staged).unlink(missing_ok=True)
+        try:
+            os.unlink(staged)
+        except OSError:
+            pass
     return path
 
 
