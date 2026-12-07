@@ -12,16 +12,19 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Frozen forecasts may be added but never changed, renamed or deleted
+      - name: Frozen records may be added but never changed, renamed or deleted
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          changed=$(git diff --name-status --diff-filter=MDRT "$BASE_SHA"...HEAD -- ':(glob)data/*_ledger/forecasts/**')
-          if [ -n "$changed" ]; then
-            echo "::error::Frozen forecast files must be append-only:"
-            echo "$changed"
-            exit 1
+          base=$(git merge-base "$BASE_SHA" HEAD)
+          script=.github/scripts/verify-data-commit.sh
+          # Use the base branch's checker so a pull request cannot loosen its own check.
+          if git cat-file -e "$base:$script" 2>/dev/null; then
+            git show "$base:$script" > "$RUNNER_TEMP/verify-data-commit.sh"
+          else
+            cp "$script" "$RUNNER_TEMP/verify-data-commit.sh"
           fi
+          bash "$RUNNER_TEMP/verify-data-commit.sh" any "$base" HEAD
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 30
