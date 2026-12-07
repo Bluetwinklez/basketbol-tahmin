@@ -76,6 +76,9 @@ jobs:
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/data-commit"
+          # Copy the checker from main before any bundle content reaches the working tree.
+          verify="$RUNNER_TEMP/verify-data-commit.sh"
+          cp .github/scripts/verify-data-commit.sh "$verify"
           base=$(tr -d '[:space:]' < "$dir/base.txt")
           [[ "$base" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::Invalid base commit'; exit 1; }
           git fetch --no-tags --depth=1 origin "$base"
@@ -83,14 +86,18 @@ jobs:
           git fetch --no-tags "$dir/commit.bundle" data-refresh:refs/data-refresh
           commit=$(git rev-parse refs/data-refresh)
           [ "$(git rev-parse "$commit^")" = "$base" ] || { echo '::error::Bundle must hold exactly one commit on its base'; exit 1; }
-          outside=$(git diff --name-only "$base" "$commit" | grep -Ev '^data/observations/' || true)
-          if [ -n "$outside" ]; then echo '::error::Observation commit touches other paths:'; echo "$outside"; exit 1; fi
+          bash "$verify" observations "$base" "$commit"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3 4; do
             git fetch --no-tags origin main
             git reset --hard origin/main
-            git -c core.hooksPath=/dev/null cherry-pick --allow-empty "$commit"
+            git -c core.hooksPath=/dev/null cherry-pick --no-commit "$commit"
+            if git diff --cached --quiet; then echo 'Nothing new to publish on the latest main.'; exit 0; fi
+            # Fixed message: the bundle's own message and author are not trusted.
+            git -c core.hooksPath=/dev/null commit --no-verify -q -m 'Archive timestamped pregame observations'
+            # The base is chosen by the collect job, so check exactly what lands on main.
+            bash "$verify" sports origin/main HEAD
             if git -c core.hooksPath=/dev/null push origin HEAD:main; then exit 0; fi
             sleep $((attempt * 15))
           done

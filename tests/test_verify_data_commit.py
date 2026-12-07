@@ -1,0 +1,107 @@
+"""Scenarios for .github/scripts/verify-data-commit.sh, the publish gate for data commits."""
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+SCRIPT = Path(__file__).resolve().parents[1] / '.github' / 'scripts' / 'verify-data-commit.sh'
+pytestmark = pytest.mark.skipif(os.name == 'nt' or not shutil.which('bash') or not shutil.which('git'),
+                                reason='needs POSIX bash, git and symlinks')
+
+ENV = dict(os.environ, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@example.invalid',
+           GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@example.invalid', GIT_CONFIG_GLOBAL=os.devnull)
+
+
+def git(repo, *args):
+    return subprocess.run(['git', *args], cwd=repo, env=ENV, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def write(repo, rel, text='x\n'):
+    path = repo / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf8')
+
+
+@pytest.fixture
+def repo(tmp_path):
+    git(tmp_path, 'init', '-q')
+    write(tmp_path, 'src/app.py')
+    write(tmp_path, 'data/football_ledger/forecasts/a.json', '{"p": 0.5}\n')
+    write(tmp_path, 'data/improvement_shadow/experiments/abc/forecasts/f.json', '{"p": 0.4}\n')
+    write(tmp_path, 'data/improvement_shadow/experiments/abc/protocol.json', '{}\n')
+    write(tmp_path, 'data/basketball_ledger/check_1.json', '{}\n')
+    write(tmp_path, 'data/schedules/NBA.json', '{}\n')
+    git(tmp_path, 'add', '-A')
+    git(tmp_path, 'commit', '-qm', 'base')
+    return tmp_path
+
+
+def change(repo, profile='sports'):
+    git(repo, 'add', '-A')
+    git(repo, 'commit', '-qm', 'change', '--allow-empty')
+    return subprocess.run(['bash', str(SCRIPT), profile, 'HEAD~1', 'HEAD'], cwd=repo, env=ENV,
+                          capture_output=True, text=True)
+
+
+def test_new_forecasts_and_ordinary_data_updates_pass(repo):
+    write(repo, 'data/football_ledger/forecasts/b.json')
+    write(repo, 'data/improvement_shadow/experiments/abc/forecasts/g.json')
+    write(repo, 'data/basketball_ledger/check_2.json')
+    write(repo, 'data/schedules/NBA.json', '{"new": 1}\n')
+    result = change(repo)
+    assert result.returncode == 0, result.stdout
+
+
+@pytest.mark.parametrize('rel', [
+    'data/football_ledger/forecasts/a.json',
+    'data/improvement_shadow/experiments/abc/forecasts/f.json',
+    'data/improvement_shadow/experiments/abc/protocol.json',
+    'data/basketball_ledger/check_1.json',
+])
+def test_frozen_records_cannot_be_edited_or_deleted(repo, rel):
+    write(repo, rel, '{"p": 0.99}\n')
+    assert 'append-only' in change(repo).stdout
+    (repo / rel).unlink()
+    assert 'append-only' in change(repo).stdout
+
+
+def test_moving_code_into_data_is_seen_as_a_deletion(repo):
+    git(repo, 'mv', 'src/app.py', 'data/app.py')
+    result = change(repo)
+    assert result.returncode == 1
+    assert 'src/app.py: outside the data allowlist (D)' in result.stdout
+
+
+def test_symlinks_executables_and_attributes_are_refused(repo):
+    (repo / 'data/football_ledger/forecasts/link.json').symlink_to('../../schedules/NBA.json')
+    assert 'not a regular file' in change(repo).stdout
+    git(repo, 'reset', '-q', '--hard', 'HEAD~1')
+    write(repo, 'data/run.sh')
+    (repo / 'data/run.sh').chmod(0o755)
+    assert 'not a regular file' in change(repo).stdout
+    git(repo, 'reset', '-q', '--hard', 'HEAD~1')
+    write(repo, 'data/.gitattributes', '* eol=crlf\n')
+    assert 'attribute' in change(repo).stdout
+
+
+def test_observation_profile_is_narrower(repo):
+    write(repo, 'data/observations/o.json')
+    assert change(repo, 'observations').returncode == 0
+    write(repo, 'data/schedules/NBA.json', '{"x": 2}\n')
+    assert 'outside the data allowlist' in change(repo, 'observations').stdout
+
+
+def test_pull_request_profile_checks_data_only_and_escapes_paths(repo):
+    write(repo, 'src/app.py', 'changed\n')
+    write(repo, 'data/odd\nname.json')
+    assert change(repo, 'any').returncode == 0
+    (repo / 'data/odd\nname.json').unlink()
+    write(repo, 'data/football_ledger/forecasts/a\n::warning::x.json')
+    git(repo, 'add', '-A')
+    git(repo, 'commit', '-qm', 'add odd forecast')
+    (repo / 'data/football_ledger/forecasts/a\n::warning::x.json').unlink()
+    result = change(repo, 'any')
+    assert result.returncode == 1
+    assert '\n::warning::' not in result.stdout
