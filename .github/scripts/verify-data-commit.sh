@@ -14,9 +14,11 @@
 #   - is anything but a regular 100644 file being added, modified or deleted
 #     (symlinks, submodules, executables and type changes are refused),
 #   - touches .gitattributes, .gitmodules or .lfsconfig,
+#   - in an automated profile, touches a human-curated policy file (the known-missing
+#     list that silences refresh alerts, the improvement policy registry),
 #   - modifies or deletes a frozen record: forecasts, ledger and shadow checks,
-#     experiment protocols, source snapshots and the prospective evidence under
-#     docs/kanit may only be added.
+#     experiment protocols, source snapshots, and the prospective evidence and
+#     runtime settlement reports under docs/kanit may only be added.
 # Renames are disabled, so a move is seen as a delete of its source plus an add.
 # Paths are read NUL-separated and printed escaped: they come from untrusted commits
 # and must not inject workflow commands into the log.
@@ -31,7 +33,9 @@ case "$profile" in
   any) allow='' ;;
   *) echo "unknown allowlist: $profile" >&2; exit 2 ;;
 esac
-frozen='^data/(.+/)?forecasts/|^data/[^/]+_ledger/check_[^/]+\.json$|^data/[^/]+/experiments/[^/]+/(protocol\.json|source_snapshot\.json\.gz)$|^data/improvement_shadow/checks/|^docs/kanit/prospective/|^docs/kanit/[^/]+_runtime/forecasts/'
+frozen='^data/(.+/)?forecasts/|^data/[^/]+_ledger/check_[^/]+\.json$|^data/[^/]+/experiments/[^/]+/(protocol\.json|source_snapshot\.json\.gz)$|^data/improvement_shadow/checks/|^docs/kanit/(.+/)?prospective/|^docs/kanit/[^/]+_runtime/(forecasts/|check_[^/]+\.json$)'
+# Read as trusted policy by later scheduled runs; only a reviewed pull request may change them.
+curated='^data/refresh/known_missing\.json$|^data/improvement_policy/'
 meta='(^|/)\.(gitattributes|gitmodules|lfsconfig)$'
 
 # The diff is written to a file first: inside a process substitution a failing
@@ -48,7 +52,11 @@ while IFS= read -r -d '' info && IFS= read -r -d '' path; do
   checked=$((checked + 1))
   reason=''
   if [ -n "$allow" ]; then
-    [[ "$path" =~ $allow ]] || reason='outside the data allowlist'
+    if ! [[ "$path" =~ $allow ]]; then
+      reason='outside the data allowlist'
+    elif [[ "$path" =~ $curated ]]; then
+      reason='human-curated policy file'
+    fi
   elif ! [[ "$path" =~ ^data/ || "$path" =~ $frozen ]]; then
     continue
   fi
