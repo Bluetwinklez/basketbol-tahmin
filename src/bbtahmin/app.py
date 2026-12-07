@@ -175,10 +175,16 @@ class AppState:
         sample=False
         if not path.exists():
             path=Path('data/football_ledger/latest.json');sample=True
-        if path.exists(): report=json.loads(path.read_text('utf8'))
+        error=None
+        if path.exists():
+            try:
+                report=json.loads(path.read_text('utf8'))
+                if not isinstance(report,dict): raise ValueError('report is not an object')
+            except (OSError,ValueError):
+                report=None;error='The saved football report could not be read.'
         with self.lock: job=dict(self.job)
         from .football.data import LEAGUES as FOOTBALL_LEAGUES
-        return dict(report=report,job=job,sample=sample,leagues=FOOTBALL_LEAGUES)
+        return dict(report=report,job=job,sample=sample,leagues=FOOTBALL_LEAGUES,error=error)
 
     def close(self):
         self.pool.shutdown(wait=True)
