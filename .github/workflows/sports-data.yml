@@ -5,18 +5,23 @@ on:
     - cron: '30 6 * * *'
     - cron: '45 4 * * 0'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: sports-data-refresh
   cancel-in-progress: false
 jobs:
+  # Collection parses untrusted public responses and installs dependencies, so it runs
+  # without a write token. It hands one commit to the publish job as a git bundle.
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      has_commit: ${{ steps.persist.outputs.has_commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
@@ -89,6 +94,7 @@ jobs:
         continue-on-error: true
         run: python scripts/live_scorecard.py --output "$RUNNER_TEMP/live-scorecard"
       - name: Preserve data and earliest forecasts even on partial failure
+        id: persist
         if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && steps.shadow.outcome == 'success' && steps.football.outcome == 'success'
         env:
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
@@ -106,10 +112,22 @@ jobs:
             git add docs/kanit/live_scorecard/
           fi
           if git diff --cached --quiet; then exit 0; fi
+          base=$(git rev-parse HEAD)
           git commit -m 'Refresh separate sports archives and frozen forecasts'
           git diff --exit-code
-          git pull --rebase origin main
-          git push origin HEAD:main
+          mkdir -p "$RUNNER_TEMP/data-commit"
+          git branch -f data-refresh HEAD
+          git bundle create "$RUNNER_TEMP/data-commit/commit.bundle" "$base..data-refresh"
+          echo "$base" > "$RUNNER_TEMP/data-commit/base.txt"
+          echo has_commit=true >> "$GITHUB_OUTPUT"
+      - name: Hand the data commit to the publish job
+        if: always() && steps.persist.outputs.has_commit == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sports-data-commit
+          path: ${{ runner.temp }}/data-commit/
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -160,3 +178,48 @@ jobs:
           echo '::error::Sports refresh incomplete; inspect stage outcomes in the job summary and the evidence artifact.'
           exit 1
 
+  # Only this job can write. It runs no repository code or dependencies: it checks that
+  # the handed-over commit touches data paths only and never rewrites a frozen forecast,
+  # then replays it on the latest main and pushes, retrying when main moved.
+  publish:
+    needs: refresh
+    if: always() && needs.refresh.outputs.has_commit == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: sports-data-commit
+          path: ${{ runner.temp }}/data-commit
+      - name: Verify and publish the data commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/data-commit"
+          base=$(tr -d '[:space:]' < "$dir/base.txt")
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::Invalid base commit'; exit 1; }
+          git fetch --no-tags --depth=1 origin "$base"
+          git bundle verify "$dir/commit.bundle"
+          git fetch --no-tags "$dir/commit.bundle" data-refresh:refs/data-refresh
+          commit=$(git rev-parse refs/data-refresh)
+          [ "$(git rev-parse "$commit^")" = "$base" ] || { echo '::error::Bundle must hold exactly one commit on its base'; exit 1; }
+          outside=$(git diff --name-only "$base" "$commit" | grep -Ev '^(data/|docs/kanit/competitions/|docs/kanit/asia_data/|docs/kanit/live_scorecard/)' || true)
+          if [ -n "$outside" ]; then echo '::error::Data commit touches paths outside the data allowlist:'; echo "$outside"; exit 1; fi
+          rewritten=$(git diff --name-status --diff-filter=MDRT "$base" "$commit" -- ':(glob)data/*_ledger/forecasts/**')
+          if [ -n "$rewritten" ]; then echo '::error::Frozen forecasts must be append-only:'; echo "$rewritten"; exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin main
+            git reset --hard origin/main
+            git -c core.hooksPath=/dev/null cherry-pick --allow-empty "$commit"
+            if git -c core.hooksPath=/dev/null push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 15))
+          done
+          echo '::error::Could not push the data commit; the sports-data-commit artifact holds it for recovery.'
+          exit 1
