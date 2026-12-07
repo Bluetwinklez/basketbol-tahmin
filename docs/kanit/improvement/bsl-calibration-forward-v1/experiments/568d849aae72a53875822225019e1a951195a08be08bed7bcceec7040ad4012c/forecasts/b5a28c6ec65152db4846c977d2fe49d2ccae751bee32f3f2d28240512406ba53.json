@@ -1,0 +1,64 @@
+{
+  "spec": "paired-forward-forecast-v1",
+  "experiment_id": "568d849aae72a53875822225019e1a951195a08be08bed7bcceec7040ad4012c",
+  "recorded_at_utc": "2026-12-07T01:46:16.267615+00:00",
+  "fixture": {
+    "event_id": "TR_BSL_BID2026_1518187",
+    "provider_event_id": "1518187",
+    "league": "TR_BSL",
+    "home": "TR_BSL_95",
+    "away": "TR_BSL_9",
+    "start_utc": "2026-12-07T16:00:00+00:00",
+    "captured_at": "2026-12-07T01:46:15.782329+00:00",
+    "source_url": "https://beinsports.com.tr/lig/basketbol-super-ligi/fikstur",
+    "status": "scheduled"
+  },
+  "predictions": {
+    "reference": {
+      "league": "TR_BSL",
+      "home": "TR_BSL_95",
+      "away": "TR_BSL_9",
+      "model": "regional-prior-policy-v1/elo",
+      "probabilities": [
+        0.3889911244258437,
+        0.6110088755741563
+      ],
+      "class_labels": [
+        "home",
+        "away"
+      ],
+      "expected_home": 82.93830004602408,
+      "expected_away": 84.51295835710549,
+      "information_cutoff_utc": "2026-12-07T01:46:16.267615+00:00",
+      "eligible": false,
+      "training_cutoff_utc": "2026-12-07T00:00:00+00:00",
+      "available_inputs_cutoff_utc": "2026-12-07T01:46:15.860647+00:00"
+    },
+    "candidate": {
+      "league": "TR_BSL",
+      "home": "TR_BSL_95",
+      "away": "TR_BSL_9",
+      "model": "bsl-regional-sigmoid-ensemble-v1",
+      "probabilities": [
+        0.43832459757817,
+        0.56167540242183
+      ],
+      "class_labels": [
+        "home",
+        "away"
+      ],
+      "expected_home": 82.93830004602408,
+      "expected_away": 84.51295835710549,
+      "information_cutoff_utc": "2026-12-07T01:46:16.267615+00:00",
+      "eligible": false,
+      "training_cutoff_utc": "2026-12-07T00:00:00+00:00",
+      "available_inputs_cutoff_utc": "2026-12-07T01:46:15.860647+00:00"
+    }
+  },
+  "datasets": {
+    "data/competitions/TR_BSL.parquet": "ccc185897ac7267a636b3f07104b14384be5fd44e4bf6cef6401b60b0f10ea50",
+    "data/competitions/TR_BSL_teams.json": "1b735a858bb8ac5dd80df8b42a0733ddf85e1e8baf01b3593e0ad2b0ae8886f6",
+    "data/competitions/TR_BSL_fixture_ids.json": "87d0843e96b051f18e1ac6b519d8f30da946b0517c502ea1ded39bd61197a572"
+  },
+  "sha256": "359128252e7980060452a92b3d32fa61688606ca84f5b8b7e3d77ab3aa7b3fb2"
+}
