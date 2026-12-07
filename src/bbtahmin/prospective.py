@@ -18,6 +18,7 @@ import hashlib,json,subprocess
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from .atomic import create_exclusive
 from .quality import timestamp,validate_prediction,ARCHIVES
 
 SPEC='prospective-v1'
@@ -121,8 +122,7 @@ def freeze(predictions,fixtures,destination,now=None):
         selection_rule='Earliest verified future fixtures with supported identities; no outcome-based replacement.',
         note='Research predictions. Two games cannot establish general accuracy. Baseline and all limited-data flags remain visible.')
     payload['payload_sha256']=hashlib.sha256(canonical(payload)).hexdigest()
-    target=Path(destination);target.parent.mkdir(parents=True,exist_ok=True)
-    with target.open('x',encoding='utf8') as f:json.dump(payload,f,ensure_ascii=False,indent=2,allow_nan=False)
+    create_exclusive(destination,json.dumps(payload,ensure_ascii=False,indent=2,allow_nan=False))
     return payload
 
 

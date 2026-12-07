@@ -1,5 +1,7 @@
 data/raw/
 data/*.part
+# Staged create-once writes (bbtahmin.atomic); removed on success or error.
+.*.part
 data/bulten/iddaa_*.json
 __pycache__/
 *.pyc
