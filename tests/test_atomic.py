@@ -60,3 +60,22 @@ def test_check_reports_sharing_a_timestamp_both_survive(tmp_path):
     runs = sorted(json.loads(p.read_text(encoding="utf8"))["run"] for p in tmp_path.glob("check_*.json"))
     assert runs == [1, 2]
     assert not [p for p in tmp_path.iterdir() if p.name.startswith(".")]
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX permission bits")
+def test_frozen_file_gets_ordinary_permissions(tmp_path):
+    target = create_exclusive(tmp_path / "a.json", "x")
+    assert target.stat().st_mode & 0o777 == 0o644
+
+
+def test_staging_file_that_cannot_be_removed_does_not_fail_a_frozen_write(tmp_path, monkeypatch):
+    real_unlink = os.unlink
+
+    def held_open(path, *args, **kwargs):
+        if str(path).endswith(".part"):
+            raise PermissionError("held by a scanner")
+        return real_unlink(path, *args, **kwargs)
+
+    monkeypatch.setattr(atomic.os, "unlink", held_open)
+    target = create_exclusive(tmp_path / "a.json", "payload")
+    assert target.read_text(encoding="utf8") == "payload"
