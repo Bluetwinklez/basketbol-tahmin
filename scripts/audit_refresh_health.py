@@ -12,7 +12,7 @@ if __name__ == '__main__':
     parser.add_argument('current', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    report = transitions(json.loads(args.previous.read_text()), json.loads(args.current.read_text()))
+    report = transitions(json.loads(args.previous.read_text(encoding='utf8')), json.loads(args.current.read_text(encoding='utf8')))
     report['inputs'] = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (args.previous, args.current)}
     write_json(args.output, report)
     print(json.dumps({s:{k:len(v) if isinstance(v,list) else v for k,v in r.items()} for s,r in report['sports'].items()},indent=2))

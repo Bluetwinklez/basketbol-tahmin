@@ -11,7 +11,7 @@ def save(rows,code,season,root):
 
 
 def argentina(directory,root=ROOT,first=2023):
-    directory=Path(directory);license_text=(directory/'LICENSE-DATOS.md').read_text()
+    directory=Path(directory);license_text=(directory/'LICENSE-DATOS.md').read_text(encoding='utf8')
     if 'CC BY-SA 4.0' not in license_text:raise ValueError('Expected share-alike data license')
     revision=subprocess.check_output(['git','-C',str(directory),'rev-parse','HEAD'],text=True).strip()
     captured=pd.Timestamp.now(tz='UTC').isoformat();report=[];errors=[]
@@ -49,11 +49,11 @@ def argentina(directory,root=ROOT,first=2023):
 
 def mexico(directory,root=ROOT):
     directory=Path(directory)
-    if not (directory/'LICENSE.md').read_text().startswith('CC0'):raise ValueError('Expected CC0')
+    if not (directory/'LICENSE.md').read_text(encoding='utf8').startswith('CC0'):raise ValueError('Expected CC0')
     rev=subprocess.check_output(['git','-C',str(directory),'rev-parse','HEAD'],text=True).strip();files=[];errors=[]
     for p in sorted((directory/'north-america/mexico').glob('*_mx2*.txt')):
         season=p.name[:7];url=f'https://github.com/openfootball/world/blob/{rev}/{p.relative_to(directory).as_posix()}'
         try:
-            rows=parse_text(p.read_text(),'MX2',season,url,pd.Timestamp.now(tz='UTC').isoformat());files.append(dict(season=season,rows=save(rows,'MX2',season,root),source_url=url))
+            rows=parse_text(p.read_text(encoding='utf8'),'MX2',season,url,pd.Timestamp.now(tz='UTC').isoformat());files.append(dict(season=season,rows=save(rows,'MX2',season,root),source_url=url))
         except Exception as e:errors.append(dict(season=season,error=str(e)))
     r=dict(revision=rev,files=files,errors=errors,note='CC0 community records; missing 2025/26 and 2026/27 are not inferred.');write_json(Path(root)/'screenshot_mexico_collection.json',r);return r

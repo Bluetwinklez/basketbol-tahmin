@@ -119,7 +119,7 @@ def main():
                   predeclared_at_utc=pd.Timestamp.now(tz='UTC').isoformat(),default_promotion=False)
     protocol_path=root/'protocol.json'
     if protocol_path.exists():
-        previous=json.loads(protocol_path.read_text())
+        previous=json.loads(protocol_path.read_text(encoding='utf8'))
         if any(previous.get(k)!=json.loads(json.dumps(v)) for k,v in protocol.items() if k!='predeclared_at_utc'):
             raise ValueError('Experiment inputs or policy changed; use a new output directory/version')
     else: write_json(protocol_path,protocol)

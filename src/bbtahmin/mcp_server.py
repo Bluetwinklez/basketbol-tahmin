@@ -30,7 +30,7 @@ def create_server(root):
         cba=root/'data/cba_games.parquet'
         context=root/'data/context/club_games.parquet'
         governance=root/'docs/kanit/governance/coverage.json'
-        coverage=json.loads(governance.read_text()) if governance.exists() else None
+        coverage=json.loads(governance.read_text(encoding='utf8')) if governance.exists() else None
         return dict(coverage_inventory=coverage,auxiliary_club_games=len(pd.read_parquet(context)) if context.exists() else 0,games=len(g),leagues={str(k):int(v) for k,v in g.groupby('lig').size().items()},
                     asian_archives={p.stem:len(pd.read_parquet(p)) for p in (root/'data/asia').glob('*.parquet') if p.stem in ('KBL','JP_B1','JP_B2','PBA_GOV','PBA_COM','PBA_PHI')},
                     cba_games=len(pd.read_parquet(cba)) if cba.exists() else 0,
@@ -94,8 +94,8 @@ def create_server(root):
         from .football.data import load
         from .football.coverage import league_coverage
         return dict(coverage=league_coverage(load(root/'data/football')),
-                    collection=json.loads(collection.read_text()) if collection.exists() else None,
-                    saved_report=json.loads(report.read_text()) if report.exists() else None,
+                    collection=json.loads(collection.read_text(encoding='utf8')) if collection.exists() else None,
+                    saved_report=json.loads(report.read_text(encoding='utf8')) if report.exists() else None,
                     note='Separate football model; community results are not official confirmation.')
 
     @server.tool(annotations=readonly)

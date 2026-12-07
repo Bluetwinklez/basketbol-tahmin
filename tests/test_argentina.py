@@ -98,7 +98,7 @@ def test_source_failure_preserves_results_and_fixtures(tmp_path,monkeypatch):
     monkeypatch.setattr(a,'fetch',unavailable)
     result=a.collect(first=2026,last=2026)
     assert len(result)==1 and fixture.read_bytes()==b'prior snapshot'
-    report=json.loads((tmp_path/'docs/kanit/competitions/ARG_LNB_collection.json').read_text())
+    report=json.loads((tmp_path/'docs/kanit/competitions/ARG_LNB_collection.json').read_text(encoding='utf8'))
     assert report['errors'] and not report['official_current_refresh']
 
 
@@ -117,7 +117,7 @@ def test_published_argentina_forecasts_reused_in_new_local_ledger(tmp_path,monke
     monkeypatch.setattr('bbtahmin.tahmin.tahmin_et',no_recalculation)
     from pathlib import Path
     originals={p:p.read_bytes() for p in Path('data/argentina_ledger/forecasts').glob('*.json')
-               if pd.Timestamp(json.loads(p.read_text())['recorded_at_utc'])<=pd.Timestamp('2026-10-23T21:00Z')}
+               if pd.Timestamp(json.loads(p.read_text(encoding='utf8'))['recorded_at_utc'])<=pd.Timestamp('2026-10-23T21:00Z')}
     assert len(originals)==10
     # Replay the recorded source fixtures, not today's mutable provider snapshot.
     # Some originally upcoming games legitimately become finals after refresh.

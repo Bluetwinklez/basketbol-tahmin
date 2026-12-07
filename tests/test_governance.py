@@ -23,7 +23,7 @@ def fixture():
 def test_frozen_forecast_never_overwrites_and_checks_checksum(tmp_path):
     path=tmp_path/'forecast.json'
     frozen=model.freeze([prediction()],[fixture()],path,now='2026-10-22T21:00:00Z')
-    assert model.verify(json.loads(path.read_text()))==frozen
+    assert model.verify(json.loads(path.read_text(encoding='utf8')))==frozen
     with pytest.raises(FileExistsError):model.freeze([prediction()],[fixture()],path,now='2026-10-22T21:00:00Z')
     altered=copy.deepcopy(frozen);altered['forecasts'][0]['prediction']['ev_kazanir']=.9
     with pytest.raises(ValueError,match='checksum'):model.verify(altered)

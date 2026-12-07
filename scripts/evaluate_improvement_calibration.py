@@ -56,7 +56,7 @@ def main():
                   selection='Minimize log loss on strictly earlier OOS seasons only; no target tuning.',
                   production_default_changed=False,evidence_kind='exploratory_retrospective')
     path=root/'protocol.json'
-    if path.exists() and json.loads(path.read_text())!=json.loads(json.dumps(protocol)):
+    if path.exists() and json.loads(path.read_text(encoding='utf8'))!=json.loads(json.dumps(protocol)):
         raise ValueError('Changed calibration protocol; use a new output directory')
     if not path.exists():write_json(path,protocol)
     reports=[]

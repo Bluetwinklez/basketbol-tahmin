@@ -45,7 +45,7 @@ def test_daily_freezes_once_and_keeps_first_prediction(tmp_path, monkeypatch):
     assert again['upcoming'][0]['record_status'] == 'existing_immutable'
     assert again['performance']['winner_accuracy'] is None
     assert again['performance']['pending_games'] == 1
-    assert 'not available' in Path('rapor/daily/latest.md').read_text()
+    assert 'not available' in Path('rapor/daily/latest.md').read_text(encoding='utf8')
 
 
 def test_daily_final_settlement_reports_all_errors_and_does_not_count_pending(tmp_path, monkeypatch):
@@ -91,7 +91,7 @@ def test_source_failure_cannot_make_new_forecast(tmp_path, monkeypatch):
     monkeypatch.setattr(daily, 'refresh', lambda leagues: {'JP_B1': dict(status='failed', error='HTTP 403')})
     result = daily.run(['JP_B1'], update=True)
     assert not result['upcoming']
-    assert 'HTTP 403' in Path('rapor/daily/latest.md').read_text()
+    assert 'HTTP 403' in Path('rapor/daily/latest.md').read_text(encoding='utf8')
 
 
 def test_stale_existing_record_remains_visible_but_is_not_selected(tmp_path, monkeypatch):
@@ -151,8 +151,8 @@ def test_damaged_existing_record_cannot_be_silently_replaced(tmp_path,monkeypatc
     setup(tmp_path,monkeypatch)
     before=daily.run(['JP_B1'],now='2026-10-23T12:00Z')
     path=Path(before['upcoming'][0]['record'])
-    record=json.loads(path.read_text());record['forecasts'][0]['prediction']['ev_kazanir']=.99
-    path.write_text(json.dumps(record))
+    record=json.loads(path.read_text(encoding='utf8'));record['forecasts'][0]['prediction']['ev_kazanir']=.99
+    path.write_text(json.dumps(record), encoding='utf8')
     with pytest.raises(ValueError,match='Invalid existing forecast record'):
         daily.run(['JP_B1'],now='2026-10-23T13:00Z')
 

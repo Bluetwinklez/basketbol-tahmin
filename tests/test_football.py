@@ -101,7 +101,7 @@ def test_collection_retains_conflicting_finals(tmp_path):
     payload['matches'][0]['score']['ft']=[0,2];file.write_text(json.dumps(payload))
     with pytest.raises(RuntimeError,match='retained'):
         collect(2024,2024,json_dir=source,europe_dir=source,root=root)
-    r=json.loads((root/'collection.json').read_text())
+    r=json.loads((root/'collection.json').read_text(encoding='utf8'))
     assert any('Conflicting' in e['error'] for e in r['errors'])
     assert load(root).iloc[0].home_goals==1
 

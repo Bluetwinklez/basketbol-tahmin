@@ -25,7 +25,7 @@ def get(path,refresh=False):
         data=json.loads(raw)
         if not isinstance(data,list):raise ValueError('Unexpected KBL response, not an empty result')
         cache.parent.mkdir(parents=True,exist_ok=True);cache.write_bytes(raw);time.sleep(1.05)
-    return json.loads(cache.read_text())
+    return json.loads(cache.read_text(encoding='utf8'))
 
 
 def parse(rows,seasons,captured):

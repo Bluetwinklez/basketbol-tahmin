@@ -100,12 +100,12 @@ def collect(first=2010, last=None, refresh=False):
     # competitions; an unchanged result gains fresh provenance on refresh.
     g = save('ABA', records, fixtures, teams, sources, errors)
     report_path = Path('docs/kanit/competitions/ABA_collection.json')
-    report = json.loads(report_path.read_text())
+    report = json.loads(report_path.read_text(encoding='utf8'))
     report.update(omitted_undated=omitted, captured_at_utc=now.isoformat(),
                   final_rule='Only positive non-tied scores from earlier UTC days; same-day calendar scores unverified.',
                   timezone='Europe/Belgrade (calendar labels summer clocks CET)',
                   identity='League-scoped official abbreviations; sponsor aliases preserved; no cross-league merge.')
-    report_path.write_text(json.dumps(report, indent=2))
+    report_path.write_text(json.dumps(report, indent=2), encoding='utf8')
     if errors:
         print(json.dumps(dict(partial_errors=errors), indent=2), flush=True)
     return g

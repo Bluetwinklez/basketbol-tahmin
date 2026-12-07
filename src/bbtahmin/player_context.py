@@ -23,7 +23,7 @@ def archive_injuries(when=None,hours=2):
     raw=json.dumps(payload,sort_keys=True,allow_nan=False).encode();digest=hashlib.sha256(raw).hexdigest()
     root=Path('data/observations/injuries');root.mkdir(parents=True,exist_ok=True)
     target=root/(pd.Timestamp(published).strftime('%Y%m%dT%H%M%SZ')+'_'+digest[:12]+'.json')
-    with target.open('x') as f:json.dump(payload,f,indent=2,ensure_ascii=False,allow_nan=False)
+    with target.open('x',encoding='utf8') as f:json.dump(payload,f,indent=2,ensure_ascii=False,allow_nan=False)
     return dict(path=str(target),rows=len(records),published_at_utc=published.isoformat(),sha256=digest)
 
 
@@ -80,7 +80,7 @@ def context(home,away,when,as_of=None):
     if home==away:raise ValueError('Same team on both sides')
     if as_of is not None and timestamp(as_of)>pd.Timestamp.now(tz='UTC'):raise ValueError('Future information cutoff forbidden')
     fixture=timestamp(when);cutoff=min(fixture,timestamp(as_of or pd.Timestamp.now(tz='UTC')))
-    players=load_players();reports=[json.loads(p.read_text()) for p in sorted(Path('data/observations/injuries').glob('*.json'))]
+    players=load_players();reports=[json.loads(p.read_text(encoding='utf8')) for p in sorted(Path('data/observations/injuries').glob('*.json'))]
     return dict(league='NBA',home=home,away=away,fixture_utc=fixture.isoformat(),information_cutoff_utc=cutoff.isoformat(),
         home_rotation=rotation(players,home,cutoff),away_rotation=rotation(players,away,cutoff),
         injury_observation=injuries_asof(reports,away,home,fixture,cutoff),used_in_default_model=False,

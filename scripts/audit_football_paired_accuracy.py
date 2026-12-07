@@ -12,7 +12,7 @@ if __name__ == '__main__':
     raw = source.read_bytes()
     rows = json.loads(gzip.decompress(raw))
     prior = Path('docs/kanit/requested_football/cohort_audit_20261106.json')
-    audit = json.loads(prior.read_text())
+    audit = json.loads(prior.read_text(encoding='utf8'))
     if audit['source_sha256'] != hashlib.sha256(raw).hexdigest():
         raise ValueError('Saved prediction evidence changed')
     report = paired_accuracy(rows, VARIANTS, audit['simple_baselines']['event_ids'])

@@ -82,7 +82,7 @@ def main():
                            policy='First recorded pregame forecast; duplicates never count twice. Existing outcome audit is diagnostic, not an untouched holdout.'), stream, indent=2)
     if not args.verify_only:
         write_json(root/'football_history_health.json', inventory(load(), pd.Timestamp.now(tz='UTC')))
-    print(json.dumps(dict(verified_pinned_files=len(json.loads(path.read_text())['forecast_files']),
+    print(json.dumps(dict(verified_pinned_files=len(json.loads(path.read_text(encoding='utf8'))['forecast_files']),
                           current_forecast_files=len(current))))
 
 

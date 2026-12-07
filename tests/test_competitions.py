@@ -46,7 +46,7 @@ def test_fiba_stable_identity_and_nonfinal_exclusion():
 
 
 def test_female_brno_teams_remain_distinct():
-    catalog=json.loads(Path('data/competitions/ECW_teams.json').read_text())
+    catalog=json.loads(Path('data/competitions/ECW_teams.json').read_text(encoding='utf8'))
     assert coz('ECW','BK Zabiny Brno',catalog)=='ECW_892'
     assert coz('ECW','KP Brno',catalog)=='ECW_891'
     with pytest.raises(ValueError):coz('ECW','Brno',catalog)

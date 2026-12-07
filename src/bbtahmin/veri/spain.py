@@ -67,7 +67,7 @@ def collect(years=(2022,2023,2024,2025,2026)):
         if not games:raise ValueError('No finished Girona fixtures for requested season')
         for game in games:
             endpoint=API+game['id'];path=cache/(game['id']+'.json')
-            if path.exists():payload=json.loads(path.read_text())
+            if path.exists():payload=json.loads(path.read_text(encoding='utf8'))
             else:
                 time.sleep(max(0.,1.1-(time.monotonic()-last)))
                 with urllib.request.urlopen(urllib.request.Request(endpoint,headers={'Authorization':'Bearer '+token,'User-Agent':'BBTahminResearch/0.4'}),timeout=25) as r:payload=json.loads(read_limited(r,JSON_LIMIT))

@@ -25,7 +25,7 @@ def main():
                   cutoff='Whole target day withheld. Same fixed model; only verified result/date supplement differs.',
                   evidence_kind='exploratory_retrospective',production_default_changed=False)
     path=root/'protocol.json'
-    if path.exists() and json.loads(path.read_text())!=protocol:raise ValueError('Changed ablation inputs; use a new output version')
+    if path.exists() and json.loads(path.read_text(encoding='utf8'))!=protocol:raise ValueError('Changed ablation inputs; use a new output version')
     if not path.exists():write_json(path,protocol)
     rows=[];skipped=[];models={}
     for game in targets.to_dict('records'):

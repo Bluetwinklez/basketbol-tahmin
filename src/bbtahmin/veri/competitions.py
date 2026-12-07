@@ -146,7 +146,7 @@ def save(code,records,fixtures,teams,sources,errors,*,retain_archive=False):
     if not (retain_archive and not records and path.exists()):
         write_parquet(path,g)
     catalog=root/f'{code}_teams.json'
-    previous=json.loads(catalog.read_text()) if catalog.exists() else {}
+    previous=json.loads(catalog.read_text(encoding='utf8')) if catalog.exists() else {}
     for key,entry in teams.items():
         old=previous.get(key,{})
         entry['aliases']=sorted(set(entry.get('aliases',[])+old.get('aliases',[])+([old['name']] if old.get('name') else [])))
@@ -174,7 +174,7 @@ def collect_fiba(code):
         # Reuse a previously downloaded exact source page where available.
         local=ROOT/f'{code}_2024_history.html' if year==2024 else ROOT/f'{code}_{year}.html'
         current=pd.Timestamp.now(tz='UTC');active=current.year+(current.month>=7)
-        html=local.read_text() if local.exists() and year<active else fetch(url,refresh=year>=active)
+        html=local.read_text(encoding='utf8') if local.exists() and year<active else fetch(url,refresh=year>=active)
         rows=fiba_games(html,code,year);r,f,t=normalize_fiba(rows,code,year)
         captured=pd.Timestamp.now(tz='UTC').isoformat()
         for row in r+f:

@@ -53,7 +53,7 @@ def test_failed_pull_is_reused_as_failure_and_retried_next_run(tmp_path, monkeyp
         with pytest.raises(subprocess.CalledProcessError):
             data.git_source('football.json')
     assert len(calls) == 2
-    assert (path/'retained.txt').read_text() == 'previous source'
+    assert (path/'retained.txt').read_text(encoding='utf8') == 'previous source'
 
 
 def test_refresh_retains_nested_source_errors_and_continues(monkeypatch):
@@ -99,7 +99,7 @@ def test_failed_initial_clone_is_cleaned_and_next_session_recovers(tmp_path, mon
         assert list(Path('.runtime/openfootball').iterdir()) == []
     with data.source_refresh_session():
         path = data.git_source('europe')
-        assert (path / 'LICENSE.md').read_text() == 'CC0'
+        assert (path / 'LICENSE.md').read_text(encoding='utf8') == 'CC0'
         assert data.git_source('europe') == path
         assert len(calls) == 2
         assert list(path.parent.iterdir()) == [path]

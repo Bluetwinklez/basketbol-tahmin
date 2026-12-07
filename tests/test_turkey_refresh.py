@@ -59,7 +59,7 @@ def provider(tmp_path, monkeypatch):
 def test_valid_refresh_publishes_table_and_preserves_event_identity(provider):
     root, _ = provider
     assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
-    table = json.loads((root/'TR_BSL_standings.json').read_text())
+    table = json.loads((root/'TR_BSL_standings.json').read_text(encoding='utf8'))
     assert table['round'] == 1 and len(table['tables']['general']) == 8
     fixtures, results = daily.source_facts('TR_BSL')
     assert fixtures[0]['event_id'] == 'TR_BSL_legacy'
@@ -81,7 +81,7 @@ def test_invalid_refresh_reports_failure_and_keeps_all_snapshots(provider, endpo
     inputs[endpoint] = bad
     assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'failed'
     assert previous == {p: p.read_bytes() for p in root.iterdir()}
-    report = json.loads(Path('docs/kanit/competitions/TR_BSL_collection.json').read_text())
+    report = json.loads(Path('docs/kanit/competitions/TR_BSL_collection.json').read_text(encoding='utf8'))
     assert report['errors'][0]['category'] == category
     assert report['errors'][0]['source'].endswith(endpoint)
 
@@ -113,5 +113,5 @@ def test_atomic_write_keeps_target_when_serializer_fails(tmp_path):
         raise OSError('synthetic write failure')
     with pytest.raises(OSError):
         competitions.atomic_write(target, fail)
-    assert target.read_text() == 'old'
+    assert target.read_text(encoding='utf8') == 'old'
     assert list(tmp_path.iterdir()) == [target]

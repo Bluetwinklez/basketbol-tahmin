@@ -120,7 +120,7 @@ def predict(home,away,home_score,away_score,period,remaining,observed_at,minutes
     quarter_path=Path('data/cba_quarters.parquet')
     quarter_fingerprint=hashlib.sha256(quarter_path.read_bytes()).hexdigest()
     evidence=Path('docs/kanit/cba/manifest.json')
-    manifest=json.loads(evidence.read_text()) if evidence.exists() else {}
+    manifest=json.loads(evidence.read_text(encoding='utf8')) if evidence.exists() else {}
     result.update(home=home,away=away,observed_at_utc=date.tz_convert('UTC').isoformat(),
         replay=bool(replay),transition=transition,input_source='Manual observed game state; not an automatic live feed',
         prior=prior,model='cba-remaining-ridge-v1',quarter_dataset_sha256=quarter_fingerprint,

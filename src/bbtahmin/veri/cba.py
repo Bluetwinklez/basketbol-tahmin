@@ -102,7 +102,7 @@ def collect(first=2022,last=2027):
         date_precision='day; same-day results excluded',
         regulation_minutes='48 through 2024-25; 40 from 2025-26; explicit live override required when uncertain')
     Path('docs/kanit/cba').mkdir(parents=True,exist_ok=True)
-    Path('docs/kanit/cba/collection.json').write_text(json.dumps(report,indent=2))
+    Path('docs/kanit/cba/collection.json').write_text(json.dumps(report,indent=2),encoding='utf8')
     print(json.dumps(report,indent=2),flush=True)
     return g
 
