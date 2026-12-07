@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from .public_bytes import read_limited
+
 BASE = 'https://sportsbookv2.iddaa.com/sportsbook/'
 ENDPOINTS = {'events': 'events?st=2&type=0&version=0',
              'competitions': 'competitions', 'markets': 'get_market_config'}
@@ -37,9 +39,7 @@ def _get(endpoint):
     request = urllib.request.Request(BASE+endpoint,headers={'User-Agent':'bbtahmin/0.2 research',
                                                            'Accept':'application/json'})
     with urllib.request.urlopen(request,timeout=20) as response:
-        raw = response.read(4_000_001)
-    if len(raw)>4_000_000:
-        raise ValueError('Bulletin response exceeds 4 MB')
+        raw = read_limited(response,4_000_000,'Bulletin response')
     payload = json.loads(raw)
     if not isinstance(payload,dict) or payload.get('isSuccess') is not True or 'data' not in payload:
         raise ValueError('Bulletin upstream returned an unsuccessful response')

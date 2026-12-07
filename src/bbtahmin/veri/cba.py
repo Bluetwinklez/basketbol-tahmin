@@ -13,6 +13,8 @@ from pathlib import Path
 import pandas as pd
 from bs4 import BeautifulSoup
 
+from .public_bytes import read_limited, replace_atomic
+
 BASE='https://basketball.realgm.com'
 PREFIX='/international/league/40/Chinese-CBA'
 ROOT=Path('data/raw/cba/realgm')
@@ -22,9 +24,9 @@ def fetch(path):
     cache=ROOT/(hashlib.sha256(path.encode()).hexdigest()+'.html')
     if not cache.exists():
         with urllib.request.urlopen(urllib.request.Request(BASE+path,headers={'User-Agent':'bbtahmin/0.2 research'}),timeout=25) as r:
-            raw=r.read(3_000_001)
-        if len(raw)>3_000_000:raise ValueError('CBA response too large')
-        cache.parent.mkdir(parents=True,exist_ok=True);cache.write_bytes(raw)
+            raw=read_limited(r,3_000_000,'CBA response')
+        raw.decode('utf8')  # validate before the page is cached for good
+        replace_atomic(cache,raw)
     return cache.read_text('utf8')
 
 
