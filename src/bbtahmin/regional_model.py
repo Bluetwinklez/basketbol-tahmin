@@ -42,11 +42,17 @@ def walk_forward(code):
     return evaluate_folds(code, load(code))
 
 
-def predict(code, home, away, when):
+def predict(code, home, away, when, *, information_time=None, calibration_challenger=False):
     date = pd.Timestamp(when)
     if pd.isna(date) or date.tzinfo is None:
         raise ValueError('Timezone-aware fixture required')
     date = date.tz_convert('UTC'); cutoff = date.floor('D')
+    if information_time is not None:
+        from .quality import timestamp
+        clock = timestamp(information_time)
+        if clock >= date:
+            raise ValueError('Shadow information must predate tipoff')
+        cutoff = min(cutoff, clock.floor('D'))
     g = load(code); g = g[g.tarih_utc < cutoff]
     catalog = json.loads(Path(f'data/competitions/{code}_teams.json').read_text(encoding='utf8'))
     if home == away or any(t not in catalog for t in (home, away)):
@@ -57,7 +63,8 @@ def predict(code, home, away, when):
                  ev=home, dep=away, ev_skor=np.nan, dep_skor=np.nan, tarafsiz_saha=False)
     all_g = pd.concat([g, pd.DataFrame([query])], ignore_index=True)
     with threadpool_limits(limits=1):
-        probs, scores, errors, info = fit_fold(all_g, build_features(all_g), season)
+        probs, scores, errors, info = fit_fold(all_g, build_features(all_g), season,
+                                              calibration_challenger=calibration_challenger)
     index = all_g[all_g.sezon == season].mac_id.tolist().index(query['mac_id'])
     total = max(0., float(scores[1][index] + errors[1]['bias']))
     margin = float(np.clip(scores[0][index], -total, total))
