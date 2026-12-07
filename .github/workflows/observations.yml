@@ -25,7 +25,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install --require-hashes -r requirements-lock.txt
-      - run: python -m pip install --no-deps -e .
+      - run: python -m pip install --no-deps --no-build-isolation -e .
       - name: Collect actual published reports and scoreboard observations
         id: collect
         continue-on-error: true
