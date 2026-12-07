@@ -1,16 +1,23 @@
 import hashlib
 import json
+import os
 import subprocess
+import tempfile
 import time
 from collections import deque
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
+from .public_bytes import FILE_LIMIT, replace_atomic
+
 AGENT = 'BBTahminResearch/0.1 (local basketball research)'
 # Görev üst sınırı dakikada 15; ilk koşu 15/dk ile 429 aldığı için daha düşük tutulur.
 MIN_SPACING = 6.1
 PER_MINUTE = 10
+# Statuses that describe the resource itself. Anything else (429, 5xx) is transient: it must
+# not replace a good cached copy, and a later run must ask again instead of failing forever.
+LASTING = frozenset({200, 404, 410})
 
 class CachedHTTP:
     def __init__(self):
@@ -27,13 +34,17 @@ class CachedHTTP:
         path.parent.mkdir(parents=True, exist_ok=True)
         meta_path = path.with_suffix('.json')
         if not refresh and path.exists() and meta_path.exists():
-            meta = json.loads(meta_path.read_text('utf8'))
-            if meta['status'] == 200 or (meta['status'] == 404 and url.endswith('/robots.txt')):
-                self.events.append(dict(url=url, cached=True, status=meta['status']))
+            try:
+                meta = json.loads(meta_path.read_text('utf8'))
+                status = meta['status']
+            except (ValueError, KeyError, TypeError):
+                status = None  # unreadable metadata from an interrupted write: fetch again
+            if status == 200 or (status == 404 and url.endswith('/robots.txt')):
+                self.events.append(dict(url=url, cached=True, status=status))
                 self.last_url = meta.get('url', url)
                 return path.read_bytes()
-            if meta['status']==429: self.blocked.add(urlparse(url).netloc)
-            raise RuntimeError(f"Önbellekte HTTP {meta['status']}: {url}")
+            if status in LASTING:
+                raise RuntimeError(f"Önbellekte HTTP {status}: {url}")
         if urlparse(url).netloc in self.blocked:
             raise RuntimeError(f'HTTP 429 sonrası bu oturumda kaynak durduruldu: {url}')
         if robots:
@@ -55,19 +66,34 @@ class CachedHTTP:
             time.sleep(delay)
             self.last_call = time.monotonic()
             self.calls.append(self.last_call)
-        result = subprocess.run(['node','scripts/fetch.mjs',url,str(path),AGENT],
-                                capture_output=True,text=True,timeout=55)
-        if result.returncode:
-            raise RuntimeError(f'{url}: {result.stderr}')
-        meta = json.loads(result.stdout)
-        meta['requested_url'] = url
-        self.last_url = meta.get('url', url)
-        meta_path.write_text(json.dumps(meta,indent=2),'utf8')
-        self.events.append(dict(url=url,cached=False,status=meta['status']))
-        if meta['status'] == 429:
-            self.blocked.add(urlparse(url).netloc)
-        if meta['status'] == 404 and url.endswith('/robots.txt'):
-            return b''
-        if meta['status'] != 200:
-            raise RuntimeError(f"HTTP {meta['status']}: {url}")
-        return path.read_bytes()
+        fd, staged = tempfile.mkstemp(dir=path.parent, prefix=f'.{path.name}.', suffix='.part')
+        os.close(fd)
+        try:
+            result = subprocess.run(['node','scripts/fetch.mjs',url,staged,AGENT,str(FILE_LIMIT)],
+                                    capture_output=True,text=True,timeout=55)
+            if result.returncode:
+                raise RuntimeError(f'{url}: {result.stderr}')
+            meta = json.loads(result.stdout)
+            meta['requested_url'] = url
+            status = meta['status']
+            self.last_url = meta.get('url', url)
+            self.events.append(dict(url=url,cached=False,status=status))
+            if status == 429:
+                self.blocked.add(urlparse(url).netloc)
+            if status in LASTING:
+                # Drop the old status first: an interruption then leaves a cache miss, never a
+                # new body under an old status or an old body under a new one.
+                meta_path.unlink(missing_ok=True)
+                os.chmod(staged, 0o644)
+                os.replace(staged, path)
+                replace_atomic(meta_path, json.dumps(meta,indent=2).encode('utf8'))
+            if status == 404 and url.endswith('/robots.txt'):
+                return b''
+            if status != 200:
+                raise RuntimeError(f"HTTP {status}: {url}")
+            return path.read_bytes()
+        finally:
+            try:
+                os.unlink(staged)
+            except OSError:
+                pass
