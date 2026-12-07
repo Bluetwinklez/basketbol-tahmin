@@ -1,0 +1,65 @@
+{
+  "spec": "paired-forward-forecast-v1",
+  "experiment_id": "c402017fe4292a4669b2b030b4f9a4ef0f96740d57779a1d77d4f42426846981",
+  "recorded_at_utc": "2026-12-07T07:45:04.461769+00:00",
+  "fixture": {
+    "event_id": "TR_BSL_BID2026_1518196",
+    "provider_event_id": "1518196",
+    "league": "TR_BSL",
+    "home": "TR_BSL_9",
+    "away": "TR_BSL_84",
+    "start_utc": "2026-12-13T15:00:00+00:00",
+    "captured_at": "2026-12-07T07:45:01.599361+00:00",
+    "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+    "status": "scheduled",
+    "source_sha256": "c5c895e13b37bd7601edfa97117706109483e9670f641e4248630a767bed94c0"
+  },
+  "predictions": {
+    "reference": {
+      "league": "TR_BSL",
+      "home": "TR_BSL_9",
+      "away": "TR_BSL_84",
+      "model": "regional-prior-policy-v1/elo",
+      "probabilities": [
+        0.7920039755040298,
+        0.2079960244959702
+      ],
+      "class_labels": [
+        "home",
+        "away"
+      ],
+      "expected_home": 91.94622997016249,
+      "expected_away": 79.89683845128381,
+      "information_cutoff_utc": "2026-12-07T07:45:04.461769+00:00",
+      "eligible": true,
+      "training_cutoff_utc": "2026-12-07T00:00:00+00:00",
+      "available_inputs_cutoff_utc": "2026-12-07T07:45:04.092558+00:00"
+    },
+    "candidate": {
+      "league": "TR_BSL",
+      "home": "TR_BSL_9",
+      "away": "TR_BSL_84",
+      "model": "bsl-regional-sigmoid-ensemble-v1",
+      "probabilities": [
+        0.9259635242317867,
+        0.07403647576821326
+      ],
+      "class_labels": [
+        "home",
+        "away"
+      ],
+      "expected_home": 91.94622997016249,
+      "expected_away": 79.89683845128381,
+      "information_cutoff_utc": "2026-12-07T07:45:04.461769+00:00",
+      "eligible": true,
+      "training_cutoff_utc": "2026-12-07T00:00:00+00:00",
+      "available_inputs_cutoff_utc": "2026-12-07T07:45:04.092558+00:00"
+    }
+  },
+  "datasets": {
+    "data/competitions/TR_BSL.parquet": "ccc185897ac7267a636b3f07104b14384be5fd44e4bf6cef6401b60b0f10ea50",
+    "data/competitions/TR_BSL_teams.json": "1b735a858bb8ac5dd80df8b42a0733ddf85e1e8baf01b3593e0ad2b0ae8886f6",
+    "data/competitions/TR_BSL_fixture_ids.json": "87d0843e96b051f18e1ac6b519d8f30da946b0517c502ea1ded39bd61197a572"
+  },
+  "sha256": "499a389cdf1899acd7e0a053ef1b8f34d4a03d5ba872f7c69298795bbd469e31"
+}
