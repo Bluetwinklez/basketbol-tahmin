@@ -25,63 +25,17 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-          cache: pip
+          # No pip cache: this job parses untrusted responses, and a cache it saved would be
+          # restored by later scheduled runs before anything is verified.
       - run: python -m pip install --require-hashes -r requirements-lock.txt
       - run: python -m pip install --no-deps --no-build-isolation -e .
-      - name: Restore source repositories for incremental updates
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            .runtime/openfootball/
-            .runtime/futbol-argentino-data/
-          key: sports-sources-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: sports-sources-v1-${{ runner.os }}-
-      # The cache is written by an earlier collect run. A run compromised through a hostile
-      # source or dependency could plant hooks, fsmonitor, filter drivers or a foreign remote in
-      # a cached clone, which the next `git pull` would execute. Anything beyond a plain clone of
-      # the expected repository is discarded and cloned again.
-      - name: Discard tampered source repositories
-        shell: bash
-        run: |
-          set -euo pipefail
-          for repo in .runtime/openfootball/* .runtime/futbol-argentino-data; do
-            [ -e "$repo" ] || continue
-            reason=''
-            if [ -L "$repo" ] || [ ! -d "$repo/.git" ] || [ -L "$repo/.git" ] || [ -L "$repo/.git/config" ]; then
-              reason='not a plain clone'
-            elif [ -e "$repo/.git/config.worktree" ] || [ -e "$repo/.git/commondir" ] || [ -s "$repo/.git/info/attributes" ]; then
-              reason='unexpected git metadata'
-            elif find "$repo/.git/hooks" -type f ! -name '*.sample' 2>/dev/null | grep -q .; then
-              reason='hook installed'
-            else
-              while IFS= read -r key; do
-                case "$key" in
-                  core.repositoryformatversion|core.filemode|core.bare|core.logallrefupdates|remote.origin.url|remote.origin.fetch|branch.*.remote|branch.*.merge) ;;
-                  *) reason="config key $key"; break ;;
-                esac
-              done < <(git config --file "$repo/.git/config" --name-only --list)
-              url=$(git config --file "$repo/.git/config" remote.origin.url || true)
-              if [ -z "$reason" ] && ! [[ "$url" =~ ^https://github\.com/(openfootball/[a-z0-9.-]+|rhinoah/futbol-argentino-data)\.git$ ]]; then
-                reason='unexpected remote'
-              fi
-            fi
-            if [ -n "$reason" ]; then
-              printf '::warning::Discarding cached %q: %s\n' "$repo" "$reason"
-              rm -rf -- "$repo"
-            fi
-          done
+      # Source repositories are cloned fresh (depth 1) on every run. A cache of earlier clones
+      # would let a run compromised through a hostile source or dependency plant hooks, a
+      # foreign remote, alternates or archive entries that the next scheduled run executes.
       - name: Refresh independent football and basketball sources
         id: collect
         continue-on-error: true
         run: python scripts/refresh_sports.py ${{ github.event.schedule == '45 4 * * 0' && '--backfill' || '' }}
-      - name: Save source repositories even after partial collection
-        if: always() && steps.collect.outcome != 'skipped'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            .runtime/openfootball/
-            .runtime/futbol-argentino-data/
-          key: sports-sources-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Independently confirm football fixtures
         id: fixtures
         if: always() && steps.collect.outcome != 'skipped'
@@ -252,7 +206,7 @@ jobs:
           for attempt in 1 2 3 4; do
             git fetch --no-tags origin main
             git reset --hard origin/main
-            git -c core.hooksPath=/dev/null cherry-pick --no-commit "$commit"
+            git -c core.hooksPath=/dev/null cherry-pick --no-commit -X no-renames "$commit"
             if git diff --cached --quiet; then echo 'Nothing new to publish on the latest main.'; exit 0; fi
             # Fixed message: the bundle's own message and author are not trusted.
             git -c core.hooksPath=/dev/null commit --no-verify -q -m 'Refresh separate sports archives and frozen forecasts'

@@ -96,7 +96,7 @@ jobs:
             git fetch --no-tags origin "$GITHUB_REF_NAME"
             git reset --hard FETCH_HEAD
             target=$(git rev-parse HEAD)
-            git -c core.hooksPath=/dev/null cherry-pick --no-commit "$commit"
+            git -c core.hooksPath=/dev/null cherry-pick --no-commit -X no-renames "$commit"
             if git diff --cached --quiet; then echo 'Nothing new to publish.'; exit 0; fi
             git -c core.hooksPath=/dev/null commit --no-verify -q -m 'Collect Argentina LNB history and record independent evaluation'
             bash "$verify" argentina "$target" HEAD

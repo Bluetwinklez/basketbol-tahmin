@@ -114,3 +114,25 @@ def test_argentina_profile_allows_only_its_own_paths(repo):
     assert change(repo, 'argentina').returncode == 0
     write(repo, 'data/schedules/NBA.json', '{"x": 3}\n')
     assert 'outside the data allowlist' in change(repo, 'argentina').stdout
+
+
+@pytest.mark.parametrize('rel', [
+    'data/improvement_shadow/checks/2026-12-01T00-00-00.json',
+    'docs/kanit/prospective/2026-10-23.json',
+    'docs/kanit/daily_runtime/forecasts/abc.json',
+])
+def test_frozen_records_outside_data_are_append_only_in_pull_requests(repo, rel):
+    write(repo, rel, '{"p": 0.5}\n')
+    assert change(repo, 'any').returncode == 0
+    write(repo, rel, '{"p": 0.99}\n')
+    result = change(repo, 'any')
+    assert result.returncode == 1 and 'append-only (M)' in result.stdout
+    (repo / rel).unlink()
+    assert 'append-only (D)' in change(repo, 'any').stdout
+
+
+def test_unreadable_range_fails_instead_of_passing_empty(repo):
+    result = subprocess.run(['bash', str(SCRIPT), 'sports', 'HEAD', '0' * 40], cwd=repo, env=ENV,
+                            capture_output=True, text=True)
+    assert result.returncode != 0
+    assert 'OK' not in result.stdout
