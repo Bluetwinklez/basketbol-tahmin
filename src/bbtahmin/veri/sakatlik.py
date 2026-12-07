@@ -11,6 +11,7 @@ import urllib.request
 from datetime import timedelta
 from pathlib import Path
 import pandas as pd
+from .public_bytes import PDF_LIMIT, read_limited, replace_atomic
 from .teams import ALIASES, _key
 
 URL = 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_{tarih}_{saat}.pdf'
@@ -78,11 +79,10 @@ def son_rapor(an, geriye_saat=30):
                 istek = urllib.request.Request(URL.format(tarih=t.strftime('%Y-%m-%d'), saat=_saat_adi(t)),
                                                headers={'User-Agent': 'Mozilla/5.0 (bbtahmin)'})
                 with urllib.request.urlopen(istek, timeout=20) as y:
-                    veri = y.read()
-            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
+                    veri = read_limited(y, PDF_LIMIT, 'Injury report')
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError):
                 continue
-            ONBELLEK.mkdir(parents=True, exist_ok=True)
-            yol.write_bytes(veri)
+            replace_atomic(yol, veri)
         with pdfplumber.open(yol) as pdf:
             metin = '\n'.join(p.extract_text() or '' for p in pdf.pages)
         tablo = ayristir(metin,include_dates=True)

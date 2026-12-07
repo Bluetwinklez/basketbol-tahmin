@@ -5,6 +5,7 @@ from urllib.parse import urlencode
 import pandas as pd
 from bs4 import BeautifulSoup
 from .competitions import fetch
+from .public_bytes import JSON_LIMIT,read_limited
 
 BG='https://comps.basketball.bg/games.inc.php'
 
@@ -80,7 +81,7 @@ def parnu():
     if not match or not token:raise ValueError('Public club calendar configuration missing')
     url=match[1]+'/rest/v1/games?select=*&order=game_date.desc&limit=1000'
     with urllib.request.urlopen(urllib.request.Request(url,headers={'apikey':token[1],'Authorization':'Bearer '+token[1]}),timeout=25) as r:
-        data=json.load(r)
+        data=json.loads(read_limited(r,JSON_LIMIT))
     if not isinstance(data,list) or len(data)>=1000:raise ValueError('Invalid or potentially truncated public club calendar')
     captured=pd.Timestamp.now(tz='UTC').isoformat();rows=[];states={};competitions={}
     allowed={'OlyBet Eesti-Läti korvpalliliiga':'EE_LV_M','Optibet Eesti-Läti Korvpalliliiga':'EE_LV_M',
