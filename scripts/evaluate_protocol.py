@@ -7,7 +7,7 @@ from bbtahmin.evaluation import paired,metrics,equal_coverage
 
 
 def main():
- manifest=json.loads(Path('docs/kanit/winner/manifest.json').read_text())
+ manifest=json.loads(Path('docs/kanit/winner/manifest.json').read_text(encoding='utf8'))
  from bbtahmin.prospective import fingerprint
  if manifest.get('source_code_sha256')!=fingerprint():raise ValueError('Winner evaluation code fingerprint is stale; rerun evaluate_winners.py')
  for path,digest in manifest['files'].items():

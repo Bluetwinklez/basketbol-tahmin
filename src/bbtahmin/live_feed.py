@@ -78,5 +78,5 @@ def capture(provider='espn'):
     root=Path('data/observations/live');root.mkdir(parents=True,exist_ok=True)
     raw=json.dumps(report,sort_keys=True,allow_nan=False).encode();digest=hashlib.sha256(raw).hexdigest()
     path=root/(captured.strftime('%Y%m%dT%H%M%S')+'_'+digest[:12]+'.json')
-    with path.open('x') as f:json.dump(report,f,indent=2,allow_nan=False)
+    with path.open('x',encoding='utf8') as f:json.dump(report,f,indent=2,allow_nan=False)
     return report

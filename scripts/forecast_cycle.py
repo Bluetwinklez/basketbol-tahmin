@@ -24,9 +24,9 @@ def main():
   refresh_europe(payload,captured)
   result=generate(path,args.record)
  else:
-  record=json.loads(Path(args.record).read_text());result=settle(record,results)
+  record=json.loads(Path(args.record).read_text(encoding='utf8'));result=settle(record,results)
   stamp=pd.Timestamp(captured).strftime('%Y%m%dT%H%M%SZ');target=root/f'check_{stamp}.json'
-  with target.open('x') as f:json.dump(result,f,indent=2,allow_nan=False)
+  with target.open('x',encoding='utf8') as f:json.dump(result,f,indent=2,allow_nan=False)
  print(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False))
 
 if __name__=='__main__':main()

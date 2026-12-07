@@ -47,5 +47,5 @@ def context(snapshot,registry,event_id,as_of):
 
 
 def local_context(event_id,as_of):
-    return context(json.loads(Path('data/context/venue_schedule.json').read_text()),
-        json.loads(Path('data/context/venues.json').read_text()),event_id,as_of)
+    return context(json.loads(Path('data/context/venue_schedule.json').read_text(encoding='utf8')),
+        json.loads(Path('data/context/venues.json').read_text(encoding='utf8')),event_id,as_of)

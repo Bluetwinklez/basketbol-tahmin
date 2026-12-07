@@ -78,5 +78,5 @@ def test_turkey_current_source_failure_preserves_archive_and_is_visible(tmp_path
     result=turkey.collect(first=2026,last=2026)
     assert result.mac_id.tolist()==['TR_BSL_T7']
     assert fixture.read_bytes()==b'previous fixture snapshot'
-    report=json.loads((tmp_path/'docs/kanit/competitions/TR_BSL_collection.json').read_text())
+    report=json.loads((tmp_path/'docs/kanit/competitions/TR_BSL_collection.json').read_text(encoding='utf8'))
     assert report['errors'][0]['retained_previous_snapshot']

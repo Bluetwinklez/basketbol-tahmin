@@ -20,7 +20,7 @@ def main():
         except Exception as e:report['providers'][name]=dict(status='failed',error=type(e).__name__+': '+str(e))
     root=Path('data/observations/runs');root.mkdir(parents=True,exist_ok=True)
     path=root/(captured.strftime('%Y%m%dT%H%M%S')+'.json')
-    with path.open('x') as f:json.dump(report,f,indent=2)
+    with path.open('x',encoding='utf8') as f:json.dump(report,f,indent=2)
     print(json.dumps(report,indent=2))
     if all(v['status']=='failed' for v in report['providers'].values()):sys.exit(1)
 

@@ -7,7 +7,7 @@ from bbtahmin.quality import assess
 
 
 def main():
- source=Path('docs/kanit/competitions/2026-10-22_reconstruction.json');old=json.loads(source.read_text());rows=[]
+ source=Path('docs/kanit/competitions/2026-10-22_reconstruction.json');old=json.loads(source.read_text(encoding='utf8'));rows=[]
  for item in old['fixtures']:
   p=item['prediction'];code=p['lig']
   if code not in ('ECW','FEC'):continue

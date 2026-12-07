@@ -97,7 +97,7 @@ def main():
     args=parser.parse_args();root=Path(args.output);root.mkdir(parents=True,exist_ok=True)
     loaded={code:load(code) for code in args.leagues};code_hash=fingerprint()
     path=root/'protocol.json'
-    previous=json.loads(path.read_text()) if path.exists() else None
+    previous=json.loads(path.read_text(encoding='utf8')) if path.exists() else None
     if previous and 'target_seasons' not in previous:
         raise ValueError('Legacy protocol has no pinned seasons; preserve it and use a new output directory')
     as_of=args.as_of or (previous['as_of_date'] if previous else pd.Timestamp.now(tz='UTC').strftime('%Y-%m-%d'))

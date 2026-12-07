@@ -44,7 +44,7 @@ def collect(per_season=40):
             else:errors.append(error)
     pd.DataFrame(records).to_parquet('data/cba_quarters.parquet',index=False)
     Path('docs/kanit/cba/quarter_collection.json').write_text(json.dumps(dict(games=len(records),errors=errors,
-        sampling='40 uniformly spaced fixtures per season, 2023-24 through 2025-26; no outcome-based selection'),indent=2))
+        sampling='40 uniformly spaced fixtures per season, 2023-24 through 2025-26; no outcome-based selection'),indent=2),encoding='utf8')
     print('Quarter games collected:',len(records),flush=True)
 
 

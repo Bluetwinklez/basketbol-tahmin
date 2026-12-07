@@ -19,7 +19,7 @@ def main():
            '|---|---|---:|---:|---|---:|---:|']
     path=root/'football/summary.json'
     if path.exists():
-        for report in json.loads(path.read_text())['reports']:
+        for report in json.loads(path.read_text(encoding='utf8'))['reports']:
             a=report['summaries']['baseline']['all'];b=report['summaries']['prior_selected_policy']['all']
             lines.append(f"| {report['league']} | {report['target_season']} | {a['games']} | {a['accuracy']:.2%} | {report['selected_using_prior_period']} + kalibrasyon | {b['accuracy']:.2%} | {b['log_loss']-a['log_loss']:+.5f} |")
     else: lines.append('| Deney henüz tamamlanmadı | | | | | | |')
@@ -32,7 +32,7 @@ def main():
             '|---|---|---|---:|---:|---:|---:|']
     path=root/'basketball/summary.json'
     if path.exists():
-        for report in json.loads(path.read_text())['reports']:
+        for report in json.loads(path.read_text(encoding='utf8'))['reports']:
             for season,variants in report['summaries'].items():
                 base=variants['baseline']['all']
                 for name,values in variants.items():
@@ -41,7 +41,7 @@ def main():
                     lines.append(f"| {report['league']} | {season} | {name} | {base['games']} | {base['accuracy']:.2%} | {candidate['accuracy']:.2%} | {candidate['log_loss']-base['log_loss']:+.5f} |")
     ablation=root/'football-data-ablation-v2/summary.json'
     if ablation.exists():
-        data=json.loads(ablation.read_text())
+        data=json.loads(ablation.read_text(encoding='utf8'))
         lines+=['','## Futbol: yalnız veri değişiminin etkisi','',
                 f"{data['scored_fixture_count']} yeni lisanslı finalin tamamı, aynı Poisson modeli ve aynı maçlarla karşılaştırıldı. "
                 'Yeni doğrulanmış sonuçlar ve açık tarih düzeltmeleri veri değişikliğidir. Hedef UTC gününün tamamı eğitimden çıkarıldı. '
@@ -53,13 +53,13 @@ def main():
             lines.append(f"| {row['league']} | {a['games']} | {a['winner_accuracy']:.2%} | {b['winner_accuracy']:.2%} | {a['log_loss']:.5f} / {b['log_loss']:.5f} |")
     calibration=root/'calibration/summary.json'
     if calibration.exists():
-        report=json.loads(calibration.read_text());n=sum(len(r['reports']) for r in report['reports'])
+        report=json.loads(calibration.read_text(encoding='utf8'));n=sum(len(r['reports']) for r in report['reports'])
         lines+=['','## Önceki dönem olasılık kalibrasyonu','',
                 f'{len(report["reports"])} ligde {n} karşılaştırma kaydedildi. Sıcaklık parametresi yalnız daha önceki sezonun '
                 'örneklem dışı tahminlerinde seçildi; hedef sezon etiketleri seçime katılmadı. Skor ortalamaları ve aralıkları değiştirilmedi.']
     shadow=Path('data/improvement_shadow/latest.json')
     if shadow.exists():
-        forward=json.loads(shadow.read_text());identities=set()
+        forward=json.loads(shadow.read_text(encoding='utf8'));identities=set()
         for path in Path('data/improvement_shadow/experiments').glob('*/forecasts/*.json'):
             fixture=json.loads(path.read_text(encoding='utf8'))['fixture'];identities.add((fixture['league'],fixture['event_id']))
         lines+=['','## Sonuç öncesi paralel kayıt','',

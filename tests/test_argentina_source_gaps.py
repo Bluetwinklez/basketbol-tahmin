@@ -20,7 +20,7 @@ def test_missing_current_source_retains_archive_and_reports_pinned_path(tmp_path
     assert report['errors'][0]['season']=='2026'
     assert '/revision123/data/partidos-2026.csv' in report['errors'][0]['source_url']
     assert prior.read_bytes()==b'original snapshot'
-    assert json.loads((root/'screenshot_argentina_collection.json').read_text())==report
+    assert json.loads((root/'screenshot_argentina_collection.json').read_text(encoding='utf8'))==report
 
 
 def test_ineligible_rows_are_not_reported_as_success(tmp_path,monkeypatch):

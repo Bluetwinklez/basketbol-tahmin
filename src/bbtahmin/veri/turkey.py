@@ -265,7 +265,7 @@ def collect(first=2016, last=None):
     if standings_snapshot is not None:
         write_json(registry_path,registry)
         write_json(previous_path.with_name('TR_BSL_standings.json'),standings_snapshot)
-    target=Path('docs/kanit/competitions/TR_BSL_collection.json');report=json.loads(target.read_text())
+    target=Path('docs/kanit/competitions/TR_BSL_collection.json');report=json.loads(target.read_text(encoding='utf8'))
     report.update(current_sources='beIN publisher fixtures and standings; historical TBLStat numerical facts',
         source_team_identity_map=BEIN_IDS, unknown_provider_teams=[12998],
         current_result_rule='Standings results have day precision; cannot automatically settle exact-time forecasts.',

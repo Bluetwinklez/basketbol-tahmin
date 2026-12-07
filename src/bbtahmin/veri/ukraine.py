@@ -119,8 +119,8 @@ def collect(first=2020, last=None):
             counts.append(dict(year=year, provider_season=sid, export_type=kind, finals=len(r), fixtures=len(f)))
         print('Ukraine', year, counts[-1], flush=True)
     result = save('UKR', records, fixtures, teams, sources, errors)
-    target = Path('docs/kanit/competitions/UKR_collection.json'); report = json.loads(target.read_text())
+    target = Path('docs/kanit/competitions/UKR_collection.json'); report = json.loads(target.read_text(encoding='utf8'))
     report.update(counts=counts, source=PAGE, timezone='Europe/Kyiv',
         limitations='Only published result-only exports, no same-day finals. Wartime interruptions, neutral/bubble venues and historical publication times are not independently certified.')
-    target.write_text(json.dumps(report, indent=2))
+    target.write_text(json.dumps(report, indent=2), encoding='utf8')
     return result

@@ -16,12 +16,12 @@ def collect(first=2018, last=None, directory=None, root=ROOT, current_only=False
     revision=None
     if code in ('BR1','BR2'):
         directory=Path(directory) if directory else git_source('south-america', refresh=True)
-        if not (directory/'LICENSE.md').read_text().startswith('CC0'): raise ValueError('Expected CC0 license')
+        if not (directory/'LICENSE.md').read_text(encoding='utf8').startswith('CC0'): raise ValueError('Expected CC0 license')
         revision=subprocess.check_output(['git','-C',str(directory),'rev-parse','HEAD'],text=True).strip()
     else:
         directory=None  # These leagues have no Brazilian text-file fallback.
     json_directory=Path(json_directory) if json_directory else git_source('football.json', refresh=True)
-    if not (json_directory/'LICENSE.md').read_text().startswith('CC0'): raise ValueError('Expected CC0 license')
+    if not (json_directory/'LICENSE.md').read_text(encoding='utf8').startswith('CC0'): raise ValueError('Expected CC0 license')
     json_revision=subprocess.check_output(['git','-C',str(json_directory),'rev-parse','HEAD'],text=True).strip()
     root=Path(root); root.mkdir(parents=True,exist_ok=True); files=[]; errors=[]
     for year in range(first,last+1):

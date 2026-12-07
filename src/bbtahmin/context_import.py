@@ -54,23 +54,23 @@ def asof(records,when):
 
 
 def ingest(source,identity_file,destination='data/context/imports'):
-    records=[json.loads(line) for line in Path(source).read_text().splitlines() if line.strip()]
-    accepted,rejected=validate(records,json.loads(Path(identity_file).read_text()))
+    records=[json.loads(line) for line in Path(source).read_text(encoding='utf8').splitlines() if line.strip()]
+    accepted,rejected=validate(records,json.loads(Path(identity_file).read_text(encoding='utf8')))
     digest=hashlib.sha256(Path(source).read_bytes()).hexdigest();root=Path(destination)/digest
     root.mkdir(parents=True,exist_ok=True)
     report=dict(input_sha256=digest,accepted=len(accepted),rejected=len(rejected),
         historical_publication_time_unknown=sum(r['available_at'] is None for r in accepted),
         used_in_default_model=False,records=accepted,quarantine=rejected)
     for previous in Path(destination).glob('*/manifest.json'):
-        for old in json.loads(previous.read_text()).get('records',[]):
+        for old in json.loads(previous.read_text(encoding='utf8')).get('records',[]):
             for new in accepted:
                 fields=('competition','season','gender','home','away','home_score','away_score','event_time')
                 if old['event_id']==new['event_id'] and any(old[k]!=new[k] for k in fields):
                     raise ValueError('Persisted observation conflict requires explicit review')
     target=root/'manifest.json'
     if target.exists():
-        old=json.loads(target.read_text())
+        old=json.loads(target.read_text(encoding='utf8'))
         if old!=report:raise ValueError('Existing immutable import differs')
     else:
-        with target.open('x') as f:json.dump(report,f,indent=2,ensure_ascii=False)
+        with target.open('x',encoding='utf8') as f:json.dump(report,f,indent=2,ensure_ascii=False)
     return report

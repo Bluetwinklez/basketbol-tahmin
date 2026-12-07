@@ -20,7 +20,7 @@ def main():
     for code in codes:
         records,folds[code],skipped[code]=model.walk_forward(code);outputs[code]=records
         collection=Path(f'docs/kanit/asia_data/{code}_collection.json')
-        campaign=json.loads(collection.read_text()).get('current_model_season') if collection.exists() else None
+        campaign=json.loads(collection.read_text(encoding='utf8')).get('current_model_season') if collection.exists() else None
         if records.empty:continue
         for (season,variant),p in records.groupby(['sezon','variant']):
             result=metrics(p.y,p.p);rate=result['accuracy'];n=result['n'];z=1.959963984540054

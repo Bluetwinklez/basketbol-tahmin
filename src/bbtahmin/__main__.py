@@ -178,9 +178,9 @@ def main():
             result=generate(args.fixtures,args.output,args.limit)
         else:
             from .prospective import settle
-            result=settle(json.loads(Path(args.record).read_text()),json.loads(Path(args.results).read_text()))
+            result=settle(json.loads(Path(args.record).read_text(encoding='utf8')),json.loads(Path(args.results).read_text(encoding='utf8')))
             target=Path(args.output);target.parent.mkdir(parents=True,exist_ok=True)
-            with target.open('x') as f:json.dump(result,f,indent=2,allow_nan=False)
+            with target.open('x',encoding='utf8') as f:json.dump(result,f,indent=2,allow_nan=False)
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
     elif args.command=='canli-veri-topla':
         import json
@@ -267,7 +267,7 @@ def main():
         g=load();codes=set(g.ev)|set(g.dep)
         result=predict(coz('CBA',args.ev,codes),coz('CBA',args.dep,codes),*args.skor,
                        args.periyot,args.kalan,args.tarih,args.dakika,args.replay,
-                       json.loads(Path(args.previous_state).read_text()) if args.previous_state else None,args.score_correction)
+                       json.loads(Path(args.previous_state).read_text(encoding='utf8')) if args.previous_state else None,args.score_correction)
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
     elif args.command=='bulten':
         import json

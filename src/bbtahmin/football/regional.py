@@ -25,7 +25,7 @@ def normalize(frame,source,captured):
 
 def collect(directory,root=ROOT):
     directory=Path(directory)
-    if 'Open Data Commons Attribution License' not in (directory/'README.md').read_text():raise ValueError('Source attribution license missing')
+    if 'Open Data Commons Attribution License' not in (directory/'README.md').read_text(encoding='utf8'):raise ValueError('Source attribution license missing')
     rev=subprocess.check_output(['git','-C',str(directory),'rev-parse','HEAD'],text=True).strip()
     p=directory/'data/results/games.parquet';source=f'https://github.com/schochastics/football-data/blob/{rev}/data/results/games.parquet'
     captured=pd.Timestamp.now(tz='UTC').isoformat();rows=normalize(pd.read_parquet(p),source,captured)
