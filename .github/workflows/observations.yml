@@ -23,7 +23,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-          cache: pip
+          # No pip cache: this job parses untrusted responses, and a cache it saved would be
+          # restored by later scheduled runs before anything is verified.
       - run: python -m pip install --require-hashes -r requirements-lock.txt
       - run: python -m pip install --no-deps --no-build-isolation -e .
       - name: Collect actual published reports and scoreboard observations
@@ -92,12 +93,12 @@ jobs:
           for attempt in 1 2 3 4; do
             git fetch --no-tags origin main
             git reset --hard origin/main
-            git -c core.hooksPath=/dev/null cherry-pick --no-commit "$commit"
+            git -c core.hooksPath=/dev/null cherry-pick --no-commit -X no-renames "$commit"
             if git diff --cached --quiet; then echo 'Nothing new to publish on the latest main.'; exit 0; fi
             # Fixed message: the bundle's own message and author are not trusted.
             git -c core.hooksPath=/dev/null commit --no-verify -q -m 'Archive timestamped pregame observations'
             # The base is chosen by the collect job, so check exactly what lands on main.
-            bash "$verify" sports origin/main HEAD
+            bash "$verify" observations origin/main HEAD
             if git -c core.hooksPath=/dev/null push origin HEAD:main; then exit 0; fi
             sleep $((attempt * 15))
           done

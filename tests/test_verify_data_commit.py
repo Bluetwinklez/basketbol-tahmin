@@ -114,3 +114,47 @@ def test_argentina_profile_allows_only_its_own_paths(repo):
     assert change(repo, 'argentina').returncode == 0
     write(repo, 'data/schedules/NBA.json', '{"x": 3}\n')
     assert 'outside the data allowlist' in change(repo, 'argentina').stdout
+
+
+@pytest.mark.parametrize('rel', [
+    'data/improvement_shadow/checks/2026-12-01T00-00-00.json',
+    'docs/kanit/prospective/2026-10-23.json',
+    'docs/kanit/daily_runtime/forecasts/abc.json',
+    'docs/kanit/daily_runtime/check_20261023T113631838217Z.json',
+    'docs/kanit/cba/prospective/2026-10-22T1243Z.json',
+])
+def test_frozen_records_outside_data_are_append_only_in_pull_requests(repo, rel):
+    write(repo, rel, '{"p": 0.5}\n')
+    assert change(repo, 'any').returncode == 0
+    write(repo, rel, '{"p": 0.99}\n')
+    result = change(repo, 'any')
+    assert result.returncode == 1 and 'append-only (M)' in result.stdout
+    (repo / rel).unlink()
+    assert 'append-only (D)' in change(repo, 'any').stdout
+
+
+def test_unreadable_range_fails_instead_of_passing_empty(repo):
+    result = subprocess.run(['bash', str(SCRIPT), 'sports', 'HEAD', '0' * 40], cwd=repo, env=ENV,
+                            capture_output=True, text=True)
+    assert result.returncode != 0
+    assert 'OK' not in result.stdout
+
+
+@pytest.mark.parametrize('rel', ['data/refresh/known_missing.json', 'data/improvement_policy/current.json'])
+def test_curated_policy_files_change_only_through_pull_requests(repo, rel):
+    write(repo, rel, '[]\n')
+    write(repo, 'data/refresh/20261207T000000Z.json', '{}\n')
+    result = change(repo, 'sports')
+    assert result.returncode == 1 and 'human-curated policy file' in result.stdout
+    assert 'data/refresh/20261207T000000Z.json' not in result.stdout
+    write(repo, rel, '[1]\n')
+    assert change(repo, 'any').returncode == 0
+
+
+def test_runtime_notes_beside_frozen_records_stay_editable(repo):
+    write(repo, 'docs/kanit/daily_runtime/latest.md', 'a\n')
+    write(repo, 'docs/kanit/daily_runtime/check_1.json', '{}\n')
+    assert change(repo, 'any').returncode == 0
+    write(repo, 'docs/kanit/daily_runtime/latest.md', 'b\n')
+    write(repo, 'docs/kanit/daily_runtime/check_2.json', '{}\n')
+    assert change(repo, 'any').returncode == 0

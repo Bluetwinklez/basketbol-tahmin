@@ -6,15 +6,19 @@
 #   sports        data/ and the generated docs/kanit evidence folders only
 #   observations  data/observations/ only
 #   argentina     Argentina LNB history, ledger and evaluation evidence only
-#   any           any path (pull requests); the rules below then apply to data/ only
+#   any           any path (pull requests); the rules below then apply to data/ and to
+#                 frozen records elsewhere only
 #
 # Fails when the change from <from> to <to>:
 #   - touches a path outside the allowlist,
 #   - is anything but a regular 100644 file being added, modified or deleted
 #     (symlinks, submodules, executables and type changes are refused),
 #   - touches .gitattributes, .gitmodules or .lfsconfig,
-#   - modifies or deletes a frozen record: forecasts, ledger checks, experiment
-#     protocols and source snapshots may only be added.
+#   - in an automated profile, touches a human-curated policy file (the known-missing
+#     list that silences refresh alerts, the improvement policy registry),
+#   - modifies or deletes a frozen record: forecasts, ledger and shadow checks,
+#     experiment protocols, source snapshots, and the prospective evidence and
+#     runtime settlement reports under docs/kanit may only be added.
 # Renames are disabled, so a move is seen as a delete of its source plus an add.
 # Paths are read NUL-separated and printed escaped: they come from untrusted commits
 # and must not inject workflow commands into the log.
@@ -29,8 +33,17 @@ case "$profile" in
   any) allow='' ;;
   *) echo "unknown allowlist: $profile" >&2; exit 2 ;;
 esac
-frozen='^data/(.+/)?forecasts/|^data/[^/]+_ledger/check_[^/]+\.json$|^data/[^/]+/experiments/[^/]+/(protocol\.json|source_snapshot\.json\.gz)$'
+frozen='^data/(.+/)?forecasts/|^data/[^/]+_ledger/check_[^/]+\.json$|^data/[^/]+/experiments/[^/]+/(protocol\.json|source_snapshot\.json\.gz)$|^data/improvement_shadow/checks/|^docs/kanit/(.+/)?prospective/|^docs/kanit/[^/]+_runtime/(forecasts/|check_[^/]+\.json$)'
+# Read as trusted policy by later scheduled runs; only a reviewed pull request may change them.
+curated='^data/refresh/known_missing\.json$|^data/improvement_policy/'
 meta='(^|/)\.(gitattributes|gitmodules|lfsconfig)$'
+
+# The diff is written to a file first: inside a process substitution a failing
+# `git diff` (bad ref, missing object) would be invisible to `set -e` and the loop
+# would report zero changed paths as a pass.
+changes=$(mktemp)
+trap 'rm -f "$changes"' EXIT
+git diff --no-renames --no-ext-diff --no-textconv --raw -z "$from" "$to" >"$changes"
 
 bad=0
 checked=0
@@ -39,8 +52,12 @@ while IFS= read -r -d '' info && IFS= read -r -d '' path; do
   checked=$((checked + 1))
   reason=''
   if [ -n "$allow" ]; then
-    [[ "$path" =~ $allow ]] || reason='outside the data allowlist'
-  elif ! [[ "$path" =~ ^data/ ]]; then
+    if ! [[ "$path" =~ $allow ]]; then
+      reason='outside the data allowlist'
+    elif [[ "$path" =~ $curated ]]; then
+      reason='human-curated policy file'
+    fi
+  elif ! [[ "$path" =~ ^data/ || "$path" =~ $frozen ]]; then
     continue
   fi
   if [ -z "$reason" ]; then
@@ -58,7 +75,7 @@ while IFS= read -r -d '' info && IFS= read -r -d '' path; do
     printf '::error::%q: %s (%s)\n' "$path" "$reason" "$status"
     bad=1
   fi
-done < <(git diff --no-renames --no-ext-diff --no-textconv --raw -z "$from" "$to")
+done <"$changes"
 
 [ "$bad" -eq 0 ] && echo "Checked $checked changed paths: OK"
 exit "$bad"
