@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pip-audit
-        run: python -m pip install --upgrade pip pip-audit
+        run: python -m pip install --require-hashes -r requirements-audit-lock.txt
       - name: Audit Python requirements
         shell: bash
         run: |
@@ -37,9 +37,11 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
-      - name: Audit the hash-pinned lock
+      - name: Audit the hash-pinned locks
         if: always()
-        run: pip-audit --disable-pip --no-deps -r requirements-lock.txt
+        run: |
+          pip-audit --disable-pip --no-deps -r requirements-lock.txt
+          pip-audit --disable-pip --no-deps -r requirements-mcp-lock.txt
   node-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
