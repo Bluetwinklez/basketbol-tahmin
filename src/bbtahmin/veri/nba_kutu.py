@@ -4,10 +4,13 @@ https://github.com/sportsdataverse/sportsdataverse-data (MIT lisanslı paket; ve
 Dosyalar data/raw/espn/ altında önbelleğe alınır. ESPN maçı, Basketball Reference maç kimliğine
 (NBA_YYYYMMDD0EVKODU) tarih ve ev sahibi koduyla eşlenir; eşleşmeyenler sayılır ve atlanır.
 """
+import io
 import json
 import urllib.request
 from pathlib import Path
 import pandas as pd
+
+from .public_bytes import FILE_LIMIT, read_limited, replace_atomic
 
 URL = 'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/{etiket}/{dosya}_{yil}.parquet'
 ONBELLEK = Path('data/raw/espn')
@@ -18,11 +21,12 @@ ESPN_KOD = {'BKN': 'BRK', 'CHA': 'CHO', 'GS': 'GSW', 'NO': 'NOP', 'NY': 'NYK', '
 def _indir(etiket, dosya, yil, yenile=False):
     yol = ONBELLEK / f'{dosya}_{yil}.parquet'
     if yenile or not yol.exists():
-        ONBELLEK.mkdir(parents=True, exist_ok=True)
         istek = urllib.request.Request(URL.format(etiket=etiket, dosya=dosya, yil=yil),
                                        headers={'User-Agent': 'bbtahmin/0.1'})
         with urllib.request.urlopen(istek, timeout=120) as y:
-            yol.write_bytes(y.read())
+            raw = read_limited(y, FILE_LIMIT, 'Release file')
+        pd.read_parquet(io.BytesIO(raw))  # a truncated or error body must not replace a good cache
+        replace_atomic(yol, raw)
     return pd.read_parquet(yol)
 
 

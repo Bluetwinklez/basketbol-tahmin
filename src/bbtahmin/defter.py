@@ -55,6 +55,7 @@ def espn_doldur(defter):
     Basketball Reference sayfaları önbellekte olduğu için süren gecenin sonuçlarını göstermez."""
     import json
     import urllib.request
+    from .veri.public_bytes import JSON_LIMIT, read_limited
     from .veri.nba_kutu import ESPN_KOD
     bos = defter[(defter.lig == 'NBA') & defter.gercek_ev.isna()]
     gunler = {pd.Timestamp(t).tz_convert('America/New_York').strftime('%Y%m%d') for t in bos.mac_utc}
@@ -63,7 +64,7 @@ def espn_doldur(defter):
             istek = urllib.request.Request(f'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={gun}',
                                            headers={'User-Agent': 'bbtahmin/0.1'})
             with urllib.request.urlopen(istek, timeout=20) as y:
-                olaylar = json.load(y)['events']
+                olaylar = json.loads(read_limited(y, JSON_LIMIT))['events']
         except Exception:
             continue
         for e in olaylar:
@@ -85,6 +86,7 @@ def espn_doldur(defter):
 def bdl_doldur(defter):
     """ESPN'in dolduramadığı NBA satırları için yedek kaynak: balldontlie (BALLDONTLIE_API_KEY gerekir).
     Anahtar yalnızca ortam değişkeninden okunur; yoksa sessizce atlanır."""
+    from .veri.public_bytes import JSON_LIMIT, read_limited
     import json
     import os
     import urllib.request
@@ -103,7 +105,7 @@ def bdl_doldur(defter):
             istek = urllib.request.Request(f'https://api.balldontlie.io/v1/games?dates[]={gun}&per_page=100',
                                            headers={'Authorization': anahtar, 'User-Agent': 'bbtahmin/0.1'})
             with urllib.request.urlopen(istek, timeout=20) as y:
-                maclar = json.load(y)['data']
+                maclar = json.loads(read_limited(y, JSON_LIMIT))['data']
         except Exception:
             continue
         for m in maclar:

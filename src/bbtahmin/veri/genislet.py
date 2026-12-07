@@ -14,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import euroleague
+from .public_bytes import FILE_LIMIT, read_limited
 from .http import CachedHTTP
 from .nba_kutu import ESPN_KOD
 from .schema import normalize
@@ -32,7 +33,7 @@ def download(tag, name, year, refresh=False):
         path.parent.mkdir(parents=True, exist_ok=True)
         request = urllib.request.Request(url, headers={'User-Agent': 'bbtahmin/0.1'})
         with urllib.request.urlopen(request, timeout=90) as response:
-            raw = response.read()
+            raw = read_limited(response, FILE_LIMIT, 'Release file')
         temporary = path.with_suffix('.part')
         temporary.write_bytes(raw)
         try:

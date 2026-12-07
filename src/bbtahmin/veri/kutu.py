@@ -13,6 +13,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pandas as pd
+from .public_bytes import JSON_LIMIT, read_limited, replace_atomic
 
 URL = 'https://api-live.euroleague.net/v3/competitions/{lig}/seasons/{sezon}/games/{no}/stats'
 AGENT = 'bbtahmin/0.1 (+github.com/Bluetwinklez; kisisel arastirma)'
@@ -48,9 +49,8 @@ def _indir(mac_id, sinirlayici, deneme=4):
         sinirlayici.bekle()
         try:
             with urllib.request.urlopen(istek, timeout=30) as yanit:
-                veri = json.loads(yanit.read())
-            ONBELLEK.mkdir(parents=True, exist_ok=True)
-            yol.write_text(json.dumps(veri, ensure_ascii=False), 'utf8')
+                veri = json.loads(read_limited(yanit, JSON_LIMIT))
+            replace_atomic(yol, json.dumps(veri, ensure_ascii=False).encode('utf8'))
             return veri
         except urllib.error.HTTPError as e:
             if e.code == 404:
