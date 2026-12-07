@@ -26,6 +26,11 @@ def fetch(url,refresh=False,*,cache=True):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'bbtahmin/0.3 research'}),timeout=25) as r:
                     raw=r.read(6_000_001)
+                    # read(amt) returns what arrived when the server closes before Content-Length
+                    # bytes instead of raising; a short page would be parsed as if complete.
+                    missing=getattr(r,'length',None)
+                    if isinstance(missing,int) and missing>0 and len(raw)<=6_000_000:
+                        raise IncompleteRead(raw,missing)
                 break
             except IncompleteRead:
                 # Discard partial response bytes; retain the last complete cache.

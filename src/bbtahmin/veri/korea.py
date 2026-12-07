@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 import pandas as pd
 from .asia import save
+from .public_bytes import read_limited
 
 BASE='https://api.kbl.or.kr/'
 HEADERS={'User-Agent':'BasketballPregameResearch/0.5','Channel':'WEB','TeamCode':'XX',
@@ -20,8 +21,7 @@ ALIASES={'70':['Anyang KGC','Anyang KGC Ginseng Corp'],
 def get(path,refresh=False):
     cache=Path('data/raw/asia/kbl')/(hashlib.sha256(path.encode()).hexdigest()+'.json')
     if refresh or not cache.exists():
-        with urllib.request.urlopen(urllib.request.Request(BASE+path,headers=HEADERS),timeout=25) as r:raw=r.read(5_000_001)
-        if len(raw)>5_000_000:raise ValueError('KBL response exceeds bound')
+        with urllib.request.urlopen(urllib.request.Request(BASE+path,headers=HEADERS),timeout=25) as r:raw=read_limited(r,5_000_000,'KBL response')
         data=json.loads(raw)
         if not isinstance(data,list):raise ValueError('Unexpected KBL response, not an empty result')
         cache.parent.mkdir(parents=True,exist_ok=True);cache.write_bytes(raw);time.sleep(1.05)

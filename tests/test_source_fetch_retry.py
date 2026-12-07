@@ -67,3 +67,83 @@ def test_incomplete_read_discards_partial_bytes_and_bounds_retry(tmp_path, monke
         assert len(responses) == 3 and sleeps == [1, 2]
     assert all(r.closed for r in responses)
     assert not list(tmp_path.glob('*.part'))
+
+
+class _ShortServer:
+    """Announce a body length, send half of it, then close: a truncated real HTTP response."""
+
+    def __enter__(self):
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        self.hits = []
+        hits = self.hits
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                hits.append(self.path)
+                self.send_response(200)
+                self.send_header('Content-Length', '2000')
+                self.end_headers()
+                self.wfile.write(b'[' + b'1,' * 499)
+                self.close_connection = True
+
+            def log_message(self, *args):
+                pass
+
+        self.server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.url = f'http://127.0.0.1:{self.server.server_address[1]}'
+        return self
+
+    def __exit__(self, *exc):
+        self.server.shutdown()
+        self.server.server_close()
+
+
+def _direct_urlopen(monkeypatch, module):
+    import urllib.request
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    monkeypatch.setattr(module.urllib.request, 'urlopen', opener.open)
+
+
+def test_truncated_page_is_retried_and_never_cached(tmp_path, monkeypatch):
+    from http.client import IncompleteRead
+    monkeypatch.setattr(c, 'ROOT', tmp_path)
+    sleeps = []
+    monkeypatch.setattr(c.time, 'sleep', sleeps.append)
+    _direct_urlopen(monkeypatch, c)
+    with _ShortServer() as server:
+        url = server.url + '/fixtures'
+        old = tmp_path / (hashlib.sha256(url.encode()).hexdigest() + '.html')
+        old.write_text('old', encoding='utf8')
+        with pytest.raises(IncompleteRead):
+            c.fetch(url, True)
+        with pytest.raises(IncompleteRead):
+            c.fetch(url, cache=False)
+        assert len(server.hits) == 6
+    assert old.read_text(encoding='utf8') == 'old'
+    assert sleeps == [1, 2, 1, 2]
+
+
+def test_truncated_cba_page_is_not_cached(tmp_path, monkeypatch):
+    from bbtahmin.veri import cba
+    monkeypatch.setattr(cba, 'ROOT', tmp_path)
+    _direct_urlopen(monkeypatch, cba)
+    with _ShortServer() as server:
+        monkeypatch.setattr(cba, 'BASE', server.url)
+        with pytest.raises(ValueError, match='missing'):
+            cba.fetch('/schedule')
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize('module_name,call', [('korea', lambda m: m.get('x', refresh=True)), ('iddaa', lambda m: m._get('x'))])
+def test_truncated_json_feed_reports_truncation(tmp_path, monkeypatch, module_name, call):
+    import importlib
+    module = importlib.import_module(f'bbtahmin.veri.{module_name}')
+    monkeypatch.chdir(tmp_path)
+    _direct_urlopen(monkeypatch, module)
+    with _ShortServer() as server:
+        monkeypatch.setattr(module, 'BASE', server.url + '/')
+        with pytest.raises(ValueError, match='missing'):
+            call(module)
+    assert not (tmp_path / 'data').exists()
