@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-07T20:06:52.856342+00:00",
+  "fixture": {
+    "event_id": "DE1_217785cb8685ae1236f4528f",
+    "league": "DE1",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "tsg 1899 hoffenheim",
+    "away": "fc bayern munchen",
+    "home_name": "TSG 1899 Hoffenheim",
+    "away_name": "FC Bayern München",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/de.1.json",
+    "captured_at_utc": "2026-12-07T20:01:54.875269+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-13T16:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401884707",
+      "league": "DE1",
+      "season_year": 2026,
+      "start_utc": "2026-12-13T16:30:00+00:00",
+      "captured_at": "2026-12-07T20:06:17.023830+00:00",
+      "home_name": "TSG Hoffenheim",
+      "away_name": "Bayern Munich",
+      "provider_home_id": "7911",
+      "provider_away_id": "132",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401884707",
+      "status": "scheduled",
+      "event_id": "DE1_217785cb8685ae1236f4528f",
+      "home": "tsg 1899 hoffenheim",
+      "away": "fc bayern munchen"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "DE1",
+    "home": "tsg 1899 hoffenheim",
+    "away": "fc bayern munchen",
+    "expected_home_goals": 1.3538278648198552,
+    "expected_away_goals": 2.3986445351450194,
+    "probabilities": {
+      "home": 0.20535869882947133,
+      "draw": 0.1889785417660499,
+      "away": 0.6056627594044788
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      2
+    ],
+    "over": {
+      "1.5": 0.8885085543974386,
+      "2.5": 0.7233401547698378,
+      "3.5": 0.5167435344535242
+    },
+    "both_teams_score": 0.6743688499235849,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-07",
+    "training_games": 910,
+    "prior_team_games": {
+      "tsg 1899 hoffenheim": 101,
+      "fc bayern munchen": 102
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "5d0133ea794a8cb1b1cd4d346e96aa51201d34fe9b4fa5ed6face29993640a00",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-07T20:06:51.406185+00:00",
+    "information_cutoff_exclusive": "2026-12-07",
+    "teams": {
+      "tsg 1899 hoffenheim": {
+        "prior_finals": 216,
+        "active_season_finals": 12,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      },
+      "fc bayern munchen": {
+        "prior_finals": 216,
+        "active_season_finals": 12,
+        "last_final_date": "2026-12-04",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "46f6797b2573b587a5b295aaced0eebe56ecb49edb6eaa5d7589de4baa93547b"
+}

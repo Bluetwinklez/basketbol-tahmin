@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-07T20:06:52.922924+00:00",
+  "fixture": {
+    "event_id": "EN1_2652c84149dd0fe9d52315e9",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "crystal palace fc",
+    "away": "manchester united fc",
+    "home_name": "Crystal Palace FC",
+    "away_name": "Manchester United FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-07T20:01:54.875269+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-13T19:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879207",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-13T19:00:00+00:00",
+      "captured_at": "2026-12-07T20:06:16.487668+00:00",
+      "home_name": "Crystal Palace",
+      "away_name": "Manchester United",
+      "provider_home_id": "384",
+      "provider_away_id": "360",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879207",
+      "status": "scheduled",
+      "event_id": "EN1_2652c84149dd0fe9d52315e9",
+      "home": "crystal palace fc",
+      "away": "manchester united fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "crystal palace fc",
+    "away": "manchester united fc",
+    "expected_home_goals": 1.681533121029297,
+    "expected_away_goals": 1.6912016805742298,
+    "probabilities": {
+      "home": 0.38425815816612363,
+      "draw": 0.227450101197256,
+      "away": 0.3882917406366204
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8500339247569271,
+      "2.5": 0.6549712033656507,
+      "3.5": 0.43567292705503396
+    },
+    "both_teams_score": 0.6639093322570571,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-07",
+    "training_games": 1130,
+    "prior_team_games": {
+      "crystal palace fc": 113,
+      "manchester united fc": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "5d0133ea794a8cb1b1cd4d346e96aa51201d34fe9b4fa5ed6face29993640a00",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-07T20:06:51.406185+00:00",
+    "information_cutoff_exclusive": "2026-12-07",
+    "teams": {
+      "crystal palace fc": {
+        "prior_finals": 242,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      },
+      "manchester united fc": {
+        "prior_finals": 242,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "aaa08aa24f945fa6e551599fb5b2cf09cd05ece77643270e6520f0628d3da9ac"
+}

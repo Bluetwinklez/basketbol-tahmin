@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-07T20:06:53.044016+00:00",
+  "fixture": {
+    "event_id": "ES1_107541cc5d2de09de460b4f8",
+    "league": "ES1",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "real sociedad de futbol",
+    "away": "getafe cf",
+    "home_name": "Real Sociedad de Fútbol",
+    "away_name": "Getafe CF",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/es.1.json",
+    "captured_at_utc": "2026-12-07T20:01:54.875269+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-13",
+    "verified_start_utc": "2026-12-13T17:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401882768",
+      "league": "ES1",
+      "season_year": 2026,
+      "start_utc": "2026-12-13T17:30:00+00:00",
+      "captured_at": "2026-12-07T20:06:17.323111+00:00",
+      "home_name": "Real Sociedad",
+      "away_name": "Getafe",
+      "provider_home_id": "89",
+      "provider_away_id": "2922",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401882768",
+      "status": "scheduled",
+      "event_id": "ES1_107541cc5d2de09de460b4f8",
+      "home": "real sociedad de futbol",
+      "away": "getafe cf"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "ES1",
+    "home": "real sociedad de futbol",
+    "away": "getafe cf",
+    "expected_home_goals": 1.59870113244224,
+    "expected_away_goals": 0.9360706263336956,
+    "probabilities": {
+      "home": 0.5288179864320166,
+      "draw": 0.2504226233998147,
+      "away": 0.22075939016816903
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.7197639590727529,
+      "2.5": 0.4650748723089712,
+      "3.5": 0.2498819708432153
+    },
+    "both_teams_score": 0.4849551092257989,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-07",
+    "training_games": 1129,
+    "prior_team_games": {
+      "real sociedad de futbol": 113,
+      "getafe cf": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "5d0133ea794a8cb1b1cd4d346e96aa51201d34fe9b4fa5ed6face29993640a00",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-07T20:06:51.406185+00:00",
+    "information_cutoff_exclusive": "2026-12-07",
+    "teams": {
+      "real sociedad de futbol": {
+        "prior_finals": 242,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      },
+      "getafe cf": {
+        "prior_finals": 508,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-06",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "c3e4067255f1b34ec83110ae7df852d053d3df18778b2507a44120f41ac0e17e"
+}
