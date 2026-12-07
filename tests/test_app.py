@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 
 import pytest
+from pathlib import Path
 
 from bbtahmin.app import AppServer, AppState, export_csv, options
 
@@ -126,3 +127,15 @@ def test_coverage_endpoint_exposes_unsupported_requested_competitions(local_app)
     assert codes['CO2']['status']=='missing_archive'
     assert codes['USLC']['historical_finals']==0
     assert not codes['TR1']['prediction_ready']
+
+
+def test_corrupt_football_report_returns_error_instead_of_dropping_connection(local_app):
+    server,state=local_app
+    report=Path(state.football_directory)/'latest.json'
+    report.parent.mkdir(parents=True,exist_ok=True)
+    report.write_text('{"truncated":',encoding='utf8')
+    status,_,body=request(server,'/api/football')
+    payload=json.loads(body)
+    assert status==200 and payload['report'] is None and 'could not be read' in payload['error']
+    status,_,body=request(server,'/api/football/export.json')
+    assert status==404
