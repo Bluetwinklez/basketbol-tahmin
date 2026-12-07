@@ -14,6 +14,7 @@ from uuid import uuid4
 
 import pandas as pd
 
+from .atomic import create_exclusive
 from .prospective import freeze, settle, verify
 from .quality import timestamp
 
@@ -284,13 +285,10 @@ def write_check(root, stamp, report):
     payload = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)
     path = root / f'check_{stamp}.json'
     try:
-        stream = path.open('x', encoding='utf8')
+        create_exclusive(path, payload)
     except FileExistsError:
         # Distinct runs can share a timestamp on hosts with a coarse clock.
-        path = root / f'check_{stamp}_{uuid4().hex}.json'
-        stream = path.open('x', encoding='utf8')
-    with stream:
-        stream.write(payload)
+        create_exclusive(root / f'check_{stamp}_{uuid4().hex}.json', payload)
 
 
 def markdown(report):
