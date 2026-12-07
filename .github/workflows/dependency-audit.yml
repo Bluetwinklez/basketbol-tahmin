@@ -37,6 +37,9 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+      - name: Audit pinned Windows dependency versions
+        if: always()
+        run: pip-audit --disable-pip --no-deps -r requirements-lock.txt
   node-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
