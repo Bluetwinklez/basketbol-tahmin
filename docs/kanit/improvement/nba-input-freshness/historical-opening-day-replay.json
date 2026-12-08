@@ -1,0 +1,213 @@
+{
+  "archive_sha256": "b47d00dbc49469d0511f23e1f2282a123e40302cca080aa3e6dcd85e619262b4",
+  "by_year": {
+    "2022": {
+      "baseline": {
+        "accuracy": 0.6470588235294118,
+        "brier": 0.25950651200771646,
+        "correct": 33,
+        "log_loss": 0.7281022701126044
+      },
+      "correct_flips": 4,
+      "fresh": {
+        "accuracy": 0.6666666666666666,
+        "brier": 0.2399584659060311,
+        "correct": 34,
+        "log_loss": 0.6796852930394851
+      },
+      "fresh_current_season": 308,
+      "fresh_minus_baseline": {
+        "accuracy": 0.0196078431372549,
+        "brier": -0.019548046101685382,
+        "log_loss": -0.048416977073119496
+      },
+      "games": 51,
+      "old_current_season": 2,
+      "paired_day_bootstrap_95": {
+        "accuracy": [
+          -0.10810810810810811,
+          0.10127655009654565
+        ],
+        "brier": [
+          -0.033758876208352044,
+          -0.0036151615839465387
+        ],
+        "log_loss": [
+          -0.09194769020229158,
+          -0.0058593093868877545
+        ]
+      },
+      "utc_game_days": 7,
+      "wrong_flips": 3
+    },
+    "2023": {
+      "baseline": {
+        "accuracy": 0.6976744186046512,
+        "brier": 0.21741257312041717,
+        "correct": 30,
+        "log_loss": 0.6262084648293649
+      },
+      "correct_flips": 3,
+      "fresh": {
+        "accuracy": 0.6744186046511628,
+        "brier": 0.21408643133367783,
+        "correct": 29,
+        "log_loss": 0.6154697566573564
+      },
+      "fresh_current_season": 257,
+      "fresh_minus_baseline": {
+        "accuracy": -0.023255813953488372,
+        "brier": -0.003326141786739354,
+        "log_loss": -0.0107387081720085
+      },
+      "games": 43,
+      "old_current_season": 2,
+      "paired_day_bootstrap_95": {
+        "accuracy": [
+          -0.1,
+          0.05128205128205128
+        ],
+        "brier": [
+          -0.012764275658439964,
+          0.01016336976290559
+        ],
+        "log_loss": [
+          -0.03179852338694201,
+          0.020021022969650443
+        ]
+      },
+      "utc_game_days": 6,
+      "wrong_flips": 4
+    },
+    "2024": {
+      "baseline": {
+        "accuracy": 0.6862745098039216,
+        "brier": 0.20023172774105805,
+        "correct": 35,
+        "log_loss": 0.5823783734357045
+      },
+      "correct_flips": 7,
+      "fresh": {
+        "accuracy": 0.6470588235294118,
+        "brier": 0.1943067323075615,
+        "correct": 33,
+        "log_loss": 0.564083704582621
+      },
+      "fresh_current_season": 281,
+      "fresh_minus_baseline": {
+        "accuracy": -0.0392156862745098,
+        "brier": -0.005924995433496492,
+        "log_loss": -0.018294668853083416
+      },
+      "games": 51,
+      "old_current_season": 2,
+      "paired_day_bootstrap_95": {
+        "accuracy": [
+          -0.14925373134328357,
+          0.1111111111111111
+        ],
+        "brier": [
+          -0.038386261652246144,
+          0.0234190015636318
+        ],
+        "log_loss": [
+          -0.08621061668890699,
+          0.042802714187331434
+        ]
+      },
+      "utc_game_days": 7,
+      "wrong_flips": 9
+    },
+    "2025": {
+      "baseline": {
+        "accuracy": 0.6181818181818182,
+        "brier": 0.23588264808101314,
+        "correct": 34,
+        "log_loss": 0.6641530868376512
+      },
+      "correct_flips": 8,
+      "fresh": {
+        "accuracy": 0.6727272727272727,
+        "brier": 0.23340791653175258,
+        "correct": 37,
+        "log_loss": 0.6614135813977972
+      },
+      "fresh_current_season": 285,
+      "fresh_minus_baseline": {
+        "accuracy": 0.05454545454545454,
+        "brier": -0.0024747315492605576,
+        "log_loss": -0.002739505439853962
+      },
+      "games": 55,
+      "old_current_season": 2,
+      "paired_day_bootstrap_95": {
+        "accuracy": [
+          -0.0724703557312253,
+          0.21568627450980393
+        ],
+        "brier": [
+          -0.036273959794757116,
+          0.02432251070318719
+        ],
+        "log_loss": [
+          -0.07210111428234836,
+          0.054629526995989046
+        ]
+      },
+      "utc_game_days": 7,
+      "wrong_flips": 5
+    }
+  },
+  "combined": {
+    "baseline": {
+      "accuracy": 0.66,
+      "brier": 0.2288446825791058,
+      "correct": 132,
+      "log_loss": 0.6514494829234863
+    },
+    "correct_flips": 22,
+    "fresh": {
+      "accuracy": 0.665,
+      "brier": 0.2209533853274388,
+      "correct": 133,
+      "log_loss": 0.6313758269593629
+    },
+    "fresh_minus_baseline": {
+      "accuracy": 0.005,
+      "brier": -0.007891297251666991,
+      "log_loss": -0.02007365596412342
+    },
+    "games": 200,
+    "paired_day_bootstrap_95": {
+      "accuracy": [
+        -0.056339833875045146,
+        0.06735896838796063
+      ],
+      "brier": [
+        -0.020651300739363363,
+        0.004817353662194692
+      ],
+      "log_loss": [
+        -0.047955695246992606,
+        0.007578240019236254
+      ]
+    },
+    "utc_game_days": 27,
+    "wrong_flips": 21
+  },
+  "elo": {
+    "advantage": 50,
+    "alpha": 0.2,
+    "k": 20,
+    "mov": true,
+    "shrink": 0.25
+  },
+  "protocol": {
+    "cutoff_exclusive": "Nov 30 00:00 UTC",
+    "openings": "all games on the first Eastern calendar day of the current season",
+    "prior_seasons": "all available before cutoff, identical in both arms",
+    "reporting": "historical stress test, not recorded live forecasts",
+    "test_start_inclusive": "Dec 1 00:00 UTC",
+    "test_stop_exclusive": "Dec 8 00:00 UTC"
+  }
+}

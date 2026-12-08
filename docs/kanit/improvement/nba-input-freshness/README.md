@@ -33,3 +33,47 @@ PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_
 The optional research clock guard for `--shadow` accepts only pretip captures and cannot recreate a prospective record after the first tip. Do not redirect a result over an existing evidence file.
 
 [Timestamped machine-readable evidence](20261208T075436Z.json).
+
+## Does the data-freshness effect generalize?
+
+[Independent replay across four prior NBA seasons](historical-opening-day-replay.json), using
+one fixed, untuned margin-of-victory Elo specification and identical prior seasons in each arm.
+The simulated stale arm knows the two games on opening day (Eastern Time). The fresh arm
+knows only games before Nov 30 00:00 UTC. There is a full UTC-day embargo, then neither
+arm updates on any of the **same** Dec 1–7 UTC test games. Historical archive timestamps
+are not proof of exact publication times. This is not a test of current production 'skor'
+or its live accuracy, and it is separate from the 40-game current-season replay.
+
+| NBA starting year | Test games | Accuracy | Binary Brier | Log Loss |
+|---|---:|---:|---:|---:|
+| 2022 | 51 | 33 → 34 correct | .25951 → .23996 | .72810 → .67969 |
+| 2023 | 43 | 30 → 29 correct | .21741 → .21409 | .62621 → .61547 |
+| 2024 | 51 | 35 → 33 correct | .20023 → .19431 | .58238 → .56408 |
+| 2025 | 55 | 34 → 37 correct | .23588 → .23341 | .66415 → .66141 |
+| Combined | 200 | 66.0% → 66.5% | .22884 → .22095 | .65145 → .63138 |
+
+Probabilities improved in all four windows, but winners improved in only two. The pooled
+log-loss change was −.02007 with a paired UTC-day bootstrap interval of
+[−.04796, +.00758] (27 date clusters; each pooled metric's interval includes no change).
+This supports continuing the live shadow, not promoting a production change.
+
+```sh
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_nba_staleness_replay
+```
+
+## Score the two prospective semifinals only after both are final
+
+Use the dated ESPN scoreboard and official NBA calendar listed in the command's
+report. Capture each again after both official end times. Exact source IDs, teams,
+venue, scheduled time, non-tied scores, end times and source agreement are required.
+The tool reads the original pre-tip receipt (with a pinned LF-normalized SHA-256)
+and writes only to stdout. Keep the settlement in a separate, new evidence file.
+
+```sh
+PYTHONPATH=src python -m scripts.settle_nba_freshness_shadow ESPN.json NBA.html \
+  --espn-captured CAPTURE_UTC --nba-captured CAPTURE_UTC
+```
+
+On Dec 8 around 10:54 UTC, the real ESPN board and NBA calendar both still listed
+the games as scheduled: the tool refused to score and emitted no result. Synthetic
+results exercise the success path and never enter the evidence set.
