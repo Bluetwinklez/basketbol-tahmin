@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_9bef2498a16e8debbebe0254",
+  "league": "PT1",
+  "home": "academico de viseu fc",
+  "away": "fc arouca",
+  "kickoff": "2026-12-11T20:15:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401885375",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-11T20:15:00+00:00",
+    "captured_at": "2026-12-06T14:06:36.609030+00:00",
+    "home_name": "Académico de Viseu",
+    "away_name": "Arouca",
+    "provider_home_id": "21607",
+    "provider_away_id": "15784",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885375",
+    "status": "scheduled",
+    "event_id": "PT1_9bef2498a16e8debbebe0254",
+    "home": "academico de viseu fc",
+    "away": "fc arouca"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.3701916955997535,
+    1.1393322860681836
+  ],
+  "reference": [
+    0.42117062712034725,
+    0.2672582113645158,
+    0.31157116151513714
+  ],
+  "candidate": [
+    0.41163078215442434,
+    0.28385538745780037,
+    0.3045138303877753
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.350259+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.672955+00:00"
+}

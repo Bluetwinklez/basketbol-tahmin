@@ -1,0 +1,48 @@
+{
+  "event_id": "DE1_120cd4709d9b356485764e31",
+  "league": "DE1",
+  "home": "hamburger sv",
+  "away": "fc schalke 04",
+  "kickoff": "2026-12-11T19:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401884704",
+    "league": "DE1",
+    "season_year": 2026,
+    "start_utc": "2026-12-11T19:30:00+00:00",
+    "captured_at": "2026-12-05T15:55:50.106961+00:00",
+    "home_name": "Hamburg SV",
+    "away_name": "Schalke 04",
+    "provider_home_id": "127",
+    "provider_away_id": "133",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401884704",
+    "status": "scheduled",
+    "event_id": "DE1_120cd4709d9b356485764e31",
+    "home": "hamburger sv",
+    "away": "fc schalke 04"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.517132643303604,
+    0.9594779138021944
+  ],
+  "reference": [
+    0.5022639606869567,
+    0.2587489565308258,
+    0.23898708278221734
+  ],
+  "candidate": [
+    0.4975469854552492,
+    0.26571036146168986,
+    0.23674265308306094
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-05",
+  "reference_at": "2026-12-05T15:56:59.277491+00:00",
+  "frozen_utc": "2026-12-08T18:17:59.815202+00:00"
+}

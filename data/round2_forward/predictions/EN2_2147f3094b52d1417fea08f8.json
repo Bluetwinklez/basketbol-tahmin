@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_2147f3094b52d1417fea08f8",
+  "league": "EN2",
+  "home": "stoke city fc",
+  "away": "west bromwich albion fc",
+  "kickoff": "2026-12-12T12:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401880091",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T12:30:00+00:00",
+    "captured_at": "2026-12-05T15:55:49.922582+00:00",
+    "home_name": "Stoke City",
+    "away_name": "West Bromwich Albion",
+    "provider_home_id": "336",
+    "provider_away_id": "383",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880091",
+    "status": "scheduled",
+    "event_id": "EN2_2147f3094b52d1417fea08f8",
+    "home": "stoke city fc",
+    "away": "west bromwich albion fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.2001326896846178,
+    1.104862969996198
+  ],
+  "reference": [
+    0.38204421302194674,
+    0.2829134248213976,
+    0.3350423621566556
+  ],
+  "candidate": [
+    0.37359820180475134,
+    0.29876635767896403,
+    0.3276354405162846
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-05",
+  "reference_at": "2026-12-05T15:56:59.514868+00:00",
+  "shot_snapshot": "EN2-672bf92c7297bc5db4ec68609daa6f30c8756dbb59e2bf346fdce939b7370fc5-1b2dcb4816b1450c.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_f8a77e4f0c771334f9506bbd",
+        "EN2_d7903f0a89ed66b7e5e44781",
+        "EN2_bb2c01da82fd0691f6304b8a",
+        "EN2_86656847b2d78c8c9f24b49b",
+        "EN2_d263da431e9d39ff82e01477",
+        "EN2_6f062c584b413ad641f4087e",
+        "EN2_3f5e3f4cda1a3bf88e805418",
+        "EN2_1101df27791a8c57c540c55a"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.5625
+    },
+    {
+      "events": [
+        "EN2_1867e6f586f9efc60ebd8bd5",
+        "EN2_60c3ee9c6dec64c5392cbb7f",
+        "EN2_675f83451f3556d5e403f0cd",
+        "EN2_8f9843ef60aee35acd30e669",
+        "EN2_3a65fc7b5f4416c9021b7a1e",
+        "EN2_9701f8f89f62e6ae9e137d02",
+        "EN2_21b39b160bdb70a9e213ee6a",
+        "EN2_621420c693394ca291abd8e1"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 1.125
+    }
+  ],
+  "frozen_utc": "2026-12-08T18:18:02.006956+00:00"
+}

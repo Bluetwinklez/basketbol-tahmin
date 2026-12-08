@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_429c178c00f10f9065ba7b57",
+  "league": "EN2",
+  "home": "west ham united fc",
+  "away": "bristol city fc",
+  "kickoff": "2026-12-12T15:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401880090",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T15:00:00+00:00",
+    "captured_at": "2026-12-05T15:55:49.922582+00:00",
+    "home_name": "West Ham United",
+    "away_name": "Bristol City",
+    "provider_home_id": "371",
+    "provider_away_id": "333",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880090",
+    "status": "scheduled",
+    "event_id": "EN2_429c178c00f10f9065ba7b57",
+    "home": "west ham united fc",
+    "away": "bristol city fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    2.072814316864759,
+    1.041071972965017
+  ],
+  "reference": [
+    0.6112082575416583,
+    0.20625126711081324,
+    0.18254047534752849
+  ],
+  "candidate": [
+    0.6049771449557145,
+    0.21434333337227995,
+    0.18067952167200552
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-05",
+  "reference_at": "2026-12-05T15:56:59.634458+00:00",
+  "shot_snapshot": "EN2-672bf92c7297bc5db4ec68609daa6f30c8756dbb59e2bf346fdce939b7370fc5-1b2dcb4816b1450c.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_33df370db2f6677bd3341dd0",
+        "EN2_60c3ee9c6dec64c5392cbb7f",
+        "EN2_bbe2a92603d0916c7a2783bd",
+        "EN2_78c471003f4c8436b48ce921",
+        "EN2_b8f2068bedc1055d3d1b5897",
+        "EN2_123248a7419330945446567e",
+        "EN2_3f5e3f4cda1a3bf88e805418",
+        "EN2_2409d46b13ecd1fe7fd037be"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 1.4375
+    },
+    {
+      "events": [
+        "EN2_f8a77e4f0c771334f9506bbd",
+        "EN2_83eda3fdfb0546d3b8adf7cb",
+        "EN2_e59ac54d7018c96fcd35d77b",
+        "EN2_86327a06c7919175b68492e4",
+        "EN2_c112e96b33427e51a263af6b",
+        "EN2_81499d325fdc5a8fddd13097",
+        "EN2_21b39b160bdb70a9e213ee6a",
+        "EN2_1933e9def997788c79620712"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.625
+    }
+  ],
+  "frozen_utc": "2026-12-08T18:18:03.138573+00:00"
+}

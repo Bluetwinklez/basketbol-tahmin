@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_328dca349f3f33f387264d57",
+  "league": "EN2",
+  "home": "sheffield united fc",
+  "away": "burnley fc",
+  "kickoff": "2026-12-12T15:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401880092",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T15:00:00+00:00",
+    "captured_at": "2026-12-05T15:55:49.922582+00:00",
+    "home_name": "Sheffield United",
+    "away_name": "Burnley",
+    "provider_home_id": "398",
+    "provider_away_id": "379",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880092",
+    "status": "scheduled",
+    "event_id": "EN2_328dca349f3f33f387264d57",
+    "home": "sheffield united fc",
+    "away": "burnley fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.890067267214928,
+    1.1706233776467634
+  ],
+  "reference": [
+    0.5416694986399009,
+    0.22409989438731404,
+    0.2342306069727851
+  ],
+  "candidate": [
+    0.5312648828055787,
+    0.2390037103580871,
+    0.22973140683633422
+  ],
+  "picks": [
+    "12",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-05",
+  "reference_at": "2026-12-05T15:56:59.560086+00:00",
+  "shot_snapshot": "EN2-672bf92c7297bc5db4ec68609daa6f30c8756dbb59e2bf346fdce939b7370fc5-1b2dcb4816b1450c.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_633dba8be9c60472b2a1a65a",
+        "EN2_a93610094a0000e17269f098",
+        "EN2_be96610e4e49202ba526aa0a",
+        "EN2_d2aea1a2dab53a5662429dde",
+        "EN2_ec5fb705c469c903787a8b4a",
+        "EN2_5145d7c73af426dbc6d80c6b",
+        "EN2_42294780be4941ae71ea3016",
+        "EN2_2409d46b13ecd1fe7fd037be"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 1.625
+    },
+    {
+      "events": [
+        "EN2_4c3a1a98a4f8ee4a0b94cc85",
+        "EN2_1192c3c3f6f307473304df43",
+        "EN2_5e949510a303cb2945d92d32",
+        "EN2_983795d7737ed41b022b1dda",
+        "EN2_9c86d624f540b11c747531c7",
+        "EN2_80ac754b85936e94498721a9",
+        "EN2_8b05139cec74470e9ccdae5c",
+        "EN2_f4f05030cfdbda22c5a2b4e5"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.25
+    }
+  ],
+  "frozen_utc": "2026-12-08T18:18:02.529115+00:00"
+}

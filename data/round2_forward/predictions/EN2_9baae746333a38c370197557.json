@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_9baae746333a38c370197557",
+  "league": "EN2",
+  "home": "southampton fc",
+  "away": "burnley fc",
+  "kickoff": "2026-12-09T20:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401880101",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-09T20:00:00+00:00",
+    "captured_at": "2026-12-03T08:04:42.641862+00:00",
+    "home_name": "Southampton",
+    "away_name": "Burnley",
+    "provider_home_id": "376",
+    "provider_away_id": "379",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880101",
+    "status": "scheduled",
+    "event_id": "EN2_9baae746333a38c370197557",
+    "home": "southampton fc",
+    "away": "burnley fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    2.2321296714226135,
+    0.9736536723267962
+  ],
+  "reference": [
+    0.6584881311285872,
+    0.18973235202042746,
+    0.15177951685098542
+  ],
+  "candidate": [
+    0.6547563698645203,
+    0.1943242729364115,
+    0.15091935719906804
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-03",
+  "reference_at": "2026-12-03T08:05:45.389350+00:00",
+  "shot_snapshot": "EN2-644bcecd79bf6ca7ec051f862dbc24f43e5e2c26cde6755b1303328e34bdb3f2-14cd22b8b2048240.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_6eb3232d8b4aeedde44e5e22",
+        "EN2_33df370db2f6677bd3341dd0",
+        "EN2_a393bd88f0e2f56c145bc3c4",
+        "EN2_675f83451f3556d5e403f0cd",
+        "EN2_20ad9aad2b7bc58eaffbe3f5",
+        "EN2_70bf7eae340fcae0f41790a9",
+        "EN2_5145d7c73af426dbc6d80c6b",
+        "EN2_6592d71a2b13e9ddf801e1ea"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.375
+    },
+    {
+      "events": [
+        "EN2_95a87184ed0d86fcd89f6ded",
+        "EN2_4c3a1a98a4f8ee4a0b94cc85",
+        "EN2_1192c3c3f6f307473304df43",
+        "EN2_5e949510a303cb2945d92d32",
+        "EN2_983795d7737ed41b022b1dda",
+        "EN2_9c86d624f540b11c747531c7",
+        "EN2_80ac754b85936e94498721a9",
+        "EN2_8b05139cec74470e9ccdae5c"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.6875
+    }
+  ],
+  "frozen_utc": "2026-12-05T20:03:39.916869+00:00"
+}

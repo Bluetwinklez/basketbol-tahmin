@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_37faaae1960700e3313fb88a",
+  "league": "ES1",
+  "home": "getafe cf",
+  "away": "valencia cf",
+  "kickoff": "2026-12-06T17:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401882782",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T17:30:00+00:00",
+    "captured_at": "2026-11-30T19:41:34.242426+00:00",
+    "home_name": "Getafe",
+    "away_name": "Valencia",
+    "provider_home_id": "2922",
+    "provider_away_id": "94",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882782",
+    "status": "scheduled",
+    "event_id": "ES1_37faaae1960700e3313fb88a",
+    "home": "getafe cf",
+    "away": "valencia cf"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.006640784564667,
+    0.9044955720556337
+  ],
+  "reference": [
+    0.36897439424174144,
+    0.3165263026591269,
+    0.31449930309913177
+  ],
+  "candidate": [
+    0.365535713922449,
+    0.3228959792233502,
+    0.3115683068542009
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-30",
+  "reference_at": "2026-11-30T19:42:32.964776+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.191867+00:00"
+}

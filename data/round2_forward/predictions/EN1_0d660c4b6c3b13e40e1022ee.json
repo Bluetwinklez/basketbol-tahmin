@@ -1,0 +1,81 @@
+{
+  "event_id": "EN1_0d660c4b6c3b13e40e1022ee",
+  "league": "EN1",
+  "home": "manchester city fc",
+  "away": "chelsea fc",
+  "kickoff": "2026-12-12T17:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401878742",
+    "league": "EN1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T17:30:00+00:00",
+    "captured_at": "2026-12-05T15:55:49.663843+00:00",
+    "home_name": "Manchester City",
+    "away_name": "Chelsea",
+    "provider_home_id": "382",
+    "provider_away_id": "363",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401878742",
+    "status": "scheduled",
+    "event_id": "EN1_0d660c4b6c3b13e40e1022ee",
+    "home": "manchester city fc",
+    "away": "chelsea fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    2.29256923623514,
+    1.1778494190592597
+  ],
+  "reference": [
+    0.6237167494537247,
+    0.19201148220237346,
+    0.18427176834390188
+  ],
+  "candidate": [
+    0.6138995275241541,
+    0.20472911821697687,
+    0.18137135425886902
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T13:59:06.586082+00:00",
+  "shot_snapshot": "EN1-2e2fc17ac4a0772c7b62f97cf5713cb636c442b70a7bf6de029c9d9fb7ad2aab-687258e097f000e1.json",
+  "shots": [
+    {
+      "events": [
+        "EN1_afad79e368cc28290ede090e",
+        "EN1_e3953fb1b125c201cac26c84",
+        "EN1_38d31b25b70cee45c726182e",
+        "EN1_c02c5ece2474ccb4ba560438",
+        "EN1_a5519dbbd7f5cad8942eb231",
+        "EN1_be87e054d09fa15628f22ba6",
+        "EN1_588801be2195100ae7dc73a4",
+        "EN1_6feb6779d60525061aa551fd"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.875
+    },
+    {
+      "events": [
+        "EN1_d92270c3ae1dad6a91bb733a",
+        "EN1_847abf852d9f11def3e31b7d",
+        "EN1_47d0257d5e990f384b6958e1",
+        "EN1_ab0ae78395e60662c0d17090",
+        "EN1_80d00cb594c930e52f665edf",
+        "EN1_0b18e432a43461f6b00a4cea",
+        "EN1_2fc1a60c346cbfc3e7ab9b78",
+        "EN1_e2abdb356aa6884fa4c41c39"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 1.0
+    }
+  ],
+  "frozen_utc": "2026-12-08T18:18:00.444544+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "event_id": "NL1_1eefb8afd36bf79d72fb4e08",
+  "league": "NL1",
+  "home": "pec zwolle",
+  "away": "sbv excelsior",
+  "kickoff": "2026-12-12T20:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401875515",
+    "league": "NL1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T20:00:00+00:00",
+    "captured_at": "2026-12-05T15:55:50.795630+00:00",
+    "home_name": "PEC Zwolle",
+    "away_name": "Excelsior",
+    "provider_home_id": "2565",
+    "provider_away_id": "2566",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875515",
+    "status": "scheduled",
+    "event_id": "NL1_1eefb8afd36bf79d72fb4e08",
+    "home": "pec zwolle",
+    "away": "sbv excelsior"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.5685772060204255,
+    1.5222456328085487
+  ],
+  "reference": [
+    0.39062961418467673,
+    0.2388462280684884,
+    0.370524157746835
+  ],
+  "candidate": [
+    0.3734141805429047,
+    0.27239102799161047,
+    0.35419479146548477
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T13:59:06.744371+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.628366+00:00"
+}

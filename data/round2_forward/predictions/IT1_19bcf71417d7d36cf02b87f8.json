@@ -1,0 +1,48 @@
+{
+  "event_id": "IT1_19bcf71417d7d36cf02b87f8",
+  "league": "IT1",
+  "home": "como 1907",
+  "away": "bologna fc 1909",
+  "kickoff": "2026-12-12T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401874821",
+    "league": "IT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T19:45:00+00:00",
+    "captured_at": "2026-12-06T14:06:32.824972+00:00",
+    "home_name": "Como",
+    "away_name": "Bologna",
+    "provider_home_id": "2572",
+    "provider_away_id": "107",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401874821",
+    "status": "scheduled",
+    "event_id": "IT1_19bcf71417d7d36cf02b87f8",
+    "home": "como 1907",
+    "away": "bologna fc 1909"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.4762571938568803,
+    0.8801691532459767
+  ],
+  "reference": [
+    0.5113408904790165,
+    0.2641471685460519,
+    0.22451194097493143
+  ],
+  "candidate": [
+    0.5090830327948033,
+    0.2673963727479533,
+    0.22352059445724337
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.146436+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.578556+00:00"
+}

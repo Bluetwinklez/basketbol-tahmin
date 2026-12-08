@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_08075743d4f1cedbfa400e25",
+  "league": "EN2",
+  "home": "wolverhampton wanderers fc",
+  "away": "millwall fc",
+  "kickoff": "2026-12-12T15:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401880089",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T15:00:00+00:00",
+    "captured_at": "2026-12-05T15:55:49.922582+00:00",
+    "home_name": "Wolverhampton Wanderers",
+    "away_name": "Millwall",
+    "provider_home_id": "380",
+    "provider_away_id": "391",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880089",
+    "status": "scheduled",
+    "event_id": "EN2_08075743d4f1cedbfa400e25",
+    "home": "wolverhampton wanderers fc",
+    "away": "millwall fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.675453192247691,
+    0.9776057036319757
+  ],
+  "reference": [
+    0.5374874581348019,
+    0.24258347366432917,
+    0.21992906820086905
+  ],
+  "candidate": [
+    0.5324404198316035,
+    0.24969565863169035,
+    0.21786392153670606
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-05",
+  "reference_at": "2026-12-05T15:56:59.491926+00:00",
+  "shot_snapshot": "EN2-672bf92c7297bc5db4ec68609daa6f30c8756dbb59e2bf346fdce939b7370fc5-1b2dcb4816b1450c.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_4057e0fdf2ca10638c51dcd4",
+        "EN2_d4eb4e797be9ce54ec2da5cd",
+        "EN2_e59ac54d7018c96fcd35d77b",
+        "EN2_711a3ad87b0222d819a19e06",
+        "EN2_c0beab8d9e3d08b1d7164095",
+        "EN2_1811934d788562b588c6cb9e",
+        "EN2_a4f03cc259f69e49e84e143b",
+        "EN2_192e3f02d8fbce02f5d6cdb7"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 1.5
+    },
+    {
+      "events": [
+        "EN2_9500c6ec6dbf0f8c9f3dad75",
+        "EN2_59e393fe09f074c9a6baefb0",
+        "EN2_0304f15ee256be6639c15167",
+        "EN2_8f9843ef60aee35acd30e669",
+        "EN2_f0563cd38f4e69e3a37777be",
+        "EN2_6f062c584b413ad641f4087e",
+        "EN2_8b05139cec74470e9ccdae5c",
+        "EN2_344b0b13e7f424fe156174b3"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.875
+    }
+  ],
+  "frozen_utc": "2026-12-08T18:18:01.808204+00:00"
+}

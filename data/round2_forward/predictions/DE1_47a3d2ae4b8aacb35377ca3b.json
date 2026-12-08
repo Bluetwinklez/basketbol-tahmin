@@ -1,0 +1,48 @@
+{
+  "event_id": "DE1_47a3d2ae4b8aacb35377ca3b",
+  "league": "DE1",
+  "home": "fc schalke 04",
+  "away": "borussia dortmund",
+  "kickoff": "2026-12-06T14:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401884711",
+    "league": "DE1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T14:30:00+00:00",
+    "captured_at": "2026-11-29T13:55:46.988599+00:00",
+    "home_name": "Schalke 04",
+    "away_name": "Borussia Dortmund",
+    "provider_home_id": "133",
+    "provider_away_id": "124",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401884711",
+    "status": "scheduled",
+    "event_id": "DE1_47a3d2ae4b8aacb35377ca3b",
+    "home": "fc schalke 04",
+    "away": "borussia dortmund"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    0.8400044489820708,
+    1.6010187237542786
+  ],
+  "reference": [
+    0.19639338167127293,
+    0.24994718623970197,
+    0.5536594320890251
+  ],
+  "candidate": [
+    0.19615566438987136,
+    0.2508550606002195,
+    0.552989275009909
+  ],
+  "picks": [
+    "X2",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-29",
+  "reference_at": "2026-11-29T15:47:09.239296+00:00",
+  "frozen_utc": "2026-12-05T20:03:39.504009+00:00"
+}

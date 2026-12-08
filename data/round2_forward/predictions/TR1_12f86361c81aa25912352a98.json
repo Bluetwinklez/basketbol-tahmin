@@ -1,0 +1,48 @@
+{
+  "event_id": "TR1_12f86361c81aa25912352a98",
+  "league": "TR1",
+  "home": "bb erzurumspor",
+  "away": "kasimpasa",
+  "kickoff": "2026-12-12T10:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401888221",
+    "league": "TR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T10:30:00+00:00",
+    "captured_at": "2026-12-06T14:06:38.471107+00:00",
+    "home_name": "Erzurum BB",
+    "away_name": "Kasimpasa",
+    "provider_home_id": "19267",
+    "provider_away_id": "6870",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401888221",
+    "status": "scheduled",
+    "event_id": "TR1_12f86361c81aa25912352a98",
+    "home": "bb erzurumspor",
+    "away": "kasimpasa"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.0905929921934792,
+    1.456314571569967
+  ],
+  "reference": [
+    0.283163416440962,
+    0.2617530595313211,
+    0.455083524027717
+  ],
+  "candidate": [
+    0.2779097777474691,
+    0.275450036141319,
+    0.4466401861112119
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.441865+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.696267+00:00"
+}

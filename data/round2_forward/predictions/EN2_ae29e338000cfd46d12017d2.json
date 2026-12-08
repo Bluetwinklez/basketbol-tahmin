@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_ae29e338000cfd46d12017d2",
+  "league": "EN2",
+  "home": "birmingham city fc",
+  "away": "watford fc",
+  "kickoff": "2026-12-08T20:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401880112",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-08T20:00:00+00:00",
+    "captured_at": "2026-12-02T03:22:45.281803+00:00",
+    "home_name": "Birmingham City",
+    "away_name": "Watford",
+    "provider_home_id": "392",
+    "provider_away_id": "395",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880112",
+    "status": "scheduled",
+    "event_id": "EN2_ae29e338000cfd46d12017d2",
+    "home": "birmingham city fc",
+    "away": "watford fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.7914913827385848,
+    0.7689206352041101
+  ],
+  "reference": [
+    0.6174054129111579,
+    0.22649604259673375,
+    0.15609854449210842
+  ],
+  "candidate": [
+    0.6195845604069798,
+    0.22376594147268303,
+    0.1566494981203371
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-02",
+  "reference_at": "2026-12-02T03:23:17.931774+00:00",
+  "shot_snapshot": "EN2-644bcecd79bf6ca7ec051f862dbc24f43e5e2c26cde6755b1303328e34bdb3f2-14cd22b8b2048240.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_7b7367c2c56cf0592b2e823f",
+        "EN2_1a7129043057d4977ee14f77",
+        "EN2_87f5fcfc4d3f9b5bdd4f4747",
+        "EN2_0304f15ee256be6639c15167",
+        "EN2_0002b1aae56819e67ed84501",
+        "EN2_d263da431e9d39ff82e01477",
+        "EN2_80ac754b85936e94498721a9",
+        "EN2_6bdac22d0903431908679829"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.625
+    },
+    {
+      "events": [
+        "EN2_c01023142291094bc2f3e7f6",
+        "EN2_4057e0fdf2ca10638c51dcd4",
+        "EN2_e20b416c1fd14fb387d8f728",
+        "EN2_ba26e2c7f7b26b791bf7519a",
+        "EN2_8177945e06ad36b7a0a6d25b",
+        "EN2_ec5fb705c469c903787a8b4a",
+        "EN2_591a8fb95078d43a2d9b55b4",
+        "EN2_57822baec389a6613b3533b6"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.3125
+    }
+  ],
+  "frozen_utc": "2026-12-05T20:03:40.049902+00:00"
+}

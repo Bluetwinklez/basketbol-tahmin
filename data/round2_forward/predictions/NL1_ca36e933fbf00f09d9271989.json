@@ -1,0 +1,48 @@
+{
+  "event_id": "NL1_ca36e933fbf00f09d9271989",
+  "league": "NL1",
+  "home": "az",
+  "away": "nec",
+  "kickoff": "2026-12-13T15:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401875519",
+    "league": "NL1",
+    "season_year": 2026,
+    "start_utc": "2026-12-13T15:45:00+00:00",
+    "captured_at": "2026-12-06T14:06:34.875462+00:00",
+    "home_name": "AZ Alkmaar",
+    "away_name": "NEC Nijmegen",
+    "provider_home_id": "140",
+    "provider_away_id": "147",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875519",
+    "status": "scheduled",
+    "event_id": "NL1_ca36e933fbf00f09d9271989",
+    "home": "az",
+    "away": "nec"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.761744549448074,
+    1.4683687952740228
+  ],
+  "reference": [
+    0.44696710538624795,
+    0.23048211178371847,
+    0.32255078283003363
+  ],
+  "candidate": [
+    0.4297480003220486,
+    0.26012726733610886,
+    0.3101247323418426
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T15:53:28.932075+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.649404+00:00"
+}

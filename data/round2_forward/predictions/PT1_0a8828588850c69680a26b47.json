@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_0a8828588850c69680a26b47",
+  "league": "PT1",
+  "home": "casa pia ac",
+  "away": "cd nacional",
+  "kickoff": "2026-12-13T15:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401885374",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-13T15:30:00+00:00",
+    "captured_at": "2026-12-06T14:06:36.547425+00:00",
+    "home_name": "Casa Pia",
+    "away_name": "C.D. Nacional",
+    "provider_home_id": "21581",
+    "provider_away_id": "3472",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885374",
+    "status": "scheduled",
+    "event_id": "PT1_0a8828588850c69680a26b47",
+    "home": "casa pia ac",
+    "away": "cd nacional"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.144640917725256,
+    1.15034803484467
+  ],
+  "reference": [
+    0.35655906492944767,
+    0.28405984860982497,
+    0.35938108646072753
+  ],
+  "candidate": [
+    0.3475265713428906,
+    0.3021963243352982,
+    0.35027710432181114
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T15:53:29.009374+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.668938+00:00"
+}

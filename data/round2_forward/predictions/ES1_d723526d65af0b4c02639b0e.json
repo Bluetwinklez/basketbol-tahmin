@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_d723526d65af0b4c02639b0e",
+  "league": "ES1",
+  "home": "elche cf",
+  "away": "sevilla fc",
+  "kickoff": "2026-12-11T20:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401882773",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-11T20:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:28.411070+00:00",
+    "home_name": "Elche",
+    "away_name": "Sevilla",
+    "provider_home_id": "3751",
+    "provider_away_id": "243",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882773",
+    "status": "scheduled",
+    "event_id": "ES1_d723526d65af0b4c02639b0e",
+    "home": "elche cf",
+    "away": "sevilla fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.562480778434282,
+    1.316731677558855
+  ],
+  "reference": [
+    0.4315619757113776,
+    0.24669735015155467,
+    0.3217406741370678
+  ],
+  "candidate": [
+    0.4178367593193634,
+    0.27065507223956914,
+    0.3115081684410676
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.095263+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.487663+00:00"
+}

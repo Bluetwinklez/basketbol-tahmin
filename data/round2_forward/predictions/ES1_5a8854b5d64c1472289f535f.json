@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_5a8854b5d64c1472289f535f",
+  "league": "ES1",
+  "home": "real betis balompie",
+  "away": "real racing club de santander",
+  "kickoff": "2026-12-12T20:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401882775",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T20:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:28.488451+00:00",
+    "home_name": "Real Betis",
+    "away_name": "Racing Santander",
+    "provider_home_id": "244",
+    "provider_away_id": "87",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882775",
+    "status": "scheduled",
+    "event_id": "ES1_5a8854b5d64c1472289f535f",
+    "home": "real betis balompie",
+    "away": "real racing club de santander"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    2.3387687099006644,
+    1.2235065859048742
+  ],
+  "reference": [
+    0.6224654392504869,
+    0.18983002285933176,
+    0.18770453789018116
+  ],
+  "candidate": [
+    0.6114316070793268,
+    0.2041911086228189,
+    0.1843772842978544
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.045839+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.458578+00:00"
+}

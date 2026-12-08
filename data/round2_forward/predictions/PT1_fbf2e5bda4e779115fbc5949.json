@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_fbf2e5bda4e779115fbc5949",
+  "league": "PT1",
+  "home": "cs maritimo",
+  "away": "rio ave fc",
+  "kickoff": "2026-12-12T18:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401885371",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T18:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:36.436741+00:00",
+    "home_name": "Maritimo",
+    "away_name": "Rio Ave",
+    "provider_home_id": "552",
+    "provider_away_id": "3822",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885371",
+    "status": "scheduled",
+    "event_id": "PT1_fbf2e5bda4e779115fbc5949",
+    "home": "cs maritimo",
+    "away": "rio ave fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.5756210836161557,
+    1.3027036994606533
+  ],
+  "reference": [
+    0.4378271106568941,
+    0.24625611111860393,
+    0.31591677822450204
+  ],
+  "candidate": [
+    0.4243505274399037,
+    0.269456803801996,
+    0.30619266875810036
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.395008+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.686837+00:00"
+}

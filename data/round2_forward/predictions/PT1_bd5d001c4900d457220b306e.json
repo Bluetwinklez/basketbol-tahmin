@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_bd5d001c4900d457220b306e",
+  "league": "PT1",
+  "home": "fc alverca",
+  "away": "moreirense fc",
+  "kickoff": "2026-12-07T20:15:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401885384",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-07T20:15:00+00:00",
+    "captured_at": "2026-12-02T03:22:46.478310+00:00",
+    "home_name": "Alverca",
+    "away_name": "Moreirense",
+    "provider_home_id": "21613",
+    "provider_away_id": "3696",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885384",
+    "status": "scheduled",
+    "event_id": "PT1_bd5d001c4900d457220b306e",
+    "home": "fc alverca",
+    "away": "moreirense fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.4446042595794961,
+    1.0664285246911882
+  ],
+  "reference": [
+    0.45763941340966235,
+    0.26351435616942537,
+    0.2788462304209124
+  ],
+  "candidate": [
+    0.4498264094039612,
+    0.2760879350981237,
+    0.274085655497915
+  ],
+  "picks": [
+    "12",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-02",
+  "reference_at": "2026-12-02T03:23:17.801634+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.213833+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "event_id": "FR1_45343822af8ee1974f775f4c",
+  "league": "FR1",
+  "home": "olympique de marseille",
+  "away": "ogc nice",
+  "kickoff": "2026-12-06T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401876383",
+    "league": "FR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T19:45:00+00:00",
+    "captured_at": "2026-11-30T19:41:34.465032+00:00",
+    "home_name": "Marseille",
+    "away_name": "Nice",
+    "provider_home_id": "176",
+    "provider_away_id": "2502",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401876383",
+    "status": "scheduled",
+    "event_id": "FR1_45343822af8ee1974f775f4c",
+    "home": "olympique de marseille",
+    "away": "ogc nice"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    2.0213657697074487,
+    1.3212854860166596
+  ],
+  "reference": [
+    0.5365749836940642,
+    0.21495032048042934,
+    0.2484746958255065
+  ],
+  "candidate": [
+    0.5222912549581851,
+    0.23584849316311243,
+    0.24186025187870255
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-30",
+  "reference_at": "2026-11-30T19:42:32.898497+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.198140+00:00"
+}

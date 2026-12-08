@@ -1,0 +1,48 @@
+{
+  "event_id": "TR1_fde46b9b776b05aa972c7e86",
+  "league": "TR1",
+  "home": "corum",
+  "away": "amed",
+  "kickoff": "2026-12-11T17:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401888364",
+    "league": "TR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-11T17:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:38.411768+00:00",
+    "home_name": "Çorum FK",
+    "away_name": "Amed SFK",
+    "provider_home_id": "132334",
+    "provider_away_id": "132335",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401888364",
+    "status": "scheduled",
+    "event_id": "TR1_fde46b9b776b05aa972c7e86",
+    "home": "corum",
+    "away": "amed"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.7864446109935834,
+    2.0571055014654496
+  ],
+  "reference": [
+    0.3420274014180557,
+    0.20984885287547078,
+    0.44812374570647334
+  ],
+  "candidate": [
+    0.32393413049260783,
+    0.25164789797450166,
+    0.4244179715328907
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.529749+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.743913+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "event_id": "NL1_b05d3c875c2f58b929b9d125",
+  "league": "NL1",
+  "home": "go ahead eagles",
+  "away": "fc twente '65",
+  "kickoff": "2026-12-06T13:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401875525",
+    "league": "NL1",
+    "season_year": 2026,
+    "start_utc": "2026-12-06T13:30:00+00:00",
+    "captured_at": "2026-11-29T10:24:12.718166+00:00",
+    "home_name": "Go Ahead Eagles",
+    "away_name": "FC Twente",
+    "provider_home_id": "3706",
+    "provider_away_id": "152",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875525",
+    "status": "scheduled",
+    "event_id": "NL1_b05d3c875c2f58b929b9d125",
+    "home": "go ahead eagles",
+    "away": "fc twente '65"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.261333308855468,
+    2.050019434008558
+  ],
+  "reference": [
+    0.23163230066025917,
+    0.2123748378602388,
+    0.5559928614795019
+  ],
+  "candidate": [
+    0.22634666532088718,
+    0.2303477172009774,
+    0.5433056174781353
+  ],
+  "picks": [
+    "12",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-11-29",
+  "reference_at": "2026-11-29T13:49:37.171132+00:00",
+  "frozen_utc": "2026-12-05T20:03:40.206272+00:00"
+}

@@ -1,0 +1,80 @@
+{
+  "event_id": "EN2_75b95c3396e153d6d25dc3b3",
+  "league": "EN2",
+  "home": "millwall fc",
+  "away": "sheffield united fc",
+  "kickoff": "2026-12-08T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "source": {
+    "provider_event_id": "401880110",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-08T19:45:00+00:00",
+    "captured_at": "2026-12-02T03:22:45.281803+00:00",
+    "home_name": "Millwall",
+    "away_name": "Sheffield United",
+    "provider_home_id": "391",
+    "provider_away_id": "398",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880110",
+    "status": "scheduled",
+    "event_id": "EN2_75b95c3396e153d6d25dc3b3",
+    "home": "millwall fc",
+    "away": "sheffield united fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.3722525561756587,
+    1.2989635218285218
+  ],
+  "reference": [
+    0.3871707026276402,
+    0.2595877945516622,
+    0.3532415028206975
+  ],
+  "candidate": [
+    0.37442821682060856,
+    0.2839560950332,
+    0.34161568814619137
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-02",
+  "reference_at": "2026-12-02T03:23:17.873324+00:00",
+  "shot_snapshot": "EN2-644bcecd79bf6ca7ec051f862dbc24f43e5e2c26cde6755b1303328e34bdb3f2-14cd22b8b2048240.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_56d49b9798aa512dffb24989",
+        "EN2_9500c6ec6dbf0f8c9f3dad75",
+        "EN2_59e393fe09f074c9a6baefb0",
+        "EN2_0304f15ee256be6639c15167",
+        "EN2_8f9843ef60aee35acd30e669",
+        "EN2_f0563cd38f4e69e3a37777be",
+        "EN2_6f062c584b413ad641f4087e",
+        "EN2_8b05139cec74470e9ccdae5c"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.9375
+    },
+    {
+      "events": [
+        "EN2_633dba8be9c60472b2a1a65a",
+        "EN2_a93610094a0000e17269f098",
+        "EN2_be96610e4e49202ba526aa0a",
+        "EN2_d2aea1a2dab53a5662429dde",
+        "EN2_ec5fb705c469c903787a8b4a",
+        "EN2_5145d7c73af426dbc6d80c6b",
+        "EN2_42294780be4941ae71ea3016"
+      ],
+      "prior": 8,
+      "n": 7,
+      "signal": 1.7333333333333334
+    }
+  ],
+  "frozen_utc": "2026-12-05T20:03:39.786583+00:00"
+}

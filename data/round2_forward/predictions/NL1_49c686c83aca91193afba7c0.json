@@ -1,0 +1,48 @@
+{
+  "event_id": "NL1_49c686c83aca91193afba7c0",
+  "league": "NL1",
+  "home": "fc groningen",
+  "away": "feyenoord rotterdam",
+  "kickoff": "2026-12-13T13:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401875518",
+    "league": "NL1",
+    "season_year": 2026,
+    "start_utc": "2026-12-13T13:30:00+00:00",
+    "captured_at": "2026-12-06T14:06:34.875462+00:00",
+    "home_name": "FC Groningen",
+    "away_name": "Feyenoord Rotterdam",
+    "provider_home_id": "145",
+    "provider_away_id": "142",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875518",
+    "status": "scheduled",
+    "event_id": "NL1_49c686c83aca91193afba7c0",
+    "home": "fc groningen",
+    "away": "feyenoord rotterdam"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.5499148120295314,
+    2.1359294734783827
+  ],
+  "reference": [
+    0.27995225860409834,
+    0.20805677755884677,
+    0.511990963837055
+  ],
+  "candidate": [
+    0.26920437877977593,
+    0.23846092798408458,
+    0.49233469323613943
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.289299+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.645387+00:00"
+}

@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_8f24312f733bd32fe776d7af",
+  "league": "EN2",
+  "home": "charlton athletic fc",
+  "away": "swansea city afc",
+  "kickoff": "2026-12-12T15:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401880097",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T15:00:00+00:00",
+    "captured_at": "2026-12-05T15:55:49.922582+00:00",
+    "home_name": "Charlton Athletic",
+    "away_name": "Swansea City",
+    "provider_home_id": "372",
+    "provider_away_id": "318",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880097",
+    "status": "scheduled",
+    "event_id": "EN2_8f24312f733bd32fe776d7af",
+    "home": "charlton athletic fc",
+    "away": "swansea city afc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.1306146587102939,
+    1.2720739950514894
+  ],
+  "reference": [
+    0.327949742646836,
+    0.27557222988925795,
+    0.39647802746390615
+  ],
+  "candidate": [
+    0.32037281348545393,
+    0.2923093611715288,
+    0.3873178253430173
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-05",
+  "reference_at": "2026-12-05T15:56:59.657647+00:00",
+  "shot_snapshot": "EN2-672bf92c7297bc5db4ec68609daa6f30c8756dbb59e2bf346fdce939b7370fc5-1b2dcb4816b1450c.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_03d92eb8c2b40401e3e4eb5a",
+        "EN2_016401185eaba71a77fb0bc1",
+        "EN2_e868515ebf4e07b49bfffc1c",
+        "EN2_d2aea1a2dab53a5662429dde",
+        "EN2_c0beab8d9e3d08b1d7164095",
+        "EN2_af855157f6411a70fa7970d3",
+        "EN2_143b1945c0915af8731602e8",
+        "EN2_86c911a4455c7692a935f650"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.125
+    },
+    {
+      "events": [
+        "EN2_56c39286920a20da9067384e",
+        "EN2_b82ad6f40143b1eca2eddc87",
+        "EN2_366f442672efc7a71d950857",
+        "EN2_0002b1aae56819e67ed84501",
+        "EN2_3a65fc7b5f4416c9021b7a1e",
+        "EN2_c704343bb0b5b2cc51726b00",
+        "EN2_d39ee51c268513fbbaa84e26",
+        "EN2_1933e9def997788c79620712"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.0
+    }
+  ],
+  "frozen_utc": "2026-12-08T18:18:04.538885+00:00"
+}
