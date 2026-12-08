@@ -40,7 +40,7 @@ def code(value):
 
 
 def official(path, day):
-    data = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', path.read_text(), re.S)
+    data = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', path.read_text(encoding='utf8'), re.S)
     if not data:
         raise ValueError(f'No official scoreboard data for {day}')
     page = json.loads(data[1])['props']['pageProps']
@@ -103,12 +103,12 @@ def reconcile(directory, base, clock):
         day = BEGIN + timedelta(days=i)
         stem = day.strftime('%Y%m%d')
         source = directory / (stem + '.json')
-        captured = (directory / (stem + '.captured-at')).read_text().strip()
+        captured = (directory / (stem + '.captured-at')).read_text(encoding='utf8').strip()
         day_key = day.isoformat()
         count = calendar[day_key]
         if any(sample[0][day_key] != count for sample in samples.values()):
             raise ValueError(f'Officials disagree on calendar count {day}')
-        rows = dated_finals(json.loads(source.read_text()), day, count, captured, clock)
+        rows = dated_finals(json.loads(source.read_text(encoding='utf8')), day, count, captured, clock)
         ids = {row['source_event_id'] for row in rows.values()}
         if seen & ids:
             raise ValueError(f'Duplicate ESPN event ID across days: {day}')
@@ -188,8 +188,8 @@ def confirmed_semis(payload, captured, clock):
 
 def make_shadow(directory, base, archive, missing, clock):
     source = directory / '20261208.json'
-    captured = (directory / '20261208.captured-at').read_text().strip()
-    rows = confirmed_semis(json.loads(source.read_text()), captured, clock)
+    captured = (directory / '20261208.captured-at').read_text(encoding='utf8').strip()
+    rows = confirmed_semis(json.loads(source.read_text(encoding='utf8')), captured, clock)
     alternate = merge(archive, missing.drop(columns='source_event_id'))
     result = []
     with tempfile.TemporaryDirectory() as temp, threadpool_limits(limits=1):
