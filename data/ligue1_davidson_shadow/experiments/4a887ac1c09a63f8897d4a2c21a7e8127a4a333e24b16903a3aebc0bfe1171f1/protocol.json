@@ -1,0 +1,38 @@
+{
+  "spec": "paired-forward-policy-v4",
+  "policy": {
+    "version": "ligue1-davidson-shadow-v1",
+    "league": "FR1",
+    "utc_lead_days": 1,
+    "reference": "opponent",
+    "candidate": "davidson-elo-v1",
+    "primary_metric": "1x2 log loss",
+    "training_day_rule": "Only finals dated strictly before the freeze UTC calendar day",
+    "confidence_threshold": 0.65,
+    "minimum_review_games": 100,
+    "minimum_review_days": 20,
+    "promotion_allowed": false,
+    "davidson_elo": {
+      "training_start": "2018-07-01",
+      "home_advantage": 60.0,
+      "update_rate": 30.0,
+      "prior_games": 50,
+      "prior_draws": 14
+    },
+    "research_code_sha256": {
+      "scripts/run_ligue1_davidson_shadow.py": "8c8497a4a922f6bf64cd7eb4822baffc973e59550bdfded851f6c3d7437214e3",
+      "scripts/evaluate_football_davidson_elo.py": "d558e23279d97d4381e614b1d6fcb18d2b7b3b08f4248476c79bafc309637906",
+      "src/bbtahmin/shadow.py": "f0f0496607629074338e4b6ddf6f06fc6cca794aed36d55a54028530109e253c"
+    }
+  },
+  "prediction_code_sha256": "1def083b9cb657adfc1a0ade121845590bd563253a8678cbe7cf6796fa4084e5",
+  "runtime": {
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "sha256": "4a887ac1c09a63f8897d4a2c21a7e8127a4a333e24b16903a3aebc0bfe1171f1"
+}
