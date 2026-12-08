@@ -88,7 +88,7 @@ def test_changed_fixture_does_not_replace_record(tmp_path, monkeypatch):
 
 def test_source_failure_cannot_make_new_forecast(tmp_path, monkeypatch):
     setup(tmp_path, monkeypatch)
-    monkeypatch.setattr(daily, 'refresh', lambda leagues: {'JP_B1': dict(status='failed', error='HTTP 403')})
+    monkeypatch.setattr(daily, 'refresh', lambda leagues, *, hours: {'JP_B1': dict(status='failed', error='HTTP 403')})
     result = daily.run(['JP_B1'], update=True)
     assert not result['upcoming']
     assert 'HTTP 403' in Path('rapor/daily/latest.md').read_text(encoding='utf8')
