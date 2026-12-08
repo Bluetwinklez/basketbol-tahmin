@@ -65,6 +65,16 @@ def parse_espn(payload, captured_at, source_url):
                    away_name=away['team'].get('displayName') or codes[1],
                    start_utc=timestamp(event['date']).isoformat(), captured_at=captured,
                    source_url=source_url, status=status)
+        # ESPN's designated home team is not a venue assignment. The
+        # championship note is independently useful if the venue flag is absent
+        # or contradicts the tournament's published neutral-site format.
+        notes = game.get('notes')
+        cup_final = isinstance(notes, list) and any(
+            isinstance(note, dict) and note.get('type') == 'event'
+            and note.get('headline') == 'NBA Cup Championship' for note in notes
+        )
+        if game.get('neutralSite') is True or cup_final:
+            row['neutral_site'] = True
         if status == 'final':
             row.update(home_score=int(home['score']), away_score=int(away['score']))
             results.append(row)
