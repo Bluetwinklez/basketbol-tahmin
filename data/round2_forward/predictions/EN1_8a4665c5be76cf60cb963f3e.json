@@ -1,0 +1,81 @@
+{
+  "event_id": "EN1_8a4665c5be76cf60cb963f3e",
+  "league": "EN1",
+  "home": "brighton & hove albion fc",
+  "away": "everton fc",
+  "kickoff": "2026-12-13T14:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401878745",
+    "league": "EN1",
+    "season_year": 2026,
+    "start_utc": "2026-12-13T14:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:22.238934+00:00",
+    "home_name": "Brighton & Hove Albion",
+    "away_name": "Everton",
+    "provider_home_id": "331",
+    "provider_away_id": "368",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401878745",
+    "status": "scheduled",
+    "event_id": "EN1_8a4665c5be76cf60cb963f3e",
+    "home": "brighton & hove albion fc",
+    "away": "everton fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.6261646025422474,
+    0.8324264974690504
+  ],
+  "reference": [
+    0.5618541243187245,
+    0.24698320253756662,
+    0.19116267314370902
+  ],
+  "candidate": [
+    0.5614951073082083,
+    0.24746436985091722,
+    0.19104052284087453
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:31.832752+00:00",
+  "shot_snapshot": "EN1-2e2fc17ac4a0772c7b62f97cf5713cb636c442b70a7bf6de029c9d9fb7ad2aab-687258e097f000e1.json",
+  "shots": [
+    {
+      "events": [
+        "EN1_734b181611f8b867feb381ff",
+        "EN1_4edf5e1d91159b772f30f52c",
+        "EN1_38d31b25b70cee45c726182e",
+        "EN1_6c61a15bf89ff3d9e87ac7f3",
+        "EN1_b32d832f7f4c81d73a40cb9a",
+        "EN1_ab6b0e7e6f68350890cddf8a",
+        "EN1_4b0a282071ae94c82e11dd45",
+        "EN1_607716b410c961bc6699539a"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.9375
+    },
+    {
+      "events": [
+        "EN1_d92270c3ae1dad6a91bb733a",
+        "EN1_150902d8773699de1444f1c8",
+        "EN1_17d13b215a5ab42ec4b29185",
+        "EN1_e3b29026e2c4aacc013fb426",
+        "EN1_5a12260843bef919c27d0ac3",
+        "EN1_9bde785a6a4ec54399160a24",
+        "EN1_e20081e702db5b2026f21e68",
+        "EN1_7f6905d837d1568bb63892fa"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.125
+    }
+  ],
+  "frozen_utc": "2026-12-08T18:18:01.354177+00:00"
+}

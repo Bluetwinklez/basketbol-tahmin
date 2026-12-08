@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_9e1dd05d8b73539429d41046",
+  "league": "ES1",
+  "home": "levante ud",
+  "away": "deportivo alaves",
+  "kickoff": "2026-12-12T13:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401882771",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T13:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:28.488451+00:00",
+    "home_name": "Levante",
+    "away_name": "Alavés",
+    "provider_home_id": "1538",
+    "provider_away_id": "96",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882771",
+    "status": "scheduled",
+    "event_id": "ES1_9e1dd05d8b73539429d41046",
+    "home": "levante ud",
+    "away": "deportivo alaves"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.458830574264823,
+    1.3554495815316414
+  ],
+  "reference": [
+    0.3975385452173429,
+    0.2516848504377381,
+    0.350776604344919
+  ],
+  "candidate": [
+    0.38346082344858723,
+    0.278184349914255,
+    0.33835482663715766
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.062117+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.464610+00:00"
+}

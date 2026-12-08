@@ -1,0 +1,48 @@
+{
+  "event_id": "FR1_5fcb0dcd6c8ad5674ab2337f",
+  "league": "FR1",
+  "home": "ogc nice",
+  "away": "racing club de lens",
+  "kickoff": "2026-12-12T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401876371",
+    "league": "FR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T19:45:00+00:00",
+    "captured_at": "2026-12-05T15:55:50.539258+00:00",
+    "home_name": "Nice",
+    "away_name": "Lens",
+    "provider_home_id": "2502",
+    "provider_away_id": "175",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401876371",
+    "status": "scheduled",
+    "event_id": "FR1_5fcb0dcd6c8ad5674ab2337f",
+    "home": "ogc nice",
+    "away": "racing club de lens"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.4870620759129358,
+    1.6608132541907488
+  ],
+  "reference": [
+    0.34488772278290863,
+    0.23552296166687114,
+    0.41958931555022044
+  ],
+  "candidate": [
+    0.3307849182324669,
+    0.26678319374448245,
+    0.4024318880230507
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T13:59:06.652277+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.533207+00:00"
+}

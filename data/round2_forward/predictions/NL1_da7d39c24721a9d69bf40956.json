@@ -1,0 +1,48 @@
+{
+  "event_id": "NL1_da7d39c24721a9d69bf40956",
+  "league": "NL1",
+  "home": "willem ii tilburg",
+  "away": "ado den haag",
+  "kickoff": "2026-12-13T13:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401875512",
+    "league": "NL1",
+    "season_year": 2026,
+    "start_utc": "2026-12-13T13:30:00+00:00",
+    "captured_at": "2026-12-06T14:06:34.875462+00:00",
+    "home_name": "Willem II",
+    "away_name": "ADO Den Haag",
+    "provider_home_id": "156",
+    "provider_away_id": "2726",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875512",
+    "status": "scheduled",
+    "event_id": "NL1_da7d39c24721a9d69bf40956",
+    "home": "willem ii tilburg",
+    "away": "ado den haag"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.4762472244843103,
+    1.9410822975192026
+  ],
+  "reference": [
+    0.2944201395261977,
+    0.21987457988022074,
+    0.48570528059358153
+  ],
+  "candidate": [
+    0.28361705738847826,
+    0.2484995204323157,
+    0.4678834221792061
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.304010+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.653420+00:00"
+}

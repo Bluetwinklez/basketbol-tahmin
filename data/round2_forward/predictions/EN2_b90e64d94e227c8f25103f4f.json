@@ -1,0 +1,81 @@
+{
+  "event_id": "EN2_b90e64d94e227c8f25103f4f",
+  "league": "EN2",
+  "home": "cardiff city fc",
+  "away": "southampton fc",
+  "kickoff": "2026-12-12T15:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401880098",
+    "league": "EN2",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T15:00:00+00:00",
+    "captured_at": "2026-12-05T15:55:49.922582+00:00",
+    "home_name": "Cardiff City",
+    "away_name": "Southampton",
+    "provider_home_id": "347",
+    "provider_away_id": "376",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401880098",
+    "status": "scheduled",
+    "event_id": "EN2_b90e64d94e227c8f25103f4f",
+    "home": "cardiff city fc",
+    "away": "southampton fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.2363070322129777,
+    2.0073946173274577
+  ],
+  "reference": [
+    0.23216394196164494,
+    0.21534693584461798,
+    0.552489122193737
+  ],
+  "candidate": [
+    0.22709446646598425,
+    0.23248042973570626,
+    0.5404251037983095
+  ],
+  "picks": [
+    "12",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-05",
+  "reference_at": "2026-12-05T15:56:59.679725+00:00",
+  "shot_snapshot": "EN2-672bf92c7297bc5db4ec68609daa6f30c8756dbb59e2bf346fdce939b7370fc5-1b2dcb4816b1450c.json",
+  "shots": [
+    {
+      "events": [
+        "EN2_1a7129043057d4977ee14f77",
+        "EN2_d4eb4e797be9ce54ec2da5cd",
+        "EN2_bbe2a92603d0916c7a2783bd",
+        "EN2_983795d7737ed41b022b1dda",
+        "EN2_e30eeaf477b3223261ad29a4",
+        "EN2_34e2709587394d1b988cbc81",
+        "EN2_d39ee51c268513fbbaa84e26",
+        "EN2_b153dca4c291e63829683408"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.125
+    },
+    {
+      "events": [
+        "EN2_33df370db2f6677bd3341dd0",
+        "EN2_a393bd88f0e2f56c145bc3c4",
+        "EN2_675f83451f3556d5e403f0cd",
+        "EN2_20ad9aad2b7bc58eaffbe3f5",
+        "EN2_70bf7eae340fcae0f41790a9",
+        "EN2_5145d7c73af426dbc6d80c6b",
+        "EN2_6592d71a2b13e9ddf801e1ea",
+        "EN2_192e3f02d8fbce02f5d6cdb7"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.125
+    }
+  ],
+  "frozen_utc": "2026-12-08T18:18:05.669224+00:00"
+}

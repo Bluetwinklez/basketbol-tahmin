@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_06c20314abf4b18b7c1390ba",
+  "league": "PT1",
+  "home": "moreirense fc",
+  "away": "fc famalicao",
+  "kickoff": "2026-12-13T15:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401885370",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-13T15:30:00+00:00",
+    "captured_at": "2026-12-06T14:06:36.547425+00:00",
+    "home_name": "Moreirense",
+    "away_name": "FC Famalicao",
+    "provider_home_id": "3696",
+    "provider_away_id": "12698",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885370",
+    "status": "scheduled",
+    "event_id": "PT1_06c20314abf4b18b7c1390ba",
+    "home": "moreirense fc",
+    "away": "fc famalicao"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.1000977313158493,
+    1.3025766908626941
+  ],
+  "reference": [
+    0.3136685643455877,
+    0.27466573606269984,
+    0.41166569959171245
+  ],
+  "candidate": [
+    0.30716530721253854,
+    0.2897040145578256,
+    0.4031306782296359
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T15:53:28.989553+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.662915+00:00"
+}

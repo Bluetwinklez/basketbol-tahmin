@@ -1,0 +1,48 @@
+{
+  "event_id": "IT1_5959903a529244996e4bacc0",
+  "league": "IT1",
+  "home": "udinese calcio",
+  "away": "frosinone calcio",
+  "kickoff": "2026-12-11T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401874775",
+    "league": "IT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-11T19:45:00+00:00",
+    "captured_at": "2026-12-06T14:06:32.709571+00:00",
+    "home_name": "Udinese",
+    "away_name": "Frosinone",
+    "provider_home_id": "118",
+    "provider_away_id": "4057",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401874775",
+    "status": "scheduled",
+    "event_id": "IT1_5959903a529244996e4bacc0",
+    "home": "udinese calcio",
+    "away": "frosinone calcio"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.5363121116320317,
+    1.9388125265552285
+  ],
+  "reference": [
+    0.3079794517721901,
+    0.21934101214945365,
+    0.47267953607835633
+  ],
+  "candidate": [
+    0.2955899811678912,
+    0.2507455475049822,
+    0.45366447132712656
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.195452+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.606943+00:00"
+}

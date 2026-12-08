@@ -1,0 +1,48 @@
+{
+  "event_id": "DE1_5ad402b2830058e65eb785b2",
+  "league": "DE1",
+  "home": "borussia monchengladbach",
+  "away": "eintracht frankfurt",
+  "kickoff": "2026-12-12T17:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401884705",
+    "league": "DE1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T17:30:00+00:00",
+    "captured_at": "2026-12-05T15:55:50.154866+00:00",
+    "home_name": "Borussia Mönchengladbach",
+    "away_name": "Eintracht Frankfurt",
+    "provider_home_id": "268",
+    "provider_away_id": "125",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401884705",
+    "status": "scheduled",
+    "event_id": "DE1_5ad402b2830058e65eb785b2",
+    "home": "borussia monchengladbach",
+    "away": "eintracht frankfurt"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.787054568623454,
+    1.6374634000033796
+  ],
+  "reference": [
+    0.4185089358570537,
+    0.22490872015877128,
+    0.3565823439841747
+  ],
+  "candidate": [
+    0.3984108160541634,
+    0.2621310493989419,
+    0.3394581345468947
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T13:59:06.531459+00:00",
+  "frozen_utc": "2026-12-08T18:17:59.820327+00:00"
+}

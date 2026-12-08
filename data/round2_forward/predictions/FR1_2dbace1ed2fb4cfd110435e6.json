@@ -1,0 +1,48 @@
+{
+  "event_id": "FR1_2dbace1ed2fb4cfd110435e6",
+  "league": "FR1",
+  "home": "fc lorient",
+  "away": "lille osc",
+  "kickoff": "2026-12-13T14:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401876372",
+    "league": "FR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-13T14:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:30.764247+00:00",
+    "home_name": "Lorient",
+    "away_name": "Lille",
+    "provider_home_id": "273",
+    "provider_away_id": "166",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401876372",
+    "status": "scheduled",
+    "event_id": "FR1_2dbace1ed2fb4cfd110435e6",
+    "home": "fc lorient",
+    "away": "lille osc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.001617127394374,
+    1.013562980732471
+  ],
+  "reference": [
+    0.3433340749506031,
+    0.30709435787040484,
+    0.34957156717899207
+  ],
+  "candidate": [
+    0.3376290626199138,
+    0.3186080278518136,
+    0.3437629095282726
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:31.943874+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.513613+00:00"
+}

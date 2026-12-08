@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_f117e6e5e8c90baf74dba512",
+  "league": "ES1",
+  "home": "rc deportivo la coruna",
+  "away": "athletic club",
+  "kickoff": "2026-12-13T15:15:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401882774",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-13T15:15:00+00:00",
+    "captured_at": "2026-12-06T14:06:28.756211+00:00",
+    "home_name": "Deportivo",
+    "away_name": "Athletic Club",
+    "provider_home_id": "90",
+    "provider_away_id": "93",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882774",
+    "status": "scheduled",
+    "event_id": "ES1_f117e6e5e8c90baf74dba512",
+    "home": "rc deportivo la coruna",
+    "away": "athletic club"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.374249219232669,
+    1.2739879267567589
+  ],
+  "reference": [
+    0.3929342625217119,
+    0.26071448706724454,
+    0.3463512504110434
+  ],
+  "candidate": [
+    0.3806289164195848,
+    0.28386635996970877,
+    0.3355047236107065
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T15:53:28.874797+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.501224+00:00"
+}

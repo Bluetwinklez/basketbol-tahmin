@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_ea7caed00c155cebbc963125",
+  "league": "PT1",
+  "home": "gil vicente fc",
+  "away": "sporting clube de portugal",
+  "kickoff": "2026-12-12T20:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401885372",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T20:30:00+00:00",
+    "captured_at": "2026-12-06T14:06:36.436741+00:00",
+    "home_name": "Gil Vicente",
+    "away_name": "Sporting CP",
+    "provider_home_id": "3699",
+    "provider_away_id": "2250",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885372",
+    "status": "scheduled",
+    "event_id": "PT1_ea7caed00c155cebbc963125",
+    "home": "gil vicente fc",
+    "away": "sporting clube de portugal"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.0889218535805447,
+    1.6289460891414833
+  ],
+  "reference": [
+    0.2541593904842402,
+    0.2464932552991657,
+    0.49934735421659426
+  ],
+  "candidate": [
+    0.24989673435819607,
+    0.2591307586201917,
+    0.4909725070216122
+  ],
+  "picks": [
+    "12",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.365053+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.676972+00:00"
+}

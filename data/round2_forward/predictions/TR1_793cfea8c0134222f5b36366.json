@@ -1,0 +1,48 @@
+{
+  "event_id": "TR1_793cfea8c0134222f5b36366",
+  "league": "TR1",
+  "home": "aytemiz alanyaspor",
+  "away": "samsunspor",
+  "kickoff": "2026-12-12T13:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401888226",
+    "league": "TR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T13:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:38.471107+00:00",
+    "home_name": "Alanyaspor",
+    "away_name": "Samsunspor",
+    "provider_home_id": "9078",
+    "provider_away_id": "11429",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401888226",
+    "status": "scheduled",
+    "event_id": "TR1_793cfea8c0134222f5b36366",
+    "home": "aytemiz alanyaspor",
+    "away": "samsunspor"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.422112810024587,
+    1.2881484683112696
+  ],
+  "reference": [
+    0.4023248290758629,
+    0.2569428555643306,
+    0.34073231535980636
+  ],
+  "candidate": [
+    0.3895867085511799,
+    0.28046899856746027,
+    0.32994429288135996
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.486321+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.721399+00:00"
+}

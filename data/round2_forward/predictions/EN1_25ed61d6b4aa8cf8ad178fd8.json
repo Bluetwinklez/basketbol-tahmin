@@ -1,0 +1,81 @@
+{
+  "event_id": "EN1_25ed61d6b4aa8cf8ad178fd8",
+  "league": "EN1",
+  "home": "arsenal fc",
+  "away": "afc bournemouth",
+  "kickoff": "2026-12-13T14:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401878746",
+    "league": "EN1",
+    "season_year": 2026,
+    "start_utc": "2026-12-13T14:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:22.238934+00:00",
+    "home_name": "Arsenal",
+    "away_name": "AFC Bournemouth",
+    "provider_home_id": "359",
+    "provider_away_id": "349",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401878746",
+    "status": "scheduled",
+    "event_id": "EN1_25ed61d6b4aa8cf8ad178fd8",
+    "home": "arsenal fc",
+    "away": "afc bournemouth"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.6885381452116381,
+    0.8537852927777168
+  ],
+  "reference": [
+    0.5715801477453176,
+    0.240174365834203,
+    0.18824548642047928
+  ],
+  "candidate": [
+    0.5706067354177968,
+    0.2414683639584921,
+    0.18792490062371103
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:31.798458+00:00",
+  "shot_snapshot": "EN1-2e2fc17ac4a0772c7b62f97cf5713cb636c442b70a7bf6de029c9d9fb7ad2aab-687258e097f000e1.json",
+  "shots": [
+    {
+      "events": [
+        "EN1_1ecfd79a0fb9ba04c4bc9440",
+        "EN1_150902d8773699de1444f1c8",
+        "EN1_0c74263399ca5e42a468f6e4",
+        "EN1_17f2593466899f3d474e1903",
+        "EN1_0fae28f7912e9d12a18a1929",
+        "EN1_be87e054d09fa15628f22ba6",
+        "EN1_c9160aa05f4d4c726114026e",
+        "EN1_cde98a7ba31dc1ad76c01ec6"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.875
+    },
+    {
+      "events": [
+        "EN1_0bcbeea323142a25cb1cdf93",
+        "EN1_c2631f94982668027139c241",
+        "EN1_7b62bedeebc4926ca28ee97e",
+        "EN1_6d39e1f6e343e0e8ba0e484f",
+        "EN1_d2b916c602f69ab1a31a6d52",
+        "EN1_9fde6a02be7ed45885f285dc",
+        "EN1_4b0a282071ae94c82e11dd45",
+        "EN1_bf6aae52243677aed5e554c6"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 1.5625
+    }
+  ],
+  "frozen_utc": "2026-12-08T18:18:00.673009+00:00"
+}

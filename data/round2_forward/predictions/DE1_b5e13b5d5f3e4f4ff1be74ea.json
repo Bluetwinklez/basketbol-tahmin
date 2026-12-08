@@ -1,0 +1,48 @@
+{
+  "event_id": "DE1_b5e13b5d5f3e4f4ff1be74ea",
+  "league": "DE1",
+  "home": "vfb stuttgart",
+  "away": "1. fc union berlin",
+  "kickoff": "2026-12-12T14:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401884708",
+    "league": "DE1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T14:30:00+00:00",
+    "captured_at": "2026-12-05T15:55:50.154866+00:00",
+    "home_name": "VfB Stuttgart",
+    "away_name": "1. FC Union Berlin",
+    "provider_home_id": "134",
+    "provider_away_id": "598",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401884708",
+    "status": "scheduled",
+    "event_id": "DE1_b5e13b5d5f3e4f4ff1be74ea",
+    "home": "vfb stuttgart",
+    "away": "1. fc union berlin"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    2.3711749000913978,
+    0.9793842755484625
+  ],
+  "reference": [
+    0.6827324304725112,
+    0.17791666817200383,
+    0.139350901355485
+  ],
+  "candidate": [
+    0.6791643185663797,
+    0.18221305895879805,
+    0.13862262247482227
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-05",
+  "reference_at": "2026-12-05T15:56:59.341613+00:00",
+  "frozen_utc": "2026-12-08T18:17:59.836403+00:00"
+}

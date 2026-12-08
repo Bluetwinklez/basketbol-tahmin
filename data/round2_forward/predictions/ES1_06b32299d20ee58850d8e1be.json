@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_06b32299d20ee58850d8e1be",
+  "league": "ES1",
+  "home": "malaga cf",
+  "away": "fc barcelona",
+  "kickoff": "2026-12-12T17:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401882770",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T17:30:00+00:00",
+    "captured_at": "2026-12-06T14:06:28.488451+00:00",
+    "home_name": "Málaga",
+    "away_name": "Barcelona",
+    "provider_home_id": "99",
+    "provider_away_id": "83",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882770",
+    "status": "scheduled",
+    "event_id": "ES1_06b32299d20ee58850d8e1be",
+    "home": "malaga cf",
+    "away": "fc barcelona"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.018160357666932,
+    3.1011453639603155
+  ],
+  "reference": [
+    0.08991222262688758,
+    0.12550535246011893,
+    0.7845824249129933
+  ],
+  "candidate": [
+    0.08958510361502034,
+    0.1286869424222929,
+    0.7817279539626868
+  ],
+  "picks": [
+    "X2",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.012958+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.445239+00:00"
+}

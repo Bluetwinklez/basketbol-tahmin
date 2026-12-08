@@ -1,0 +1,48 @@
+{
+  "event_id": "DE1_a50b87990fff12ecbb9eb8a9",
+  "league": "DE1",
+  "home": "1. fc koln",
+  "away": "rb leipzig",
+  "kickoff": "2026-12-12T14:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401884703",
+    "league": "DE1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T14:30:00+00:00",
+    "captured_at": "2026-12-05T15:55:50.154866+00:00",
+    "home_name": "FC Cologne",
+    "away_name": "RB Leipzig",
+    "provider_home_id": "122",
+    "provider_away_id": "11420",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401884703",
+    "status": "scheduled",
+    "event_id": "DE1_a50b87990fff12ecbb9eb8a9",
+    "home": "1. fc koln",
+    "away": "rb leipzig"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.5482087929954549,
+    1.8574978938575715
+  ],
+  "reference": [
+    0.32420174838759785,
+    0.22357466708821588,
+    0.45222358452418643
+  ],
+  "candidate": [
+    0.3105910801441917,
+    0.256170628320986,
+    0.4332382915348223
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-05",
+  "reference_at": "2026-12-05T15:56:59.320590+00:00",
+  "frozen_utc": "2026-12-08T18:17:59.832384+00:00"
+}

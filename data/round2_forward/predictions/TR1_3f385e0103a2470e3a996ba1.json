@@ -1,0 +1,48 @@
+{
+  "event_id": "TR1_3f385e0103a2470e3a996ba1",
+  "league": "TR1",
+  "home": "eyupspor",
+  "away": "galatasaray",
+  "kickoff": "2026-12-12T16:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "381936982939c3937784f68a3df8803134be0300",
+  "source": {
+    "provider_event_id": "401888227",
+    "league": "TR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-12T16:00:00+00:00",
+    "captured_at": "2026-12-06T14:06:38.471107+00:00",
+    "home_name": "Eyupspor",
+    "away_name": "Galatasaray",
+    "provider_home_id": "20729",
+    "provider_away_id": "432",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401888227",
+    "status": "scheduled",
+    "event_id": "TR1_3f385e0103a2470e3a996ba1",
+    "home": "eyupspor",
+    "away": "galatasaray"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    0.7808059418843553,
+    2.540124337740207
+  ],
+  "reference": [
+    0.093018108351306,
+    0.15215550164588823,
+    0.7548263900028059
+  ],
+  "candidate": [
+    0.0933421481828162,
+    0.14920193278426477,
+    0.757455919032919
+  ],
+  "picks": [
+    "X2",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-06",
+  "reference_at": "2026-12-06T14:07:32.456775+00:00",
+  "frozen_utc": "2026-12-08T18:18:06.705124+00:00"
+}
