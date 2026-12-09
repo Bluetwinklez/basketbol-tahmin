@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-08T19:02:07.503100+00:00",
-  "collection_checked_at_utc": "2026-12-08T18:56:20.586575+00:00",
+  "checked_at_utc": "2026-12-09T21:41:26.146984+00:00",
+  "collection_checked_at_utc": "2026-12-09T21:30:57.699741+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -21283,8 +21283,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-02T03:23:17.843061+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 1,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.546336763141781
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.24021382506003483
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.07368686701068526
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2870959969308511
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.294540733700761,
+        "away_absolute_error": 0.3396362260891781,
+        "total_absolute_error": 1.6341769597899392,
+        "margin_absolute_error": 0.954904507611583,
+        "total_in_80": true,
+        "log_loss": 0.9686698263620892,
+        "brier": 0.5820472414366304,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -22064,8 +22100,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-02T03:23:17.858227+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.08995134014013106
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.19413001088890086
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.052713199741763736
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.2185297739685223
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.46731315485255864,
+        "away_absolute_error": 0.9069108927208523,
+        "total_absolute_error": 0.4395977378682936,
+        "margin_absolute_error": 1.3742240475734109,
+        "total_in_80": true,
+        "log_loss": 0.6552176678043115,
+        "brier": 0.3471644380176028,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -22820,8 +22892,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-02T03:23:17.873324+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 2,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06448089962764822
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.25070211537613246
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.5190159291362901
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.20901498417957964
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.6277474438243413,
+        "away_absolute_error": 0.7010364781714782,
+        "total_absolute_error": 1.3287839219958197,
+        "margin_absolute_error": 0.07328903434713685,
+        "total_in_80": true,
+        "log_loss": 1.3486603116224436,
+        "brier": 0.822890946265077,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -23571,8 +23679,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-02T03:23:17.887935+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 2,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.0573174705427124
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.2313785103812751
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.49370001962413324
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1949364832897902
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.6447179667804745,
+        "away_absolute_error": 0.6034675434818557,
+        "total_absolute_error": 1.2481855102623305,
+        "margin_absolute_error": 0.04125042329861883,
+        "total_in_80": true,
+        "log_loss": 1.3653536027199646,
+        "brier": 0.8320662992427963,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -24323,8 +24467,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-02T03:23:17.902842+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.030240929338273388
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.37920156798939764
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.15437461850423373
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.397028840656047
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.7214627154088562,
+        "away_absolute_error": 0.5420006784081495,
+        "total_absolute_error": 1.1794620370007065,
+        "margin_absolute_error": 2.2634633938170055,
+        "total_in_80": true,
+        "log_loss": 1.117207586226784,
+        "brier": 0.7003830382669081,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -25629,8 +25809,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-02T03:23:17.917335+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.02812585536728765
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.14009332611849915
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.16280664573616646
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.15188478427069832
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.0056761765079658,
+        "away_absolute_error": 0.7786427423607309,
+        "total_absolute_error": 0.2270334341472351,
+        "margin_absolute_error": 1.7843189188686968,
+        "total_in_80": true,
+        "log_loss": 1.4732383363481445,
+        "brier": 0.9490966296566328,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -26152,8 +26368,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-02T03:23:17.931774+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 3,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.07569285650853368
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2792199656755385
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.5544108519266233
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.3057554230617083
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.2085086172614152,
+        "away_absolute_error": 2.2310793647958898,
+        "total_absolute_error": 3.439587982057305,
+        "margin_absolute_error": 1.0225707475344747,
+        "total_in_80": false,
+        "log_loss": 1.4850278061907856,
+        "brier": 1.003864571603066,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -29305,8 +29557,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-02T03:23:17.945778+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.037097213353114396
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.3442111604937616
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.13157041500870853
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1898962144790114
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.9819654555363355,
+        "away_absolute_error": 0.06248757723916887,
+        "total_absolute_error": 1.0444530327755044,
+        "margin_absolute_error": 0.9194778782971667,
+        "total_in_80": true,
+        "log_loss": 1.5379320059934398,
+        "brier": 1.0003793980779807,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -70462,37 +70750,46 @@
       "fixture_review": null
     }
   ],
-  "skipped": [],
-  "pending": 136,
+  "skipped": [
+    {
+      "event_id": "EN2_48711534899d79f291cb1cd3",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_87394aa5f8fc9126ccff022d",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    }
+  ],
+  "pending": 128,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 474,
-    "winner_accuracy": 0.5443037974683544,
-    "log_loss": 1.0030849943348137,
-    "brier": 0.5978828874293759,
-    "total_mae": 1.4378041784165472,
-    "margin_mae": 1.380750760505311,
-    "total_in_80": 0.869198312236287,
-    "team_score_games": 474,
-    "home_score_mae": 1.007970349578311,
-    "away_score_mae": 0.9742327030076622,
-    "team_score_mae": 0.9911015262929866,
+    "games": 482,
+    "winner_accuracy": 0.5394190871369294,
+    "log_loss": 1.0070821461783601,
+    "brier": 0.6009012058176159,
+    "total_mae": 1.4358100854467646,
+    "margin_mae": 1.3753306212258622,
+    "total_in_80": 0.8692946058091287,
+    "team_score_games": 482,
+    "home_score_mae": 1.00773833602488,
+    "away_score_mae": 0.9708538645827783,
+    "team_score_mae": 0.9892961003038293,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.7974683544303798,
-        "brier": 0.16283373314671193
+        "accuracy": 0.7987551867219918,
+        "brier": 0.1620589892936949
       },
       "over_2.5": {
-        "accuracy": 0.5274261603375527,
-        "brier": 0.24797708127389387
+        "accuracy": 0.5269709543568465,
+        "brier": 0.24813337553072456
       },
       "over_3.5": {
-        "accuracy": 0.6645569620253164,
-        "brier": 0.2238623955394391
+        "accuracy": 0.6639004149377593,
+        "brier": 0.22459139840743306
       },
       "both_teams_score": {
-        "accuracy": 0.5548523206751055,
-        "brier": 0.2427787071884753
+        "accuracy": 0.5560165975103735,
+        "brier": 0.24280342263106536
       }
     }
   },
