@@ -1,0 +1,11 @@
+# BSL: exact-time score matching, separate from model history
+
+On main `5893e22`, the daily reader returned eight round-10 fixtures and zero exact-time finals. The final for Bordo Bandırma–Beşiktaş was in model history under a day-only key, not its fixture key `TR_BSL_BID2026_1518187`. The day-only row must not be promoted to a midnight or inferred-tip result.
+
+The collector keeps a separate atomic `TR_BSL_finals.json` under the existing refresh output directory. A candidate must be marked ended, carry a full start time coherent with the fixture time and earlier than capture, and have positive, untied scores that agree with standings for the same ordered teams and Istanbul date. Once stored, the same score keeps its original observation timestamp; conflicting confirmed revisions fail closed. The daily reader exposes the stable fixture ID for settlement. If the fixture page moved one published regular-season week ahead of the standings, the previous advertised board is validated against the same league, stage and team inventory before use. This is not a full historical backfill, and missing or uncorroborated finals remain pending.
+
+## Live-source check, 2026-12-09 UTC
+
+An isolated refresh used the actual [beIN fixture page](https://beinsports.com.tr/lig/basketbol-super-ligi/fikstur) and [standings](https://beinsports.com.tr/lig/basketbol-super-ligi/puan-durumu). All eight round-10 finals matched the [TBF round report](https://www.tbf.org.tr/ligler/21278/haber/turkiye-sigorta-basketbol-super-ligi-nde-10-hafta-geride-kaldi-2026-12-07) for ordered teams, starting hour and final score. For example, event 1518187 retained its key, tip 16:00 UTC and final 80–87. The model parquet stayed byte-identical (4,135 matches; SHA-256 `6a0f66e757432ac9a06f908d41d8128a276155fb59308a2570b775b8674229f7`). Provider inputs are not committed. No live forecasts, archive, fitted model or previously reported outcome were changed. Eight verified results is coverage, not accuracy or eight newly scored forecasts.
+
+The tests use synthetic fixtures and a pregame frozen record to verify settlement without rewriting it, including incomplete boards and changed scores. The TBF report is an independent check for this sampled round, not a production dependency.

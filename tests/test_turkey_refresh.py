@@ -14,7 +14,7 @@ from bbtahmin.veri import competitions, turkey
 def page(year, data):
     payload = {'props': {'pageProps': {
         'slug': 'basketbol-super-ligi',
-        'orgData': {'activeOrganization': {'id': 393},
+        'orgData': {'activeOrganization': {'id': 393}, 'activeRound': {'addtoStandings': False},
                     'activeSeason': {'name': f'{year}/{year+1}'}},
         'data': data,
     }}}
@@ -197,3 +197,137 @@ def test_failed_lookahead_does_not_overwrite_any_existing_snapshot(provider, mon
     report = json.loads(Path('docs/kanit/competitions/TR_BSL_collection.json').read_text(encoding='utf8'))
     assert report['errors'][0]['category'] == category
     assert report['errors'][0]['source'].endswith('/fikstur' if variant == 'missing-round' else '&r=11&st=0')
+
+
+def finished(inputs):
+    fixture = inputs['fikstur'][0]
+    now = pd.Timestamp.now(tz='UTC')
+    tip = now - pd.Timedelta(hours=5)
+    fixture.update(liteMatchStatus='matchEnded', matchDate=tip.isoformat(),
+                   matchStarted=tip.isoformat(), score={'homeScore': 80, 'awayScore': 87})
+    result = dict(homeTeamName='Home', awayTeamName='Away', homeTeamScore=80,
+                  awayTeamScore=87, homeTeamLogo=f"/B{fixture['homeTeam']['id']}.png",
+                  awayTeamLogo=f"/B{fixture['awayTeam']['id']}.png")
+    months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+              'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+    local = tip.tz_convert('Europe/Istanbul')
+    result['niceDate'] = f'{local.day} {months[local.month-1]} {local.year}'
+    inputs['puan-durumu']['general'][0]['lastMatches'] = [result]
+    return fixture, result
+
+
+def test_confirmed_exact_final_keeps_existing_fixture_identity(provider):
+    root, inputs = provider
+    fixture, _ = finished(inputs)
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    _, finals = daily.source_facts('TR_BSL')
+    assert len(finals) == 1
+    [final] = finals
+    assert final['event_id'] == 'TR_BSL_legacy'
+    assert final['start_utc'] == fixture['matchDate']
+    assert (final['home_score'], final['away_score']) == (80, 87)
+    assert final['status'] == 'final'
+    assert 'TR_BSL_legacy' not in set(pd.read_parquet(root/'TR_BSL.parquet')['mac_id'])
+    before = (root/'TR_BSL_finals.json').read_bytes()
+    inputs['fikstur'][0]['liteMatchStatus'] = 'preMatch'
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    assert (root/'TR_BSL_finals.json').read_bytes() == before
+
+
+@pytest.mark.parametrize('damage', ['wrong_score', 'no_corroboration', 'date_only', 'different_start', 'live', 'future'])
+def test_unconfirmed_fixture_does_not_become_a_final(provider, damage):
+    root, inputs = provider
+    fixture, result = finished(inputs)
+    if damage == 'wrong_score':
+        result['homeTeamScore'] = 81
+    elif damage == 'no_corroboration':
+        inputs['puan-durumu']['general'][0]['lastMatches'] = []
+    elif damage == 'date_only':
+        fixture['matchDate'] = fixture['matchDate'][:10]
+        fixture['matchStarted'] = fixture['matchDate']
+    elif damage == 'different_start':
+        fixture['matchStarted'] = (pd.Timestamp(fixture['matchDate']) + pd.Timedelta(hours=1)).isoformat()
+    elif damage == 'live':
+        fixture['liteMatchStatus'] = 'liveMatch'
+    elif damage == 'future':
+        fixture['matchDate'] = (pd.Timestamp.now(tz='UTC') + pd.Timedelta(hours=5)).isoformat()
+        fixture['matchStarted'] = fixture['matchDate']
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    assert daily.source_facts('TR_BSL')[1] == []
+    assert not (root/'TR_BSL_finals.json').exists()
+
+
+def test_changed_confirmed_final_cannot_replace_original(provider):
+    root, inputs = provider
+    fixture, result = finished(inputs)
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    before = {p: p.read_bytes() for p in root.iterdir()}
+    fixture['score']['homeScore'] = result['homeTeamScore'] = 82
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'failed'
+    assert {p: p.read_bytes() for p in root.iterdir()} == before
+
+
+@pytest.mark.parametrize('truncated', [False, True])
+def test_previous_round_when_provider_advances(provider, monkeypatch, truncated):
+    root, inputs = provider
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    first, _ = finished(inputs)
+    first.update(round=1, stage={'id': 50})
+    played = [first]
+    teams = [r['team']['id'] for r in inputs['puan-durumu']['general']]
+    for index, (home, away) in enumerate(zip(teams[2::2], teams[3::2]), 1):
+        played.append(dict(first, id=111+index, liteMatchStatus='postponed',
+                           homeTeam={'id': home, 'name': 'Other Home'},
+                           awayTeam={'id': away, 'name': 'Other Away'}))
+    current = dict(first, id=301, round=2, liteMatchStatus='preMatch',
+                   matchDate=(pd.Timestamp.now(tz='UTC')+pd.Timedelta(hours=2)).isoformat())
+    clock = pd.Timestamp.now(tz='UTC')
+    year = clock.year if clock.month >= 7 else clock.year - 1
+    base_fetch = turkey.fetch
+    def fetch(url, **kwargs):
+        if url.endswith('/fikstur'):
+            html = page(year, [current])
+            prefix, content = html.split('>', 1)
+            payload = json.loads(content.removesuffix('</script>'))
+            payload['props']['pageProps']['orgData'].update(
+                activeRound={'round': 2, 'stageId': 50}, activeStage={'id': 50, 'name': 'Regular Season'})
+            payload['props']['pageProps']['orgData']['activeSeason'].update(
+                id=123, beinSportsFixtureWeekList=[{'round': 1, 'stageId': 50}])
+            return prefix+'>'+json.dumps(payload)+'</script>'
+        if url == 'https://beinsports.com.tr/api/fixture?a=l&o=393&s=123&r=1&st=0':
+            return json.dumps({'Data': played[:-1] if truncated else played})
+        return base_fetch(url, **kwargs)
+    before = {p: p.read_bytes() for p in root.iterdir()}
+    monkeypatch.setattr(turkey, 'fetch', fetch)
+    result = daily.refresh(['TR_BSL'])['TR_BSL']
+    if truncated:
+        assert result['status'] == 'failed'
+        assert before == {p: p.read_bytes() for p in root.iterdir()}
+    else:
+        assert result['status'] == 'refreshed'
+        fixtures, finals = daily.source_facts('TR_BSL')
+        assert [f['event_id'] for f in fixtures] == [f'TR_BSL_BID{year}_301']
+        assert [f['event_id'] for f in finals] == ['TR_BSL_legacy']
+        assert finals[0]['source_url'] == 'https://beinsports.com.tr/api/fixture?a=l&o=393&s=123&r=1&st=0'
+
+
+def test_daily_scores_verified_final_without_rewriting_frozen_forecast(provider):
+    from bbtahmin.prospective import freeze
+
+    _, inputs = provider
+    finished(inputs)
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    [fixtures], _ = daily.source_facts('TR_BSL')
+    tip = pd.Timestamp(fixtures['start_utc'])
+    pregame = dict(fixtures, status='scheduled', captured_at=(tip-pd.Timedelta(hours=2)).isoformat())
+    prediction = dict(lig='TR_BSL', ev=pregame['home'], dep=pregame['away'],
+                      tarih_utc=pregame['start_utc'], model='synthetic-baseline',
+                      ev_kazanir=.4, ev_skor=83., dep_skor=86., fark=-3., toplam=169.,
+                      fark_80=[-10.,4.], toplam_80=[158.,180.], selection_eligible=False)
+    path = daily.record_path(Path('rapor/daily'), pregame)
+    freeze([prediction], [pregame], path, now=tip-pd.Timedelta(hours=1))
+    old = path.read_bytes()
+    report = daily.run(['TR_BSL'])
+    assert report['performance']['settled_games'] == 1
+    assert report['performance']['winner_accuracy'] == 1
+    assert path.read_bytes() == old

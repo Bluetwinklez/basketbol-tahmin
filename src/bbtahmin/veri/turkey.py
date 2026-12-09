@@ -1,7 +1,7 @@
 """Turkish men's BSL: TBLStat historical facts and beIN current fixtures.
 
 Historical calendar days stay day precision. Current standings never pretend
-to supply exact final tipoff timestamps; pending forecasts need full match data.
+to supply exact final tipoff timestamps. Settlement facts stay outside model history.
 """
 import json
 import re
@@ -20,6 +20,9 @@ from .competitions import fetch, save, write_json
 ARCHIVE = 'https://bsl.tblstat.net'
 CURRENT = 'https://beinsports.com.tr/lig/basketbol-super-ligi/'
 FIXTURE_API = 'https://beinsports.com.tr/api/fixture?'
+FINALS = Path('data/competitions/TR_BSL_finals.json')
+FULL_TIME = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?')
+FINAL_KEYS = ('league', 'home', 'away', 'start_utc', 'home_score', 'away_score')
 # Explicit same-club source identities, checked against both public catalogs.
 # 12998 is an additional provider listing and deliberately has no guessed merge.
 BEIN_IDS = {11774:81,10824:1,10818:78,12031:86,10822:79,12704:92,10817:4,
@@ -189,7 +192,11 @@ def next_round_fixtures(raw, year, captured, query, standings, current):
         row['source_url'] = url
     return sorted(rows, key=lambda r: (r['tarih_utc'], r['mac_id']))
 
-def recent_results(payload, year, captured):
+def recent_results(payload, year, captured, *, include_local_today=False):
+    clock = pd.Timestamp(captured)
+    cutoff = (clock.tz_convert('Europe/Istanbul').normalize().tz_localize(None)
+              .tz_localize('UTC') + pd.Timedelta(days=1)
+              if include_local_today else clock.floor('D'))
     result = {}
     def walk(value):
         if isinstance(value, list):
@@ -205,7 +212,7 @@ def recent_results(payload, year, captured):
                 home, away = ['TR_BSL_'+str(BEIN_IDS[int(m[1])]) for m in ids]
                 hs, ds = value['homeTeamScore'], value['awayTeamScore']
                 if type(hs) is not int or type(ds) is not int or min(hs,ds)<=0 or hs==ds: raise ValueError('Invalid beIN final score')
-                if date >= pd.Timestamp(captured).floor('D'): return
+                if date >= cutoff: return
                 gid = identity(home, away, date)
                 row = dict(mac_id=gid, lig='TR_BSL', sezon=f'{year}-{str(year+1)[-2:]}', tarih_utc=date,
                     ev=home, dep=away, ev_skor=hs, dep_skor=ds, home_name=value['homeTeamName'], away_name=value['awayTeamName'],
@@ -217,6 +224,77 @@ def recent_results(payload, year, captured):
                 for item in value.values(): walk(item)
     walk(payload['data'])
     return list(result.values())
+
+
+def _source_time(value):
+    if not isinstance(value, str) or not FULL_TIME.fullmatch(value):
+        return None
+    when = pd.Timestamp(value)
+    return when.tz_localize('UTC') if when.tzinfo is None else when.tz_convert('UTC')
+
+
+def exact_finals(raw_rows, fixture_rows, standings, captured, source):
+    scores = {r['mac_id']: (r['ev_skor'], r['dep_skor']) for r in standings}
+    confirmed = []
+    for raw, fixture in zip(raw_rows, fixture_rows, strict=True):
+        if raw['liteMatchStatus'] != 'matchEnded':
+            continue
+        when = _source_time(raw.get('matchDate'))
+        if when is None or when != _source_time(raw.get('matchStarted')) or when >= pd.Timestamp(captured):
+            continue
+        values = raw.get('score')
+        if not isinstance(values, dict):
+            continue
+        pair = (values.get('homeScore'), values.get('awayScore'))
+        if any(type(n) is not int or n <= 0 for n in pair) or pair[0] == pair[1]:
+            continue
+        home, away = fixture['ev'], fixture['dep']
+        if scores.get(identity(home, away, when)) != pair:
+            continue
+        confirmed.append(dict(event_id=fixture['mac_id'], league='TR_BSL', home=home, away=away,
+                              status='final', start_utc=when.isoformat(), captured_at=captured,
+                              source_url=source, home_score=pair[0], away_score=pair[1]))
+    return confirmed
+
+
+def prior_settlement_round(current, standings_week):
+    """Only follow a published same-stage round when the HTML moves a week ahead."""
+    org = current['orgData']
+    stage, active, season = (org.get(k, {}) for k in ('activeStage', 'activeRound', 'activeSeason'))
+    sid, wid, season_id = stage.get('id'), active.get('round'), season.get('id')
+    if (stage.get('name') != 'Regular Season' or any(type(i) is not int or i <= 0 for i in
+            (sid, wid, season_id, standings_week)) or active.get('stageId') != sid
+            or standings_week != wid - 1):
+        return None
+    choices = season.get('beinSportsFixtureWeekList', [])
+    if sum(1 for r in choices if (r.get('round'), r.get('stageId')) == (standings_week, sid)) != 1:
+        return None
+    return FIXTURE_API + urlencode(dict(a='l', o=393, s=season_id, r=standings_week, st=0)), sid
+
+
+def read_finals():
+    if not FINALS.exists():
+        return {}
+    payload = json.loads(FINALS.read_text(encoding='utf8'))
+    if not isinstance(payload, dict) or payload.get('spec') != 'bsl-exact-finals-v1':
+        raise ValueError('Invalid BSL settlement snapshot')
+    rows = payload['results']
+    if not isinstance(rows, list):
+        raise ValueError('Invalid BSL settlement results')
+    found = {}
+    known_teams = {f'TR_BSL_{i}' for i in BEIN_IDS.values()}
+    for row in rows:
+        event = row['event_id']
+        tip, captured = (_source_time(row[k]) for k in ('start_utc', 'captured_at'))
+        if (not isinstance(event, str) or not event.startswith('TR_BSL_') or event in found
+                or row['status'] != 'final' or row['league'] != 'TR_BSL'
+                or row['home'] == row['away'] or any(row[k] not in known_teams for k in ('home', 'away'))
+                or any(type(row[k]) is not int or row[k] <= 0 for k in ('home_score', 'away_score'))
+                or row['home_score'] == row['away_score'] or tip is None or captured is None or tip >= captured
+                or not row['source_url'].startswith((CURRENT+'fikstur', FIXTURE_API))):
+            raise ValueError('Invalid or duplicate BSL settlement result')
+        found[event] = row
+    return found
 
 
 def standings_rows(payload,year,captured):
@@ -278,6 +356,7 @@ def collect(first=2016, last=None):
         print('Turkey',year,len(r),flush=True)
     scheduled = []
     standings_snapshot = None
+    final_update = None
     registry_path=Path('data/competitions/TR_BSL_fixture_ids.json')
     previous_path=Path('data/competitions/TR_BSL_fixtures.parquet')
     if first <= active <= last:
@@ -290,6 +369,20 @@ def collect(first=2016, last=None):
             standings=next_data(fetch(source,refresh=True,cache=False),active)
             candidate_table=standings_rows(standings,active,captured)
             candidate_results=recent_results(standings,active,captured)
+            close_results=recent_results(standings,active,captured,include_local_today=True)
+            prior = prior_settlement_round(current, candidate_table['round'])
+            boards = [(current['data'], candidate_fixtures, CURRENT+'fikstur')]
+            if prior is not None:
+                source, stage_id = prior
+                raw = json.loads(fetch(source, refresh=True, cache=False))['Data']
+                rows = fixtures({'data': raw}, active, captured)
+                expected_teams = {t['team_id'] for t in candidate_table['tables']['general']}
+                row_teams = [r[k] for r in rows for k in ('ev', 'dep')]
+                if (len(row_teams) != len(expected_teams) or set(row_teams) != expected_teams
+                        or any(r['round'] != candidate_table['round'] or r['stage']['id'] != stage_id for r in raw)
+                        or {r['source_event_id'] for r in rows} & {r['source_event_id'] for r in candidate_fixtures}):
+                    raise ValueError('Invalid BSL prior settlement round')
+                boards.append((raw, rows, source))
             source=CURRENT+'fikstur'
             query=next_round_query(current,candidate_fixtures,captured)
             if query:
@@ -319,20 +412,40 @@ def collect(first=2016, last=None):
                 for team,name in ((row['ev'],row['home_name']),(row['dep'],row['away_name'])):
                     old=teams.get(team,{})
                     teams[team]=dict(name=name,aliases=sorted(set(old.get('aliases',[])+[old.get('name',name)])))
+            final_captured = pd.Timestamp.now(tz='UTC').isoformat()
+            old_finals = read_finals()
+            merged = dict(old_finals)
+            for raw, normalized, board_url in boards:
+                for row in normalized:
+                    key = f"{active}:{row['source_event_id']}"
+                    row['mac_id'] = registry.setdefault(key, row['mac_id'])
+                for final in exact_finals(raw, normalized, close_results, final_captured, board_url):
+                    event = final['event_id']
+                    old = merged.get(event)
+                    if old and any(old[k] != final[k] for k in FINAL_KEYS):
+                        raise ValueError(f'Conflicting previously confirmed BSL final: {event}')
+                    merged.setdefault(event, final)
+            if merged != old_finals:
+                final_update = dict(spec='bsl-exact-finals-v1',
+                                    results=sorted(merged.values(), key=lambda r: r['event_id']))
             records += candidate_results
             scheduled=candidate_fixtures
             standings_snapshot=candidate_table
             sources += [CURRENT+'fikstur',CURRENT+'puan-durumu']
             if query:
                 sources.append(query[0])
+            if prior:
+                sources.append(prior[0])
     result=save('TR_BSL',records,scheduled,teams,sources,errors,retain_archive=bool(errors))
     if standings_snapshot is not None:
         write_json(registry_path,registry)
         write_json(previous_path.with_name('TR_BSL_standings.json'),standings_snapshot)
+    if final_update is not None:
+        write_json(FINALS,final_update)
     target=Path('docs/kanit/competitions/TR_BSL_collection.json');report=json.loads(target.read_text(encoding='utf8'))
     report.update(current_sources='beIN publisher fixtures and standings; historical TBLStat numerical facts',
         source_team_identity_map=BEIN_IDS, unknown_provider_teams=[12998],
-        current_result_rule='Standings results have day precision; cannot automatically settle exact-time forecasts.',
+        current_result_rule='Exact-time settlement uses ended fixtures corroborated by standings; day-only model history stays separate.',
         current_coverage='Publisher fixture week, or next advertised same-stage regular week after it elapses; standings lastMatches can be a rolling window. Historical coverage not guaranteed complete.')
     write_json(target,report)
     return result

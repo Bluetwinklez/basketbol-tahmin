@@ -131,6 +131,14 @@ def source_facts(code):
     finals = [convert(r, True) for r in archive.to_dict('records')
               if r.get('date_precision') == 'timestamp' and
               isinstance(r.get('source_url'), str) and pd.notna(r.get('captured_at_utc'))]
+    if code == 'TR_BSL':
+        from .veri.turkey import FINAL_KEYS, read_finals
+        exact = read_finals()
+        for historical in finals:
+            other = exact.get(historical['event_id'])
+            if other is not None and any(other[k] != historical[k] for k in FINAL_KEYS):
+                raise ValueError('Conflicting BSL archive and settlement result')
+        finals = [r for r in finals if r['event_id'] not in exact] + list(exact.values())
     fixtures = [convert(r) for r in pd.read_parquet(fixtures_path).to_dict('records')
                 if isinstance(r.get('source_url'), str) and pd.notna(r.get('captured_at_utc'))]
     if not fixtures:
