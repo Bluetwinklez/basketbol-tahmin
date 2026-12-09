@@ -8,3 +8,14 @@ This is a prospective research extension of #148, not recommendations or a model
 - Settlement must use these exact frozen game rows and independent official finals, not new forecasts or mutable source IDs. Compare paired Accuracy, binary Brier and Log Loss with score errors reported separately. Do not treat a small single-day sample as promotion evidence.
 
 Sources: [NBA slate](https://www.nba.com/games?date=2026-12-10), [ESPN slate](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210). The immutable JSON holds source hashes, collection/recording times and both probability arms. The script uses local captures and prints to stdout; do not rerun to replace the receipt after the fact.
+
+## Settlement
+
+The scoring command checks the SHA-256 of the immutable JSON before reading any final sources. It requires all 13 original NBA/ESPN IDs and exact ordered teams, venue, scores and scheduled UTC times. NBA's explicit end time must follow tip and be no later than either fetch. The command prints a separate result only after all validations succeed. Do not rerun the forecast or treat a missing or postponed game as a loss.
+
+```sh
+PYTHONPATH=src:. python scripts/settle_nba_slate_shadow.py ESPN.json NBA.html \
+  --espn-captured "$ESPN_CAPTURE_UTC" --nba-captured "$NBA_CAPTURE_UTC" > /tmp/nba-slate-settlement.json
+```
+
+Validation on December 9 UTC: the live December 10 ET boards still confirmed 13 upcoming games; settlement returned no metrics. The shared scoring path reproduced all previously recorded metrics for both December 8 ET semifinals using fresh, independently dated NBA and ESPN final boards. That control is not a result for this slate.
