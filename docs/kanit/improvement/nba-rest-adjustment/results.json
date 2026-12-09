@@ -1,0 +1,186 @@
+{
+  "affected_only": {
+    "adjusted": {
+      "accuracy": 0.6551724137931034,
+      "brier": 0.212256897065573,
+      "correct": 19,
+      "log_loss": 0.6063556932477031
+    },
+    "adjusted_minus_baseline": {
+      "accuracy": 0.034482758620689655,
+      "brier": -0.022933532447870546,
+      "log_loss": -0.05148162001563862
+    },
+    "baseline": {
+      "accuracy": 0.6206896551724138,
+      "brier": 0.23519042951344352,
+      "correct": 18,
+      "log_loss": 0.6578373132633417
+    },
+    "correct_flips": 1,
+    "games": 29,
+    "one_team_short_rest": 29,
+    "paired_day_bootstrap_95": {
+      "accuracy": [
+        0.0,
+        0.13043478260869565
+      ],
+      "brier": [
+        -0.043277505013258125,
+        0.0012322010248650482
+      ],
+      "log_loss": [
+        -0.09474620156328316,
+        0.004205641022148174
+      ]
+    },
+    "utc_game_days": 12,
+    "wrong_flips": 0
+  },
+  "archive_sha256": "b47d00dbc49469d0511f23e1f2282a123e40302cca080aa3e6dcd85e619262b4",
+  "by_year": {
+    "2024": {
+      "adjusted": {
+        "accuracy": 0.6666666666666666,
+        "brier": 0.18291311947686176,
+        "correct": 34,
+        "log_loss": 0.540154595255678
+      },
+      "adjusted_minus_baseline": {
+        "accuracy": 0.0196078431372549,
+        "brier": -0.011393612830699808,
+        "log_loss": -0.023929109326943043
+      },
+      "baseline": {
+        "accuracy": 0.6470588235294118,
+        "brier": 0.1943067323075615,
+        "correct": 33,
+        "log_loss": 0.564083704582621
+      },
+      "correct_flips": 1,
+      "games": 51,
+      "one_team_short_rest": 12,
+      "paired_day_bootstrap_95": {
+        "accuracy": [
+          0.0,
+          0.05663098693759032
+        ],
+        "brier": [
+          -0.022976270669287334,
+          -0.0032696610894633027
+        ],
+        "log_loss": [
+          -0.048726129278737984,
+          -0.006699655371193666
+        ]
+      },
+      "utc_game_days": 7,
+      "wrong_flips": 0
+    },
+    "2025": {
+      "adjusted": {
+        "accuracy": 0.6727272727272727,
+        "brier": 0.23188067677497887,
+        "correct": 37,
+        "log_loss": 0.656457537674535
+      },
+      "adjusted_minus_baseline": {
+        "accuracy": 0.0,
+        "brier": -0.0015272397567737373,
+        "log_loss": -0.00495604372326227
+      },
+      "baseline": {
+        "accuracy": 0.6727272727272727,
+        "brier": 0.23340791653175258,
+        "correct": 37,
+        "log_loss": 0.6614135813977972
+      },
+      "correct_flips": 0,
+      "games": 55,
+      "one_team_short_rest": 17,
+      "paired_day_bootstrap_95": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "brier": [
+          -0.00977608231197148,
+          0.00804808549806912
+        ],
+        "log_loss": [
+          -0.023959506870311544,
+          0.018535091921998738
+        ]
+      },
+      "utc_game_days": 7,
+      "wrong_flips": 0
+    }
+  },
+  "combined": {
+    "adjusted": {
+      "accuracy": 0.6698113207547169,
+      "brier": 0.2083208143013565,
+      "correct": 71,
+      "log_loss": 0.6005004616050849
+    },
+    "adjusted_minus_baseline": {
+      "accuracy": 0.009433962264150943,
+      "brier": -0.006274268311209865,
+      "log_loss": -0.014084594155221886
+    },
+    "baseline": {
+      "accuracy": 0.660377358490566,
+      "brier": 0.21459508261256632,
+      "correct": 70,
+      "log_loss": 0.6145850557603065
+    },
+    "correct_flips": 1,
+    "games": 106,
+    "one_team_short_rest": 29,
+    "paired_day_bootstrap_95": {
+      "accuracy": [
+        0.0,
+        0.03
+      ],
+      "brier": [
+        -0.013670202217717484,
+        0.0004730745315637384
+      ],
+      "log_loss": [
+        -0.030030508418067963,
+        0.0014764139602616209
+      ]
+    },
+    "utc_game_days": 14,
+    "wrong_flips": 0
+  },
+  "elo": {
+    "advantage": 50,
+    "alpha": 0.2,
+    "k": 20,
+    "mov": true,
+    "shrink": 0.25
+  },
+  "fit_affected": 23,
+  "fit_games": 94,
+  "fit_seasons": [
+    2022,
+    2023
+  ],
+  "offset_logit_weight": 0.2789810801434027,
+  "rules": {
+    "baseline": "unchanged fresh-input Elo replay; rating cutoff Nov 30 00:00 UTC",
+    "outcomes": "only 2022\u201323 December windows used to fit coefficient",
+    "prior_tip_hours": [
+      6,
+      30
+    ],
+    "ridge": 4.0,
+    "schedule": "earlier regular-season starts, no score data in workload"
+  },
+  "scope": "historical NBA rest ablation only",
+  "test_seasons": [
+    2024,
+    2025
+  ]
+}
