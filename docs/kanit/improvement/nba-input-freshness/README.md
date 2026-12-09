@@ -77,3 +77,23 @@ PYTHONPATH=src python -m scripts.settle_nba_freshness_shadow ESPN.json NBA.html 
 On Dec 8 around 10:54 UTC, the real ESPN board and NBA calendar both still listed
 the games as scheduled: the tool refused to score and emitted no result. Synthetic
 results exercise the success path and never enter the evidence set.
+
+### Two-game prospective result
+
+[Final-source receipt and per-game metrics](20261209T052526Z-settlement.json).
+The official NBA calendar and ESPN agreed on both outcomes after both ended:
+[Boston 111–97 Atlanta](https://www.nba.com/game/bos-vs-atl-0022601229) and
+[San Antonio 109–91 Memphis](https://www.nba.com/game/sas-vs-mem-0022601230).
+
+| Two games, no refit after tip | Baseline | Fresher inputs |
+|---|---:|---:|
+| Winners correct | 2/2 | 2/2 |
+| Binary Brier | .15380 | .17011 |
+| Log loss | .48813 | .53134 |
+| Mean absolute combined-score error | 20.67 | 15.24 |
+| Mean absolute margin error | 11.21 | 12.73 |
+
+The candidate improved winning probabilities on Boston but worsened them on
+San Antonio. It improved total points but worsened margin and probability
+scores. This tiny live sample does not establish a model improvement; no
+promotion, production forecasts, or archive changes.
