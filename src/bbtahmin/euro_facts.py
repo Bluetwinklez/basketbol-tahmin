@@ -29,5 +29,7 @@ def facts(payload, captured, season, url):
                 results.append(dict(common, status='final', home_score=h, away_score=a))
         elif (row.get('confirmedDate') and row.get('confirmedHour') and
               row.get('gameStatus') == 'Confirmed' and start > pd.Timestamp(captured)):
-            fixtures.append(dict(common, status='scheduled'))
+            phase = (row.get('phaseType') or {}).get('code')
+            neutral = row.get('isNeutralVenue') is True or phase == 'FF'
+            fixtures.append(dict(common, status='scheduled', **({'neutral_venue': True} if neutral else {})))
     return fixtures, results
