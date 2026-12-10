@@ -1,0 +1,346 @@
+{
+  "spec": "forecast-exchange-audit-v1",
+  "paired_fixtures": 1541,
+  "distinct_fixtures": 1541,
+  "matched_finals": 1541,
+  "unused_finals": 0,
+  "brier_convention": "Sum over classes; divide basketball Brier by two for the live scorecard convention.",
+  "panels": [
+    {
+      "cutoff_kind": "hypothetical_archive",
+      "experiment": "el-cross-calendar-rest-v1",
+      "period": "2022-23",
+      "lead_days": 0,
+      "sport": "basketball",
+      "league": "E",
+      "season": "2022-23",
+      "paired_fixtures": 328,
+      "scored_fixtures": 328,
+      "pending_finals": 0,
+      "changes": {
+        "accuracy": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "log_loss": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "brier": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "days": 84,
+      "reference": {
+        "all": {
+          "games": 328,
+          "accuracy": 0.6128048780487805,
+          "log_loss": 0.6331477580771662,
+          "brier": 0.4431887822361995
+        },
+        "selected": {
+          "games": 162,
+          "accuracy": 0.7283950617283951,
+          "log_loss": 0.569566489073368,
+          "brier": 0.38273353134177235
+        },
+        "coverage": 0.49390243902439024
+      },
+      "candidate": {
+        "all": {
+          "games": 328,
+          "accuracy": 0.6128048780487805,
+          "log_loss": 0.6331477580771662,
+          "brier": 0.4431887822361995
+        },
+        "selected": {
+          "games": 162,
+          "accuracy": 0.7283950617283951,
+          "log_loss": 0.569566489073368,
+          "brier": 0.38273353134177235
+        },
+        "coverage": 0.49390243902439024
+      }
+    },
+    {
+      "cutoff_kind": "hypothetical_archive",
+      "experiment": "el-cross-calendar-rest-v1",
+      "period": "2023-24",
+      "lead_days": 0,
+      "sport": "basketball",
+      "league": "E",
+      "season": "2023-24",
+      "paired_fixtures": 331,
+      "scored_fixtures": 331,
+      "pending_finals": 0,
+      "changes": {
+        "accuracy": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "log_loss": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "brier": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "days": 85,
+      "reference": {
+        "all": {
+          "games": 331,
+          "accuracy": 0.7129909365558912,
+          "log_loss": 0.5839620661570979,
+          "brier": 0.40014402761868717
+        },
+        "selected": {
+          "games": 173,
+          "accuracy": 0.7514450867052023,
+          "log_loss": 0.5325483753317871,
+          "brier": 0.3565637098739519
+        },
+        "coverage": 0.5226586102719033
+      },
+      "candidate": {
+        "all": {
+          "games": 331,
+          "accuracy": 0.7129909365558912,
+          "log_loss": 0.5839620661570979,
+          "brier": 0.40014402761868717
+        },
+        "selected": {
+          "games": 173,
+          "accuracy": 0.7514450867052023,
+          "log_loss": 0.5325483753317871,
+          "brier": 0.3565637098739519
+        },
+        "coverage": 0.5226586102719033
+      }
+    },
+    {
+      "cutoff_kind": "hypothetical_archive",
+      "experiment": "el-cross-calendar-rest-v1",
+      "period": "2024-25",
+      "lead_days": 0,
+      "sport": "basketball",
+      "league": "E",
+      "season": "2024-25",
+      "paired_fixtures": 330,
+      "scored_fixtures": 330,
+      "pending_finals": 0,
+      "changes": {
+        "accuracy": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "log_loss": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "brier": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "days": 89,
+      "reference": {
+        "all": {
+          "games": 330,
+          "accuracy": 0.6393939393939394,
+          "log_loss": 0.6170871863229915,
+          "brier": 0.43141720980911674
+        },
+        "selected": {
+          "games": 162,
+          "accuracy": 0.7283950617283951,
+          "log_loss": 0.5507077825972192,
+          "brier": 0.37268681828058225
+        },
+        "coverage": 0.4909090909090909
+      },
+      "candidate": {
+        "all": {
+          "games": 330,
+          "accuracy": 0.6393939393939394,
+          "log_loss": 0.6170871863229915,
+          "brier": 0.43141720980911674
+        },
+        "selected": {
+          "games": 162,
+          "accuracy": 0.7283950617283951,
+          "log_loss": 0.5507077825972192,
+          "brier": 0.37268681828058225
+        },
+        "coverage": 0.4909090909090909
+      }
+    },
+    {
+      "cutoff_kind": "hypothetical_archive",
+      "experiment": "el-cross-calendar-rest-v1",
+      "period": "2025-26",
+      "lead_days": 0,
+      "sport": "basketball",
+      "league": "E",
+      "season": "2025-26",
+      "paired_fixtures": 402,
+      "scored_fixtures": 402,
+      "pending_finals": 0,
+      "changes": {
+        "accuracy": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "log_loss": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "brier": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "days": 101,
+      "reference": {
+        "all": {
+          "games": 402,
+          "accuracy": 0.6194029850746269,
+          "log_loss": 0.6331743197944184,
+          "brier": 0.444465682985195
+        },
+        "selected": {
+          "games": 188,
+          "accuracy": 0.7393617021276596,
+          "log_loss": 0.55952633014454,
+          "brier": 0.37609128502454114
+        },
+        "coverage": 0.46766169154228854
+      },
+      "candidate": {
+        "all": {
+          "games": 402,
+          "accuracy": 0.6194029850746269,
+          "log_loss": 0.6331743197944184,
+          "brier": 0.444465682985195
+        },
+        "selected": {
+          "games": 188,
+          "accuracy": 0.7393617021276596,
+          "log_loss": 0.55952633014454,
+          "brier": 0.37609128502454114
+        },
+        "coverage": 0.46766169154228854
+      }
+    },
+    {
+      "cutoff_kind": "hypothetical_archive",
+      "experiment": "el-cross-calendar-rest-v1",
+      "period": "2026-27",
+      "lead_days": 0,
+      "sport": "basketball",
+      "league": "E",
+      "season": "2026-27",
+      "paired_fixtures": 150,
+      "scored_fixtures": 150,
+      "pending_finals": 0,
+      "changes": {
+        "accuracy": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "log_loss": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "brier": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "days": 34,
+      "reference": {
+        "all": {
+          "games": 150,
+          "accuracy": 0.6333333333333333,
+          "log_loss": 0.6365324352403999,
+          "brier": 0.449227261936351
+        },
+        "selected": {
+          "games": 84,
+          "accuracy": 0.7023809523809523,
+          "log_loss": 0.5804871440094937,
+          "brier": 0.3982535960971213
+        },
+        "coverage": 0.56
+      },
+      "candidate": {
+        "all": {
+          "games": 150,
+          "accuracy": 0.6333333333333333,
+          "log_loss": 0.6365324352403999,
+          "brier": 0.449227261936351
+        },
+        "selected": {
+          "games": 84,
+          "accuracy": 0.7023809523809523,
+          "log_loss": 0.5804871440094937,
+          "brier": 0.3982535960971213
+        },
+        "coverage": 0.56
+      }
+    }
+  ],
+  "inputs": {
+    "predictions_sha256": "57022b79d62373db1be6e5f612153c32233bc96478e5e3d545feda431209a042",
+    "finals_sha256": "85c89402703de6ce199ee0486a9fb41b48af2a5a52a17f9b5bafad15f27316da"
+  },
+  "prediction_format": "canonical",
+  "final_format": "canonical"
+}
