@@ -12,11 +12,11 @@ import secrets
 import threading
 import webbrowser
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from .daily import LEAGUES, markdown, run
 
@@ -92,6 +92,230 @@ def export_csv(report, rows):
                          *[g.get(k) for k in ('actual_home', 'actual_away', 'winner_correct', 'home_absolute_error',
                             'away_absolute_error', 'total_absolute_error', 'margin_absolute_error', 'total_in_80', 'margin_in_80')]])
     return stream.getvalue().encode('utf-8-sig')
+
+
+def _latest_season_codes(parquet_path):
+    if not parquet_path.is_file():
+        return None
+    import pandas as pd
+    frame = pd.read_parquet(parquet_path)
+    if frame.empty or 'ev' not in frame.columns or 'dep' not in frame.columns:
+        return None
+    if 'sezon' in frame.columns and frame['sezon'].notna().any():
+        seasons = sorted(frame['sezon'].dropna().astype(str).unique())
+        recent = frame[frame['sezon'].astype(str).isin(seasons[-2:])]
+        if not recent.empty:
+            frame = recent
+    return set(frame['ev'].dropna().astype(str)) | set(frame['dep'].dropna().astype(str))
+
+
+def list_teams(sport, league):
+    """Return local archive teams for a supported sport and league (zero network)."""
+    if sport not in ('basketball', 'football'):
+        raise ValueError('Sport must be basketball or football')
+    if not isinstance(league, str) or not league.strip():
+        raise ValueError('Choose a supported league')
+    if sport == 'football':
+        from .football.data import LEAGUES as FOOTBALL_LEAGUES, load
+        if league not in FOOTBALL_LEAGUES:
+            raise ValueError(f'Unsupported football league: {league}')
+        frame = load()
+        sub = frame[frame['league'] == league]
+        if 'season' in sub.columns and sub['season'].notna().any():
+            seasons = sorted(sub['season'].dropna().astype(str).unique())
+            recent = sub[sub['season'].astype(str).isin(seasons[-2:])]
+            if len(recent) >= 2:
+                sub = recent
+        names = {}
+        for _, row in sub.iterrows():
+            for key_col, name_col in (('home', 'home_name'), ('away', 'away_name')):
+                code = str(row.get(key_col, '')).strip()
+                label = str(row.get(name_col, '') or code).strip()
+                if code:
+                    names[code] = label
+        teams = [dict(code=code, name=name) for code, name in sorted(names.items(), key=lambda kv: kv[1].casefold())]
+        return dict(sport='football', league=league, league_name=FOOTBALL_LEAGUES[league], teams=teams)
+
+    if league not in LEAGUES:
+        raise ValueError(f'Unsupported basketball league: {league}')
+    from .tahmin import LIG_ADI, aktif_kodlar
+    from .takim_ad import euro_adlari
+    from .veri.teams import ALIASES
+
+    teams_map = {}
+    if league in ('E', 'NBA'):
+        import pandas as pd
+        from .runtime_history import load as load_history
+        history = load_history()
+        now = pd.Timestamp.now(tz='UTC')
+        codes = aktif_kodlar(history, league, now, gun=450)
+        if not codes:
+            sub = history[history['lig'] == league]
+            if not sub.empty:
+                latest_season = sorted(sub['sezon'].dropna().astype(str).unique())[-1]
+                sub = sub[sub['sezon'].astype(str) == latest_season]
+                codes = set(sub['ev'].dropna().astype(str)) | set(sub['dep'].dropna().astype(str))
+        euro = euro_adlari() if league == 'E' else {}
+        for code in sorted(codes):
+            if league == 'NBA':
+                aliases = ALIASES.get(code, [])
+                label = max(aliases, key=len) if aliases else code
+            else:
+                candidates = euro.get((league, code), set())
+                label = max(candidates, key=len) if candidates else code
+            teams_map[code] = label
+    else:
+        for base in (Path('data/asia'), Path('data/competitions')):
+            json_path = base / f'{league}_teams.json'
+            if json_path.is_file():
+                raw = json.loads(json_path.read_text('utf8'))
+                active = _latest_season_codes(base / f'{league}.parquet')
+                for code, info in raw.items():
+                    if active and code not in active:
+                        continue
+                    label = info.get('name', code) if isinstance(info, dict) else str(info)
+                    teams_map[str(code)] = str(label)
+                if not teams_map:
+                    for code, info in raw.items():
+                        label = info.get('name', code) if isinstance(info, dict) else str(info)
+                        teams_map[str(code)] = str(label)
+                break
+    teams = [dict(code=code, name=name) for code, name in sorted(teams_map.items(), key=lambda kv: kv[1].casefold())]
+    return dict(sport='basketball', league=league, league_name=LIG_ADI.get(league, league), teams=teams)
+
+
+def _parse_odds(value, field_name):
+    if type(value) not in (int, float) or not math.isfinite(value) or not 1.0 < float(value) <= 1000.0:
+        raise ValueError(f'{field_name} must be a decimal odd between 1.01 and 1000')
+    return float(value)
+
+
+def simulate_matchup(payload):
+    """Run a read-only, zero-network matchup simulation without touching any ledger."""
+    if not isinstance(payload, dict):
+        raise ValueError('Simulation payload must be a JSON object')
+    sport = payload.get('sport')
+    if sport not in ('basketball', 'football'):
+        raise ValueError('Sport must be basketball or football')
+    allowed = ({'sport', 'league', 'home', 'away', 'date', 'home_odds', 'away_odds'}
+               if sport == 'basketball' else {'sport', 'league', 'home', 'away', 'date', 'model_variant'})
+    if set(payload) - allowed:
+        raise ValueError('Unknown simulation options')
+    league = payload.get('league')
+    home = payload.get('home')
+    away = payload.get('away')
+    if not isinstance(home, str) or not home.strip() or not isinstance(away, str) or not away.strip():
+        raise ValueError('Choose both home and away teams')
+    home, away = home.strip(), away.strip()
+    if home.casefold() == away.casefold():
+        raise ValueError('Home and away teams must be different')
+
+    now_utc = datetime.now(timezone.utc)
+    today_midnight = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
+
+    if sport == 'basketball':
+        if league not in LEAGUES:
+            raise ValueError(f'Unsupported basketball league: {league}')
+        raw_date = payload.get('date')
+        if raw_date in (None, ''):
+            kickoff = now_utc + timedelta(hours=1)
+        elif isinstance(raw_date, str):
+            try:
+                parsed = datetime.fromisoformat(raw_date.replace('Z', '+00:00'))
+            except ValueError as exc:
+                raise ValueError('Invalid ISO date/time') from exc
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            else:
+                parsed = parsed.astimezone(timezone.utc)
+            if parsed < today_midnight:
+                raise ValueError('Simulation date must be today or in the future (UTC)')
+            kickoff = parsed
+        else:
+            raise ValueError('Invalid ISO date/time')
+
+        home_odds_raw = payload.get('home_odds')
+        away_odds_raw = payload.get('away_odds')
+        market_comparison = None
+        if home_odds_raw not in (None, '') or away_odds_raw not in (None, ''):
+            if home_odds_raw in (None, '') or away_odds_raw in (None, ''):
+                raise ValueError('Provide both home_odds and away_odds to compare against market odds')
+            home_odds = _parse_odds(home_odds_raw, 'home_odds')
+            away_odds = _parse_odds(away_odds_raw, 'away_odds')
+            inv_home, inv_away = 1.0 / home_odds, 1.0 / away_odds
+            denom = inv_home + inv_away
+            no_vig_home, no_vig_away = inv_home / denom, inv_away / denom
+            market_comparison = dict(home_odds=home_odds, away_odds=away_odds,
+                                     overround=denom - 1.0, no_vig_home=no_vig_home, no_vig_away=no_vig_away)
+
+        from .tahmin import LIG_ADI, tahmin_et
+        from .market_estimates import total_estimates
+        kickoff_iso = kickoff.isoformat()
+        prediction = tahmin_et(league, [(home, away)], kickoff_iso)[0]
+        if market_comparison is not None:
+            p_home = float(prediction['ev_kazanir'])
+            market_comparison['home_edge'] = p_home - market_comparison['no_vig_home']
+            market_comparison['away_edge'] = (1.0 - p_home) - market_comparison['no_vig_away']
+        return dict(
+            spec='matchup-simulation-v1',
+            sport='basketball',
+            league=league,
+            league_name=LIG_ADI.get(league, league),
+            home=home,
+            away=away,
+            kickoff_utc=kickoff_iso,
+            read_only=True,
+            prediction=prediction,
+            total_estimates=total_estimates(prediction),
+            market_comparison=market_comparison,
+            note='Read-only on-demand simulation from local archive. Not recorded in prospective ledger.',
+        )
+
+    from .football.data import LEAGUES as FOOTBALL_LEAGUES, key as team_key, load
+    from .football.challenger import DEFAULT_VARIANT, VARIANTS, fit
+    if league not in FOOTBALL_LEAGUES:
+        raise ValueError(f'Unsupported football league: {league}')
+    if team_key(home) == team_key(away):
+        raise ValueError('Home and away teams must be different')
+    variant = payload.get('model_variant', DEFAULT_VARIANT)
+    if variant not in VARIANTS:
+        raise ValueError(f'Model variant must be one of: {", ".join(VARIANTS)}')
+    raw_date = payload.get('date')
+    if raw_date in (None, ''):
+        date_str = now_utc.date().isoformat()
+    elif isinstance(raw_date, str):
+        try:
+            parsed_date = datetime.strptime(raw_date[:10], '%Y-%m-%d').date()
+        except ValueError as exc:
+            raise ValueError('Date must be YYYY-MM-DD') from exc
+        if parsed_date < now_utc.date():
+            raise ValueError('Simulation date must be today or in the future (UTC)')
+        date_str = parsed_date.isoformat()
+    else:
+        raise ValueError('Date must be YYYY-MM-DD')
+
+    model = fit(load(), league, date_str, variant)
+    prediction = model.predict(home, away)
+    probs = prediction['probabilities']
+    double_chance = {
+        '1X': float(probs['home'] + probs['draw']),
+        'X2': float(probs['draw'] + probs['away']),
+        '12': float(probs['home'] + probs['away']),
+    }
+    return dict(
+        spec='matchup-simulation-v1',
+        sport='football',
+        league=league,
+        league_name=FOOTBALL_LEAGUES[league],
+        home=home,
+        away=away,
+        date=date_str,
+        model_variant=variant,
+        read_only=True,
+        prediction=prediction,
+        double_chance=double_chance,
+        note='Read-only on-demand regulation-time simulation from local archive. Not recorded in prospective ledger.',
+    )
 
 
 class AppState:
@@ -235,15 +459,36 @@ class Handler(BaseHTTPRequestHandler):
                   '/football.js': ('football.js', 'text/javascript; charset=utf-8'),
                   '/performance': ('performance.html', 'text/html; charset=utf-8'),
                   '/performance.js': ('performance.js', 'text/javascript; charset=utf-8'),
+                  '/simulate': ('simulate.html', 'text/html; charset=utf-8'),
+                  '/simulate.js': ('simulate.js', 'text/javascript; charset=utf-8'),
                   '/': ('index.html', 'text/html; charset=utf-8'),
                   '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
                   '/app.css': ('app.css', 'text/css; charset=utf-8')}
         if path in assets:
             name, kind = assets[path]
             raw = files('bbtahmin').joinpath('ui', name).read_text('utf8')
-            if name in ('index.html','football.html'):
+            if name in ('index.html', 'football.html', 'simulate.html'):
                 raw = raw.replace('__CSRF_TOKEN__', self.server.state.token)
             return self.send(raw.encode('utf8'), kind)
+        if path == '/api/teams':
+            params = parse_qs(request.query)
+            sport = (params.get('sport') or [''])[0]
+            league = (params.get('league') or [''])[0]
+            try:
+                return self.send(list_teams(sport, league))
+            except ValueError as exc:
+                return self.send(dict(error=str(exc)), status=400)
+        if path == '/api/health':
+            from .football.data import LEAGUES as FOOTBALL_LEAGUES
+            return self.send(dict(
+                status='ok',
+                now_utc=utc_now(),
+                scorecard_available=Path('docs/kanit/live_scorecard/scorecard.json').is_file(),
+                experiments_available=Path('docs/kanit/experiment_status/status.json').is_file(),
+                refresh_health_available=Path('data/refresh').is_dir(),
+                basketball_leagues_count=len(LEAGUES),
+                football_leagues_count=len(FOOTBALL_LEAGUES),
+            ))
         if path == '/api/performance':
             scorecard_path = Path('docs/kanit/live_scorecard/scorecard.json')
             try:
@@ -253,6 +498,41 @@ class Handler(BaseHTTPRequestHandler):
             except (OSError, ValueError):
                 pass
             return self.send(dict(error='No live scorecard available'), status=404)
+        if path in ('/api/performance/export.json', '/api/performance/export.md'):
+            scorecard_path = Path('docs/kanit/live_scorecard/scorecard.json')
+            if path.endswith('.json'):
+                try:
+                    scorecard = json.loads(scorecard_path.read_text('utf8'))
+                    if isinstance(scorecard, dict) and scorecard.get('spec') == 'live-scorecard-v1':
+                        return self.send(scorecard, filename='live-scorecard.json')
+                except (OSError, ValueError):
+                    pass
+                return self.send(dict(error='No live scorecard available'), status=404)
+            md_path = Path('docs/kanit/live_scorecard/scorecard.md')
+            try:
+                if md_path.is_file():
+                    return self.send(md_path.read_bytes(), 'text/markdown; charset=utf-8', filename='live-scorecard.md')
+            except OSError:
+                pass
+            return self.send(dict(error='No live scorecard markdown available'), status=404)
+        if path == '/api/experiments':
+            status_path = Path('docs/kanit/experiment_status/status.json')
+            try:
+                status_doc = json.loads(status_path.read_text('utf8'))
+                if isinstance(status_doc, dict) and status_doc.get('spec') == 'paired-forward-status-v1':
+                    return self.send(status_doc)
+            except (OSError, ValueError):
+                pass
+            return self.send(dict(error='No paired experiment status available'), status=404)
+        if path == '/api/refresh-health':
+            from .refresh_health import summarize_refresh_health
+            try:
+                summary = summarize_refresh_health(Path('data/refresh'))
+                if summary is not None:
+                    return self.send(summary)
+            except (OSError, ValueError):
+                pass
+            return self.send(dict(error='No source refresh health report available'), status=404)
         match_routes = {
             '/api/performance/matches': ('list', None),
             '/api/performance/match': ('detail', None),
@@ -324,12 +604,14 @@ class Handler(BaseHTTPRequestHandler):
                 not secrets.compare_digest(self.headers.get('X-App-Token', ''), self.server.state.token)):
             return self.send(dict(error='Invalid local request'), status=403)
         path=urlsplit(self.path).path
-        if path not in ('/api/run','/api/football/run'):
+        if path not in ('/api/run', '/api/football/run', '/api/simulate'):
             return self.send(dict(error='Not found'), status=404)
         try:
             if not 0 < size <= 8192 or self.headers.get_content_type() != 'application/json':
                 raise ValueError('A JSON request of at most 8 KB is required')
             payload = json.loads(payload_bytes)
+            if path == '/api/simulate':
+                return self.send(simulate_matchup(payload), status=200)
             if path == '/api/football/run': self.server.state.submit_football(payload)
             else: self.server.state.submit(payload)
         except (ValueError, TypeError) as exc:

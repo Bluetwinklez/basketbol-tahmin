@@ -7,6 +7,12 @@ function el(tag, text) { const n = document.createElement(tag); if (text !== und
 function mostLikely(options) {
   return options.reduce((best, option) => option[1] > best[1] ? option : best);
 }
+function formatIssue(issue) {
+  if (!issue || typeof issue !== 'object') return String(issue ?? '');
+  const prefix = [issue.league, issue.source, issue.event_id].filter(Boolean).join(' · ');
+  const detail = issue.reason || issue.error || issue.message || JSON.stringify(issue);
+  return prefix ? `${prefix}: ${detail}` : String(detail);
+}
 function controls() {
   const running = busy || state?.job?.status === 'running';
   $('saved').disabled = running; $('refresh').disabled = running;
@@ -21,12 +27,36 @@ function controls() {
 function render() {
   controls();
   const report = state?.report;
-  if (!report) { $('empty').hidden = false; return; }
+  if (!report) {
+    for (const id of ['fb-metric-total', 'fb-metric-pending', 'fb-metric-finals', 'fb-metric-review']) {
+      if ($(id)) $(id).textContent = '—';
+    }
+    $('empty').hidden = false;
+    return;
+  }
+  const reviewCount = report.forecasts.filter(item => item.status === 'fixture_review_required').length;
+  if ($('fb-metric-total')) $('fb-metric-total').textContent = String(report.forecasts.length);
+  if ($('fb-metric-pending')) $('fb-metric-pending').textContent = String(report.pending ?? 0);
+  if ($('fb-metric-finals')) $('fb-metric-finals').textContent = String(report.publisher_performance?.games ?? 0);
+  if ($('fb-metric-review')) $('fb-metric-review').textContent = String(reviewCount);
   $('summary').textContent = `${state.sample ? 'Saved demonstration · ' : ''}${report.forecasts.length} recorded forecasts · ${report.pending} pending · ${report.publisher_performance.games} community finals · 0 officially verified. Checked ${report.checked_at_utc}.`;
-  const search = $('search').value.toLocaleLowerCase(), league = $('league').value, status = $('result-status').value;
+  const search = $('search').value.toLocaleLowerCase(), league = $('league').value, status = $('result-status').value, sortBy = $('sort-order')?.value || 'date';
   const opened = new Set([...document.querySelectorAll('#cards article')].filter(c => c.querySelector('details')?.open).map(c => c.dataset.event));
+  const items = [...report.forecasts].sort((a, b) => {
+    if (sortBy === 'confidence') {
+      const pa = a.prediction?.probabilities || {};
+      const pb = b.prediction?.probabilities || {};
+      const ca = Math.max(pa.home || 0, pa.draw || 0, pa.away || 0);
+      const cb = Math.max(pb.home || 0, pb.draw || 0, pb.away || 0);
+      if (cb !== ca) return cb - ca;
+    } else if (sortBy === 'league') {
+      const cmp = String(a.fixture?.league || '').localeCompare(String(b.fixture?.league || ''));
+      if (cmp !== 0) return cmp;
+    }
+    return String(a.fixture?.verified_start_utc || a.fixture?.date || '').localeCompare(String(b.fixture?.verified_start_utc || b.fixture?.date || ''));
+  });
   const cards = [];
-  for (const item of report.forecasts) {
+  for (const item of items) {
     const f = item.fixture, p = item.prediction;
     if (league && f.league !== league) continue;
     const reviewRequired = item.status === 'fixture_review_required';
@@ -63,7 +93,7 @@ function render() {
   }
   $('cards').replaceChildren(...cards); $('visible-count').textContent = cards.length; $('empty').hidden = cards.length > 0;
   $('issues').replaceChildren();
-  for (const issue of [...report.source_errors, ...report.skipped]) $('issues').append(el('li', JSON.stringify(issue)));
+  for (const issue of [...report.source_errors, ...report.skipped]) $('issues').append(el('li', formatIssue(issue)));
 }
 async function poll() {
   if (fetching) return;
@@ -87,14 +117,55 @@ async function poll() {
 }
 async function run(refresh) {
   if (busy || state?.job?.status === 'running') return;
+  const daysInput = $('days');
+  const days = daysInput ? Number(daysInput.value) : 7;
+  if (!Number.isInteger(days) || days < 1 || days > 14) {
+    interactionError = 'Choose a horizon between 1 and 14 days.';
+    controls();
+    return;
+  }
   busy = true; interactionError = null; controls();
   try {
-    const res = await fetch('/api/football/run', {method:'POST', headers:{'Content-Type':'application/json','X-App-Token':token}, body:JSON.stringify({refresh, days:7})});
+    const res = await fetch('/api/football/run', {method:'POST', headers:{'Content-Type':'application/json','X-App-Token':token}, body:JSON.stringify({refresh, days})});
     if (!res.ok) { const data = await res.json(); throw Error(data.error || 'Run failed'); }
     await poll();
   } catch (e) { interactionError = e.message; }
   finally { busy = false; controls(); }
 }
 $('saved').addEventListener('click', () => run(false)); $('refresh').addEventListener('click', () => run(true));
-$('search').addEventListener('input', render); $('league').addEventListener('change', render); $('result-status').addEventListener('change', render);
+$('search').addEventListener('input', render); $('league').addEventListener('change', render); $('result-status').addEventListener('change', render); $('sort-order')?.addEventListener('change', render);
+let coverageLoaded = false;
+async function loadCoverage() {
+  if (coverageLoaded) return;
+  const summary = $('coverage-summary'), body = $('coverage-body');
+  if (!summary || !body) return;
+  summary.textContent = 'Loading league coverage…';
+  try {
+    const res = await fetch('/api/football/coverage', { cache: 'no-store' });
+    if (!res.ok) throw new Error('Coverage unavailable');
+    const data = await res.json();
+    const leagues = Array.isArray(data.leagues) ? data.leagues : [];
+    const active = leagues.filter(item => item.status === 'active').length;
+    summary.textContent = `${active}/${leagues.length} active leagues · checked ${data.checked_at_utc || ''}`;
+    body.replaceChildren();
+    for (const item of leagues) {
+      const tr = el('tr');
+      tr.append(
+        el('td', `${item.league} · ${item.name || ''}`),
+        el('td', item.status || '—'),
+        el('td', item.expected_active_season || '—'),
+        el('td', String(item.historical_finals ?? 0)),
+        el('td', String(item.active_season_finals ?? 0)),
+        el('td', item.last_completed_date || '—'),
+      );
+      body.append(tr);
+    }
+    coverageLoaded = true;
+  } catch (err) {
+    summary.textContent = `Coverage unavailable (${err.message || 'error'})`;
+  }
+}
+$('coverage-drawer')?.addEventListener('toggle', () => {
+  if ($('coverage-drawer').open) loadCoverage();
+});
 poll(); setInterval(poll, 3000);

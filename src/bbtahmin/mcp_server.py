@@ -99,6 +99,37 @@ def create_server(root):
                     note='Separate football model; community results are not official confirmation.')
 
     @server.tool(annotations=readonly)
+    def live_scorecard() -> dict:
+        """Read the offline live forecast scorecard for frozen basketball and football predictions; no network."""
+        path=root/'docs/kanit/live_scorecard/scorecard.json'
+        if not path.is_file():
+            return dict(available=False,error='No live scorecard found at docs/kanit/live_scorecard/scorecard.json')
+        payload=json.loads(path.read_text(encoding='utf8'))
+        if not isinstance(payload,dict) or payload.get('spec')!='live-scorecard-v1':
+            raise ValueError('Invalid live scorecard schema')
+        return payload
+
+    @server.tool(annotations=readonly)
+    def experiment_status() -> dict:
+        """Read the paired-forward shadow experiment status report; no network or writes."""
+        path=root/'docs/kanit/experiment_status/status.json'
+        if not path.is_file():
+            return dict(available=False,error='No experiment status found at docs/kanit/experiment_status/status.json')
+        payload=json.loads(path.read_text(encoding='utf8'))
+        if not isinstance(payload,dict) or payload.get('spec')!='paired-forward-status-v1':
+            raise ValueError('Invalid paired experiment status schema')
+        return payload
+
+    @server.tool(annotations=readonly)
+    def refresh_health() -> dict:
+        """Read the latest collector refresh health summary and known-missing review deadlines; no network."""
+        from .refresh_health import summarize_refresh_health
+        summary=summarize_refresh_health(root/'data/refresh')
+        if summary is None:
+            return dict(available=False,error='No refresh health reports found under data/refresh')
+        return summary
+
+    @server.tool(annotations=readonly)
     def predict_football(league: str, home: str, away: str, fixture_date: str, model_variant: str='opponent') -> dict:
         """Read-only manual regulation goal forecast, with 1/X/2 and goal markets.
 

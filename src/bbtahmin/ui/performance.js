@@ -266,10 +266,9 @@ function renderSport() {
     false,
   );
   $("perf-total-brier").textContent = dec(totalModel?.brier);
-  $("perf-total-brier-ci").textContent = formatCiOnly(
-    totalModel?.ci95?.brier,
-    false,
-  );
+  const brierScale = activeSport === "basketball" ? "single-prob" : "3-class sum";
+  $("perf-total-brier-ci").textContent =
+    `${formatCiOnly(totalModel?.ci95?.brier, false)} · ${brierScale}`;
 
   const rows = [];
   rows.push(...buildGroupRows("Total", sportData.total));
@@ -293,6 +292,112 @@ function renderSport() {
   renderCalibration(sportData);
   renderClassFrequencies(sportData);
   renderScoreDiagnostics(sportData);
+}
+
+const signed = (value, isPercent = false) => {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+  const prefix = value > 0 ? "+" : "";
+  return isPercent ? `${prefix}${(value * 100).toFixed(1)}pp` : `${prefix}${value.toFixed(4)}`;
+};
+
+function renderExperiments(data) {
+  const meta = $("experiments-meta");
+  const badge = $("experiments-verdict");
+  const body = $("experiments-body");
+  const empty = $("experiments-empty");
+  if (!meta || !body || !empty) return;
+  if (!data || !Array.isArray(data.experiments) || !data.experiments.length) {
+    meta.textContent = "No paired experiment status report available.";
+    if (badge) badge.textContent = "UNAVAILABLE";
+    body.replaceChildren();
+    empty.hidden = false;
+    return;
+  }
+  const active =
+    data.experiments.find((e) => e.status === "active") ||
+    data.experiments.find((e) => e.experiment_id === data.active_experiment_id) ||
+    data.experiments[0];
+  const supersededCount = data.experiments.filter((e) => e !== active).length;
+  meta.textContent = `Active ${active.short_id || active.experiment_id?.slice(0, 12) || "—"} · ${active.frozen_pairs ?? 0} frozen / ${active.settled_pairs ?? 0} settled · ${supersededCount} superseded · Checked ${data.settlement_checked_at_utc || "unavailable"}`;
+  if (badge) badge.textContent = String(active.verdict || "unknown").replace(/_/g, " ").toUpperCase();
+  const rows = Object.entries(active.leagues || {}).map(([league, info]) => {
+    const tr = node("tr");
+    tr.append(
+      node("td", "", league),
+      node("td", "", String(info.frozen_pairs ?? 0)),
+      node("td", "", String(info.settled_pairs ?? 0)),
+      node("td", "", signed(info.accuracy_delta, true)),
+      node("td", "", signed(info.log_loss_delta, false)),
+      node("td", "", String(info.n_still_needed ?? "—")),
+      node("td", "", String(info.verdict || "—").replace(/_/g, " ")),
+    );
+    return tr;
+  });
+  empty.hidden = rows.length > 0;
+  body.replaceChildren(...rows);
+}
+
+function renderRefreshHealth(data) {
+  const meta = $("refresh-health-meta");
+  const badge = $("refresh-health-badge");
+  const grid = $("refresh-health-grid");
+  const empty = $("refresh-health-empty");
+  if (!meta || !grid || !empty) return;
+  if (!data || !data.sports) {
+    meta.textContent = "No saved collector refresh health report available.";
+    if (badge) badge.textContent = "UNAVAILABLE";
+    grid.replaceChildren();
+    empty.hidden = false;
+    return;
+  }
+  const km = data.known_missing || {};
+  const daysLeft = typeof km.days_until_earliest_review === "number"
+    ? ` (${km.days_until_earliest_review < 0 ? `${Math.abs(km.days_until_earliest_review)}d overdue` : `${km.days_until_earliest_review}d left`})`
+    : "";
+  meta.textContent = `Last refresh (UTC): ${data.observed_at_utc || "unavailable"} · ${km.total ?? 0} known-missing tracked · ${km.expired_count ?? 0} expired · Earliest review: ${km.earliest_review_by || "none"}${daysLeft}`;
+  if (badge) {
+    badge.textContent =
+      data.exit_code !== 0
+        ? "ATTENTION NEEDED"
+        : (km.expiring_soon_count || 0) > 0
+          ? `REVIEW DUE SOON (${km.expiring_soon_count})`
+          : "HEALTHY / KNOWN GAPS ONLY";
+  }
+  const cards = Object.entries(data.sports).map(([sport, info]) => {
+    const card = node("article", "health-card");
+    const title = sport.charAt(0).toUpperCase() + sport.slice(1);
+    card.append(
+      node("div", "metric-label", `${title.toUpperCase()} COLLECTOR`),
+      node("strong", "", String(info.status || "unknown").toUpperCase()),
+      node(
+        "small",
+        "",
+        `Known missing: ${info.known_missing_count ?? 0} · Unexpected: ${info.unexpected_count ?? 0}`,
+      ),
+    );
+    if (Array.isArray(info.skipped_auto_disabled) && info.skipped_auto_disabled.length) {
+      const skippedText = info.skipped_auto_disabled
+        .map((item) => `${item.league} (${item.failure_count} fails)`)
+        .join(", ");
+      card.append(node("small", "health-sub", `Auto-disabled: ${skippedText}`));
+    }
+    return card;
+  });
+  empty.hidden = cards.length > 0;
+  grid.replaceChildren(...cards);
+}
+
+async function loadOptional(url, renderer) {
+  try {
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) {
+      renderer(null);
+      return;
+    }
+    renderer(await response.json());
+  } catch {
+    renderer(null);
+  }
 }
 
 async function load() {
@@ -320,6 +425,10 @@ async function load() {
     $("data-cutoff").textContent = "Data cutoff (UTC): unavailable";
     showError(`Could not load live scorecard: ${error.message}`);
   }
+  await Promise.all([
+    loadOptional("/api/experiments", renderExperiments),
+    loadOptional("/api/refresh-health", renderRefreshHealth),
+  ]);
 }
 
 function init() {

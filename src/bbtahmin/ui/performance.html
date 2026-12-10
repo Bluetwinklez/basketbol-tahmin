@@ -17,6 +17,7 @@
       <a class="nav" href="/"><span>▦</span> Basketball</a>
       <a class="nav" href="/football"><span>⚽</span> Football</a>
       <a class="nav active" href="/performance"><span>◔</span> Live performance</a>
+      <a class="nav" href="/simulate"><span>⚡</span> Simulator</a>
       <div class="sidebar-bottom">
         <span class="connection-dot"></span> Local workspace<small
           >Evaluates immutable frozen forecasts from local ledgers.</small
@@ -28,6 +29,7 @@
         <a href="/">Basketball</a>
         <a href="/football">Football</a>
         <a href="/performance" aria-current="page">Performance</a>
+        <a href="/simulate">Simulator</a>
       </nav>
       <header class="topbar">
         <span>Research workspace <span class="slash">/</span> Live performance</span>
@@ -40,6 +42,10 @@
           <p id="sport-cutoff">
             Immutable frozen forecasts evaluated against saved finals.
           </p>
+        </div>
+        <div class="exports">
+          <span>Export</span><a href="/api/performance/export.json" download>JSON</a
+          ><a href="/api/performance/export.md" download>Report</a>
         </div>
       </section>
       <p class="notice" id="baseline-disclaimer">
@@ -229,6 +235,51 @@
         <p id="match-detail-status" role="status" class="muted"></p>
         <div id="match-detail-body"></div>
       </dialog>
+      <section id="experiments-section" class="results-section">
+        <div class="section-heading">
+          <div>
+            <h2>Paired forward experiments</h2>
+            <p id="experiments-meta">
+              Active reference vs. candidate shadow tracking. No automatic model promotion.
+            </p>
+          </div>
+          <span id="experiments-verdict" class="neutral-pill">SHADOW TRACKING</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>League</th>
+                <th>Frozen pairs</th>
+                <th>Settled pairs</th>
+                <th>Accuracy Δ</th>
+                <th>Log loss Δ</th>
+                <th>Still needed</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="experiments-body"></tbody>
+          </table>
+        </div>
+        <p id="experiments-empty" class="table-empty" hidden>
+          No paired experiment status available.
+        </p>
+      </section>
+      <section id="refresh-health-section" class="results-section">
+        <div class="section-heading">
+          <div>
+            <h2>Source refresh health</h2>
+            <p id="refresh-health-meta">
+              Latest collector run and known-missing review deadlines.
+            </p>
+          </div>
+          <span id="refresh-health-badge" class="neutral-pill">COLLECTOR STATUS</span>
+        </div>
+        <div id="refresh-health-grid" class="health-grid"></div>
+        <p id="refresh-health-empty" class="table-empty" hidden>
+          No source refresh health report available.
+        </p>
+      </section>
       <details class="run-settings perf-definitions">
         <summary>Methodology &amp; definitions</summary>
         <dl id="definitions-list" class="perf-def-list"></dl>
