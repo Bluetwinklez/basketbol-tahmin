@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-09T21:41:26.146984+00:00",
-  "collection_checked_at_utc": "2026-12-09T21:30:57.699741+00:00",
+  "checked_at_utc": "2026-12-10T23:26:38.895948+00:00",
+  "collection_checked_at_utc": "2026-12-10T23:18:52.331552+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -21645,8 +21645,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-03T08:05:45.362654+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.09828168141793796
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.17998877185944442
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.04685839546125857
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.22641416805070125
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.9695855297368206,
+        "away_absolute_error": 1.3465095971972036,
+        "total_absolute_error": 0.37692406746038287,
+        "margin_absolute_error": 2.316095126934024,
+        "total_in_80": true,
+        "log_loss": 1.2502407238824544,
+        "brier": 0.7775196046216014,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -25448,8 +25484,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-03T08:05:45.389350+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.02905265057391262
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.38601611049403023
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.1590155235185825
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1975562931883563
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.2321296714226135,
+        "away_absolute_error": 0.026346327673203773,
+        "total_absolute_error": 1.2057833437494097,
+        "margin_absolute_error": 1.2584759990958174,
+        "total_in_80": true,
+        "log_loss": 1.6621408735117293,
+        "brier": 1.1131773019350863,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -26175,8 +26247,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-03T08:05:45.415685+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.08460106007998189
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.3005825400974989
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.056994810850098214
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2526305204861103
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.658342712635512,
+        "away_absolute_error": 1.1410596807424205,
+        "total_absolute_error": 0.5172830318930917,
+        "margin_absolute_error": 2.7994023933779326,
+        "total_in_80": true,
+        "log_loss": 0.8840005745941059,
+        "brier": 0.5177782985958074,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -29029,8 +29137,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-03T08:05:45.443958+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 1,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.49039061056720123
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.1943427675215515
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.05280338652921609
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.24671919748664997
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.238854965218121,
+        "away_absolute_error": 0.20167306969085597,
+        "total_absolute_error": 1.440528034908977,
+        "margin_absolute_error": 1.0371818955272651,
+        "total_in_80": true,
+        "log_loss": 1.0381028448042562,
+        "brier": 0.6305507547760648,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -70758,38 +70902,170 @@
     {
       "event_id": "NL1_87394aa5f8fc9126ccff022d",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_1550efa213f20e39a5ae5bfb",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_24aac17a0fe0c9ce710afec2",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_3710214a13aae6a3c62a7ad2",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_8a9fd95e730c501ba7386bf5",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_cde163b3a2ed90b12cf5f3da",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_d64bf2bd089faffa91500d18",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_e21923f8f3f5fb11b9370c8e",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_ed059f1ebb5b3fb1c64365ff",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "DE1_f751672642ba796f4cfc10da",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_028503e0a4c25dfdba3cfc58",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_420b520adb3378ebe24cecb4",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_525a2e4b6a9de4a48ed0e03c",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_5c2b6049f5d5a12a6bab3930",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_8438ca52f8888ad5ed3c9972",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_8928f5ca578e18b72d3f0564",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_b0f78f8f981594ba910d1a06",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_b9516607cb974694a5c3cec8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_d0f52b925d86013f70f1e5de",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_e6a47b8463bc337f2fe6fdf5",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_596d459e9a4585d58b119411",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_61f9de3c78c7989dee1bb120",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_6deab2b044a4d7f6203d2144",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_767a30e60080b17b0b235393",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_783abf9bb62e41d491846b8d",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_7a2b308b9e1c6cda20458a27",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_97f96a33a224905a56ae1270",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_ac3ce338f9666ddad90cf0a0",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_b328433addecb94be453eda7",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_df561fd58bc018e1baf75d31",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN2_f4edb4e04255c5269fa23fb6",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_25e40d3cf3ce3da835fd58c6",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_55071c04a0ac314f07d96d53",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "NL1_79fec82fc94d013644ef7dea",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     }
   ],
-  "pending": 128,
+  "pending": 124,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 482,
-    "winner_accuracy": 0.5394190871369294,
-    "log_loss": 1.0070821461783601,
-    "brier": 0.6009012058176159,
-    "total_mae": 1.4358100854467646,
-    "margin_mae": 1.3753306212258622,
-    "total_in_80": 0.8692946058091287,
-    "team_score_games": 482,
-    "home_score_mae": 1.00773833602488,
-    "away_score_mae": 0.9708538645827783,
-    "team_score_mae": 0.9892961003038293,
+    "games": 486,
+    "winner_accuracy": 0.5370370370370371,
+    "log_loss": 1.0087409042690578,
+    "brier": 0.6022086567160894,
+    "total_mae": 1.431277735932824,
+    "margin_mae": 1.3792603186127583,
+    "total_in_80": 0.8703703703703703,
+    "team_score_games": 486,
+    "home_score_mae": 1.0099357836275826,
+    "away_score_mae": 0.9684509288152322,
+    "team_score_mae": 0.9891933562214076,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.7987551867219918,
-        "brier": 0.1620589892936949
+        "accuracy": 0.7983539094650206,
+        "brier": 0.16217028568353903
       },
       "over_2.5": {
-        "accuracy": 0.5269709543568465,
-        "brier": 0.24813337553072456
+        "accuracy": 0.5267489711934157,
+        "brier": 0.2482741094563411
       },
       "over_3.5": {
-        "accuracy": 0.6639004149377593,
-        "brier": 0.22459139840743306
+        "accuracy": 0.6666666666666666,
+        "brier": 0.22339244063527136
       },
       "both_teams_score": {
-        "accuracy": 0.5560165975103735,
-        "brier": 0.24280342263106536
+        "accuracy": 0.5576131687242798,
+        "brier": 0.24270487631149243
       }
     }
   },
