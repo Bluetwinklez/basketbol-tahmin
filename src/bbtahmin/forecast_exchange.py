@@ -107,7 +107,7 @@ def _remember_provider(providers, fixture, provider):
             raise ValueError(f"Provider event ID maps to multiple fixtures: {key}")
 
 
-def _index_pairs(predictions):
+def _index_pairs(predictions, *, allow_reference_only=False, allow_basketball_day_start=False):
     pairs = defaultdict(dict)
     providers = {}
     for row in predictions:
@@ -120,7 +120,9 @@ def _index_pairs(predictions):
         if type(lead) is not int or lead < 0 or (day - cutoff.date()).days != lead:
             raise ValueError("lead_days must match the UTC calendar-day difference")
         if kickoff is None:
-            if kind == LIVE or lead == 0:
+            day_start_replay = (allow_basketball_day_start and fixture[0] == "basketball"
+                                and kind == ARCHIVE and cutoff == cutoff.normalize())
+            if kind == LIVE or (lead == 0 and not day_start_replay):
                 raise ValueError("A real kickoff is required for live or same-day predictions")
         elif cutoff >= kickoff:
             raise ValueError("Forecast cutoff must precede kickoff")
@@ -140,6 +142,8 @@ def _index_pairs(predictions):
     if not pairs:
         raise ValueError("At least one forecast pair is required")
     for key, variants in pairs.items():
+        if allow_reference_only and variants.keys() == {"reference"}:
+            continue
         if len(variants) != 2:
             raise ValueError(f"Missing paired variant for {key}")
         if variants["reference"][0] != variants["candidate"][0]:
@@ -182,6 +186,20 @@ def _index_finals(finals):
     return indexed
 
 
+def _match_final(key, reference, indexed_finals):
+    kind, _, _, _, sport, league, season, event_id = key
+    final = indexed_finals.get((kind, sport, league, season, event_id))
+    if final is None:
+        return None
+    provider, day, kickoff, cutoff = reference[0]
+    final_provider, final_day, final_kickoff, seen, outcome = final
+    if (day != final_day or (provider is not None and final_provider is not None and provider != final_provider)
+            or (kickoff is not None and final_kickoff is not None and kickoff != final_kickoff)
+            or (kind == LIVE and (provider != final_provider or kickoff != final_kickoff or seen <= cutoff))):
+        raise ValueError(f"Final differs in provider ID, match date, kickoff or timing for {key}")
+    return seen, outcome
+
+
 def verify_delivery(predictions, finals=(), *, require_finals=False):
     """Pair one candidate and reference per fixture, and score exact matched finals."""
     pairs = _index_pairs(predictions)
@@ -193,18 +211,14 @@ def verify_delivery(predictions, finals=(), *, require_finals=False):
         kind, experiment, period, lead, sport, league, season, event_id = key
         group = (kind, experiment, period, lead, sport, league, season)
         counts[group] += 1
-        (provider, day, kickoff, cutoff), _ = variants["reference"]
+        day = variants["reference"][0][1]
         final_key = (kind, sport, league, season, event_id)
-        final = indexed_finals.get(final_key)
+        final = _match_final(key, variants["reference"], indexed_finals)
         if final is None:
             if require_finals:
                 raise ValueError(f"No matching {kind} final for {key}")
             continue
-        final_provider, final_day, final_kickoff, seen, outcome = final
-        if (day != final_day or (provider is not None and final_provider is not None and provider != final_provider)
-                or (kickoff is not None and final_kickoff is not None and kickoff != final_kickoff)
-                or (kind == LIVE and (provider != final_provider or kickoff != final_kickoff or seen <= cutoff))):
-            raise ValueError(f"Final differs in provider ID, match date, kickoff or timing for {key}")
+        _, outcome = final
         used_finals.add(final_key)
         for variant, (_, row) in variants.items():
             groups[group].append(dict(

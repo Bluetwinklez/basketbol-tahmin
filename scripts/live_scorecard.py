@@ -10,9 +10,8 @@ def _read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def run(root, output):
+def read_ledgers(root):
     from bbtahmin.football.fixture_confirmation import read_settlement_evidence, SETTLEMENT_FILE
-    from bbtahmin.live_scorecard import build_scorecard, markdown
 
     basketball = root / "data/basketball_ledger"
     football = root / "data/football_ledger"
@@ -26,13 +25,19 @@ def run(root, output):
             path for path in (root / folder).glob("*.json") if path.relative_to(root) in references
         )
     football_report = football / "latest.json"
-    report = build_scorecard(
+    return (
         [_read(path) for path in sorted(basketball_paths)],
         basketball_checks,
         [_read(path) for path in sorted((football / "forecasts").glob("*.json"))],
         _read(football_report) if football_report.exists() else None,
         read_settlement_evidence(root / "data/football_fixture_checks" / SETTLEMENT_FILE),
     )
+
+
+def run(root, output):
+    from bbtahmin.live_scorecard import build_scorecard, markdown
+
+    report = build_scorecard(*read_ledgers(root))
     encoded = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     rendered = markdown(report)
     output.mkdir(parents=True, exist_ok=True)

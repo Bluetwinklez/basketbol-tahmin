@@ -40,6 +40,7 @@ NON_PREDICTION = {
     'football/turkey_second.py': 'Historical football archive import.',
     'football_calibration_report.py': 'Post-hoc calibration reporting on the settled football ledger.',
     'forecast_exchange.py': 'Offline validation and comparison of finished forecast deliveries.',
+    'independent_evaluation.py': 'Offline audit of paired deliveries.',
     'four_factors.py': 'Historical feature ablation outside the pregame forecast paths.',
     'live.py': 'Separate in-game prediction models.',
     'live_feed.py': 'Live observation ingestion.',
