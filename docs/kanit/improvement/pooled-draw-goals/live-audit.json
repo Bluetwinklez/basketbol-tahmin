@@ -1,0 +1,1653 @@
+{
+  "cutoff": "2026-12-05T15:56:57.035843+00:00",
+  "availability": {
+    "DE1": {
+      "no_verified_kickoff": 15,
+      "scored": 22,
+      "pending": 8
+    },
+    "EN1": {
+      "no_verified_kickoff": 16,
+      "scored": 39,
+      "pending": 10
+    },
+    "EN2": {
+      "no_verified_kickoff": 19,
+      "scored": 65,
+      "pending": 23
+    },
+    "ES1": {
+      "fixture_review": 10,
+      "no_verified_kickoff": 7,
+      "scored": 29,
+      "pending": 10
+    },
+    "FR1": {
+      "no_verified_kickoff": 11,
+      "fixture_review": 5,
+      "scored": 24,
+      "final_conflict": 1,
+      "pending": 9
+    },
+    "IT1": {
+      "no_verified_kickoff": 27,
+      "scored": 31,
+      "pending": 10
+    },
+    "NL1": {
+      "no_verified_kickoff": 15,
+      "scored": 30,
+      "pending": 8
+    },
+    "PT1": {
+      "no_verified_kickoff": 13,
+      "scored": 14,
+      "fixture_review": 1,
+      "pending": 8
+    },
+    "TR1": {
+      "no_verified_kickoff": 5,
+      "fixture_review": 11,
+      "scored": 7,
+      "pending": 11
+    },
+    "BR1": {
+      "pending": 10
+    }
+  },
+  "conflicts": [
+    {
+      "league": "FR1",
+      "event_id": "FR1_f23f9ab69c3d540ea9e3dbe6",
+      "reason": "provider teams, source or kickoff disagree with frozen fixture"
+    }
+  ],
+  "issued_model_counts": {
+    "football-poisson-v1": 87,
+    "football-opponent-v1": 174
+  },
+  "versions": {
+    "football-poisson-v1@2da6862be574f580cf8ca67fb2e45e1856a507ce88f3695a5e9fe39b7305e958": 8,
+    "football-poisson-v1@b9c9cb8e6f8de70fe92057f23be8e54e493b04c5aaf74450649f75e52af91253": 5,
+    "football-poisson-v1@42c8c8f8d2e77b3f9bdd5fc0d8eafc9fede6db95e8c086120373b31178a7b03c": 9,
+    "football-poisson-v1@a8d9ce5c692529e6af6dfbcfc8112b7939f37ce83631889026a0559ee22fb8a5": 65,
+    "football-opponent-v1@4fe7ee8fbd6dd6b816e93b92e319b0791f8163cb25feb1ef429a8637d35ac115": 6,
+    "football-opponent-v1@872a79ef7a219c008dc47609791f05cf4f684195b4e761af273908e452e2ad39": 43,
+    "football-opponent-v1@9ae7a915e48252a51fd91ee21ca83246f5300ebbf4aa27ae8654671ae69b3baf": 12,
+    "football-opponent-v1@c1e6ddfededc35b38609ae5a143347dfeb9ec4dfe5f707f70a582433dfcd044f": 68,
+    "football-opponent-v1@2f9eacd61e976d4c84a9d5c8c259160a0c69f62040f78b08a195b1e6f9adf7f8": 12,
+    "football-opponent-v1@2f67819270f704adef06f926c1f52d046f1bea76923d5f560ea5114c673f5380": 1,
+    "football-opponent-v1@121c31afeede2fed38008f18ff2eaaeab455f4e67336810e10e4a57e1259d9bc": 1,
+    "football-opponent-v1@b9734af7d30f803ae33c9f0e4a926a310551d475c503c375314767bf7fc268b9": 6,
+    "football-opponent-v1@e3e1c78c693680e35d3f2f91504853f1e3dd016eeed4ab35bedfaf6f13278a26": 11,
+    "football-opponent-v1@87f8a1a9303ec778ecb18ac0de5f1e02ca1184b48bc8614bea90a20275850bed": 6,
+    "football-opponent-v1@e22140e4ea93345fa34a25c3f6276a265066c7b94469e20fc25bd05eeff3201d": 8
+  },
+  "by_league": {
+    "ALL": {
+      "metrics": {
+        "all": {
+          "games": 261,
+          "accuracy": 0.5363984674329502,
+          "log_loss": 1.0051243127232081,
+          "brier": 0.5993508376409129
+        },
+        "selected": {
+          "games": 261,
+          "accuracy": 0.5363984674329502,
+          "log_loss": 1.0051243127232081,
+          "brier": 0.5993508376409129
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            91,
+            0,
+            19
+          ],
+          [
+            40,
+            0,
+            23
+          ],
+          [
+            39,
+            0,
+            49
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 38,
+            "mean_confidence": 0.38454116722488924,
+            "accuracy": 0.42105263157894735
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 124,
+            "mean_confidence": 0.44738588200023766,
+            "accuracy": 0.5
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 63,
+            "mean_confidence": 0.5427007010821121,
+            "accuracy": 0.5714285714285714
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 24,
+            "mean_confidence": 0.6349401966690689,
+            "accuracy": 0.7916666666666666
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 9,
+            "mean_confidence": 0.7292500754945265,
+            "accuracy": 0.5555555555555556
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "games": 3,
+            "mean_confidence": 0.8256760368932028,
+            "accuracy": 0.6666666666666666
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.43779278434826907,
+        0.23557397475319253,
+        0.32663324089853873
+      ],
+      "strata": {
+        "top_gap_lt_010=False": {
+          "n": 187,
+          "draw": 41,
+          "mean_draw": 0.23023871769804216
+        },
+        "goal_gap_lt_05=False": {
+          "n": 110,
+          "draw": 24,
+          "mean_draw": 0.2144692351636526
+        },
+        "total_lt_25=False": {
+          "n": 216,
+          "draw": 53,
+          "mean_draw": 0.227882170712277
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 102,
+          "draw": 22,
+          "mean_draw": 0.211327867059881
+        },
+        "goal_gap_lt_05=True": {
+          "n": 151,
+          "draw": 39,
+          "mean_draw": 0.2509482883614667
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 114,
+          "draw": 31,
+          "mean_draw": 0.24269391608547342
+        },
+        "top_gap_lt_010=True": {
+          "n": 74,
+          "draw": 22,
+          "mean_draw": 0.24905631352769442
+        },
+        "total_lt_25=True": {
+          "n": 45,
+          "draw": 10,
+          "mean_draw": 0.27249463414958747
+        },
+        "joint_low_balanced=(True, False)": {
+          "n": 8,
+          "draw": 2,
+          "mean_draw": 0.2545216784867407
+        },
+        "joint_low_balanced=(True, True)": {
+          "n": 37,
+          "draw": 8,
+          "mean_draw": 0.27638067861723004
+        }
+      }
+    },
+    "DE1": {
+      "metrics": {
+        "all": {
+          "games": 22,
+          "accuracy": 0.6363636363636364,
+          "log_loss": 0.9599012586107801,
+          "brier": 0.5684529479738778
+        },
+        "selected": {
+          "games": 22,
+          "accuracy": 0.6363636363636364,
+          "log_loss": 0.9599012586107801,
+          "brier": 0.5684529479738778
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            11,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            3
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 2,
+            "mean_confidence": 0.39125117698407186,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 5,
+            "mean_confidence": 0.44690281085492983,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 8,
+            "mean_confidence": 0.531848386335702,
+            "accuracy": 0.625
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 5,
+            "mean_confidence": 0.6549217250878308,
+            "accuracy": 0.6
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "games": 2,
+            "mean_confidence": 0.8333107773907644,
+            "accuracy": 0.5
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.4850751280312244,
+        0.20615628935963864,
+        0.30876858260913703
+      ],
+      "strata": {
+        "top_gap_lt_010=False": {
+          "n": 18,
+          "draw": 4,
+          "mean_draw": 0.19673554354059966
+        },
+        "goal_gap_lt_05=True": {
+          "n": 7,
+          "draw": 1,
+          "mean_draw": 0.23722668460975946
+        },
+        "total_lt_25=False": {
+          "n": 21,
+          "draw": 5,
+          "mean_draw": 0.20133532374583177
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 6,
+          "draw": 1,
+          "mean_draw": 0.22553170416978888
+        },
+        "goal_gap_lt_05=False": {
+          "n": 15,
+          "draw": 4,
+          "mean_draw": 0.1916567715762489
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 15,
+          "draw": 4,
+          "mean_draw": 0.1916567715762489
+        },
+        "top_gap_lt_010=True": {
+          "n": 4,
+          "draw": 1,
+          "mean_draw": 0.248549645545314
+        },
+        "total_lt_25=True": {
+          "n": 1,
+          "draw": 0,
+          "mean_draw": 0.3073965672495828
+        },
+        "joint_low_balanced=(True, True)": {
+          "n": 1,
+          "draw": 0,
+          "mean_draw": 0.3073965672495828
+        }
+      }
+    },
+    "EN1": {
+      "metrics": {
+        "all": {
+          "games": 39,
+          "accuracy": 0.48717948717948717,
+          "log_loss": 1.037287722212495,
+          "brier": 0.6220734966661169
+        },
+        "selected": {
+          "games": 39,
+          "accuracy": 0.48717948717948717,
+          "log_loss": 1.037287722212495,
+          "brier": 0.6220734966661169
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            15,
+            0,
+            3
+          ],
+          [
+            8,
+            0,
+            4
+          ],
+          [
+            5,
+            0,
+            4
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 6,
+            "mean_confidence": 0.38330793815863595,
+            "accuracy": 0.3333333333333333
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 23,
+            "mean_confidence": 0.45493717213269097,
+            "accuracy": 0.4782608695652174
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 8,
+            "mean_confidence": 0.5481741521483563,
+            "accuracy": 0.625
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 2,
+            "mean_confidence": 0.604573773700138,
+            "accuracy": 0.5
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.43809099517685424,
+        0.24798546972971272,
+        0.313923535093433
+      ],
+      "strata": {
+        "top_gap_lt_010=False": {
+          "n": 29,
+          "draw": 9,
+          "mean_draw": 0.24481412521868934
+        },
+        "goal_gap_lt_05=True": {
+          "n": 26,
+          "draw": 8,
+          "mean_draw": 0.25460694796107314
+        },
+        "total_lt_25=False": {
+          "n": 30,
+          "draw": 9,
+          "mean_draw": 0.23998242161367617
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 18,
+          "draw": 5,
+          "mean_draw": 0.2456860186617373
+        },
+        "total_lt_25=True": {
+          "n": 9,
+          "draw": 3,
+          "mean_draw": 0.27466229678316784
+        },
+        "joint_low_balanced=(True, True)": {
+          "n": 8,
+          "draw": 3,
+          "mean_draw": 0.2746790388845787
+        },
+        "goal_gap_lt_05=False": {
+          "n": 13,
+          "draw": 4,
+          "mean_draw": 0.23474251326699191
+        },
+        "joint_low_balanced=(True, False)": {
+          "n": 1,
+          "draw": 0,
+          "mean_draw": 0.2745283599718814
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 12,
+          "draw": 4,
+          "mean_draw": 0.23142702604158447
+        },
+        "top_gap_lt_010=True": {
+          "n": 10,
+          "draw": 3,
+          "mean_draw": 0.2571823688116804
+        }
+      }
+    },
+    "EN2": {
+      "metrics": {
+        "all": {
+          "games": 65,
+          "accuracy": 0.5076923076923077,
+          "log_loss": 1.0456217653656095,
+          "brier": 0.626197941352556
+        },
+        "selected": {
+          "games": 65,
+          "accuracy": 0.5076923076923077,
+          "log_loss": 1.0456217653656095,
+          "brier": 0.626197941352556
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            23,
+            0,
+            7
+          ],
+          [
+            11,
+            0,
+            6
+          ],
+          [
+            8,
+            0,
+            10
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 12,
+            "mean_confidence": 0.3819137693572013,
+            "accuracy": 0.3333333333333333
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 35,
+            "mean_confidence": 0.44846898425693743,
+            "accuracy": 0.4857142857142857
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 14,
+            "mean_confidence": 0.5442589002919518,
+            "accuracy": 0.7142857142857143
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 3,
+            "mean_confidence": 0.6224061675523688,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 1,
+            "mean_confidence": 0.7007749704445122,
+            "accuracy": 0.0
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.4316927466999996,
+        0.24558053260658289,
+        0.3227267206934176
+      ],
+      "strata": {
+        "top_gap_lt_010=False": {
+          "n": 42,
+          "draw": 8,
+          "mean_draw": 0.23835795120542946
+        },
+        "goal_gap_lt_05=False": {
+          "n": 22,
+          "draw": 4,
+          "mean_draw": 0.2234010384693281
+        },
+        "total_lt_25=False": {
+          "n": 53,
+          "draw": 16,
+          "mean_draw": 0.23887611560118288
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 21,
+          "draw": 4,
+          "mean_draw": 0.22169544906251945
+        },
+        "goal_gap_lt_05=True": {
+          "n": 43,
+          "draw": 13,
+          "mean_draw": 0.25692818076982954
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 32,
+          "draw": 12,
+          "mean_draw": 0.25015092801718086
+        },
+        "top_gap_lt_010=True": {
+          "n": 23,
+          "draw": 9,
+          "mean_draw": 0.2587695942956457
+        },
+        "total_lt_25=True": {
+          "n": 12,
+          "draw": 1,
+          "mean_draw": 0.2751917077137663
+        },
+        "joint_low_balanced=(True, True)": {
+          "n": 11,
+          "draw": 1,
+          "mean_draw": 0.27664382514117136
+        },
+        "joint_low_balanced=(True, False)": {
+          "n": 1,
+          "draw": 0,
+          "mean_draw": 0.25921841601231005
+        }
+      }
+    },
+    "ES1": {
+      "metrics": {
+        "all": {
+          "games": 29,
+          "accuracy": 0.5172413793103449,
+          "log_loss": 1.0272356260025268,
+          "brier": 0.612729030240875
+        },
+        "selected": {
+          "games": 29,
+          "accuracy": 0.5172413793103449,
+          "log_loss": 1.0272356260025268,
+          "brier": 0.612729030240875
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            7,
+            0,
+            1
+          ],
+          [
+            5,
+            0,
+            2
+          ],
+          [
+            6,
+            0,
+            8
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 5,
+            "mean_confidence": 0.3856510270496011,
+            "accuracy": 0.4
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 10,
+            "mean_confidence": 0.4441938229091041,
+            "accuracy": 0.5
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 9,
+            "mean_confidence": 0.5437340013328735,
+            "accuracy": 0.4444444444444444
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 3,
+            "mean_confidence": 0.6370209050672551,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 2,
+            "mean_confidence": 0.7245608737209024,
+            "accuracy": 0.5
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.455828461366552,
+        0.23588040777411542,
+        0.30829113085933263
+      ],
+      "strata": {
+        "top_gap_lt_010=False": {
+          "n": 22,
+          "draw": 5,
+          "mean_draw": 0.2332177824243673
+        },
+        "goal_gap_lt_05=False": {
+          "n": 14,
+          "draw": 1,
+          "mean_draw": 0.21444958722177027
+        },
+        "total_lt_25=False": {
+          "n": 24,
+          "draw": 5,
+          "mean_draw": 0.22763120796824718
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 14,
+          "draw": 1,
+          "mean_draw": 0.21444958722177027
+        },
+        "top_gap_lt_010=True": {
+          "n": 7,
+          "draw": 2,
+          "mean_draw": 0.2442486588733239
+        },
+        "goal_gap_lt_05=True": {
+          "n": 15,
+          "draw": 6,
+          "mean_draw": 0.25588250695630427
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 10,
+          "draw": 4,
+          "mean_draw": 0.2460854770133148
+        },
+        "total_lt_25=True": {
+          "n": 5,
+          "draw": 2,
+          "mean_draw": 0.2754765668422831
+        },
+        "joint_low_balanced=(True, True)": {
+          "n": 5,
+          "draw": 2,
+          "mean_draw": 0.2754765668422831
+        }
+      }
+    },
+    "FR1": {
+      "metrics": {
+        "all": {
+          "games": 24,
+          "accuracy": 0.5416666666666666,
+          "log_loss": 1.0193969586755378,
+          "brier": 0.6130923847713065
+        },
+        "selected": {
+          "games": 24,
+          "accuracy": 0.5416666666666666,
+          "log_loss": 1.0193969586755378,
+          "brier": 0.6130923847713065
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            7,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            6
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 3,
+            "mean_confidence": 0.378509799987059,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 14,
+            "mean_confidence": 0.4553817091177734,
+            "accuracy": 0.5
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 5,
+            "mean_confidence": 0.5364910862998624,
+            "accuracy": 0.6
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 2,
+            "mean_confidence": 0.6300248188884302,
+            "accuracy": 0.5
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.4108601563744534,
+        0.24217666536422744,
+        0.34696317826131917
+      ],
+      "strata": {
+        "top_gap_lt_010=True": {
+          "n": 5,
+          "draw": 1,
+          "mean_draw": 0.2508683872118206
+        },
+        "goal_gap_lt_05=True": {
+          "n": 16,
+          "draw": 1,
+          "mean_draw": 0.25018282395300034
+        },
+        "total_lt_25=False": {
+          "n": 20,
+          "draw": 3,
+          "mean_draw": 0.23605436235002833
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 12,
+          "draw": 1,
+          "mean_draw": 0.24264770512559272
+        },
+        "top_gap_lt_010=False": {
+          "n": 19,
+          "draw": 2,
+          "mean_draw": 0.23988937014117664
+        },
+        "total_lt_25=True": {
+          "n": 4,
+          "draw": 0,
+          "mean_draw": 0.27278818043522324
+        },
+        "joint_low_balanced=(True, True)": {
+          "n": 4,
+          "draw": 0,
+          "mean_draw": 0.27278818043522324
+        },
+        "goal_gap_lt_05=False": {
+          "n": 8,
+          "draw": 2,
+          "mean_draw": 0.22616434818668169
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 8,
+          "draw": 2,
+          "mean_draw": 0.22616434818668169
+        }
+      }
+    },
+    "IT1": {
+      "metrics": {
+        "all": {
+          "games": 31,
+          "accuracy": 0.5483870967741935,
+          "log_loss": 0.9404227413097562,
+          "brier": 0.5540832505122137
+        },
+        "selected": {
+          "games": 31,
+          "accuracy": 0.5483870967741935,
+          "log_loss": 0.9404227413097562,
+          "brier": 0.5540832505122137
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            11,
+            0,
+            5
+          ],
+          [
+            2,
+            0,
+            5
+          ],
+          [
+            2,
+            0,
+            6
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 3,
+            "mean_confidence": 0.3864755240577182,
+            "accuracy": 0.3333333333333333
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 13,
+            "mean_confidence": 0.44876900723642427,
+            "accuracy": 0.46153846153846156
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 10,
+            "mean_confidence": 0.5504679794571686,
+            "accuracy": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 4,
+            "mean_confidence": 0.6417822846478676,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 1,
+            "mean_confidence": 0.7593260922495473,
+            "accuracy": 1.0
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.4161290926208921,
+        0.2373171981118733,
+        0.34655370926723467
+      ],
+      "strata": {
+        "top_gap_lt_010=False": {
+          "n": 26,
+          "draw": 6,
+          "mean_draw": 0.23467401925506043
+        },
+        "goal_gap_lt_05=True": {
+          "n": 14,
+          "draw": 3,
+          "mean_draw": 0.249850428947755
+        },
+        "total_lt_25=False": {
+          "n": 23,
+          "draw": 5,
+          "mean_draw": 0.2299880334274995
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 11,
+          "draw": 2,
+          "mean_draw": 0.24376917452069174
+        },
+        "goal_gap_lt_05=False": {
+          "n": 17,
+          "draw": 4,
+          "mean_draw": 0.2269957138940884
+        },
+        "total_lt_25=True": {
+          "n": 8,
+          "draw": 2,
+          "mean_draw": 0.25838854657944826
+        },
+        "joint_low_balanced=(True, False)": {
+          "n": 5,
+          "draw": 1,
+          "mean_draw": 0.25013265741892504
+        },
+        "top_gap_lt_010=True": {
+          "n": 5,
+          "draw": 1,
+          "mean_draw": 0.2510617281673002
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 12,
+          "draw": 3,
+          "mean_draw": 0.21735532075873978
+        },
+        "joint_low_balanced=(True, True)": {
+          "n": 3,
+          "draw": 1,
+          "mean_draw": 0.2721483618469869
+        }
+      }
+    },
+    "NL1": {
+      "metrics": {
+        "all": {
+          "games": 30,
+          "accuracy": 0.5,
+          "log_loss": 1.0456221998601143,
+          "brier": 0.6273676037230136
+        },
+        "selected": {
+          "games": 30,
+          "accuracy": 0.5,
+          "log_loss": 1.0456221998601143,
+          "brier": 0.6273676037230136
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            7,
+            0,
+            2
+          ],
+          [
+            4,
+            0,
+            4
+          ],
+          [
+            5,
+            0,
+            8
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 4,
+            "mean_confidence": 0.3921067954042407,
+            "accuracy": 0.75
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 16,
+            "mean_confidence": 0.4356278613920841,
+            "accuracy": 0.4375
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 5,
+            "mean_confidence": 0.5448769464105302,
+            "accuracy": 0.4
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 1,
+            "mean_confidence": 0.6353843086429337,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 3,
+            "mean_confidence": 0.7098792669274703,
+            "accuracy": 0.3333333333333333
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "games": 1,
+            "mean_confidence": 0.8104065558980791,
+            "accuracy": 1.0
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.42839109025570316,
+        0.21084510804140202,
+        0.3607638017028949
+      ],
+      "strata": {
+        "top_gap_lt_010=True": {
+          "n": 15,
+          "draw": 5,
+          "mean_draw": 0.2265696212924485
+        },
+        "goal_gap_lt_05=True": {
+          "n": 19,
+          "draw": 5,
+          "mean_draw": 0.22716053855034163
+        },
+        "total_lt_25=False": {
+          "n": 30,
+          "draw": 8,
+          "mean_draw": 0.21084510804140202
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 19,
+          "draw": 5,
+          "mean_draw": 0.22716053855034163
+        },
+        "top_gap_lt_010=False": {
+          "n": 15,
+          "draw": 3,
+          "mean_draw": 0.19512059479035548
+        },
+        "goal_gap_lt_05=False": {
+          "n": 11,
+          "draw": 3,
+          "mean_draw": 0.18266390988959724
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 11,
+          "draw": 3,
+          "mean_draw": 0.18266390988959724
+        }
+      }
+    },
+    "PT1": {
+      "metrics": {
+        "all": {
+          "games": 14,
+          "accuracy": 0.6428571428571429,
+          "log_loss": 0.896405386869941,
+          "brier": 0.5264317900696119
+        },
+        "selected": {
+          "games": 14,
+          "accuracy": 0.6428571428571429,
+          "log_loss": 0.896405386869941,
+          "brier": 0.5264317900696119
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            7,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 1,
+            "mean_confidence": 0.38294655699272406,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 6,
+            "mean_confidence": 0.43838155090711367,
+            "accuracy": 0.5
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 3,
+            "mean_confidence": 0.5347913776948742,
+            "accuracy": 0.3333333333333333
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 3,
+            "mean_confidence": 0.6362233067475146,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 1,
+            "mean_confidence": 0.7992705123668565,
+            "accuracy": 1.0
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.4897251028074384,
+        0.2382715155255695,
+        0.27200338166699217
+      ],
+      "strata": {
+        "top_gap_lt_010=False": {
+          "n": 13,
+          "draw": 4,
+          "mean_draw": 0.2365923503977903
+        },
+        "goal_gap_lt_05=False": {
+          "n": 7,
+          "draw": 2,
+          "mean_draw": 0.20863085768888393
+        },
+        "total_lt_25=False": {
+          "n": 9,
+          "draw": 2,
+          "mean_draw": 0.21911090410889397
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 6,
+          "draw": 1,
+          "mean_draw": 0.20144210650117977
+        },
+        "goal_gap_lt_05=True": {
+          "n": 7,
+          "draw": 2,
+          "mean_draw": 0.26791217336225503
+        },
+        "total_lt_25=True": {
+          "n": 5,
+          "draw": 2,
+          "mean_draw": 0.27276061607558544
+        },
+        "joint_low_balanced=(True, True)": {
+          "n": 4,
+          "draw": 1,
+          "mean_draw": 0.2780099288907045
+        },
+        "top_gap_lt_010=True": {
+          "n": 1,
+          "draw": 0,
+          "mean_draw": 0.2601006621866988
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 3,
+          "draw": 1,
+          "mean_draw": 0.25444849932432234
+        },
+        "joint_low_balanced=(True, False)": {
+          "n": 1,
+          "draw": 1,
+          "mean_draw": 0.25176336481510897
+        }
+      }
+    },
+    "TR1": {
+      "metrics": {
+        "all": {
+          "games": 7,
+          "accuracy": 0.7142857142857143,
+          "log_loss": 0.7818822087709733,
+          "brier": 0.4442654515597101
+        },
+        "selected": {
+          "games": 7,
+          "accuracy": 0.7142857142857143,
+          "log_loss": 0.7818822087709733,
+          "brier": 0.4442654515597101
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 2,
+            "mean_confidence": 0.3863321466736961,
+            "accuracy": 0.5
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 2,
+            "mean_confidence": 0.41487578359035643,
+            "accuracy": 0.5
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 1,
+            "mean_confidence": 0.5208391530091293,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 1,
+            "mean_confidence": 0.6052943241055438,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 1,
+            "mean_confidence": 0.7251195561656067,
+            "accuracy": 1.0
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "mean_class": [
+        0.3941616285677333,
+        0.23492024450366017,
+        0.37091812692860665
+      ],
+      "strata": {
+        "top_gap_lt_010=True": {
+          "n": 4,
+          "draw": 0,
+          "mean_draw": 0.2586020228422945
+        },
+        "goal_gap_lt_05=True": {
+          "n": 4,
+          "draw": 0,
+          "mean_draw": 0.2586020228422945
+        },
+        "total_lt_25=False": {
+          "n": 6,
+          "draw": 0,
+          "mean_draw": 0.22721465243721553
+        },
+        "joint_low_balanced=(False, True)": {
+          "n": 3,
+          "draw": 0,
+          "mean_draw": 0.2510847648222833
+        },
+        "top_gap_lt_010=False": {
+          "n": 3,
+          "draw": 0,
+          "mean_draw": 0.20334454005214775
+        },
+        "goal_gap_lt_05=False": {
+          "n": 3,
+          "draw": 0,
+          "mean_draw": 0.20334454005214775
+        },
+        "joint_low_balanced=(False, False)": {
+          "n": 3,
+          "draw": 0,
+          "mean_draw": 0.20334454005214775
+        },
+        "total_lt_25=True": {
+          "n": 1,
+          "draw": 0,
+          "mean_draw": 0.2811537969023281
+        },
+        "joint_low_balanced=(True, True)": {
+          "n": 1,
+          "draw": 0,
+          "mean_draw": 0.2811537969023281
+        }
+      }
+    }
+  },
+  "over25": {
+    "n": 261,
+    "matrix_actual_by_predicted": [
+      [
+        34,
+        78
+      ],
+      [
+        48,
+        101
+      ]
+    ],
+    "correct": 135,
+    "observed_positive": 149,
+    "picked_positive": 179,
+    "brier": 0.2469239554507936,
+    "historical_majority_correct": 147,
+    "cold_starts": 81,
+    "hindsight_majority_correct": 149,
+    "bins": {
+      "5": {
+        "n": 93,
+        "p": 0.5446262950027962,
+        "actual": 0.4946236559139785
+      },
+      "4": {
+        "n": 72,
+        "p": 0.45884367140632126,
+        "actual": 0.5972222222222222
+      },
+      "7": {
+        "n": 22,
+        "p": 0.7370589538910896,
+        "actual": 0.7272727272727273
+      },
+      "6": {
+        "n": 62,
+        "p": 0.6391141192701042,
+        "actual": 0.6129032258064516
+      },
+      "3": {
+        "n": 10,
+        "p": 0.3787426759621472,
+        "actual": 0.5
+      },
+      "8": {
+        "n": 2,
+        "p": 0.81440244957114,
+        "actual": 0.5
+      }
+    }
+  },
+  "btts": {
+    "n": 261,
+    "matrix_actual_by_predicted": [
+      [
+        24,
+        88
+      ],
+      [
+        28,
+        121
+      ]
+    ],
+    "correct": 145,
+    "observed_positive": 149,
+    "picked_positive": 209,
+    "brier": 0.2411819808823382,
+    "historical_majority_correct": 139,
+    "cold_starts": 81,
+    "hindsight_majority_correct": 149,
+    "bins": {
+      "5": {
+        "n": 125,
+        "p": 0.5456150557709624,
+        "actual": 0.52
+      },
+      "7": {
+        "n": 8,
+        "p": 0.7261504934123212,
+        "actual": 0.75
+      },
+      "6": {
+        "n": 76,
+        "p": 0.6379374519235044,
+        "actual": 0.6578947368421053
+      },
+      "4": {
+        "n": 51,
+        "p": 0.4689754514375241,
+        "actual": 0.5294117647058824
+      },
+      "3": {
+        "n": 1,
+        "p": 0.39048903410952973,
+        "actual": 1.0
+      }
+    }
+  },
+  "double_chance": {
+    "1X": {
+      "n": 63,
+      "correct": 54
+    },
+    "12": {
+      "n": 184,
+      "correct": 136
+    },
+    "X2": {
+      "n": 14,
+      "correct": 13
+    }
+  },
+  "always_1X": 173,
+  "exact_correct": 36,
+  "most_common_misses": [
+    {
+      "predicted": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        2
+      ],
+      "n": 17
+    },
+    {
+      "predicted": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        0
+      ],
+      "n": 16
+    },
+    {
+      "predicted": [
+        1,
+        1
+      ],
+      "actual": [
+        0,
+        1
+      ],
+      "n": 13
+    }
+  ],
+  "common_wrong_predictions": [
+    [
+      "[1, 1]",
+      155
+    ],
+    [
+      "[1, 0]",
+      26
+    ],
+    [
+      "[2, 1]",
+      20
+    ]
+  ],
+  "total_bias": -0.058532774571432016,
+  "interval_correct": 233,
+  "interval_mean_width": 4.241379310344827,
+  "interval_median_width": 4,
+  "metrics_by_issued_model": {
+    "football-poisson-v1": {
+      "all": {
+        "games": 87,
+        "accuracy": 0.5517241379310345,
+        "log_loss": 0.9925430768600809,
+        "brier": 0.5902447355614059
+      },
+      "selected": {
+        "games": 87,
+        "accuracy": 0.5517241379310345,
+        "log_loss": 0.9925430768600809,
+        "brier": 0.5902447355614059
+      },
+      "coverage": 1.0,
+      "confusion_actual_by_predicted": [
+        [
+          28,
+          0,
+          10
+        ],
+        [
+          9,
+          0,
+          8
+        ],
+        [
+          12,
+          0,
+          20
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "games": 20,
+          "mean_confidence": 0.38645631734182273,
+          "accuracy": 0.45
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "games": 46,
+          "mean_confidence": 0.4468381180979862,
+          "accuracy": 0.5
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "games": 14,
+          "mean_confidence": 0.5380427287616703,
+          "accuracy": 0.6428571428571429
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "games": 7,
+          "mean_confidence": 0.655545118727159,
+          "accuracy": 1.0
+        }
+      ],
+      "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+    },
+    "football-opponent-v1": {
+      "all": {
+        "games": 174,
+        "accuracy": 0.5287356321839081,
+        "log_loss": 1.0114149306547706,
+        "brier": 0.6039038886806668
+      },
+      "selected": {
+        "games": 174,
+        "accuracy": 0.5287356321839081,
+        "log_loss": 1.0114149306547706,
+        "brier": 0.6039038886806668
+      },
+      "coverage": 1.0,
+      "confusion_actual_by_predicted": [
+        [
+          63,
+          0,
+          9
+        ],
+        [
+          31,
+          0,
+          15
+        ],
+        [
+          27,
+          0,
+          29
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "games": 18,
+          "mean_confidence": 0.38241322265051875,
+          "accuracy": 0.3888888888888889
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "games": 78,
+          "mean_confidence": 0.44770892225028336,
+          "accuracy": 0.5
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "games": 49,
+          "mean_confidence": 0.544031550316524,
+          "accuracy": 0.5510204081632653
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "games": 17,
+          "mean_confidence": 0.6264558169980906,
+          "accuracy": 0.7058823529411765
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "games": 9,
+          "mean_confidence": 0.7292500754945265,
+          "accuracy": 0.5555555555555556
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "games": 3,
+          "mean_confidence": 0.8256760368932028,
+          "accuracy": 0.6666666666666666
+        }
+      ],
+      "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+    }
+  }
+}
