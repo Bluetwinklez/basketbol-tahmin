@@ -1,0 +1,50 @@
+{
+  "n": 3716,
+  "variants": {
+    "reference": {
+      "selected": {
+        "12": 2362,
+        "X2": 301,
+        "1X": 1053
+      },
+      "correct": {
+        "X2": 258,
+        "12": 1706,
+        "1X": 888
+      },
+      "total": 2852
+    },
+    "candidate": {
+      "selected": {
+        "12": 1879,
+        "X2": 427,
+        "1X": 1410
+      },
+      "correct": {
+        "X2": 355,
+        "12": 1367,
+        "1X": 1163
+      },
+      "total": 2885
+    }
+  },
+  "always_1X": 2540,
+  "fixed": 144,
+  "broken": 111,
+  "forward": {
+    "coefficients": [
+      0.11260362805836695,
+      0.11851629023923799,
+      -0.1324246936411784
+    ],
+    "source": "5355dcc",
+    "new_matched": 0,
+    "reference": "football-opponent-v1",
+    "design": [
+      "1",
+      "lh+la-2.5",
+      "abs(lh-la)"
+    ],
+    "rule": "Multiply draw probability by exp(dot(beta,design)), renormalize; stable top two in 1,X,2 order."
+  }
+}

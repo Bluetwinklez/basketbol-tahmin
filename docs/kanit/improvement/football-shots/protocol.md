@@ -1,0 +1,11 @@
+# 5 Aralık 2026 · Sonuçlar açılmadan kaydedilen protokol
+
+Başlangıç main 6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7. Opponent referansı PR #109 commit 5355dcc65ff0027f7ff44f95d0c40c6b6a2d6d3b archive-inputs satırı, aynı UTC tahmin günü ve aylık eğitim kesimi. EN1 ve EN2, 2024–25 eğitim, 2025–26 ve kısmi 2026–27 değerlendirme. İlk 702 sonuç keşif. Tarihsel yayın zamanı doğrulanamayan tüm arşiv geriye dönük.
+
+**sot-direction-v1**. Football-Data.co.uk E0/E1 sezon CSV, HST/AST. Kimlik eşlemesi aynı lig, gün, iki takım ve mümkünse çapraz skor doğrulaması. Her takımın aynı ligde önceki 8 tamamlanmış maçını kullan. Tarihi UTC tahmin gününden kesin küçük olmalı. Son sekizde en az dört geçerli gözlem gerekir. Eksik takımda düzeltme sıfır. İşaretli isabetli şut toplamını (n+8) ile böl; karşılıklı sayım nedeniyle lig ortalaması sıfır. Ev eksi deplasman sinyalini log(p1/p2) üzerine beta ile ekle; X sabit. Beta her lig için sadece önceki sezonların galip çıkan maçlarında koşullu log loss + 0,01 beta² ile [0,1] içinde öğrenilir, sınır sıfır dahildir. Eşit olasılık sırası 1,X,2.
+
+**over25-league-shrink-v1**. Her ligde önceki eğitim sezonlarının gerçekleşen üst oranı ile ortalama Opponent üst olasılığı arasındaki farkı ligler arası ortak hataya doğru 50 sanal maçla küçült. Düzeltmeyi referans üst olasılığına ekle ve [0,001,0,999] aralığına sınırla. Karar >=0,5 üst. Lig çoğunluğu kesimden önceki lig finallerinde (üst+1)/(n+2); eşitlik ve sıfır geçmişte üst. Aynı kapsamda iki kronolojik yarı, ay ve lig duyarlılığı. Parametre tekrarı yok.
+
+**dc109-forward-v1**. #109 archive-summary.json son döneminin coefficients değerleri ve aynı özellik dönüşümü sabit. Gelecek maçlarda ilk kayıtta referans ve adayın en büyük iki sınıfı dondurulur. 1X,12,X2 dağılımı, eşleşmiş doğru, düzelen ve bozulan, hep 1X aynı maçlarda sayılır. Sonradan aday eklenmez. İlk ileri dönem kapanışı 100 yeni eşleşmiş final.
+
+Örnek şema (sentetik): sport=football, league=EN1, event_id=EXAMPLE, cutoff_utc=2026-12-06T00:00:00Z, input_version=EXAMPLE, reference=[0.45,0.27,0.28], signal=null, candidate=[0.45,0.27,0.28], policy=sot-direction-v1. Final ayrı tabloda spor, lig, event_id, sonuç, sağlayıcı, gözlem zamanı ile bağlanır.
