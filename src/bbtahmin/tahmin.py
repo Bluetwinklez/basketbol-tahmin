@@ -111,7 +111,7 @@ def lig_bul(ev, dep, gecmis, tarih):
     raise ValueError('Takımlar desteklenen liglerde bulunamadı (EuroLeague, EuroCup, NBA).\n  ' + '\n  '.join(hatalar))
 
 
-def _tahmin_et(lig, eslesmeler, tarih, veri='data/maclar.parquet', rapor=None, adaptive_form=False):
+def _tahmin_et(lig, eslesmeler, tarih, veri='data/maclar.parquet', rapor=None, adaptive_form=False, *, as_of=None):
     """eslesmeler: [(ev_kodu, dep_kodu)]. rapor: NBA sakatlık raporu (Out oyuncuları eksik sayılır)."""
     tarih = pd.Timestamp(tarih)
     tarih = tarih.tz_localize('Europe/Istanbul') if tarih.tzinfo is None else tarih
@@ -133,9 +133,10 @@ def _tahmin_et(lig, eslesmeler, tarih, veri='data/maclar.parquet', rapor=None, a
             from .competition_model import predict
         return [predict(lig,ev,dep,tarih) for ev,dep in eslesmeler]
     from .runtime_history import load as load_history
-    gecmis = load_history(veri)
+    gecmis = load_history(veri, as_of=as_of)
+    history_day = min(tarih, as_of).floor('D') if as_of is not None else tarih.floor('D')
     gecmis = gecmis[(gecmis.lig == lig) & (gecmis.ev_skor > 0) & (gecmis.dep_skor > 0)
-                    & (gecmis.tarih_utc < tarih.floor('D'))].copy()
+                    & (gecmis.tarih_utc < history_day)].copy()
     mov, alpha = parametreler(lig, sezon=sezon_adi(tarih))
     sorgular = pd.DataFrame([dict(mac_id=f'SORGU_{i}', lig=lig, sezon=sezon_adi(tarih), tarih_utc=tarih,
                                   ev=ev, dep=dep, ev_skor=np.nan, dep_skor=np.nan, tarafsiz_saha=False)
@@ -220,7 +221,15 @@ def _tahmin_et(lig, eslesmeler, tarih, veri='data/maclar.parquet', rapor=None, a
     return sonuc
 
 
-def tahmin_et(lig, eslesmeler, tarih, veri='data/maclar.parquet', rapor=None, adaptive_form=False, hierarchical=False):
+def tahmin_et(lig, eslesmeler, tarih, veri='data/maclar.parquet', rapor=None, adaptive_form=False, hierarchical=False, *, as_of=None):
+    cutoff = None
+    if lig == 'E':
+        from .quality import timestamp
+        tip = pd.Timestamp(tarih)
+        tip = tip.tz_localize('Europe/Istanbul') if tip.tzinfo is None else tip.tz_convert('UTC')
+        cutoff = min(tip, pd.Timestamp.now(tz='UTC'))
+        if as_of is not None:
+            cutoff = min(cutoff, timestamp(as_of))
     if hierarchical:
         if lig!='ECW' or adaptive_form:raise ValueError('Hierarchical research requires ECW and cannot combine with adaptive form')
         from .hierarchical import predict
@@ -228,15 +237,15 @@ def tahmin_et(lig, eslesmeler, tarih, veri='data/maclar.parquet', rapor=None, ad
         date=(date.tz_localize('Europe/Istanbul') if date.tzinfo is None else date).tz_convert('UTC')
         results=[predict(h,a,date) for h,a in eslesmeler]
     else:
-        results=_tahmin_et(lig,eslesmeler,tarih,veri,rapor,adaptive_form)
+        results=_tahmin_et(lig,eslesmeler,tarih,veri,rapor,adaptive_form,as_of=cutoff)
     from .quality import assess
     path=('data/cba_games.parquet' if lig=='CBA' else
           f'data/asia/{lig}.parquet' if lig in ASIA_CODES else
           f'data/competitions/{lig}.parquet' if lig in ('ECW','FEC','VTB','ABA','UKR','TR_BSL','ARG_LNB') else veri)
     from .runtime_history import load as load_history
-    history=load_history(path)
+    history=load_history(path,as_of=cutoff)
     for result in results:
-        result['data_quality']=assess(result,history)
+        result['data_quality']=assess(result,history,now=cutoff)
         result['recommendation_validated']=False
         result['selection_eligible']=result['data_quality']['diagnostic_gate_passed']
     return results
