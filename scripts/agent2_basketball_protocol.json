@@ -1,0 +1,37 @@
+{
+  "base_git_sha": "6473e84bb265ed6c008d9d0d31f34b9a8c8fffb7",
+  "evidence": "exploratory_retrospective",
+  "archive_end_exclusive_utc": "2026-12-06",
+  "target_seasons": {
+    "E": ["2022-23", "2023-24", "2024-25", "2025-26", "2026-27"],
+    "KBL": ["2022-23", "2023-24", "2024-25", "2025-26", "2026-27"],
+    "ARG_LNB": ["2024-25", "2025-26", "2026-27"]
+  },
+  "reference": {
+    "E": "season-batched daily core, verified artifacts, nominal home inputs",
+    "KBL": "season-batched asia_model.fit_fold, select=true, nominal home inputs",
+    "ARG_LNB": "season-batched regional fit_fold, nominal home inputs",
+    "archive_result_cutoff": "Strict prior UTC day for matchup inputs; no prior source publication guarantee. Fit and calibration use only earlier seasons.",
+    "winner_pick": "home on p>=0.5, matching live scorecard"
+  },
+  "winner": {
+    "id": "team-margin-residual-logit-v1",
+    "history": "one previous season of nominal-team out-of-sample residuals, frozen for target season",
+    "team_shrink_games": 20,
+    "signed_residual": "actual margin minus predicted margin for home; inverse for away",
+    "coefficient": "nonnegative [0,1], fitted per league and season using all earlier chronological OOS signal rows, minimum 100; otherwise zero",
+    "gate": "strictly positive net corrections in each completed target-season half pooled by league, lower 95% paired day-block accuracy bound > 0, no mean log loss or Brier worsening, no team/month removal reversing sign; separate untouched forward evidence required"
+  },
+  "argentina": {
+    "id": "arg-lnb-asymmetric-signed-total-v1",
+    "history": "one previous season of out-of-sample signed total residuals; frozen for target season",
+    "quantiles": [0.1, 0.9],
+    "minimum_games": 100,
+    "maximum_mean_width_increase_points": 3,
+    "fallback": "reference for insufficient data or if the previous season estimate of mean width increase exceeds 3 points",
+    "gate": "lower mean Winkler, closer to 80 percent coverage, realized mean width increase <= 3, and report both tails"
+  },
+  "bootstrap": {"replicates": 2000, "seed": 20261205, "block": "UTC date, stratified by season"},
+  "diagnostics": {"early_least_prior_season_games": 10, "recent_days": 400, "count_breaks": [5, 10, 20], "absolute_margin_breaks": [3, 7, 12], "confidence_breaks": [0.6, 0.7, 0.8, 0.9]},
+  "prospective": "Only separately recorded forecasts after this protocol freeze qualify; existing frozen forecasts are for diagnostics."
+}

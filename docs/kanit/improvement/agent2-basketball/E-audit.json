@@ -1,0 +1,146 @@
+{
+  "inputs": {
+    "data/maclar.parquet": "b47d00dbc49469d0511f23e1f2282a123e40302cca080aa3e6dcd85e619262b4",
+    "data/recent/E.parquet": "9c953470421af946637397894180b15fdae73b85bf05b1ba508ba28866b0bb8e"
+  },
+  "checks": [
+    {
+      "event_id": "E2026_2",
+      "date": "2026-09-24T16:00:00+00:00",
+      "daily": [
+        0.43724085298906146,
+        -1.833574087398802,
+        174.32431387525546,
+        -16.70882680041265,
+        13.041678625615045,
+        151.3489588758913,
+        197.2996688746196
+      ],
+      "replay": [
+        0.43724085298906146,
+        -1.8335740873988011,
+        174.32431387525548,
+        -16.70882680041265,
+        13.041678625615045,
+        151.34895887589133,
+        197.29966887461964
+      ],
+      "daily_model": "skor",
+      "daily_home": false,
+      "replay_home": "False",
+      "match": true
+    },
+    {
+      "event_id": "E2026_3",
+      "date": "2026-09-24T16:00:00+00:00",
+      "daily": [
+        0.672407629520271,
+        5.1834500155923,
+        170.94970833584975,
+        -9.691802697421547,
+        20.058702728606146,
+        147.9743533364856,
+        193.9250633352139
+      ],
+      "replay": [
+        0.672407629520271,
+        5.1834500155923,
+        170.94970833584975,
+        -9.691802697421547,
+        20.058702728606146,
+        147.9743533364856,
+        193.9250633352139
+      ],
+      "daily_model": "skor",
+      "daily_home": true,
+      "replay_home": "True",
+      "match": true
+    }
+  ],
+  "skipped": {
+    "2000-01": [
+      158,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2001-02": [
+      274,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2002-03": [
+      220,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2003-04": [
+      219,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2004-05": [
+      229,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2005-06": [
+      231,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2006-07": [
+      230,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2007-08": [
+      231,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2008-09": [
+      188,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2009-10": [
+      188,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2010-11": [
+      189,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2011-12": [
+      188,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2012-13": [
+      253,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2013-14": [
+      253,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2014-15": [
+      251,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2015-16": [
+      250,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2016-17": [
+      259,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2017-18": [
+      260,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2018-19": [
+      260,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2019-20": [
+      252,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ],
+    "2020-21": [
+      328,
+      "E i\u00e7in do\u011frulanm\u0131\u015f parametre yok; \u00f6nce \"python -m bbtahmin backtest\" \u00e7al\u0131\u015ft\u0131r\u0131n"
+    ]
+  }
+}
