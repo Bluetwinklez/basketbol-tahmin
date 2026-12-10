@@ -45,6 +45,11 @@ def team_history(g,team,cutoff):
         seasons=sorted(past.sezon.unique().tolist()))
 
 
+NBA_REGULAR_CORE_MONTHS=frozenset((12,1,2,3,4))
+NBA_CORE_MAX_AGE_DAYS=30
+DEFAULT_MAX_AGE_DAYS=60
+
+
 def assess(p,g,now=None):
     validate_prediction(p)
     now=timestamp(now or pd.Timestamp.now(tz='UTC'))
@@ -52,9 +57,15 @@ def assess(p,g,now=None):
     g=g[g.lig==p['lig']]
     history={t:team_history(g,t,cutoff) for t in (p['ev'],p['dep'])}
     reasons=[]
+    # In the verified NBA December–April window a 1–2 month input outage
+    # is not ordinary team rest. Outside the window keep the existing gate.
+    strict_nba=p['lig']=='NBA' and cutoff.month in NBA_REGULAR_CORE_MONTHS
+    max_age=NBA_CORE_MAX_AGE_DAYS if strict_nba else DEFAULT_MAX_AGE_DAYS
     for team,h in history.items():
         if h['recent_400d_games']<5:reasons.append(f'{team}: fewer than five observed games in 400 days')
-        if h['days_since_last'] is None or h['days_since_last']>60:reasons.append(f'{team}: missing or stale recent results')
+        if h['days_since_last'] is None or h['days_since_last']>max_age:
+            detail=f' (NBA December–April limit: {max_age} days)' if strict_nba else ''
+            reasons.append(f'{team}: missing or stale recent results{detail}')
     blocking=list(reasons)
     for team in p.get('prior_season_missing', []):
         issue=f'{team}: no earlier-season observations in the same league; promoted-team uncertainty'
@@ -70,7 +81,8 @@ def assess(p,g,now=None):
     return dict(status='limited' if reasons else 'observed_history_available',
         issues=reasons,blocking_issues=blocking,diagnostic_gate_passed=not blocking,team_history=history,information_cutoff_utc=cutoff.isoformat(),
         recommendation_validated=False,
-        thresholds='Five games / 400 days and 60-day staleness are diagnostic flags, not validated selection thresholds.',
+        thresholds=(f'Five games / 400 days and {max_age}-day staleness are diagnostic flags, '
+                    'not validated selection thresholds.'),
         unknowns=['Full domestic schedule coverage','Expected roster and injuries','Historical publication times for retrospectively collected results'],
         note='Data adequacy is separate from win probability; no validated recommendation or accuracy guarantee.')
 
