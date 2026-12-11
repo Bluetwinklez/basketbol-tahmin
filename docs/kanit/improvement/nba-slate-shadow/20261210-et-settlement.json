@@ -1,0 +1,406 @@
+{
+  "frozen_receipt_lf_sha256": "1d17ddf772f3a7fbd541770bd6de0b880b09108c4eae252a3d39cccf77b388b3",
+  "game_count": 13,
+  "games": [
+    {
+      "away": "NYK",
+      "away_score": 114,
+      "baseline": {
+        "accuracy": 1,
+        "away_abs_error": 5.958790154845815,
+        "brier": 0.2466889879882864,
+        "home_abs_error": 4.919848044093669,
+        "log_loss": 0.6865250592554313,
+        "margin_abs_error": 10.878638198939477,
+        "total_abs_error": 1.0389421107521457
+      },
+      "candidate": {
+        "accuracy": 1,
+        "away_abs_error": 6.78371863111461,
+        "brier": 0.13674615404495288,
+        "home_abs_error": 0.6282037902517033,
+        "log_loss": 0.4617054213973425,
+        "margin_abs_error": 6.15551484086291,
+        "total_abs_error": 7.411922421366313
+      },
+      "end_utc": "2026-12-11T02:35:57+00:00",
+      "event_id": "401937107",
+      "home": "CHO",
+      "home_score": 103,
+      "nba_id": "0022601216",
+      "tip": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "away": "CHI",
+      "away_score": 106,
+      "baseline": {
+        "accuracy": 0,
+        "away_abs_error": 3.163270561219761,
+        "brier": 0.44703472355212026,
+        "home_abs_error": 14.518570616980824,
+        "log_loss": 1.1044489497626466,
+        "margin_abs_error": 11.355300055761068,
+        "total_abs_error": 17.681841178200585
+      },
+      "candidate": {
+        "accuracy": 0,
+        "away_abs_error": 1.5007845867397123,
+        "brier": 0.48283846911476813,
+        "home_abs_error": 13.929052592560964,
+        "log_loss": 1.1870035734541986,
+        "margin_abs_error": 12.428268005821263,
+        "total_abs_error": 15.429837179300677
+      },
+      "end_utc": "2026-12-11T02:32:30+00:00",
+      "event_id": "401937108",
+      "home": "ORL",
+      "home_score": 101,
+      "nba_id": "0022601217",
+      "tip": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "away": "IND",
+      "away_score": 105,
+      "baseline": {
+        "accuracy": 0,
+        "away_abs_error": 11.842690521723924,
+        "brier": 0.30287605798963624,
+        "home_abs_error": 8.998707046109544,
+        "log_loss": 0.7992674619111213,
+        "margin_abs_error": 2.843983475614378,
+        "total_abs_error": 20.841397567833468
+      },
+      "candidate": {
+        "accuracy": 0,
+        "away_abs_error": 11.058393056689923,
+        "brier": 0.31696665008905367,
+        "home_abs_error": 7.747316565747283,
+        "log_loss": 0.8278173082491465,
+        "margin_abs_error": 3.3110764909426305,
+        "total_abs_error": 18.805709622437206
+      },
+      "end_utc": "2026-12-11T02:25:11+00:00",
+      "event_id": "401937109",
+      "home": "WAS",
+      "home_score": 106,
+      "nba_id": "0022601218",
+      "tip": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "away": "DET",
+      "away_score": 110,
+      "baseline": {
+        "accuracy": 1,
+        "away_abs_error": 0.6164728014319962,
+        "brier": 0.21799953724578106,
+        "home_abs_error": 16.40603364891615,
+        "log_loss": 0.6290541442139255,
+        "margin_abs_error": 15.789560847484147,
+        "total_abs_error": 17.022506450348146
+      },
+      "candidate": {
+        "accuracy": 1,
+        "away_abs_error": 1.4640271323481784,
+        "brier": 0.2144213473275092,
+        "home_abs_error": 14.184426527340065,
+        "log_loss": 0.6218624547078357,
+        "margin_abs_error": 15.648453659688258,
+        "total_abs_error": 12.720399394991887
+      },
+      "end_utc": "2026-12-11T02:15:41+00:00",
+      "event_id": "401938680",
+      "home": "PHI",
+      "home_score": 93,
+      "nba_id": "0022601227",
+      "tip": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "away": "NOP",
+      "away_score": 116,
+      "baseline": {
+        "accuracy": 0,
+        "away_abs_error": 2.2508961307593296,
+        "brier": 0.34783432626530153,
+        "home_abs_error": 10.558713062227909,
+        "log_loss": 0.891049025653762,
+        "margin_abs_error": 8.307816931468574,
+        "total_abs_error": 12.809609192987239
+      },
+      "candidate": {
+        "accuracy": 1,
+        "away_abs_error": 1.4041027045220602,
+        "brier": 0.212094338370278,
+        "home_abs_error": 4.9600894424260815,
+        "log_loss": 0.6171810987841304,
+        "margin_abs_error": 3.555986737904021,
+        "total_abs_error": 6.364192146948142
+      },
+      "end_utc": "2026-12-11T03:13:44+00:00",
+      "event_id": "401937110",
+      "home": "BRK",
+      "home_score": 121,
+      "nba_id": "0022601219",
+      "tip": "2026-12-11T00:30:00+00:00"
+    },
+    {
+      "away": "CLE",
+      "away_score": 89,
+      "baseline": {
+        "accuracy": 1,
+        "away_abs_error": 26.047270191263692,
+        "brier": 0.22119486632417837,
+        "home_abs_error": 22.867228712247538,
+        "log_loss": 0.6354701135166753,
+        "margin_abs_error": 48.91449890351124,
+        "total_abs_error": 3.180041479016154
+      },
+      "candidate": {
+        "accuracy": 1,
+        "away_abs_error": 28.011428606036688,
+        "brier": 0.17214229455254088,
+        "home_abs_error": 18.855767887000596,
+        "log_loss": 0.5359730922706265,
+        "margin_abs_error": 46.86719649303728,
+        "total_abs_error": 9.155660719036092
+      },
+      "end_utc": "2026-12-11T02:50:32+00:00",
+      "event_id": "401937111",
+      "home": "MIA",
+      "home_score": 139,
+      "nba_id": "0022601220",
+      "tip": "2026-12-11T00:30:00+00:00"
+    },
+    {
+      "away": "TOR",
+      "away_score": 130,
+      "baseline": {
+        "accuracy": 1,
+        "away_abs_error": 16.66975090471324,
+        "brier": 0.13625530714713077,
+        "home_abs_error": 10.53988918726266,
+        "log_loss": 0.460651917676701,
+        "margin_abs_error": 6.129861717450585,
+        "total_abs_error": 27.2096400919759
+      },
+      "candidate": {
+        "accuracy": 1,
+        "away_abs_error": 13.621314372308774,
+        "brier": 0.12397256838286064,
+        "home_abs_error": 8.154569457969586,
+        "log_loss": 0.4340148791086937,
+        "margin_abs_error": 5.4667449143391895,
+        "total_abs_error": 21.77588383027836
+      },
+      "end_utc": "2026-12-11T03:30:55+00:00",
+      "event_id": "401937112",
+      "home": "MIL",
+      "home_score": 119,
+      "nba_id": "0022601221",
+      "tip": "2026-12-11T01:00:00+00:00"
+    },
+    {
+      "away": "POR",
+      "away_score": 95,
+      "baseline": {
+        "accuracy": 0,
+        "away_abs_error": 18.682461680871427,
+        "brier": 0.31970871640758036,
+        "home_abs_error": 17.7185545481901,
+        "log_loss": 0.8333934230214172,
+        "margin_abs_error": 36.401016229061526,
+        "total_abs_error": 0.963907132681328
+      },
+      "candidate": {
+        "accuracy": 0,
+        "away_abs_error": 18.000812906760785,
+        "brier": 0.34365237294069795,
+        "home_abs_error": 19.173839974948947,
+        "log_loss": 0.8824177235612486,
+        "margin_abs_error": 37.17465288170974,
+        "total_abs_error": 1.173027068188162
+      },
+      "end_utc": "2026-12-11T03:38:30+00:00",
+      "event_id": "401938765",
+      "home": "DAL",
+      "home_score": 129,
+      "nba_id": "0022601228",
+      "tip": "2026-12-11T01:00:00+00:00"
+    },
+    {
+      "away": "OKC",
+      "away_score": 123,
+      "baseline": {
+        "accuracy": 1,
+        "away_abs_error": 10.389249215766938,
+        "brier": 0.14933552189215413,
+        "home_abs_error": 4.404511179458552,
+        "log_loss": 0.48847647842824815,
+        "margin_abs_error": 14.793760395225501,
+        "total_abs_error": 5.984738036308386
+      },
+      "candidate": {
+        "accuracy": 1,
+        "away_abs_error": 11.132295783229893,
+        "brier": 0.2067633653017251,
+        "home_abs_error": 6.209697084853502,
+        "log_loss": 0.6064419142375139,
+        "margin_abs_error": 17.341992868083395,
+        "total_abs_error": 4.92259869837639
+      },
+      "end_utc": "2026-12-11T04:28:27+00:00",
+      "event_id": "401937113",
+      "home": "PHO",
+      "home_score": 104,
+      "nba_id": "0022601222",
+      "tip": "2026-12-11T02:00:00+00:00"
+    },
+    {
+      "away": "DEN",
+      "away_score": 117,
+      "baseline": {
+        "accuracy": 0,
+        "away_abs_error": 2.880837914219768,
+        "brier": 0.31680998068265354,
+        "home_abs_error": 30.186766620403233,
+        "log_loss": 0.8274989262949137,
+        "margin_abs_error": 27.305928706183465,
+        "total_abs_error": 33.067604534623
+      },
+      "candidate": {
+        "accuracy": 0,
+        "away_abs_error": 4.898131892642041,
+        "brier": 0.262549466235895,
+        "home_abs_error": 30.351046057565597,
+        "log_loss": 0.7182512885636733,
+        "margin_abs_error": 25.452914164923563,
+        "total_abs_error": 35.24917795020764
+      },
+      "end_utc": "2026-12-11T05:28:57+00:00",
+      "event_id": "401937114",
+      "home": "GSW",
+      "home_score": 142,
+      "nba_id": "0022601223",
+      "tip": "2026-12-11T03:00:00+00:00"
+    },
+    {
+      "away": "UTA",
+      "away_score": 120,
+      "baseline": {
+        "accuracy": 0,
+        "away_abs_error": 9.968515366391102,
+        "brier": 0.49433428446511335,
+        "home_abs_error": 1.196071432909207,
+        "log_loss": 1.2143231898022333,
+        "margin_abs_error": 8.772443933481881,
+        "total_abs_error": 11.16458679930031
+      },
+      "candidate": {
+        "accuracy": 0,
+        "away_abs_error": 13.031402810907707,
+        "brier": 0.5758947401154588,
+        "home_abs_error": 1.790259655453525,
+        "log_loss": 1.4224493017741782,
+        "margin_abs_error": 11.241143155454193,
+        "total_abs_error": 14.821662466361232
+      },
+      "end_utc": "2026-12-11T05:45:29+00:00",
+      "event_id": "401937115",
+      "home": "LAL",
+      "home_score": 119,
+      "nba_id": "0022601224",
+      "tip": "2026-12-11T03:00:00+00:00"
+    },
+    {
+      "away": "MIN",
+      "away_score": 106,
+      "baseline": {
+        "accuracy": 0,
+        "away_abs_error": 8.333284662323251,
+        "brier": 0.36124044704741315,
+        "home_abs_error": 1.6020092526539713,
+        "log_loss": 0.9188761134626419,
+        "margin_abs_error": 6.731275409669279,
+        "total_abs_error": 9.935293914977223
+      },
+      "candidate": {
+        "accuracy": 0,
+        "away_abs_error": 9.946948213011211,
+        "brier": 0.6416216760172718,
+        "home_abs_error": 5.3717169159848766,
+        "log_loss": 1.6145153120083264,
+        "margin_abs_error": 15.318665128996088,
+        "total_abs_error": 4.575231297026335
+      },
+      "end_utc": "2026-12-11T05:32:56+00:00",
+      "event_id": "401937116",
+      "home": "SAC",
+      "home_score": 109,
+      "nba_id": "0022601225",
+      "tip": "2026-12-11T03:00:00+00:00"
+    },
+    {
+      "away": "HOU",
+      "away_score": 127,
+      "baseline": {
+        "accuracy": 0,
+        "away_abs_error": 18.208768799333683,
+        "brier": 0.2733890325956927,
+        "home_abs_error": 3.3729684770770234,
+        "log_loss": 0.7399582631414248,
+        "margin_abs_error": 14.835800322256661,
+        "total_abs_error": 21.581737276410706
+      },
+      "candidate": {
+        "accuracy": 1,
+        "away_abs_error": 13.407297984923531,
+        "brier": 0.11212459773639144,
+        "home_abs_error": 5.624009878920759,
+        "log_loss": 0.4077428687515912,
+        "margin_abs_error": 7.783288106002784,
+        "total_abs_error": 19.03130786384429
+      },
+      "end_utc": "2026-12-11T06:00:19+00:00",
+      "event_id": "401937117",
+      "home": "LAC",
+      "home_score": 113,
+      "nba_id": "0022601226",
+      "tip": "2026-12-11T03:30:00+00:00"
+    }
+  ],
+  "recorded_at": "2026-12-09T19:51:17.758913+00:00",
+  "scope": "prospective NBA freshness shadow, exact fixed cohort",
+  "sources": [
+    {
+      "captured_at": "2026-12-11T07:44:37+00:00",
+      "sha256": "0ff95f5b5920b160dd6eaf7f66435b7d559ba396c9ad70867c02f52d29f1709c",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210"
+    },
+    {
+      "captured_at": "2026-12-11T07:44:35+00:00",
+      "sha256": "9da803709de131099101c4d9d3391848d58209b2d1ee40e0e18bf683ed50b861",
+      "url": "https://www.nba.com/games?date=2026-12-10"
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "accuracy": 0.38461538461538464,
+      "away_abs_error": 10.385558377297226,
+      "brier": 0.2949770607386955,
+      "correct": 5,
+      "home_abs_error": 11.329990140656182,
+      "log_loss": 0.7868456204723955,
+      "margin_abs_error": 16.38922193277752,
+      "total_abs_error": 14.037065058878046
+    },
+    "candidate": {
+      "accuracy": 0.5384615384615384,
+      "away_abs_error": 10.327742975479625,
+      "brier": 0.2924452338638003,
+      "correct": 7,
+      "home_abs_error": 10.536922756232576,
+      "log_loss": 0.7951827874514235,
+      "margin_abs_error": 15.980453649828101,
+      "total_abs_error": 13.187431589104825
+    }
+  }
+}

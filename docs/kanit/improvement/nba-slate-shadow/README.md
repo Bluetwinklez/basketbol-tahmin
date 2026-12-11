@@ -19,3 +19,17 @@ PYTHONPATH=src:. python scripts/settle_nba_slate_shadow.py ESPN.json NBA.html \
 ```
 
 Validation on December 9 UTC: the live December 10 ET boards still confirmed 13 upcoming games; settlement returned no metrics. The shared scoring path reproduced all previously recorded metrics for both December 8 ET semifinals using fresh, independently dated NBA and ESPN final boards. That control is not a result for this slate.
+
+## Verified settlement: all 13 games
+
+The original pregame receipt still has SHA-256 `1d17ddf772f3a7fbd541770bd6de0b880b09108c4eae252a3d39cccf77b388b3` and was not edited. The [NBA board](https://www.nba.com/games?date=2026-12-10) and [ESPN scoreboard](https://www.espn.com/nba/scoreboard/_/date/20261210) corroborated all 13 finals, including the exact ordered teams, scheduled tips, and non-neutral venues. The last official end was 06:00:19 UTC on December 11, before both result captures. Per-match errors, timestamps, source URLs and hashes are in [the separate settlement receipt](20261210-et-settlement.json).
+
+| Metric | Reference input | Fresher input |
+| --- | ---: | ---: |
+| Winner accuracy | 5/13 (38.46%) | 7/13 (53.85%) |
+| Brier (lower is better) | 0.294977 | 0.292445 |
+| Log Loss (lower is better) | 0.786846 | 0.795183 |
+| Total points MAE | 14.037 | 13.187 |
+| Margin MAE | 16.389 | 15.980 |
+
+The two winner-pick differences both favored the fresher input (Brooklyn over New Orleans, Houston over the Clippers). Both arms used identical model code. This is one small prospective slate, not a historical backtest or proof of a reliable gain. Log Loss worsened even though winner accuracy, Brier and point errors improved. No model promotion, main-branch change or forecast rewrite.
