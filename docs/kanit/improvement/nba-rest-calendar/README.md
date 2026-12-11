@@ -14,3 +14,17 @@ To reproduce with saved pages, provide NBA `nba-YYYYMMDD.html` and ESPN `espn-YY
 PYTHONPATH=src:. python scripts/audit_nba_rest_calendar.py /path/to/snapshots 2026-12-14 2026-12-22 \
   --captured 2026-12-11T01:53:00Z --output report.json
 ```
+
+## Pre-tip verification
+
+Before freezing the first five eligible fixtures, fetch fresh NBA and ESPN boards for December 10–14 ET, and put the UTC timestamp **after each successful download** in its companion file (e.g. `nba-20261213.time` and `espn-20261213.time`). The preflight rejects captures older than 90 minutes and never issues a receipt at or after any target tip.
+
+```sh
+PYTHONPATH=src:. python scripts/preflight_nba_rest_shadow.py /path/to/fresh-snapshots \
+  docs/kanit/improvement/nba-rest-calendar/20261214-22.json 2026-12-14 \
+  --output preflight.json
+```
+
+The preflight matches both providers, checks that the latest eligible prior IDs did not change, verifies both final states and scores, and uses official **actual** prior tips and final times. A change in the short-rest side, unsettled prior or missing timestamp blocks the entire selected day's receipt. The receipt includes timing, identities and evidence hashes but no predictions. Keep it separate from a later pre-tip comparison using the same fresh Elo baseline and the frozen research coefficient from #154.
+
+On December 11 before the candidate slate, the validator accepted nine earlier NBA finals with documented official start/end and matching ESPN scores, rejected four still-live games, and refused to create any receipt for the first five candidates because their prior games were not final. Ten regressions cover the timing, freshness, final and identity gates.
