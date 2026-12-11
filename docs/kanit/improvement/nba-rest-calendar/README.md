@@ -28,3 +28,15 @@ PYTHONPATH=src:. python scripts/preflight_nba_rest_shadow.py /path/to/fresh-snap
 The preflight matches both providers, checks that the latest eligible prior IDs did not change, verifies both final states and scores, and uses official **actual** prior tips and final times. A change in the short-rest side, unsettled prior or missing timestamp blocks the entire selected day's receipt. The receipt includes timing, identities and evidence hashes but no predictions. Keep it separate from a later pre-tip comparison using the same fresh Elo baseline and the frozen research coefficient from #154.
 
 On December 11 before the candidate slate, the validator accepted nine earlier NBA finals with documented official start/end and matching ESPN scores, rejected four still-live games, and refused to create any receipt for the first five candidates because their prior games were not final. Ten regressions cover the timing, freshness, final and identity gates.
+
+## Record the paired forecasts
+
+Once the day is eligible, capture both boards from the season opener (October 20 ET) through the target date, one file per source and date, with the same timestamp companions. The recorder accepts all earlier dates only when both sources match their complete event boards and agree on regular-season finals. Historical games whose precise end time is absent may enter Elo only as confirmed finals observed before the prediction; no missing end time is fabricated. The immediate rest priors still require exact actual tips and ends. The target Eastern date's scores do not enter Elo.
+
+```sh
+PYTHONPATH=src:. python scripts/record_nba_rest_shadow.py /path/to/fresh-snapshots \
+  docs/kanit/improvement/nba-rest-calendar/20261214-22.json 2026-12-14 \
+  --output pregame-rest-20261214.json
+```
+
+Both arms use one common fresh-input Elo history and cutoff, with the parameters verified from #154. Only the candidate adds the prepublished fixed logit coefficient (0.2789810801434027, signed against the short-rest side). No fitting or winner scores are produced here. An incomplete prior date, a changed manifest, or reaching the earliest game by the time the file is ready prevents recording. The output is exclusive-create, research only. Verify the receipt and commit it before the first tip. Tested with 13 actual dual-source prior finals from Dec 10 ET and a synthetic outcome-leakage control; this is not yet a target-day record or a measured accuracy benefit.
