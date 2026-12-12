@@ -1,0 +1,246 @@
+{
+  "spec": "football-freeze-coverage-audit-v1",
+  "base_commit": "0229af1185609dd0923d856a14f55e7c7a935a4e",
+  "common_cutoff_utc": "2026-12-10T23:26:38.895948+00:00",
+  "original_scorecard": {
+    "games": 356,
+    "correct": 181,
+    "accuracy": 0.5084269662921348,
+    "brier": 0.6135456228457856,
+    "log_loss": 1.0249359015819877,
+    "actual_draws": 94,
+    "draw_picks": 0
+  },
+  "excluded_no_time": 128,
+  "push_receipts": [
+    {
+      "run_id": 40590255241,
+      "commit": "d60b13299db51aff1170eaa637e545e52b0e6119",
+      "event": "push",
+      "repo": "Bluetwinklez/basketbol-tahmin",
+      "observed_at": "2026-10-27T21:51:48Z",
+      "url": "https://github.com/Bluetwinklez/basketbol-tahmin/actions/runs/40590255241"
+    },
+    {
+      "run_id": 40590257726,
+      "commit": "70c105088477db9dca6d50720ffe9792a9c84137",
+      "event": "push",
+      "repo": "Bluetwinklez/basketbol-tahmin",
+      "observed_at": "2026-10-27T21:51:49Z",
+      "url": "https://github.com/Bluetwinklez/basketbol-tahmin/actions/runs/40590257726"
+    }
+  ],
+  "pregame_receipt": {
+    "games": 60,
+    "correct": 40,
+    "accuracy": 0.6666666666666666,
+    "brier": 0.5417159241021053,
+    "log_loss": 0.9205443359400438,
+    "actual_draws": 8,
+    "draw_picks": 0
+  },
+  "unattested_at_kickoff": {
+    "games": 68,
+    "correct": 39,
+    "accuracy": 0.5735294117647058,
+    "brier": 0.599030972562103,
+    "log_loss": 1.0056855994142355,
+    "actual_draws": 16,
+    "draw_picks": 0
+  },
+  "all_diagnostic": {
+    "games": 128,
+    "correct": 79,
+    "accuracy": 0.6171875,
+    "brier": 0.5721645435964791,
+    "log_loss": 0.9657756321607079,
+    "actual_draws": 24,
+    "draw_picks": 0
+  },
+  "sensitivity_verified": {
+    "games": 416,
+    "correct": 221,
+    "accuracy": 0.53125,
+    "brier": 0.60318557014237,
+    "log_loss": 1.009879425768246,
+    "actual_draws": 102,
+    "draw_picks": 0
+  },
+  "sensitivity_internal_only": {
+    "games": 484,
+    "correct": 260,
+    "accuracy": 0.5371900826446281,
+    "brier": 0.602601866350101,
+    "log_loss": 1.0092902104953683,
+    "actual_draws": 118,
+    "draw_picks": 0
+  },
+  "leagues": {
+    "pregame_receipt": {
+      "DE1": {
+        "games": 7,
+        "correct": 2,
+        "accuracy": 0.2857142857142857,
+        "brier": 0.7464593924388078,
+        "log_loss": 1.2018738797490145,
+        "actual_draws": 2,
+        "draw_picks": 0
+      },
+      "EN1": {
+        "games": 7,
+        "correct": 3,
+        "accuracy": 0.42857142857142855,
+        "brier": 0.6417423042528901,
+        "log_loss": 1.0517405177731078,
+        "actual_draws": 1,
+        "draw_picks": 0
+      },
+      "EN2": {
+        "games": 8,
+        "correct": 7,
+        "accuracy": 0.875,
+        "brier": 0.44349331367966444,
+        "log_loss": 0.7885987464212113,
+        "actual_draws": 1,
+        "draw_picks": 0
+      },
+      "ES1": {
+        "games": 3,
+        "correct": 2,
+        "accuracy": 0.6666666666666666,
+        "brier": 0.5453061090971764,
+        "log_loss": 0.9197355930925334,
+        "actual_draws": 0,
+        "draw_picks": 0
+      },
+      "FR1": {
+        "games": 5,
+        "correct": 5,
+        "accuracy": 1.0,
+        "brier": 0.4081635931295682,
+        "log_loss": 0.7351884762820999,
+        "actual_draws": 0,
+        "draw_picks": 0
+      },
+      "IT1": {
+        "games": 15,
+        "correct": 10,
+        "accuracy": 0.6666666666666666,
+        "brier": 0.5347237857268868,
+        "log_loss": 0.9152478566232375,
+        "actual_draws": 2,
+        "draw_picks": 0
+      },
+      "NL1": {
+        "games": 7,
+        "correct": 4,
+        "accuracy": 0.5714285714285714,
+        "brier": 0.5931768321511252,
+        "log_loss": 0.9857539145807958,
+        "actual_draws": 1,
+        "draw_picks": 0
+      },
+      "PT1": {
+        "games": 5,
+        "correct": 5,
+        "accuracy": 1.0,
+        "brier": 0.3269859134679413,
+        "log_loss": 0.6216305451497088,
+        "actual_draws": 0,
+        "draw_picks": 0
+      },
+      "TR1": {
+        "games": 3,
+        "correct": 2,
+        "accuracy": 0.6666666666666666,
+        "brier": 0.5842788628689582,
+        "log_loss": 0.9920907548424432,
+        "actual_draws": 1,
+        "draw_picks": 0
+      }
+    },
+    "unattested_at_kickoff": {
+      "DE1": {
+        "games": 8,
+        "correct": 5,
+        "accuracy": 0.625,
+        "brier": 0.5456810384557814,
+        "log_loss": 0.9319531930510678,
+        "actual_draws": 2,
+        "draw_picks": 0
+      },
+      "EN1": {
+        "games": 9,
+        "correct": 4,
+        "accuracy": 0.4444444444444444,
+        "brier": 0.6432317190797465,
+        "log_loss": 1.057201697995258,
+        "actual_draws": 2,
+        "draw_picks": 0
+      },
+      "EN2": {
+        "games": 11,
+        "correct": 7,
+        "accuracy": 0.6363636363636364,
+        "brier": 0.6381903021914463,
+        "log_loss": 1.0589526343717726,
+        "actual_draws": 3,
+        "draw_picks": 0
+      },
+      "ES1": {
+        "games": 4,
+        "correct": 2,
+        "accuracy": 0.5,
+        "brier": 0.682937310767108,
+        "log_loss": 1.1300869712099433,
+        "actual_draws": 1,
+        "draw_picks": 0
+      },
+      "FR1": {
+        "games": 6,
+        "correct": 3,
+        "accuracy": 0.5,
+        "brier": 0.5933605644624188,
+        "log_loss": 1.0074957451054443,
+        "actual_draws": 3,
+        "draw_picks": 0
+      },
+      "IT1": {
+        "games": 12,
+        "correct": 10,
+        "accuracy": 0.8333333333333334,
+        "brier": 0.469196895401391,
+        "log_loss": 0.8257368123595671,
+        "actual_draws": 2,
+        "draw_picks": 0
+      },
+      "NL1": {
+        "games": 8,
+        "correct": 3,
+        "accuracy": 0.375,
+        "brier": 0.6991448507482778,
+        "log_loss": 1.1549153054676047,
+        "actual_draws": 3,
+        "draw_picks": 0
+      },
+      "PT1": {
+        "games": 8,
+        "correct": 3,
+        "accuracy": 0.375,
+        "brier": 0.6480425421799275,
+        "log_loss": 1.0657005769391636,
+        "actual_draws": 0,
+        "draw_picks": 0
+      },
+      "TR1": {
+        "games": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "brier": 0.4298522563339234,
+        "log_loss": 0.7643048963356107,
+        "actual_draws": 0,
+        "draw_picks": 0
+      }
+    }
+  }
+}
