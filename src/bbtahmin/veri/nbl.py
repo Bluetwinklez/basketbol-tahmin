@@ -11,9 +11,11 @@ import urllib.request
 from pathlib import Path
 import pandas as pd
 from .schema import normalize
+from ..quality import timestamp
 
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/scoreboard?dates={ay}'
 ESPN_ILK_SEZON = 2022
+ESPN_TZ = 'America/New_York'  # Dated scoreboards roll over at midnight Eastern.
 
 URL = 'https://github.com/JaseZiv/nblr_data/releases/download/box_team/box_team.csv'
 ONBELLEK = Path('data/raw/nbl/box_team.csv')
@@ -34,33 +36,88 @@ def kod(ad):
     raise ValueError(f'Bilinmeyen NBL takımı: {ad}')
 
 
-def espn_topla(ilk=ESPN_ILK_SEZON, son=None):
-    """ESPN NBL maçları (yalnız bitmiş), sezon başlangıç yılı ilk..son. Sezon Eylül-Mayıs."""
-    son = son or pd.Timestamp.now().year
-    satirlar = []
-    for yil in range(ilk, son + 1):
-        for ay in [f'{yil}{m:02d}' for m in range(9, 13)] + [f'{yil + 1}{m:02d}' for m in range(1, 6)]:
-            istek = urllib.request.Request(ESPN.format(ay=ay), headers={'User-Agent': 'bbtahmin/0.1'})
+class NBLSourceError(RuntimeError):
+    """No complete result set is available from the requested ESPN boards."""
+
+
+ESPN_PHASES = {(1, 'preseason'): None, (2, 'regular-season'): 'normal',
+               (3, 'post-season'): 'playoff'}
+# Official NBL confirms this one-off final was not a league playoff.
+# Its ESPN event has type 3, but has no Cup note. Do not guess future IDs.
+CUP_FINAL_2026 = '401858632'
+
+
+def _espn_month(board, year, month, now, seen):
+    league = next((item for item in board['leagues']
+                   if (item.get('id'), item.get('slug')) == ('55', 'nbl')), None)
+    events = board['events']
+    if league is None or not isinstance(events, list):
+        raise ValueError('Geçersiz ESPN NBL skor tablosu')
+    if not events and any(str(day).replace('-', '').startswith(month)
+                          for day in league.get('calendar', [])):
+        raise ValueError('ESPN NBL takviminde maç var, skor tablosu boş')
+
+    rows = []
+    for event in events:
+        event_id = event['id']
+        if not isinstance(event_id, str) or not event_id.isdigit() or event_id in seen:
+            raise ValueError(f'Eksik veya tekrarlı ESPN NBL olay kimliği: {event_id}')
+        seen.add(event_id)
+        game, = event['competitions']
+        status = game['status']['type']
+        if status['name'] != 'STATUS_FINAL':
+            continue
+        if status.get('completed') is not True or status.get('state') != 'post':
+            raise ValueError(f'Tutarsız ESPN NBL maç durumu: {event_id}')
+        season = event['season']
+        key = (season['type'], season['slug'])
+        if season['year'] != year + 1 or key not in ESPN_PHASES:
+            raise ValueError(f'Bilinmeyen ESPN NBL sezon/aşama: {event_id}')
+        phase = ESPN_PHASES[key]
+        if phase is None:
+            # Preseason opponents may not be NBL clubs. Don't map them first.
+            continue
+        tip = timestamp(event['date'])
+        if tip.tz_convert(ESPN_TZ).strftime('%Y%m') != month or not tip < now:
+            raise ValueError(f'Geçersiz ESPN NBL maç zamanı: {event_id}')
+        teams = {team['homeAway']: team for team in game['competitors']}
+        if len(game['competitors']) != 2 or teams.keys() != {'home', 'away'}:
+            raise ValueError(f'Geçersiz ESPN NBL ev/deplasman: {event_id}')
+        h, a = teams['home'], teams['away']
+        home, away = kod(h['team']['displayName']), kod(a['team']['displayName'])
+        hs, vs = int(h['score']), int(a['score'])
+        if home == away or min(hs, vs) <= 0 or hs == vs:
+            raise ValueError(f'Geçersiz ESPN NBL final skoru: {event_id}')
+        if event_id == CUP_FINAL_2026:
+            if (tip.isoformat(), home, away, hs, vs) != ('2026-02-22T05:30:00+00:00', 'ADL', 'NZL', 107, 111):
+                raise ValueError('NBL Ignite Cup final kimliği uyuşmuyor')
+            continue
+        rows.append(dict(mac_id=f'NBL_E{event_id}', lig='NBL', sezon=f'{year}-{(year + 1) % 100:02d}',
+                         tarih_utc=event['date'], ev=home, dep=away, ev_skor=hs, dep_skor=vs,
+                         uzatma=len(h.get('linescores') or []) > 4, ev_iy=None, dep_iy=None,
+                         tarafsiz_saha=bool(game.get('neutralSite')), asama=phase, kaynak='espn'))
+    return rows
+
+
+def espn_topla(ilk=ESPN_ILK_SEZON, son=None, *, now=None):
+    """Get completed ESPN NBL league games, or fail without a partial return."""
+    clock = pd.Timestamp.now(tz='UTC') if now is None else timestamp(now)
+    month_now = clock.tz_convert(ESPN_TZ).strftime('%Y%m')
+    end = clock.year if son is None else son
+    rows, seen = [], set()
+    for year in range(ilk, end + 1):
+        months = [f'{year}{m:02d}' for m in range(9, 13)] + [f'{year + 1}{m:02d}' for m in range(1, 6)]
+        for month in months:
+            if month > month_now:
+                break
+            request = urllib.request.Request(ESPN.format(ay=month), headers={'User-Agent': 'bbtahmin/0.1'})
             try:
-                with urllib.request.urlopen(istek, timeout=30) as y:
-                    olaylar = json.load(y).get('events', [])
-            except Exception:
-                continue
-            for e in olaylar:
-                c = e['competitions'][0]
-                if c['status']['type']['name'] != 'STATUS_FINAL':
-                    continue
-                t = {x['homeAway']: x for x in c['competitors']}
-                h, a = t['home'], t['away']
-                hs, as_ = float(h['score']), float(a['score'])
-                if hs == as_:
-                    continue
-                ceyrek = h.get('linescores') or []
-                satirlar.append(dict(mac_id=f"NBL_E{e['id']}", lig='NBL', sezon=f'{yil}-{str(yil + 1)[-2:]}',
-                                     tarih_utc=e['date'], ev=kod(h['team']['displayName']), dep=kod(a['team']['displayName']),
-                                     ev_skor=hs, dep_skor=as_, uzatma=len(ceyrek) > 4, ev_iy=None, dep_iy=None,
-                                     tarafsiz_saha=bool(c.get('neutralSite')), asama='normal', kaynak='espn'))
-    return satirlar
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    payload = json.load(response)
+                rows.extend(_espn_month(payload, year, month, clock, seen))
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                raise NBLSourceError(f'ESPN NBL {month}: {exc}') from exc
+    return rows
 
 
 def topla(yenile=True):
