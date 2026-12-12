@@ -70,7 +70,8 @@ def run(root='data/improvement_shadow',record=True):
                     captured=timestamp(fixture['captured_at'])
                     if not captured<=clock or clock-captured>pd.Timedelta(hours=24):raise ValueError('Refresh stale/future fixture confirmation')
                     if fixture['status']!='scheduled':raise ValueError('Fixture not scheduled')
-                    reference=tahmin_et(code,[(fixture['home'],fixture['away'])],fixture['start_utc'])[0]
+                    kwargs = {'as_of': clock} if code == 'E' else {}
+                    reference=tahmin_et(code,[(fixture['home'],fixture['away'])],fixture['start_utc'],**kwargs)[0]
                     candidate=shadow_models.slow_form(code,fixture,clock,registry['policies']['basketball'][code])
                     recorded=pd.Timestamp.now(tz='UTC')
                     pair=dict(reference=shadow_models.basketball(reference,recorded),candidate=dict(candidate,information_cutoff_utc=recorded.isoformat()))
