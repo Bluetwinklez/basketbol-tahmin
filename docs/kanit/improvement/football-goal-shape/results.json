@@ -1,0 +1,1116 @@
+{
+  "evidence_kind": "exploratory_retrospective",
+  "script_sha256": "63bc64bc5048f20eee5f8707e30d6e14ad6a3c1f45909d3f1ba785763e31180e",
+  "input_manifest_sha256": "c6050245ffaf5e83790570c0c649f1f0ace5ec0e011db6f3b9bbc10f0fc5b5b6",
+  "leagues": {
+    "EN1": {
+      "2025-26": {
+        "weight": 0.0,
+        "prior_games": 639,
+        "reference": {
+          "games": 380,
+          "accuracy": 0.4921052631578947,
+          "log_loss": 1.0302853010834936,
+          "brier": 0.6178391179264299,
+          "correct": 187,
+          "confusion": [
+            [
+              134,
+              0,
+              28
+            ],
+            [
+              65,
+              0,
+              39
+            ],
+            [
+              61,
+              0,
+              53
+            ]
+          ]
+        },
+        "goal_shape": {
+          "games": 380,
+          "accuracy": 0.4921052631578947,
+          "log_loss": 1.0302853010834936,
+          "brier": 0.6178391179264299,
+          "correct": 187,
+          "confusion": [
+            [
+              134,
+              0,
+              28
+            ],
+            [
+              65,
+              0,
+              39
+            ],
+            [
+              61,
+              0,
+              53
+            ]
+          ]
+        },
+        "paired": {
+          "accuracy": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "outcome_flips": {
+          "home": {
+            "actual": 162,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          },
+          "draw": {
+            "actual": 104,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          },
+          "away": {
+            "actual": 114,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          }
+        },
+        "shape_available": 320,
+        "raw_shape_diagnostic": {
+          "reference": {
+            "games": 380,
+            "accuracy": 0.4921052631578947,
+            "log_loss": 1.0302853010834936,
+            "brier": 0.6178391179264299,
+            "correct": 187,
+            "confusion": [
+              [
+                134,
+                0,
+                28
+              ],
+              [
+                65,
+                0,
+                39
+              ],
+              [
+                61,
+                0,
+                53
+              ]
+            ]
+          },
+          "goal_shape": {
+            "games": 380,
+            "accuracy": 0.5026315789473684,
+            "log_loss": 1.0520706857847575,
+            "brier": 0.6322964139582582,
+            "correct": 191,
+            "confusion": [
+              [
+                137,
+                0,
+                25
+              ],
+              [
+                67,
+                0,
+                37
+              ],
+              [
+                60,
+                0,
+                54
+              ]
+            ]
+          },
+          "paired": {
+            "accuracy": {
+              "delta": 0.010526315789473684,
+              "day_block_95_interval": [
+                -0.018870481157641766,
+                0.04054328718962864
+              ]
+            },
+            "log_loss": {
+              "delta": 0.02178538470126365,
+              "day_block_95_interval": [
+                0.0058204076390537445,
+                0.03891741795183422
+              ]
+            },
+            "brier": {
+              "delta": 0.014457296031828633,
+              "day_block_95_interval": [
+                0.0028628547918744082,
+                0.026699987534907436
+              ]
+            }
+          },
+          "outcome_flips": {
+            "home": {
+              "actual": 162,
+              "wrong_to_right": 9,
+              "right_to_wrong": 6
+            },
+            "draw": {
+              "actual": 104,
+              "wrong_to_right": 0,
+              "right_to_wrong": 0
+            },
+            "away": {
+              "actual": 114,
+              "wrong_to_right": 10,
+              "right_to_wrong": 9
+            }
+          },
+          "shape_available": 320
+        }
+      },
+      "2026-27": {
+        "weight": 0.0,
+        "prior_games": 640,
+        "reference": {
+          "games": 140,
+          "accuracy": 0.44285714285714284,
+          "log_loss": 1.037859358336751,
+          "brier": 0.6231787657269121,
+          "correct": 62,
+          "confusion": [
+            [
+              46,
+              0,
+              13
+            ],
+            [
+              32,
+              0,
+              10
+            ],
+            [
+              23,
+              0,
+              16
+            ]
+          ]
+        },
+        "goal_shape": {
+          "games": 140,
+          "accuracy": 0.44285714285714284,
+          "log_loss": 1.037859358336751,
+          "brier": 0.6231787657269121,
+          "correct": 62,
+          "confusion": [
+            [
+              46,
+              0,
+              13
+            ],
+            [
+              32,
+              0,
+              10
+            ],
+            [
+              23,
+              0,
+              16
+            ]
+          ]
+        },
+        "paired": {
+          "accuracy": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "outcome_flips": {
+          "home": {
+            "actual": 59,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          },
+          "draw": {
+            "actual": 42,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          },
+          "away": {
+            "actual": 39,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          }
+        },
+        "shape_available": 80,
+        "raw_shape_diagnostic": {
+          "reference": {
+            "games": 140,
+            "accuracy": 0.44285714285714284,
+            "log_loss": 1.037859358336751,
+            "brier": 0.6231787657269121,
+            "correct": 62,
+            "confusion": [
+              [
+                46,
+                0,
+                13
+              ],
+              [
+                32,
+                0,
+                10
+              ],
+              [
+                23,
+                0,
+                16
+              ]
+            ]
+          },
+          "goal_shape": {
+            "games": 140,
+            "accuracy": 0.45,
+            "log_loss": 1.0527754367360065,
+            "brier": 0.6333842857159553,
+            "correct": 63,
+            "confusion": [
+              [
+                46,
+                0,
+                13
+              ],
+              [
+                35,
+                0,
+                7
+              ],
+              [
+                22,
+                0,
+                17
+              ]
+            ]
+          },
+          "paired": {
+            "accuracy": {
+              "delta": 0.007142857142857143,
+              "day_block_95_interval": [
+                -0.033338926174496644,
+                0.05095890092519409
+              ]
+            },
+            "log_loss": {
+              "delta": 0.014916078399255213,
+              "day_block_95_interval": [
+                -0.0042191705130807,
+                0.03582087764514694
+              ]
+            },
+            "brier": {
+              "delta": 0.010205519989043376,
+              "day_block_95_interval": [
+                -0.0038715726876865507,
+                0.025656037801020274
+              ]
+            }
+          },
+          "outcome_flips": {
+            "home": {
+              "actual": 59,
+              "wrong_to_right": 1,
+              "right_to_wrong": 1
+            },
+            "draw": {
+              "actual": 42,
+              "wrong_to_right": 0,
+              "right_to_wrong": 0
+            },
+            "away": {
+              "actual": 39,
+              "wrong_to_right": 3,
+              "right_to_wrong": 2
+            }
+          },
+          "shape_available": 80
+        }
+      }
+    },
+    "EN2": {
+      "2025-26": {
+        "weight": 0.0,
+        "prior_games": 970,
+        "reference": {
+          "games": 557,
+          "accuracy": 0.44344703770197486,
+          "log_loss": 1.062908772377018,
+          "brier": 0.6419645572212647,
+          "correct": 247,
+          "confusion": [
+            [
+              203,
+              0,
+              28
+            ],
+            [
+              114,
+              0,
+              35
+            ],
+            [
+              133,
+              0,
+              44
+            ]
+          ]
+        },
+        "goal_shape": {
+          "games": 557,
+          "accuracy": 0.44344703770197486,
+          "log_loss": 1.062908772377018,
+          "brier": 0.6419645572212647,
+          "correct": 247,
+          "confusion": [
+            [
+              203,
+              0,
+              28
+            ],
+            [
+              114,
+              0,
+              35
+            ],
+            [
+              133,
+              0,
+              44
+            ]
+          ]
+        },
+        "paired": {
+          "accuracy": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "outcome_flips": {
+          "home": {
+            "actual": 231,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          },
+          "draw": {
+            "actual": 149,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          },
+          "away": {
+            "actual": 177,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          }
+        },
+        "shape_available": 484,
+        "raw_shape_diagnostic": {
+          "reference": {
+            "games": 557,
+            "accuracy": 0.44344703770197486,
+            "log_loss": 1.062908772377018,
+            "brier": 0.6419645572212647,
+            "correct": 247,
+            "confusion": [
+              [
+                203,
+                0,
+                28
+              ],
+              [
+                114,
+                0,
+                35
+              ],
+              [
+                133,
+                0,
+                44
+              ]
+            ]
+          },
+          "goal_shape": {
+            "games": 557,
+            "accuracy": 0.4452423698384201,
+            "log_loss": 1.072283616561346,
+            "brier": 0.6479162741284965,
+            "correct": 248,
+            "confusion": [
+              [
+                189,
+                0,
+                42
+              ],
+              [
+                100,
+                0,
+                49
+              ],
+              [
+                118,
+                0,
+                59
+              ]
+            ]
+          },
+          "paired": {
+            "accuracy": {
+              "delta": 0.0017953321364452424,
+              "day_block_95_interval": [
+                -0.02513981192758477,
+                0.02841075643368356
+              ]
+            },
+            "log_loss": {
+              "delta": 0.009374844184327113,
+              "day_block_95_interval": [
+                0.0002611124064628292,
+                0.017899323495637092
+              ]
+            },
+            "brier": {
+              "delta": 0.005951716907232098,
+              "day_block_95_interval": [
+                -0.0006929478031914029,
+                0.012468033444573484
+              ]
+            }
+          },
+          "outcome_flips": {
+            "home": {
+              "actual": 231,
+              "wrong_to_right": 9,
+              "right_to_wrong": 23
+            },
+            "draw": {
+              "actual": 149,
+              "wrong_to_right": 0,
+              "right_to_wrong": 0
+            },
+            "away": {
+              "actual": 177,
+              "wrong_to_right": 25,
+              "right_to_wrong": 10
+            }
+          },
+          "shape_available": 484
+        }
+      },
+      "2026-27": {
+        "weight": 0.0,
+        "prior_games": 969,
+        "reference": {
+          "games": 241,
+          "accuracy": 0.43568464730290457,
+          "log_loss": 1.069960982157775,
+          "brier": 0.6472574870870363,
+          "correct": 105,
+          "confusion": [
+            [
+              83,
+              0,
+              21
+            ],
+            [
+              49,
+              0,
+              17
+            ],
+            [
+              49,
+              0,
+              22
+            ]
+          ]
+        },
+        "goal_shape": {
+          "games": 241,
+          "accuracy": 0.43568464730290457,
+          "log_loss": 1.069960982157775,
+          "brier": 0.6472574870870363,
+          "correct": 105,
+          "confusion": [
+            [
+              83,
+              0,
+              21
+            ],
+            [
+              49,
+              0,
+              17
+            ],
+            [
+              49,
+              0,
+              22
+            ]
+          ]
+        },
+        "paired": {
+          "accuracy": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "outcome_flips": {
+          "home": {
+            "actual": 104,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          },
+          "draw": {
+            "actual": 66,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          },
+          "away": {
+            "actual": 71,
+            "wrong_to_right": 0,
+            "right_to_wrong": 0
+          }
+        },
+        "shape_available": 166,
+        "raw_shape_diagnostic": {
+          "reference": {
+            "games": 241,
+            "accuracy": 0.43568464730290457,
+            "log_loss": 1.069960982157775,
+            "brier": 0.6472574870870363,
+            "correct": 105,
+            "confusion": [
+              [
+                83,
+                0,
+                21
+              ],
+              [
+                49,
+                0,
+                17
+              ],
+              [
+                49,
+                0,
+                22
+              ]
+            ]
+          },
+          "goal_shape": {
+            "games": 241,
+            "accuracy": 0.43983402489626555,
+            "log_loss": 1.067761436326594,
+            "brier": 0.645028838464482,
+            "correct": 106,
+            "confusion": [
+              [
+                83,
+                0,
+                21
+              ],
+              [
+                47,
+                0,
+                19
+              ],
+              [
+                48,
+                0,
+                23
+              ]
+            ]
+          },
+          "paired": {
+            "accuracy": {
+              "delta": 0.004149377593360996,
+              "day_block_95_interval": [
+                -0.02510460251046025,
+                0.03515840101872245
+              ]
+            },
+            "log_loss": {
+              "delta": -0.0021995458311797975,
+              "day_block_95_interval": [
+                -0.014381823300968436,
+                0.011000408921749015
+              ]
+            },
+            "brier": {
+              "delta": -0.0022286486225545597,
+              "day_block_95_interval": [
+                -0.011652519374007481,
+                0.007979601020262194
+              ]
+            }
+          },
+          "outcome_flips": {
+            "home": {
+              "actual": 104,
+              "wrong_to_right": 4,
+              "right_to_wrong": 4
+            },
+            "draw": {
+              "actual": 66,
+              "wrong_to_right": 0,
+              "right_to_wrong": 0
+            },
+            "away": {
+              "actual": 71,
+              "wrong_to_right": 6,
+              "right_to_wrong": 5
+            }
+          },
+          "shape_available": 166
+        }
+      }
+    }
+  },
+  "seasons": {
+    "2025-26": {
+      "reference": {
+        "games": 937,
+        "accuracy": 0.4631803628601921,
+        "log_loss": 1.049678335779858,
+        "brier": 0.632180494326881,
+        "correct": 434,
+        "confusion": [
+          [
+            337,
+            0,
+            56
+          ],
+          [
+            179,
+            0,
+            74
+          ],
+          [
+            194,
+            0,
+            97
+          ]
+        ]
+      },
+      "goal_shape": {
+        "games": 937,
+        "accuracy": 0.4631803628601921,
+        "log_loss": 1.049678335779858,
+        "brier": 0.632180494326881,
+        "correct": 434,
+        "confusion": [
+          [
+            337,
+            0,
+            56
+          ],
+          [
+            179,
+            0,
+            74
+          ],
+          [
+            194,
+            0,
+            97
+          ]
+        ]
+      },
+      "paired": {
+        "accuracy": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "log_loss": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "brier": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "outcome_flips": {
+        "home": {
+          "actual": 393,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0
+        },
+        "draw": {
+          "actual": 253,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0
+        },
+        "away": {
+          "actual": 291,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0
+        }
+      },
+      "shape_available": 804
+    },
+    "2026-27": {
+      "reference": {
+        "games": 381,
+        "accuracy": 0.43832020997375326,
+        "log_loss": 1.0581651098875813,
+        "brier": 0.6384096629652064,
+        "correct": 167,
+        "confusion": [
+          [
+            129,
+            0,
+            34
+          ],
+          [
+            81,
+            0,
+            27
+          ],
+          [
+            72,
+            0,
+            38
+          ]
+        ]
+      },
+      "goal_shape": {
+        "games": 381,
+        "accuracy": 0.43832020997375326,
+        "log_loss": 1.0581651098875813,
+        "brier": 0.6384096629652064,
+        "correct": 167,
+        "confusion": [
+          [
+            129,
+            0,
+            34
+          ],
+          [
+            81,
+            0,
+            27
+          ],
+          [
+            72,
+            0,
+            38
+          ]
+        ]
+      },
+      "paired": {
+        "accuracy": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "log_loss": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "brier": {
+          "delta": 0.0,
+          "day_block_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "outcome_flips": {
+        "home": {
+          "actual": 163,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0
+        },
+        "draw": {
+          "actual": 108,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0
+        },
+        "away": {
+          "actual": 110,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0
+        }
+      },
+      "shape_available": 246
+    }
+  },
+  "raw_shape_diagnostic": {
+    "2025-26": {
+      "reference": {
+        "games": 937,
+        "accuracy": 0.4631803628601921,
+        "log_loss": 1.049678335779858,
+        "brier": 0.632180494326881,
+        "correct": 434,
+        "confusion": [
+          [
+            337,
+            0,
+            56
+          ],
+          [
+            179,
+            0,
+            74
+          ],
+          [
+            194,
+            0,
+            97
+          ]
+        ]
+      },
+      "goal_shape": {
+        "games": 937,
+        "accuracy": 0.46851654215581645,
+        "log_loss": 1.064086270035087,
+        "brier": 0.6415816456709824,
+        "correct": 439,
+        "confusion": [
+          [
+            326,
+            0,
+            67
+          ],
+          [
+            167,
+            0,
+            86
+          ],
+          [
+            178,
+            0,
+            113
+          ]
+        ]
+      },
+      "paired": {
+        "accuracy": {
+          "delta": 0.005336179295624333,
+          "day_block_95_interval": [
+            -0.015435714498559041,
+            0.02612303269643996
+          ]
+        },
+        "log_loss": {
+          "delta": 0.014407934255229867,
+          "day_block_95_interval": [
+            0.005390575073356259,
+            0.023364513695647453
+          ]
+        },
+        "brier": {
+          "delta": 0.009401151344101556,
+          "day_block_95_interval": [
+            0.002663075424654861,
+            0.015913755318601175
+          ]
+        }
+      },
+      "outcome_flips": {
+        "home": {
+          "actual": 393,
+          "wrong_to_right": 18,
+          "right_to_wrong": 29
+        },
+        "draw": {
+          "actual": 253,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0
+        },
+        "away": {
+          "actual": 291,
+          "wrong_to_right": 35,
+          "right_to_wrong": 19
+        }
+      },
+      "shape_available": 804
+    },
+    "2026-27": {
+      "reference": {
+        "games": 381,
+        "accuracy": 0.43832020997375326,
+        "log_loss": 1.0581651098875813,
+        "brier": 0.6384096629652064,
+        "correct": 167,
+        "confusion": [
+          [
+            129,
+            0,
+            34
+          ],
+          [
+            81,
+            0,
+            27
+          ],
+          [
+            72,
+            0,
+            38
+          ]
+        ]
+      },
+      "goal_shape": {
+        "games": 381,
+        "accuracy": 0.4435695538057743,
+        "log_loss": 1.0622547698103675,
+        "brier": 0.6407500001841837,
+        "correct": 169,
+        "confusion": [
+          [
+            129,
+            0,
+            34
+          ],
+          [
+            82,
+            0,
+            26
+          ],
+          [
+            70,
+            0,
+            40
+          ]
+        ]
+      },
+      "paired": {
+        "accuracy": {
+          "delta": 0.005249343832020997,
+          "day_block_95_interval": [
+            -0.021278014184397162,
+            0.03134419908867856
+          ]
+        },
+        "log_loss": {
+          "delta": 0.004089659922785826,
+          "day_block_95_interval": [
+            -0.006035950094953752,
+            0.014516971947162774
+          ]
+        },
+        "brier": {
+          "delta": 0.0023403372189774907,
+          "day_block_95_interval": [
+            -0.004806123291589153,
+            0.00980440579665724
+          ]
+        }
+      },
+      "outcome_flips": {
+        "home": {
+          "actual": 163,
+          "wrong_to_right": 5,
+          "right_to_wrong": 5
+        },
+        "draw": {
+          "actual": 108,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0
+        },
+        "away": {
+          "actual": 110,
+          "wrong_to_right": 9,
+          "right_to_wrong": 7
+        }
+      },
+      "shape_available": 246
+    }
+  },
+  "production_default_changed": false
+}
