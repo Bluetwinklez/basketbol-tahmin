@@ -139,26 +139,30 @@ def test_rejected_final_does_not_reserve_the_append_only_slot(tmp_path, monkeypa
     current = bad
     monkeypatch.setattr(experiment, 'current_utc', lambda: now)
     monkeypatch.setattr(experiment, 'collect', lambda *_: (now, [], current, [], []))
+
+    def cohort_report(summary):
+        return next(r for r in summary['experiments'] if r['experiment_id'] == cohort)
+
     first = experiment.run(tmp_path)
-    assert first['experiments'][0]['settled_games'] == 0
+    assert cohort_report(first)['settled_games'] == 0
     assert not list((directory / 'finals').glob('*.json'))
     assert 'Rescheduled' in first['skipped'][0]['reason']
 
     current = good
     second = experiment.run(tmp_path)
-    assert second['experiments'][0]['settled_games'] == 1
+    assert cohort_report(second)['settled_games'] == 1
     [final_file] = (directory / 'finals').glob('*.json')
     final_bytes = final_file.read_bytes()
 
     current = bad
     again = experiment.run(tmp_path)
-    assert again['experiments'][0]['settled_games'] == 1
+    assert cohort_report(again)['settled_games'] == 1
     assert not list((directory / 'held_finals').glob('*.json'))
     assert final_file.read_bytes() == final_bytes
 
     # An otherwise valid but different final still requires human review.
     current = [dict(good[0], away_score=91)]
     conflict = experiment.run(tmp_path)
-    assert conflict['experiments'][0]['settled_games'] == 0
+    assert cohort_report(conflict)['settled_games'] == 0
     assert len(list((directory / 'held_finals').glob('*.json'))) == 1
     assert final_file.read_bytes() == final_bytes and forecast_file.read_bytes() == original
