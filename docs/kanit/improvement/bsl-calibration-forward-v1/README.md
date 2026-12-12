@@ -71,3 +71,13 @@ hata 2,49; toplam hata 0,45; fark hatası 5,43 sayı. Bu çifte maç
 kümede 0 maç ve üretime geçiş yok. Bu örnek için yeniden örnekleme
 aralığı anlamlı belirsizlik tahmini değildir. Ayrı 11. hafta deneyinde
 sekiz çift hâlâ bekliyor. Tahmin dosyaları ve arşiv değiştirilmedi.
+
+## Final doğrulama sırası
+
+İlk gelen final zaman damgası, değiştirilemez sonuç dosyası
+oluşturulmadan önce puanlama kurallarıyla denetlenir. Örneğin,
+kaydedilen başlangıca göre 6 saati aşan bir sapma bu dosyayı
+oluşturmaz; aynı maçın düzeltilmiş ve doğrulanmış sonucu daha sonra
+kabul edilebilir. Geçersiz bir sonraki yanıt, daha önce doğrulanmış
+bir sonucu da beklemeye almaz. Buna karşılık, geçerli görünen iki
+farklı skor hâlâ incelemeye alınır; ilk dosyanın üzerine yazılmaz.

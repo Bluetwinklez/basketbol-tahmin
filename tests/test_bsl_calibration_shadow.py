@@ -116,3 +116,53 @@ def test_round_rollover_keeps_previous_final_and_ignores_bad_next_round(monkeypa
     assert [(r['round'], r['error']) for r in errors] == [(12,'ValueError')]
     with pytest.raises(ValueError, match='not in the active'):
         experiment.collect({}, [14])
+
+
+def test_rejected_final_does_not_reserve_the_append_only_slot(tmp_path, monkeypatch):
+    fixture_time = '2026-12-07T16:00'
+    now = pd.Timestamp('2026-12-08T00:30Z')
+    directory, cohort = shadow.register(tmp_path, experiment.POLICY)
+    fixtures, _ = experiment.observations({'data': [item(1, fixture_time, 'preMatch')]}, 2026, CAPTURE, {})
+    fixture = fixtures[0]
+    pair = {v: dict(league='TR_BSL', home=fixture['home'], away=fixture['away'],
+                    probabilities=[.65, .35], class_labels=['home', 'away'],
+                    expected_home=85., expected_away=71., information_cutoff_utc=CAPTURE.isoformat(),
+                    eligible=True) for v in ('reference', 'candidate')}
+    shadow.freeze(directory, cohort, fixture, pair, {}, now=CAPTURE)
+    forecast_file = shadow.forecast_path(directory, fixture)
+    original = forecast_file.read_bytes()
+    score = {'homeScore': 85, 'awayScore': 71}
+    _, bad = experiment.observations(
+        {'data': [item(1, fixture_time, 'matchEnded', score, started='2026-12-07T23:30')]}, 2026, now, {})
+    _, good = experiment.observations(
+        {'data': [item(1, fixture_time, 'matchEnded', score)]}, 2026, now, {})
+    current = bad
+    monkeypatch.setattr(experiment, 'current_utc', lambda: now)
+    monkeypatch.setattr(experiment, 'collect', lambda *_: (now, [], current, [], []))
+
+    def cohort_report(summary):
+        return next(r for r in summary['experiments'] if r['experiment_id'] == cohort)
+
+    first = experiment.run(tmp_path)
+    assert cohort_report(first)['settled_games'] == 0
+    assert not list((directory / 'finals').glob('*.json'))
+    assert 'Rescheduled' in first['skipped'][0]['reason']
+
+    current = good
+    second = experiment.run(tmp_path)
+    assert cohort_report(second)['settled_games'] == 1
+    [final_file] = (directory / 'finals').glob('*.json')
+    final_bytes = final_file.read_bytes()
+
+    current = bad
+    again = experiment.run(tmp_path)
+    assert cohort_report(again)['settled_games'] == 1
+    assert not list((directory / 'held_finals').glob('*.json'))
+    assert final_file.read_bytes() == final_bytes
+
+    # An otherwise valid but different final still requires human review.
+    current = [dict(good[0], away_score=91)]
+    conflict = experiment.run(tmp_path)
+    assert cohort_report(conflict)['settled_games'] == 0
+    assert len(list((directory / 'held_finals').glob('*.json'))) == 1
+    assert final_file.read_bytes() == final_bytes and forecast_file.read_bytes() == original

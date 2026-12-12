@@ -175,13 +175,20 @@ def run(root=ROOT, rounds=()):
         prior[(fixture['league'], fixture['provider_event_id'])] = fixture
         new += 1
     # Settle both protocol versions with verifiable same-publisher finals.
+    settlement_clock = current_utc()
     for experiment_dir in sorted((Path(root)/'experiments').iterdir()):
         records = [shadow.checked(json.loads(p.read_text(encoding='utf8')))
                    for p in (experiment_dir/'forecasts').glob('*.json')]
-        fixtures = {r['fixture']['provider_event_id']: r['fixture'] for r in records}
+        fixtures = {r['fixture']['provider_event_id']: r for r in records}
+        protocol = shadow.checked(json.loads((experiment_dir/'protocol.json').read_text(encoding='utf8')))
         for result in finals:
-            fixture = fixtures.get(result['provider_event_id'])
-            if not fixture or any(fixture[k] != result[k] for k in ('league', 'home', 'away')):
+            record = fixtures.get(result['provider_event_id'])
+            if record is None:
+                continue
+            try:
+                shadow.validate_final(record, result, settlement_clock, protocol.get('policy', {}))
+            except (KeyError, TypeError, ValueError) as exc:
+                skipped.append(dict(event_id=result['event_id'], reason=f'Rejected final: {exc}'))
                 continue
             key = shadow.checksum([result['league'], result['provider_event_id']])
             evidence = experiment_dir/'finals'/(key+'.json')
@@ -200,7 +207,7 @@ def run(root=ROOT, rounds=()):
         preserved=[{k:v for k,v in shadow.checked(json.loads(p.read_text(encoding='utf8'))).items()
                     if k!='sha256'} for p in sorted((experiment_dir/'finals').glob('*.json'))
                    if not (experiment_dir/'held_finals'/p.name).exists()]
-        report=shadow.evaluate(experiment_dir,preserved,active=experiment_dir==directory)
+        report=shadow.evaluate(experiment_dir,preserved,now=settlement_clock,active=experiment_dir==directory)
         reports.append(dict(experiment_id=experiment_dir.name,**report))
     summary=dict(new_forecasts=new, scheduled_source_rows=len(upcoming),
                  published_timestamped_finals=len(finals), coverage=coverage, source_errors=source_errors,
