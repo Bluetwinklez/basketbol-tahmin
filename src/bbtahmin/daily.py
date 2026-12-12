@@ -22,7 +22,7 @@ LEAGUES = ('E', 'KBL', 'JP_B1', 'JP_B2', 'PBA_GOV', 'ABA', 'ECW', 'FEC', 'UKR', 
 EURO_URL = 'https://api-live.euroleague.net/v2/competitions/E/seasons/{season}/games'
 
 
-def refresh(leagues):
+def refresh(leagues, *, hours=168):
     """Refresh requested public sources independently; retain per-source errors."""
     outcomes = {}
     groups = [('E', ['E']), ('KBL', ['KBL']),
@@ -67,8 +67,8 @@ def refresh(leagues):
                         if staged is not None:
                             staged.unlink(missing_ok=True)
                 elif source == 'KBL':
-                    from .veri.korea import collect
-                    collect(first=today.year, last=today.year)
+                    from .veri.korea import collect_live
+                    collect_live(hours=hours)
                 elif source == 'Japan':
                     from .veri.japan import collect
                     collect(years=(year,), divisions=tuple(int(c[-1]) for c in codes))
@@ -153,7 +153,7 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
     root = Path(output)
     root.mkdir(parents=True, exist_ok=True)
     refresh_leagues = [code for code in leagues if code not in skip_sources] if skip_sources else leagues
-    refreshed = refresh(refresh_leagues) if update else {}
+    refreshed = refresh(refresh_leagues, hours=hours) if update else {}
     clock = timestamp(now or pd.Timestamp.now(tz='UTC'))
     report = dict(spec='daily-research-v1', checked_at_utc=clock.isoformat(), sources=refreshed,
                   probability_threshold=threshold, upcoming=[], skipped=[], settlements=[])

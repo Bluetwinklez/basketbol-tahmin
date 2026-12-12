@@ -68,7 +68,7 @@ def test_refresh_skips_pba_collector_and_preserves_unobserved_failure(tmp_path, 
     last_failure = datetime.now(timezone.utc) - timedelta(days=1)
     seed(directory, last_failure)
     calls = []
-    monkeypatch.setattr(daily, 'refresh', lambda leagues: calls.append(leagues) or {})
+    monkeypatch.setattr(daily, 'refresh', lambda leagues, *, hours: calls.append(leagues) or {})
     monkeypatch.setattr(daily, 'source_facts', lambda code: ([], []))
     assert refresh_sports.refresh(SimpleNamespace(sport='basketball', backfill=False)) == 0
     assert calls == [[code for code in daily.LEAGUES if code != PBA]]
