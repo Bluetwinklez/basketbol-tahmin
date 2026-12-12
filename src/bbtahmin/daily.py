@@ -203,6 +203,10 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
                 if key in seen:
                     raise ValueError('Duplicate fixture in schedule')
                 seen.add(key)
+                if code == 'NBA' and f.get('neutral_site') is True:
+                    # The ordinary NBA prediction entry point applies home
+                    # advantage. Do not present or freeze it for a neutral site.
+                    raise ValueError('Neutral NBA venue; ordinary home-court forecast not recorded')
                 path = record_path(root, f)
                 if key in known:
                     path, record, item = known[key]
