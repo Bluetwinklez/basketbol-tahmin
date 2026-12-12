@@ -115,3 +115,85 @@ def test_atomic_write_keeps_target_when_serializer_fails(tmp_path):
         competitions.atomic_write(target, fail)
     assert target.read_text(encoding='utf8') == 'old'
     assert list(tmp_path.iterdir()) == [target]
+
+
+def lookahead_page(year, rows):
+    page_text = page(year, rows)
+    opening, data = page_text.split('>', 1)
+    doc = json.loads(data.removesuffix('</script>'))
+    org = doc['props']['pageProps']['orgData']
+    org['activeSeason']['id'] = 777
+    org['activeStage'] = {'id': 444, 'roundInfo': {'roundCount': 30}}
+    org['activeRound'] = {'round': 10, 'stageId': 444, 'addtoStandings': True}
+    org['rounds'] = [dict(org['activeRound']), {'round': 11, 'stageId': 444, 'addtoStandings': True}]
+    return f'{opening}>{json.dumps(doc)}</script>'
+
+
+def setup_next_round(provider, monkeypatch, variant=None):
+    root, inputs = provider
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    registry_path = root/'TR_BSL_fixture_ids.json'
+    registry = json.loads(registry_path.read_text(encoding='utf8'))
+    registry.update({key.rsplit(':', 1)[0] + ':112': 'TR_BSL_next_legacy' for key in registry if key.endswith(':111')})
+    registry_path.write_text(json.dumps(registry), encoding='utf8')
+    before = {p: p.read_bytes() for p in root.iterdir()}
+    now = pd.Timestamp.now(tz='UTC')
+    year = now.year if now.month >= 7 else now.year - 1
+    old = dict(inputs['fikstur'][0], round=10, liteMatchStatus='matchEnded',
+               matchDate=(now - pd.Timedelta(hours=12)).isoformat())
+    rows = [dict(old, id=112+i, round=11, stage={'id': 444}, liteMatchStatus='preMatch',
+                 matchDate=(now + pd.Timedelta(hours=12+i)).isoformat(),
+                 homeTeam={'id': home, 'name': str(home)}, awayTeam={'id': away, 'name': str(away)})
+            for i, (home, away) in enumerate(zip(list(turkey.BEIN_IDS)[:8:2], list(turkey.BEIN_IDS)[1:8:2]))]
+    delegate = turkey.fetch
+    calls = []
+    def fetch(url, **kwargs):
+        calls.append(url)
+        if url.endswith('/fikstur'):
+            html = lookahead_page(year, [old])
+            return html.replace('"round": 11', '"round": 12') if variant == 'missing-round' else html
+        if '/api/fixture?' not in url:
+            return delegate(url, **kwargs)
+        if variant == 'transport':
+            raise URLError('temporary outage')
+        if variant == 'bad-json':
+            return '{"Da'
+        if variant == 'wrong-round':
+            return json.dumps({'Data': [dict(r, round=10) for r in rows]})
+        if variant == 'missing-team':
+            return json.dumps({'Data': rows[:-1]})
+        if variant == 'reused-id':
+            return json.dumps({'Data': [dict(rows[0], id=111), *rows[1:]]})
+        if variant == 'unscheduled':
+            return json.dumps({'Data': [dict(r, liteMatchStatus='matchEnded') for r in rows]})
+        if variant == 'wrong-stage':
+            return json.dumps({'Data': [dict(r, stage={'id': 555}) for r in rows]})
+        return json.dumps({'Data': rows})
+    monkeypatch.setattr(turkey, 'fetch', fetch)
+    return root, before, calls
+
+
+def test_expired_default_week_advances_to_verified_next_round(provider, monkeypatch):
+    root, _, calls = setup_next_round(provider, monkeypatch)
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    fixtures, _ = daily.source_facts('TR_BSL')
+    assert len(fixtures) == 4 and all(f['status'] == 'scheduled' for f in fixtures)
+    assert fixtures[0]["event_id"] == "TR_BSL_next_legacy"
+    assert fixtures[0]['source_url'] == 'https://beinsports.com.tr/api/fixture?a=l&o=393&s=777&r=11&st=0'
+    assert sum('/api/fixture?' in c for c in calls) == 1
+    assert json.loads((root/'TR_BSL_standings.json').read_text(encoding='utf8'))['round'] == 1
+
+
+@pytest.mark.parametrize('variant, category', [
+    ('transport', 'transport'), ('bad-json', 'provider_payload'), ('wrong-round', 'provider_payload'),
+    ('missing-team', 'provider_payload'), ('wrong-stage', 'provider_payload'),
+    ('reused-id', 'provider_payload'), ('unscheduled', 'provider_payload'),
+    ('missing-round', 'provider_payload'),
+])
+def test_failed_lookahead_does_not_overwrite_any_existing_snapshot(provider, monkeypatch, variant, category):
+    root, before, _ = setup_next_round(provider, monkeypatch, variant)
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'failed'
+    assert {p: p.read_bytes() for p in root.iterdir()} == before
+    report = json.loads(Path('docs/kanit/competitions/TR_BSL_collection.json').read_text(encoding='utf8'))
+    assert report['errors'][0]['category'] == category
+    assert report['errors'][0]['source'].endswith('/fikstur' if variant == 'missing-round' else '&r=11&st=0')

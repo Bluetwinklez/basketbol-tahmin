@@ -7,6 +7,7 @@ import json
 import re
 from http.client import IncompleteRead
 from urllib.error import URLError
+from urllib.parse import urlencode
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -18,6 +19,7 @@ from .competitions import fetch, save, write_json
 
 ARCHIVE = 'https://bsl.tblstat.net'
 CURRENT = 'https://beinsports.com.tr/lig/basketbol-super-ligi/'
+FIXTURE_API = 'https://beinsports.com.tr/api/fixture?'
 # Explicit same-club source identities, checked against both public catalogs.
 # 12998 is an additional provider listing and deliberately has no guessed merge.
 BEIN_IDS = {11774:81,10824:1,10818:78,12031:86,10822:79,12704:92,10817:4,
@@ -135,6 +137,58 @@ def fixtures(payload, year, captured, identities=None):
     return result
 
 
+
+def next_round_query(payload, current, captured):
+    """Select only the next advertised same-stage regular round after an elapsed board."""
+    if any(r['tarih_utc'] >= pd.Timestamp(captured) for r in current):
+        return None
+    org = payload['orgData']
+    active = org['activeRound']
+    if active['addtoStandings'] is not True:
+        return None
+    round_number, stage_id = active['round'], active['stageId']
+    season_id = org['activeSeason']['id']
+    if any(type(v) is not int or v < 1 for v in (round_number, stage_id, season_id)):
+        raise ValueError('Invalid beIN round menu identity')
+    if any(type(row['round']) is not int or row['round'] != round_number for row in payload['data']):
+        raise ValueError('beIN default board does not match active round')
+    rounds = org['rounds']
+    if not isinstance(rounds, list) or not rounds:
+        raise ValueError('Missing beIN round menu')
+    future = [r for r in rounds if r['round'] == round_number + 1 and
+              r['stageId'] == stage_id and r['addtoStandings'] is True]
+    stage = org['activeStage']
+    round_count = stage['roundInfo']['roundCount']
+    if stage['id'] != stage_id or type(round_count) is not int or not round_number <= round_count <= 100:
+        raise ValueError('Invalid beIN regular stage identity or length')
+    if round_number == round_count:
+        return None  # edge of the regular season; do not guess a playoff route
+    if len(future) != 1:
+        raise ValueError('Missing or ambiguous next beIN round')
+    route = FIXTURE_API + urlencode(dict(a='l', o=393, s=season_id, r=round_number + 1, st=0))
+    return route, round_number + 1, stage_id
+
+
+def next_round_fixtures(raw, year, captured, query, standings, current):
+    url, round_number, stage_id = query
+    data = json.loads(raw)['Data']
+    if (not isinstance(data, list) or not data or
+            any(type(row['round']) is not int or row['round'] != round_number or
+                type(row['stage']['id']) is not int or row['stage']['id'] != stage_id for row in data)):
+        raise ValueError('Wrong or empty beIN next round/stage')
+    rows = fixtures({'data': data}, year, captured)
+    inventory = {r['team_id'] for r in standings['tables']['general']}
+    teams = [r[k] for r in rows for k in ('ev', 'dep')]
+    if set(teams) != inventory or len(teams) != len(inventory):
+        raise ValueError('Incomplete or duplicate beIN next-round team coverage')
+    if {r['source_event_id'] for r in rows} & {r['source_event_id'] for r in current}:
+        raise ValueError('beIN repeated a provider ID from the previous round')
+    if not any(r['status'] == 'scheduled' for r in rows):
+        raise ValueError('No verified upcoming games in the published beIN next round')
+    for row in rows:
+        row['source_url'] = url
+    return sorted(rows, key=lambda r: (r['tarih_utc'], r['mac_id']))
+
 def recent_results(payload, year, captured):
     result = {}
     def walk(value):
@@ -236,6 +290,14 @@ def collect(first=2016, last=None):
             standings=next_data(fetch(source,refresh=True,cache=False),active)
             candidate_table=standings_rows(standings,active,captured)
             candidate_results=recent_results(standings,active,captured)
+            source=CURRENT+'fikstur'
+            query=next_round_query(current,candidate_fixtures,captured)
+            if query:
+                source=query[0]
+                raw=fetch(source,refresh=True,cache=False)
+                # Do not qualify anything that tipped while the request was in flight.
+                candidate_fixtures=next_round_fixtures(raw,active,pd.Timestamp.now(tz='UTC').isoformat(),
+                    query,candidate_table,candidate_fixtures)
         except (URLError,TimeoutError,ConnectionError,IncompleteRead) as exc:
             errors.append(dict(source=source,category='transport',error=f'{type(exc).__name__}: {exc}',
                                retained_previous_snapshot=True))
@@ -261,6 +323,8 @@ def collect(first=2016, last=None):
             scheduled=candidate_fixtures
             standings_snapshot=candidate_table
             sources += [CURRENT+'fikstur',CURRENT+'puan-durumu']
+            if query:
+                sources.append(query[0])
     result=save('TR_BSL',records,scheduled,teams,sources,errors,retain_archive=bool(errors))
     if standings_snapshot is not None:
         write_json(registry_path,registry)
@@ -269,7 +333,7 @@ def collect(first=2016, last=None):
     report.update(current_sources='beIN publisher fixtures and standings; historical TBLStat numerical facts',
         source_team_identity_map=BEIN_IDS, unknown_provider_teams=[12998],
         current_result_rule='Standings results have day precision; cannot automatically settle exact-time forecasts.',
-        current_coverage='Current published fixture week; standings lastMatches can be a rolling window. Historical coverage not guaranteed complete.')
+        current_coverage='Publisher fixture week, or next advertised same-stage regular week after it elapses; standings lastMatches can be a rolling window. Historical coverage not guaranteed complete.')
     write_json(target,report)
     return result
 
