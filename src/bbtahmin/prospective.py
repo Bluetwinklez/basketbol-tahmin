@@ -98,11 +98,20 @@ def dataset_hashes():
     return {p.as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
 
 
+NEUTRAL_EURO_REASON = 'Neutral venue: the EuroLeague forecast path assumes home advantage'
+
+
+def unsupported_euro_neutral(fixture):
+    return fixture.get('league') == 'E' and fixture.get('neutral_venue') is True
+
+
 def freeze(predictions,fixtures,destination,now=None):
     now=timestamp(now or pd.Timestamp.now(tz='UTC'))
     if not predictions or len(predictions)!=len(fixtures):raise ValueError('Each prediction requires one verified fixture')
     ids=set();rows=[]
     for p,f in zip(predictions,fixtures):
+        if unsupported_euro_neutral(f):
+            raise ValueError(NEUTRAL_EURO_REASON)
         validate_prediction(p)
         for key in ('event_id','source_url','captured_at','start_utc','league','home','away','status'):
             if not f.get(key):raise ValueError('Missing fixture identity or provenance')
@@ -179,7 +188,8 @@ def settle(record,results,now=None):
 def generate(fixture_file,destination,limit=2):
     from .tahmin import tahmin_et
     now=pd.Timestamp.now(tz='UTC');fixtures=json.loads(Path(fixture_file).read_text(encoding='utf8'))
-    future=[f for f in fixtures if timestamp(f['start_utc'])>now+pd.Timedelta(minutes=10) and f['status']=='scheduled']
+    future=[f for f in fixtures if timestamp(f['start_utc'])>now+pd.Timedelta(minutes=10)
+            and f['status']=='scheduled' and not unsupported_euro_neutral(f)]
     future=sorted(future,key=lambda f:(timestamp(f['start_utc']),f['event_id']))[:limit]
     if len(future)!=limit:raise ValueError('Not enough verified upcoming fixtures')
     predictions=[tahmin_et(f['league'],[(f['home'],f['away'])],f['start_utc'])[0] for f in future]

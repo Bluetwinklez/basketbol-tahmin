@@ -15,7 +15,7 @@ from uuid import uuid4
 import pandas as pd
 
 from .atomic import create_exclusive
-from .prospective import freeze, settle, verify
+from .prospective import NEUTRAL_EURO_REASON, freeze, settle, unsupported_euro_neutral, verify
 from .quality import timestamp
 
 LEAGUES = ('E', 'KBL', 'JP_B1', 'JP_B2', 'PBA_GOV', 'ABA', 'ECW', 'FEC', 'UKR', 'TR_BSL', 'ARG_LNB', 'NBA')
@@ -198,6 +198,9 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
             if not clock < timestamp(f['start_utc']) <= clock + pd.Timedelta(hours=hours):
                 continue
             entry = dict(fixture=f)
+            neutral_gate = unsupported_euro_neutral(f)
+            if neutral_gate:
+                entry['selection_blocker'] = NEUTRAL_EURO_REASON
             try:
                 key = (code, f['event_id'])
                 if key in seen:
@@ -213,6 +216,8 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
                     p = item['prediction']
                     entry['record_status'] = 'existing_immutable'
                 else:
+                    if neutral_gate:
+                        raise ValueError(NEUTRAL_EURO_REASON)
                     if source_skipped:
                         raise ValueError('Refresh skipped; no new forecast from this source')
                     if source_failed:
@@ -236,7 +241,7 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
                              source_confirmation_fresh=bool(timestamp(f['captured_at']) <= clock and
                                  clock-timestamp(f['captured_at']) <= pd.Timedelta(hours=24) and
                                  not source_skipped and not source_failed),
-                             selected=bool(p.get('selection_eligible', False) and
+                             selected=bool(not neutral_gate and p.get('selection_eligible', False) and
                                            timestamp(f['captured_at']) <= clock and
                                            clock-timestamp(f['captured_at']) <= pd.Timedelta(hours=24) and
                                            not source_skipped and not source_failed and
