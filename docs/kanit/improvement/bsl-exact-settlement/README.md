@@ -19,3 +19,24 @@ After the date rolled, another isolated run of `collect(first=2026, last=2026)` 
 The same previously checksum-frozen production-ledger prediction was settled locally with the exact ID and start: home 58.88%, correct winner, binary Brier .169099 and log loss .529696. This is one verified source case, not an accuracy estimate or a new published settlement. The second real refresh kept the separate exact-final snapshot byte-identical. The temporary model archive grew from 4,135 to 4,136 matches with one routine calendar-day-only row for the new game; all previous scores, teams and start fields were unchanged. None of the refreshed archives, frozen forecasts, scorecards, or raw provider responses were committed. No week-11 shadow aggregate was calculated.
 
 Targeted regression replay: `python -m pytest -q tests/test_turkey_refresh.py tests/test_daily_e2e.py tests/test_live_scorecard.py` (42 passed).
+
+## Read-only audit of the 51 pending production-ledger forecasts, December 13 UTC
+
+Pinned main `fabab43f077a5c502d3855b2925a6d65eec0818f` still returned eight fixture rows and **zero timestamped BSL finals** from the regular reader. The published scorecard therefore showed all 51 BSL records as pending. This is a settlement-coverage gap, not evidence that those forecasts were wrong or missing.
+
+The offline audit enumerated the earliest checksum-verified pretip production-ledger records, excluding experimental ledgers. It resolved the original fixture IDs using the pinned provider registry and required an exact tip and ordered pair of club identities. It checked `matchEnded`, unchanged exact start, a valid score, and agreement between the beIN round board and standings. In addition, every local settlement required matching ordered teams, Istanbul date/time and scores in the independent TBF weekly result report. Those listed federation start times are not evidence of the time of the final whistle.
+
+| BSL week | Pinned pending | Locally verified finals | Correct from existing forecasts |
+| --- | ---: | ---: | ---: |
+| 5 | 3 | 3 | 2 |
+| 6 | 8 | 8 | 5 |
+| 7 | 8 | 8 | 5 |
+| 8 | 8 | 8 | 5 |
+| 9 | 8 | 8 | 7 |
+| 10 | 8 | 8 | 7 |
+| 11 | 8 | 5 | 4 |
+| **Total** | **51** | **48** | **35** |
+
+Local accuracy **35/48 (72.9%)**, one-probability Brier **0.199162**, log loss **0.584555**. Only the three not-yet-started December 13 games remained pending. This is local evaluation of published immutable predictions with newly matched finals, **not a published scorecard update or model improvement**. No future games, experimental #144 results, or changed forecasts entered the calculation. No collector behavior, original ledger, or model input is changed by the audit. The normal collector still does not scan weeks 5–11 during each refresh.
+
+Federation sources: [5](https://tbf.org.tr/ligler/bsl-/haber/turkiye-sigorta-basketbol-super-ligi-nde-5-hafta-heyecani-yasandi-2026-10-25), [6](https://www.tbf.org.tr/ligler/19080/haber/turkiye-sigorta-basketbol-super-ligi-nde-6-hafta-noktalandi-2026-11-02), [7](https://www.tbf.org.tr/ligler/kbbl/haber/turkiye-sigorta-basketbol-super-ligi-nde-7-hafta-karsilasmalari-oynandi-2026-11-09), [8](https://tbf.org.tr/haber/turkiye-sigorta-basketbol-super-ligi-nde-8-hafta-geride-kaldi-2026-11-15), [9](https://www.tbf.org.tr/ligler/bsl-1968-1969/haber/turkiye-sigorta-basketbol-super-ligi-nde-9-hafta-tamamlandi-2026-11-22), [10](https://www.tbf.org.tr/ligler/21278/haber/turkiye-sigorta-basketbol-super-ligi-nde-10-hafta-geride-kaldi-2026-12-07), [11](https://www.tbf.org.tr/ligler/17194/haber/turkiye-sigorta-basketbol-super-ligi-nde-11-hafta-heyecani-yasaniyor-2026-12-12). Use `scripts/audit_bsl_pending_rounds.py --repository PINNED_MAIN --evidence EVIDENCE_DIR` from this checkout with `PYTHONPATH=src:.`. Evidence names: `bein-r{5..11}.json`, matching `.utc` captures, `standings.html` + `standings.utc`, and `tbf-results.json` (normalized rows, see `tbf_results`). The JSON it prints includes individual frozen record checksums and input fingerprints; the raw publisher data are not committed.
