@@ -1,10 +1,10 @@
 {
   "spec": "ligue1-davidson-shadow-report-v1",
-  "checked_at_utc": "2026-12-12T22:41:39.603071+00:00",
+  "checked_at_utc": "2026-12-13T19:42:46.789584+00:00",
   "experiment_id": "4a887ac1c09a63f8897d4a2c21a7e8127a4a333e24b16903a3aebc0bfe1171f1",
-  "training_cutoff_utc_exclusive": "2026-12-12T00:00:00+00:00",
-  "due_fixtures": 3,
-  "new_pairs": 3,
+  "training_cutoff_utc_exclusive": "2026-12-13T00:00:00+00:00",
+  "due_fixtures": 0,
+  "new_pairs": 0,
   "reused_pairs": 0,
   "skipped": [],
   "source_errors": [],
@@ -13,9 +13,9 @@
     {
       "experiment_id": "4a887ac1c09a63f8897d4a2c21a7e8127a4a333e24b16903a3aebc0bfe1171f1",
       "spec": "paired-forward-report-v1",
-      "checked_at_utc": "2026-12-12T22:41:39.603071+00:00",
-      "pending": 3,
-      "settled_games": 6,
+      "checked_at_utc": "2026-12-13T19:42:46.789584+00:00",
+      "pending": 1,
+      "settled_games": 8,
       "rejected": [],
       "leagues": [
         {
@@ -23,10 +23,10 @@
           "summary": {
             "reference": {
               "all": {
-                "games": 6,
-                "accuracy": 0.3333333333333333,
-                "log_loss": 1.139146101830543,
-                "brier": 0.6976908989948765
+                "games": 8,
+                "accuracy": 0.375,
+                "log_loss": 1.0984043892323172,
+                "brier": 0.670220622580042
               },
               "selected": {
                 "games": 0,
@@ -37,63 +37,9 @@
               "coverage": 0.0,
               "confusion_actual_by_predicted": [
                 [
-                  1,
+                  2,
                   0,
-                  2
-                ],
-                [
-                  0,
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0,
-                  1
-                ]
-              ],
-              "confidence_bins": [
-                {
-                  "lower": 0.4,
-                  "upper": 0.5,
-                  "games": 3,
-                  "mean_confidence": 0.4119780758170048,
-                  "accuracy": 0.3333333333333333
-                },
-                {
-                  "lower": 0.5,
-                  "upper": 0.6,
-                  "games": 3,
-                  "mean_confidence": 0.5486575280988956,
-                  "accuracy": 0.3333333333333333
-                }
-              ],
-              "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier.",
-              "score_errors": {
-                "team_mae": 0.750300719216308,
-                "total_mae": 1.0566067905334406,
-                "margin_mae": 1.297763608059929
-              }
-            },
-            "candidate": {
-              "all": {
-                "games": 6,
-                "accuracy": 0.3333333333333333,
-                "log_loss": 1.1278686074569397,
-                "brier": 0.6891144426924848
-              },
-              "selected": {
-                "games": 1,
-                "accuracy": 1.0,
-                "log_loss": 0.35457613103564656,
-                "brier": 0.13660487932179569
-              },
-              "coverage": 0.16666666666666666,
-              "confusion_actual_by_predicted": [
-                [
-                  1,
-                  0,
-                  2
+                  3
                 ],
                 [
                   0,
@@ -111,14 +57,75 @@
                   "lower": 0.3,
                   "upper": 0.4,
                   "games": 1,
-                  "mean_confidence": 0.3993873536781396,
+                  "mean_confidence": 0.34928507347601717,
+                  "accuracy": 0.0
+                },
+                {
+                  "lower": 0.4,
+                  "upper": 0.5,
+                  "games": 4,
+                  "mean_confidence": 0.4122708122326043,
+                  "accuracy": 0.5
+                },
+                {
+                  "lower": 0.5,
+                  "upper": 0.6,
+                  "games": 3,
+                  "mean_confidence": 0.5486575280988956,
+                  "accuracy": 0.3333333333333333
+                }
+              ],
+              "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier.",
+              "score_errors": {
+                "team_mae": 0.8340644950866025,
+                "total_mae": 1.0855696320971053,
+                "margin_mae": 1.461284571583574
+              }
+            },
+            "candidate": {
+              "all": {
+                "games": 8,
+                "accuracy": 0.375,
+                "log_loss": 1.118961816775149,
+                "brier": 0.6854030929729673
+              },
+              "selected": {
+                "games": 1,
+                "accuracy": 1.0,
+                "log_loss": 0.35457613103564656,
+                "brier": 0.13660487932179569
+              },
+              "coverage": 0.125,
+              "confusion_actual_by_predicted": [
+                [
+                  2,
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "confidence_bins": [
+                {
+                  "lower": 0.3,
+                  "upper": 0.4,
+                  "games": 2,
+                  "mean_confidence": 0.389017407763785,
                   "accuracy": 1.0
                 },
                 {
                   "lower": 0.4,
                   "upper": 0.5,
-                  "games": 2,
-                  "mean_confidence": 0.44614406013715324,
+                  "games": 3,
+                  "mean_confidence": 0.4491922188921209,
                   "accuracy": 0.0
                 },
                 {
@@ -141,8 +148,8 @@
             }
           },
           "paired": {
-            "games": 6,
-            "day_blocks": 2,
+            "games": 8,
+            "day_blocks": 3,
             "changes": {
               "accuracy": {
                 "delta": 0.0,
@@ -152,17 +159,17 @@
                 ]
               },
               "log_loss": {
-                "delta": -0.011277494373603555,
+                "delta": 0.02055742754283188,
                 "day_block_95_interval": [
                   -0.01738767617635184,
-                  0.019273414640137876
+                  0.11606219329213818
                 ]
               },
               "brier": {
-                "delta": -0.008576456302391636,
+                "delta": 0.015182470392925366,
                 "day_block_95_interval": [
                   -0.012429403328407246,
-                  0.010688278827686415
+                  0.08645925047887637
                 ]
               }
             },
@@ -170,7 +177,7 @@
               {
                 "variant": "reference",
                 "requested_coverage": 0.25,
-                "coverage": 0.3333333333333333,
+                "coverage": 0.25,
                 "games": 2,
                 "accuracy": 0.5,
                 "log_loss": 1.0451886003194257,
@@ -180,33 +187,33 @@
                 "variant": "reference",
                 "requested_coverage": 0.5,
                 "coverage": 0.5,
-                "games": 3,
-                "accuracy": 0.3333333333333333,
-                "log_loss": 1.1466791347692613,
-                "brier": 0.7051186464473463
+                "games": 4,
+                "accuracy": 0.25,
+                "log_loss": 1.1418523187656895,
+                "brier": 0.7039112652808793
               },
               {
                 "variant": "reference",
                 "requested_coverage": 0.75,
-                "coverage": 0.8333333333333334,
-                "games": 5,
-                "accuracy": 0.2,
-                "log_loss": 1.1863036575188022,
-                "brier": 0.7298565838642304
+                "coverage": 0.75,
+                "games": 6,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.1359108686451365,
+                "brier": 0.6962721429536985
               },
               {
                 "variant": "reference",
                 "requested_coverage": 1.0,
                 "coverage": 1.0,
-                "games": 6,
-                "accuracy": 0.3333333333333333,
-                "log_loss": 1.139146101830543,
-                "brier": 0.6976908989948765
+                "games": 8,
+                "accuracy": 0.375,
+                "log_loss": 1.098404389232317,
+                "brier": 0.6702206225800419
               },
               {
                 "variant": "candidate",
                 "requested_coverage": 0.25,
-                "coverage": 0.3333333333333333,
+                "coverage": 0.25,
                 "games": 2,
                 "accuracy": 0.5,
                 "log_loss": 0.903805035369851,
@@ -216,28 +223,28 @@
                 "variant": "candidate",
                 "requested_coverage": 0.5,
                 "coverage": 0.5,
-                "games": 3,
-                "accuracy": 0.3333333333333333,
-                "log_loss": 1.0544679360397582,
-                "brier": 0.6400367563851193
+                "games": 4,
+                "accuracy": 0.25,
+                "log_loss": 1.1165014239422333,
+                "brier": 0.686101540683729
               },
               {
                 "variant": "candidate",
                 "requested_coverage": 0.75,
-                "coverage": 0.8333333333333334,
-                "games": 5,
-                "accuracy": 0.2,
-                "log_loss": 1.1698776245880647,
-                "brier": 0.7177464599520473
+                "coverage": 0.75,
+                "games": 6,
+                "accuracy": 0.16666666666666666,
+                "log_loss": 1.1771202209662754,
+                "brier": 0.7252000411214921
               },
               {
                 "variant": "candidate",
                 "requested_coverage": 1.0,
                 "coverage": 1.0,
-                "games": 6,
-                "accuracy": 0.3333333333333333,
-                "log_loss": 1.1278686074569397,
-                "brier": 0.6891144426924848
+                "games": 8,
+                "accuracy": 0.375,
+                "log_loss": 1.118961816775149,
+                "brier": 0.6854030929729673
               }
             ],
             "replicates": 1000,
@@ -253,9 +260,9 @@
             },
             {
               "period": "later",
-              "games": 5,
+              "games": 7,
               "accuracy_delta": 0.0,
-              "log_loss_delta": -0.01738767617635184
+              "log_loss_delta": 0.02074085795750245
             }
           ],
           "promotion_review_eligible": false,
@@ -264,6 +271,39 @@
         }
       ],
       "rows": [
+        {
+          "event_id": "FR1_2dbace1ed2fb4cfd110435e6",
+          "league": "FR1",
+          "day": "2026-12-13",
+          "variant": "reference",
+          "y": 0,
+          "p": [
+            0.34355379243728845,
+            0.3071611340866943,
+            0.34928507347601717
+          ],
+          "selected": false,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876372",
+          "record_sha256": "a6d0c70cd0d5c76d359ec695b70f6ab80b19a3aca12db1d5e144a5c591a716e2",
+          "team_mae": 1.0054873816310907,
+          "total_mae": 0.01446778604843768,
+          "margin_mae": 2.0109747632621815
+        },
+        {
+          "event_id": "FR1_2dbace1ed2fb4cfd110435e6",
+          "league": "FR1",
+          "day": "2026-12-13",
+          "variant": "candidate",
+          "y": 0,
+          "p": [
+            0.2972049820889317,
+            0.247506481509012,
+            0.45528853640205624
+          ],
+          "selected": false,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876372",
+          "record_sha256": "a6d0c70cd0d5c76d359ec695b70f6ab80b19a3aca12db1d5e144a5c591a716e2"
+        },
         {
           "event_id": "FR1_22acc686f73fdb4648c373b4",
           "league": "FR1",
@@ -397,6 +437,39 @@
           "record_sha256": "90588a7aa853920601f88082453de68d7cfc4384ba08e512aa49db1d8ffca5fa"
         },
         {
+          "event_id": "FR1_dfa3b3af50da5e6b855940d7",
+          "league": "FR1",
+          "day": "2026-12-13",
+          "variant": "reference",
+          "y": 0,
+          "p": [
+            0.4131490214794028,
+            0.21674813955660194,
+            0.3701028389639954
+          ],
+          "selected": false,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876369",
+          "record_sha256": "c403f9f888c975293fe80000e5ffcb68a3182055c82a0117d9ef7fa09e443513",
+          "team_mae": 1.1652242637638808,
+          "total_mae": 2.3304485275277615,
+          "margin_mae": 1.892720161046837
+        },
+        {
+          "event_id": "FR1_dfa3b3af50da5e6b855940d7",
+          "league": "FR1",
+          "day": "2026-12-13",
+          "variant": "candidate",
+          "y": 0,
+          "p": [
+            0.3786474618494305,
+            0.25172003250576935,
+            0.36963250564480016
+          ],
+          "selected": false,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876369",
+          "record_sha256": "c403f9f888c975293fe80000e5ffcb68a3182055c82a0117d9ef7fa09e443513"
+        },
+        {
           "event_id": "FR1_668439cd1a5e2b80ce5e6e2e",
           "league": "FR1",
           "day": "2026-12-12",
@@ -470,7 +543,7 @@
     {
       "experiment_id": "8fd1506dc2aafa54e7a326827750e832198171e90e38287a6ae47f80dbe4ccd0",
       "spec": "paired-forward-report-v1",
-      "checked_at_utc": "2026-12-12T22:41:39.603071+00:00",
+      "checked_at_utc": "2026-12-13T19:42:46.789584+00:00",
       "pending": 0,
       "settled_games": 0,
       "rejected": [],
@@ -483,7 +556,7 @@
     {
       "experiment_id": "fd9681e8b3fc59009c667a765153e93d11fba9c8d457218bd83b63a6666dabe1",
       "spec": "paired-forward-report-v1",
-      "checked_at_utc": "2026-12-12T22:41:39.603071+00:00",
+      "checked_at_utc": "2026-12-13T19:42:46.789584+00:00",
       "pending": 0,
       "settled_games": 7,
       "rejected": [],

@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-13T19:42:49.568902+00:00",
+  "fixture": {
+    "event_id": "ES1_057c11f17dba4fa6fec941c7",
+    "league": "ES1",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "sevilla fc",
+    "away": "real racing club de santander",
+    "home_name": "Sevilla FC",
+    "away_name": "Real Racing Club de Santander",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2026-27/es.1.json",
+    "captured_at_utc": "2026-12-13T19:33:18.246090+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-20",
+    "verified_start_utc": "2026-12-19T13:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401882758",
+      "league": "ES1",
+      "season_year": 2026,
+      "start_utc": "2026-12-19T13:00:00+00:00",
+      "captured_at": "2026-12-13T19:41:42.360136+00:00",
+      "home_name": "Sevilla",
+      "away_name": "Racing Santander",
+      "provider_home_id": "243",
+      "provider_away_id": "87",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401882758",
+      "status": "scheduled",
+      "event_id": "ES1_057c11f17dba4fa6fec941c7",
+      "home": "sevilla fc",
+      "away": "real racing club de santander"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "ES1",
+    "home": "sevilla fc",
+    "away": "real racing club de santander",
+    "expected_home_goals": 2.1504008528133483,
+    "expected_away_goals": 1.371068545299894,
+    "probabilities": {
+      "home": 0.5528808745639272,
+      "draw": 0.20634395397476754,
+      "away": 0.24077517146130528
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      2,
+      1
+    ],
+    "over": {
+      "1.5": 0.8663635691462533,
+      "2.5": 0.683105496834562,
+      "3.5": 0.46799293230028033
+    },
+    "both_teams_score": 0.6592829198520648,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-13",
+    "training_games": 1135,
+    "prior_team_games": {
+      "sevilla fc": 115,
+      "real racing club de santander": 16
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "eadf5734dc8e899d06541805407440f8713f43cfcd9171c46e12b69865f321a7",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-13T19:42:47.383673+00:00",
+    "information_cutoff_exclusive": "2026-12-13",
+    "teams": {
+      "sevilla fc": {
+        "prior_finals": 548,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-11",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      },
+      "real racing club de santander": {
+        "prior_finals": 16,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "7a0705ea0dfdb2484e4084b94f37f90963bedfb59ffcdf4869fcf7392e7db41d"
+}
