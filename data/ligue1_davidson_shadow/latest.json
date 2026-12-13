@@ -1,6 +1,6 @@
 {
   "spec": "ligue1-davidson-shadow-report-v1",
-  "checked_at_utc": "2026-12-13T19:42:46.789584+00:00",
+  "checked_at_utc": "2026-12-13T22:10:16.825389+00:00",
   "experiment_id": "4a887ac1c09a63f8897d4a2c21a7e8127a4a333e24b16903a3aebc0bfe1171f1",
   "training_cutoff_utc_exclusive": "2026-12-13T00:00:00+00:00",
   "due_fixtures": 0,
@@ -13,9 +13,9 @@
     {
       "experiment_id": "4a887ac1c09a63f8897d4a2c21a7e8127a4a333e24b16903a3aebc0bfe1171f1",
       "spec": "paired-forward-report-v1",
-      "checked_at_utc": "2026-12-13T19:42:46.789584+00:00",
-      "pending": 1,
-      "settled_games": 8,
+      "checked_at_utc": "2026-12-13T22:10:16.825389+00:00",
+      "pending": 0,
+      "settled_games": 9,
       "rejected": [],
       "leagues": [
         {
@@ -23,10 +23,10 @@
           "summary": {
             "reference": {
               "all": {
-                "games": 8,
-                "accuracy": 0.375,
-                "log_loss": 1.0984043892323172,
-                "brier": 0.670220622580042
+                "games": 9,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.0954890867642266,
+                "brier": 0.6694876327056413
               },
               "selected": {
                 "games": 0,
@@ -47,7 +47,7 @@
                   1
                 ],
                 [
-                  1,
+                  2,
                   0,
                   1
                 ]
@@ -63,9 +63,9 @@
                 {
                   "lower": 0.4,
                   "upper": 0.5,
-                  "games": 4,
-                  "mean_confidence": 0.4122708122326043,
-                  "accuracy": 0.5
+                  "games": 5,
+                  "mean_confidence": 0.4127381913150594,
+                  "accuracy": 0.4
                 },
                 {
                   "lower": 0.5,
@@ -77,17 +77,17 @@
               ],
               "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier.",
               "score_errors": {
-                "team_mae": 0.8340644950866025,
-                "total_mae": 1.0855696320971053,
-                "margin_mae": 1.461284571583574
+                "team_mae": 0.8060635923717492,
+                "total_mae": 0.9673815977742309,
+                "margin_mae": 1.428265479330493
               }
             },
             "candidate": {
               "all": {
-                "games": 8,
-                "accuracy": 0.375,
-                "log_loss": 1.118961816775149,
-                "brier": 0.6854030929729673
+                "games": 9,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.1272951237962663,
+                "brier": 0.6924489239167038
               },
               "selected": {
                 "games": 1,
@@ -95,7 +95,7 @@
                 "log_loss": 0.35457613103564656,
                 "brier": 0.13660487932179569
               },
-              "coverage": 0.125,
+              "coverage": 0.1111111111111111,
               "confusion_actual_by_predicted": [
                 [
                   2,
@@ -108,7 +108,7 @@
                   1
                 ],
                 [
-                  1,
+                  2,
                   0,
                   1
                 ]
@@ -124,8 +124,8 @@
                 {
                   "lower": 0.4,
                   "upper": 0.5,
-                  "games": 3,
-                  "mean_confidence": 0.4491922188921209,
+                  "games": 4,
+                  "mean_confidence": 0.44910461162548077,
                   "accuracy": 0.0
                 },
                 {
@@ -148,7 +148,7 @@
             }
           },
           "paired": {
-            "games": 8,
+            "games": 9,
             "day_blocks": 3,
             "changes": {
               "accuracy": {
@@ -159,17 +159,17 @@
                 ]
               },
               "log_loss": {
-                "delta": 0.02055742754283188,
+                "delta": 0.03180603703203966,
                 "day_block_95_interval": [
                   -0.01738767617635184,
-                  0.11606219329213818
+                  0.11797309984332609
                 ]
               },
               "brier": {
-                "delta": 0.015182470392925366,
+                "delta": 0.0229612912110625,
                 "day_block_95_interval": [
                   -0.012429403328407246,
-                  0.08645925047887637
+                  0.08603678623797077
                 ]
               }
             },
@@ -177,74 +177,74 @@
               {
                 "variant": "reference",
                 "requested_coverage": 0.25,
-                "coverage": 0.25,
-                "games": 2,
-                "accuracy": 0.5,
-                "log_loss": 1.0451886003194257,
-                "brier": 0.6264529311490294
+                "coverage": 0.3333333333333333,
+                "games": 3,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.1466791347692613,
+                "brier": 0.7051186464473463
               },
               {
                 "variant": "reference",
                 "requested_coverage": 0.5,
-                "coverage": 0.5,
-                "games": 4,
-                "accuracy": 0.25,
-                "log_loss": 1.1418523187656895,
-                "brier": 0.7039112652808793
+                "coverage": 0.5555555555555556,
+                "games": 5,
+                "accuracy": 0.2,
+                "log_loss": 1.1279151884164518,
+                "brier": 0.6958537549667906
               },
               {
                 "variant": "reference",
                 "requested_coverage": 0.75,
-                "coverage": 0.75,
-                "games": 6,
-                "accuracy": 0.3333333333333333,
-                "log_loss": 1.1359108686451365,
-                "brier": 0.6962721429536985
+                "coverage": 0.7777777777777778,
+                "games": 7,
+                "accuracy": 0.2857142857142857,
+                "log_loss": 1.1268045541271883,
+                "brier": 0.6916080816332324
               },
               {
                 "variant": "reference",
                 "requested_coverage": 1.0,
                 "coverage": 1.0,
-                "games": 8,
-                "accuracy": 0.375,
-                "log_loss": 1.098404389232317,
-                "brier": 0.6702206225800419
+                "games": 9,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.0954890867642262,
+                "brier": 0.6694876327056413
               },
               {
                 "variant": "candidate",
                 "requested_coverage": 0.25,
-                "coverage": 0.25,
-                "games": 2,
-                "accuracy": 0.5,
-                "log_loss": 0.903805035369851,
-                "brier": 0.5300195279175167
+                "coverage": 0.3333333333333333,
+                "games": 3,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.0544679360397582,
+                "brier": 0.6400367563851193
               },
               {
                 "variant": "candidate",
                 "requested_coverage": 0.5,
-                "coverage": 0.5,
-                "games": 4,
-                "accuracy": 0.25,
-                "log_loss": 1.1165014239422333,
-                "brier": 0.686101540683729
+                "coverage": 0.5555555555555556,
+                "games": 5,
+                "accuracy": 0.2,
+                "log_loss": 1.1358677797252525,
+                "brier": 0.7013748219407264
               },
               {
                 "variant": "candidate",
                 "requested_coverage": 0.75,
-                "coverage": 0.75,
-                "games": 6,
-                "accuracy": 0.16666666666666666,
-                "log_loss": 1.1771202209662754,
-                "brier": 0.7252000411214921
+                "coverage": 0.7777777777777778,
+                "games": 7,
+                "accuracy": 0.14285714285714285,
+                "log_loss": 1.1795261293946937,
+                "brier": 0.7285736883136497
               },
               {
                 "variant": "candidate",
                 "requested_coverage": 1.0,
                 "coverage": 1.0,
-                "games": 8,
-                "accuracy": 0.375,
-                "log_loss": 1.118961816775149,
-                "brier": 0.6854030929729673
+                "games": 9,
+                "accuracy": 0.3333333333333333,
+                "log_loss": 1.1272951237962663,
+                "brier": 0.6924489239167038
               }
             ],
             "replicates": 1000,
@@ -260,9 +260,9 @@
             },
             {
               "period": "later",
-              "games": 7,
+              "games": 8,
               "accuracy_delta": 0.0,
-              "log_loss_delta": 0.02074085795750245
+              "log_loss_delta": 0.03337261483102738
             }
           ],
           "promotion_review_eligible": false,
@@ -470,6 +470,39 @@
           "record_sha256": "c403f9f888c975293fe80000e5ffcb68a3182055c82a0117d9ef7fa09e443513"
         },
         {
+          "event_id": "FR1_d4074782c9894d7b133f5249",
+          "league": "FR1",
+          "day": "2026-12-13",
+          "variant": "reference",
+          "y": 2,
+          "p": [
+            0.4146077076448799,
+            0.24312615564219495,
+            0.3422661367129253
+          ],
+          "selected": false,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876368",
+          "record_sha256": "8e58be0998f8d31934b1d9283396659983d91a4846e63732eec014cb59a01cb2",
+          "team_mae": 0.5820563706529225,
+          "total_mae": 0.021877323191234588,
+          "margin_mae": 1.164112741305845
+        },
+        {
+          "event_id": "FR1_d4074782c9894d7b133f5249",
+          "league": "FR1",
+          "day": "2026-12-13",
+          "variant": "candidate",
+          "y": 2,
+          "p": [
+            0.4488417898255603,
+            0.24813975887987125,
+            0.3030184512945685
+          ],
+          "selected": false,
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876368",
+          "record_sha256": "8e58be0998f8d31934b1d9283396659983d91a4846e63732eec014cb59a01cb2"
+        },
+        {
           "event_id": "FR1_668439cd1a5e2b80ce5e6e2e",
           "league": "FR1",
           "day": "2026-12-12",
@@ -543,7 +576,7 @@
     {
       "experiment_id": "8fd1506dc2aafa54e7a326827750e832198171e90e38287a6ae47f80dbe4ccd0",
       "spec": "paired-forward-report-v1",
-      "checked_at_utc": "2026-12-13T19:42:46.789584+00:00",
+      "checked_at_utc": "2026-12-13T22:10:16.825389+00:00",
       "pending": 0,
       "settled_games": 0,
       "rejected": [],
@@ -556,7 +589,7 @@
     {
       "experiment_id": "fd9681e8b3fc59009c667a765153e93d11fba9c8d457218bd83b63a6666dabe1",
       "spec": "paired-forward-report-v1",
-      "checked_at_utc": "2026-12-13T19:42:46.789584+00:00",
+      "checked_at_utc": "2026-12-13T22:10:16.825389+00:00",
       "pending": 0,
       "settled_games": 7,
       "rejected": [],

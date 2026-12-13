@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-12-13T19:42:47.383673+00:00**.
+Data cutoff (UTC) **2026-12-13T22:10:17.289695+00:00**.
 
 ## Definitions
 
@@ -17,9 +17,9 @@ Data cutoff (UTC) **2026-12-13T19:42:47.383673+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-12-13T19:41:36.676538+00:00**.
+Ledger cutoff (UTC) **2026-12-13T22:09:31.395894+00:00**.
 Class order is home, away.
-Ledger availability: pending: 234, scored: 538.
+Ledger availability: pending: 237, scored: 538.
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---|---:|---:|---:|---:|
@@ -217,20 +217,20 @@ Ledger availability: pending: 234, scored: 538.
 
 ## Football
 
-Ledger cutoff (UTC) **2026-12-13T19:42:47.383673+00:00**.
+Ledger cutoff (UTC) **2026-12-13T22:10:17.289695+00:00**.
 Class order is home, draw, away.
 Excluded 128 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 7, FR1 11, IT1 27, NL1 15, PT1 13, TR1 5).
 Source errors in the football daily report: 8.
 - Excluded FR1 `FR1_f23f9ab69c3d540ea9e3dbe6`: provider teams, source or kickoff disagree with frozen fixture.
 - Excluded EN1 `EN1_e0b9b93d53ab08bc0a483f15`: provider teams, source or kickoff disagree with frozen fixture.
-Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff: 128, pending: 86, scored: 400.
+Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff: 128, pending: 119, scored: 402.
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---|---:|---:|---:|---:|
-| Total | Model | 400 | 50.5% [45.6%, 55.4%] | 1.0263 [0.9869, 1.0644] | 0.6147 [0.5871, 0.6418] |
-| Total | Always home | 400 | 41.5% [36.8%, 46.4%] | 20.2052 [18.4782, 21.9321] | 1.1700 [1.0700, 1.2700] |
-| Total | Expanding league rate | 400 | 39.0% [34.3%, 43.9%] | 1.1209 [1.0909, 1.1518] | 0.6790 [0.6602, 0.6982] |
+| Total | Model | 402 | 50.5% [45.6%, 55.4%] | 1.0246 [0.9869, 1.0609] | 0.6136 [0.5866, 0.6395] |
+| Total | Always home | 402 | 41.3% [36.6%, 46.2%] | 20.2765 [18.7300, 21.9111] | 1.1741 [1.0846, 1.2688] |
+| Total | Expanding league rate | 402 | 38.8% [34.2%, 43.7%] | 1.1205 [1.0895, 1.1508] | 0.6787 [0.6598, 0.6972] |
 | Total | Market (no market data) | 0 | — | — | — |
 | BR1 | Model | 0 | — | — | — |
 | BR1 | Always home | 0 | — | — | — |
@@ -268,9 +268,9 @@ Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff:
 | PT1 | Always home | 26 | 46.2% [28.8%, 64.5%] | 18.5978 [11.9557, 25.2399] | 1.0769 [0.6923, 1.4615] |
 | PT1 | Expanding league rate | 26 | 46.2% [28.8%, 64.5%] | 1.1524 [1.0221, 1.2921] | 0.6994 [0.6133, 0.7881] |
 | PT1 | Market (no market data) | 0 | — | — | — |
-| TR1 | Model | 19 | 57.9% [36.3%, 76.9%] | 0.9410 [0.7560, 1.1238] | 0.5531 [0.4208, 0.6825] |
-| TR1 | Always home | 19 | 36.8% [19.1%, 59.0%] | 21.8140 [14.5426, 29.0853] | 1.2632 [0.8421, 1.6842] |
-| TR1 | Expanding league rate | 19 | 31.6% [15.4%, 54.0%] | 1.2981 [1.1039, 1.5109] | 0.7682 [0.6728, 0.8729] |
+| TR1 | Model | 21 | 57.1% [36.5%, 75.5%] | 0.9160 [0.7360, 1.0883] | 0.5364 [0.4069, 0.6613] |
+| TR1 | Always home | 21 | 33.3% [17.2%, 54.6%] | 23.0259 [14.8023, 29.6047] | 1.3333 [0.8571, 1.7143] |
+| TR1 | Expanding league rate | 21 | 28.6% [13.8%, 50.0%] | 1.2737 [1.0949, 1.4606] | 0.7551 [0.6665, 0.8493] |
 | TR1 | Market (no market data) | 0 | — | — | — |
 
 ### Model calibration
@@ -278,10 +278,10 @@ Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff:
 | League | Favourite probability | n | Forecast mean | Observed frequency |
 |---|---|---:|---:|---:|
 | Total | 30%–40% | 58 | 38.4% | 39.7% |
-| Total | 40%–50% | 180 | 44.8% | 46.7% |
+| Total | 40%–50% | 181 | 44.7% | 46.4% |
 | Total | 50%–60% | 102 | 54.4% | 53.9% |
 | Total | 60%–70% | 45 | 63.9% | 68.9% |
-| Total | 70%–80% | 12 | 73.6% | 58.3% |
+| Total | 70%–80% | 13 | 73.7% | 61.5% |
 | Total | 80%–90% | 3 | 82.6% | 66.7% |
 | Total | 90%–100% | 0 | — | — |
 | BR1 | 30%–40% | 0 | — | — |
@@ -348,10 +348,10 @@ Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff:
 | PT1 | 80%–90% | 0 | — | — |
 | PT1 | 90%–100% | 0 | — | — |
 | TR1 | 30%–40% | 3 | 38.9% | 33.3% |
-| TR1 | 40%–50% | 8 | 43.7% | 50.0% |
+| TR1 | 40%–50% | 9 | 43.3% | 44.4% |
 | TR1 | 50%–60% | 2 | 54.9% | 50.0% |
 | TR1 | 60%–70% | 5 | 64.1% | 80.0% |
-| TR1 | 70%–80% | 1 | 72.5% | 100.0% |
+| TR1 | 70%–80% | 2 | 74.0% | 100.0% |
 | TR1 | 80%–90% | 0 | — | — |
 | TR1 | 90%–100% | 0 | — | — |
 
@@ -359,9 +359,9 @@ Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff:
 
 | League | Class | Top pick n | Top pick rate | Actual n | Actual rate | Mean probability |
 |---|---|---:|---:|---:|---:|---:|
-| Total | home | 264 | 66.0% | 166 | 41.5% | 43.8% |
-| Total | draw | 0 | 0.0% | 105 | 26.2% | 23.6% |
-| Total | away | 136 | 34.0% | 129 | 32.2% | 32.6% |
+| Total | home | 265 | 65.9% | 166 | 41.3% | 43.7% |
+| Total | draw | 0 | 0.0% | 105 | 26.1% | 23.6% |
+| Total | away | 137 | 34.1% | 131 | 32.6% | 32.7% |
 | BR1 | home | 0 | — | 0 | — | — |
 | BR1 | draw | 0 | — | 0 | — | — |
 | BR1 | away | 0 | — | 0 | — | — |
@@ -389,9 +389,9 @@ Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff:
 | PT1 | home | 17 | 65.4% | 12 | 46.2% | 42.1% |
 | PT1 | draw | 0 | 0.0% | 8 | 30.8% | 24.7% |
 | PT1 | away | 9 | 34.6% | 6 | 23.1% | 33.2% |
-| TR1 | home | 13 | 68.4% | 7 | 36.8% | 44.3% |
-| TR1 | draw | 0 | 0.0% | 6 | 31.6% | 23.2% |
-| TR1 | away | 6 | 31.6% | 6 | 31.6% | 32.6% |
+| TR1 | home | 14 | 66.7% | 7 | 33.3% | 42.4% |
+| TR1 | draw | 0 | 0.0% | 6 | 28.6% | 22.9% |
+| TR1 | away | 7 | 33.3% | 8 | 38.1% | 34.7% |
 
 ### Football confusion matrix
 
@@ -399,7 +399,7 @@ Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff:
 |---|---|---:|---:|---:|
 | Total | home | 133 | 0 | 33 |
 | Total | draw | 71 | 0 | 34 |
-| Total | away | 60 | 0 | 69 |
+| Total | away | 61 | 0 | 70 |
 | BR1 | home | 0 | 0 | 0 |
 | BR1 | draw | 0 | 0 | 0 |
 | BR1 | away | 0 | 0 | 0 |
@@ -429,15 +429,15 @@ Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff:
 | PT1 | away | 2 | 0 | 4 |
 | TR1 | home | 7 | 0 | 0 |
 | TR1 | draw | 4 | 0 | 2 |
-| TR1 | away | 2 | 0 | 4 |
+| TR1 | away | 3 | 0 | 5 |
 
 ### Draw probability calibration
 
 | League | Draw probability | n | Forecast mean | Draw frequency |
 |---|---|---:|---:|---:|
 | Total | 0%–10% | 1 | 9.5% | 100.0% |
-| Total | 10%–20% | 48 | 17.5% | 20.8% |
-| Total | 20%–30% | 348 | 24.4% | 26.7% |
+| Total | 10%–20% | 49 | 17.5% | 20.4% |
+| Total | 20%–30% | 349 | 24.4% | 26.6% |
 | Total | 30%–40% | 3 | 31.0% | 33.3% |
 | DE1 | 0%–10% | 1 | 9.5% | 100.0% |
 | DE1 | 10%–20% | 10 | 17.2% | 20.0% |
@@ -458,5 +458,5 @@ Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff:
 | NL1 | 20%–30% | 29 | 22.5% | 24.1% |
 | PT1 | 10%–20% | 4 | 17.4% | 0.0% |
 | PT1 | 20%–30% | 22 | 26.0% | 36.4% |
-| TR1 | 10%–20% | 5 | 18.4% | 20.0% |
-| TR1 | 20%–30% | 14 | 24.9% | 35.7% |
+| TR1 | 10%–20% | 6 | 17.9% | 16.7% |
+| TR1 | 20%–30% | 15 | 24.9% | 33.3% |

@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-13T19:41:07.156907+00:00
+Checked: 2026-12-13T22:09:14.521189+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -89,9 +89,6 @@ Checked: 2026-12-13T19:41:07.156907+00:00
 | 19 Dec 03:00 | ARG_LNB | OBERÁ – QUIMSA | 79.3–81.1 | 42.5% | not selected |
 | 19 Dec 03:30 | ARG_LNB | REGATAS (C) – INDEPENDIENTE (O) | 82.9–80.6 | 57.4% | not selected |
 | 19 Dec 17:30 | ARG_LNB | OLIMPICO (LB) – GIMNASIA (CR) | 79.0–79.3 | 45.0% | not selected |
-| 13 Dec 23:00 | NBA | Brooklyn Nets – Boston Celtics | 104.9–112.8 | 29.4% | not selected |
-| 13 Dec 23:30 | NBA | Oklahoma City Thunder – Toronto Raptors | 113.6–107.3 | 66.9% | not selected |
-| 14 Dec 01:00 | NBA | Indiana Pacers – Detroit Pistons | 109.4–115.3 | 34.3% | not selected |
 | 14 Dec 02:00 | NBA | Chicago Bulls – Houston Rockets | 109.7–113.8 | 39.1% | not selected |
 | 14 Dec 03:00 | NBA | San Antonio Spurs – LA Clippers | 113.5–107.6 | 65.7% | not selected |
 | 14 Dec 05:00 | NBA | Sacramento Kings – New Orleans Pelicans | 114.4–115.9 | 45.9% | not selected |
@@ -140,8 +137,11 @@ Checked: 2026-12-13T19:41:07.156907+00:00
 | 20 Dec 03:00 | NBA | Atlanta Hawks – Orlando Magic | 111.7–109.7 | 55.5% | not selected |
 | 20 Dec 04:00 | NBA | Dallas Mavericks – Chicago Bulls | 117.4–115.5 | 55.1% | not selected |
 | 20 Dec 05:00 | NBA | Denver Nuggets – Los Angeles Lakers | 113.3–110.1 | 58.7% | not selected |
+| 20 Dec 23:00 | NBA | Brooklyn Nets – Washington Wizards | 113.2–111.3 | 55.1% | not selected |
+| 20 Dec 23:30 | NBA | Toronto Raptors – Houston Rockets | 109.2–107.2 | 55.6% | not selected |
+| 21 Dec 00:00 | NBA | Memphis Grizzlies – Phoenix Suns | 110.3–114.6 | 38.3% | not selected |
 
-Settled: 524; pending: 239; winner accuracy: 67.6%.
+Settled: 524; pending: 242; winner accuracy: 67.6%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -168,6 +168,7 @@ Settled: 524; pending: 239; winner accuracy: 67.6%.
 | TR_BSL_BID2026_1518156 | pending | — | — | — | — | — | — |
 | 401910122 | pending | — | — | — | — | — | — |
 | ECW_F135329 | final | 75–84 | True | 4.77 | 9.53 | 4.55 | True / True |
+| 401910149 | pending | — | — | — | — | — | — |
 | FEC_F135745 | final | 85–64 | True | 8.34 | 16.67 | 11.20 | True / True |
 | TR_BSL_BID2026_1518186 | pending | — | — | — | — | — | — |
 | KBL_S49G01N42 | final | 95–90 | False | 9.08 | 18.16 | 7.23 | True / True |
@@ -610,6 +611,7 @@ Settled: 524; pending: 239; winner accuracy: 67.6%.
 | ABA_2026_64 | final | 93–102 | False | 12.58 | 25.15 | 19.52 | False / False |
 | UKR_2026_N54_UKR_4680419_UKR_334833 | pending | — | — | — | — | — | — |
 | KBL_S49G01N103 | pending | — | — | — | — | — | — |
+| 401910150 | pending | — | — | — | — | — | — |
 | E2026_76 | final | 80–75 | True | 8.68 | 17.36 | 8.57 | True / True |
 | ECW_F135335 | final | 82–61 | True | 2.71 | 2.78 | 5.43 | True / True |
 | FEC_F135777 | final | 83–89 | True | 4.54 | 9.08 | 7.91 | True / True |
@@ -900,6 +902,7 @@ Settled: 524; pending: 239; winner accuracy: 67.6%.
 | E2026_114 | final | 82–85 | True | 6.47 | 12.94 | 2.41 | True / True |
 | ABA_2026_56 | final | 97–77 | True | 2.29 | 1.51 | 4.59 | True / True |
 | FEC_F135738 | final | 70–92 | True | 5.66 | 6.85 | 11.31 | True / True |
+| 401910151 | pending | — | — | — | — | — | — |
 | 401910136 | pending | — | — | — | — | — | — |
 | FEC_F135719 | pending | — | — | — | — | — | — |
 | FEC_F135703 | final | 76–78 | False | 5.96 | 7.00 | 11.92 | True / True |
@@ -986,5 +989,7 @@ Settled: 524; pending: 239; winner accuracy: 67.6%.
 - data/basketball_ledger/forecasts/d35c613512a5502769c05817a9d11e16fe97e72479c212c2c8c84c32eea68496.json: Rescheduled fixture requires explicit review
 - data/basketball_ledger/forecasts/dca739cef13b0f5452a891e5fedb494b0ee4e6101be64ba09e903cdd340b32eb.json: Rescheduled fixture requires explicit review
 - data/basketball_ledger/forecasts/f1895f5f13dc17042d7a87a42446ddabf393b6bbb2c6c214cb93eedb7e50de4a.json: Rescheduled fixture requires explicit review
+
+Source refresh failed (TR_BSL): ValueError: TR_BSL current source refresh failed; previous observations retained: [{'source': 'https://beinsports.com.tr/lig/basketbol-super-ligi/fikstur', 'category': 'provider_payload', 'error': 'ValueError: Missing beIN fixture data', 'retained_previous_snapshot': True}]
 
 Model probabilities are not measured accuracy. Rejected/low-probability forecasts remain visible. Only source-confirmed timestamped finals settle. No live predictor. Small batches do not establish general accuracy.
