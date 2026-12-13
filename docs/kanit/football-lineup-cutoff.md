@@ -58,3 +58,34 @@ or incomplete/overlapping starters yields no observation. Leave the same
 match in the audit cohort and use the existing baseline for missing evidence.
 Raw page data is not included here. Result: **1/1** source observations on this
 single test; no performance claim, recalibration, or change to forecasts.
+
+## Archived continuity feasibility check, December 13, 2026
+
+The official TFF [round 12](https://www.tff.org/Default.aspx?hafta=12&pageId=198),
+[round 13](https://www.tff.org/Default.aspx?hafta=13&pageId=198) and
+[round 14](https://www.tff.org/Default.aspx?hafta=14&pageId=198)
+fixture lists of the 2026–27 Süper Lig define the denominator. All
+**27/27** ordered, completed matches yielded distinct starting XIs for both
+teams, with official club IDs matching 18 clubs and no club repeated within
+a round. The earlier match pages were read after the target fixture, not
+captured before it. They describe past starting XIs only; scores and bench
+lists did not enter the overlap counts. All three prior kickoff times of
+each test team were more than 24 hours before the target cutoff.
+
+| Target XI compared with each of its team's prior league XIs | Round 14 | Round 13 | Round 12 |
+|---|---:|---:|---:|
+| Fenerbahçe (prior match IDs 317903, 317898, 317890) | 8/11 | 8/11 | 7/11 |
+| Trabzonspor (prior match IDs 317901, 317896, 317883) | 9/11 | 11/11 | 9/11 |
+
+Only the **target** XI comes from the separately verified T−30 capture
+above. Findings are limited to source feasibility and a single feature
+example. Neither the archive-read time nor the retrospective target join
+is evidence of a forecast frozen before kickoff. No model was fit, scored
+or deployed and no player identifiers or source HTML are redistributed here.
+
+For a paired forward test, save the previous official match pages before
+the new target cutoff as well as the target XI, classify changed identity or
+missing data explicitly, and keep the reference prediction when unavailable.
+Measure 1X2 outcome accuracy, multiclass Brier and log loss on the **same**
+fixtures, including unavailable-lineup fixtures; never infer player impact
+from this overlap alone.
