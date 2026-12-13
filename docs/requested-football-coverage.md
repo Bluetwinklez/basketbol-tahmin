@@ -8,6 +8,17 @@ The calendar-year importer adds 2,716 community CC0 finals from eight Série B s
 
 `CRB AL` is an explicit alias for the archive's `CR Brasil AL`; `Londrina PR` is kept distinct from unverified name variants. Existing earliest forecasts and screenshot manual selections are not rewritten or scored as model forecasts.
 
+## Verified historical Colombia Primera B fixtures
+
+Both entries are from the regular season of Torneo BetPlay DIMAYOR II 2026 (round 15). The [Colombian federation referee assignments](https://www.fcf.com.co/2026/10/22/designaciones-arbitrales-fecha-15-torneo-betplay-dimayor-ll-2026/) confirm the ordered pairings; the [Win Sports round schedule](https://www.winsports.co/futbol-colombiano/noticias/torneo-betplay-2026-ii-partidos-y-cuentas-para-clasificar-a-los-ocho-454604) confirms the shared scheduled start: 24 October 2026, 15:30 Colombia (20:30 UTC, 23:30 Istanbul). This is the scheduled time, not a measured first whistle.
+
+| Request | Match on that date | Full time | Result corroboration |
+| --- | --- | --- | --- |
+| `request-001` | Bogotá FC vs Real Santander | 1–1 | [Sofascore](https://www.sofascore.com/football/match/real-santander-bogota-fc/cMKsiMK), [365Scores](https://www.365scores.com/es/football/match/primera-b-5080/bogota-fc-real-santander-9834-10226-5080) |
+| `request-002` | Real Cundinamarca vs Independiente Valle del Cauca | 1–0 | [Sofascore](https://www.sofascore.com/football/match/independiente-valle-del-cauca-real-cundinamarca/xNTdsMDqj), [365Scores](https://www.365scores.com/es-mx/football/match/primera-b-5080/independiente-yumbo-real-cundinamarca-7642-9835-5080) |
+
+The manifest preserves the recorded screenshot label “Independiente Yumbo”; the dated competition sources name the away club Independiente Valle del Cauca. This match-level link is not a cross-season alias rule. The original screenshots were not re-inspected for this verification. The two results are historical evidence only. They do not establish an integrated CO2 archive, create a pregame forecast, or change the live accuracy denominator.
+
 ## Current limitations
 
 No 2026 Série B source file is available in the selected CC0 repositories. CRB–Londrina is therefore blocked for current recommendations: historical data exists but is stale. Some other screenshot competitions now have licensed historical archives (see regional-football.md), but their active seasons and exact fixtures remain unverified. CO2/USLC/USL1 still have no integrated competition archive. The audit lists them explicitly as unsupported; no made-up score or probability is substituted. No live red-card or in-play goal model was added.
