@@ -89,3 +89,29 @@ missing data explicitly, and keep the reference prediction when unavailable.
 Measure 1X2 outcome accuracy, multiclass Brier and log loss on the **same**
 fixtures, including unavailable-lineup fixtures; never infer player impact
 from this overlap alone.
+
+
+## Separate direct TFF observation, December 14, 2026
+
+The [Gaziantep–Beşiktaş fixture](https://www.tff.org/Default.aspx?macID=317910&pageID=29)
+(TFF 317910, match code 1127) was enrolled in a separate one-game source
+check. Direct HTTP 200 completed at **16:20:03.721608531 UTC**, **39 min
+56.278 sec before the scheduled kickoff**, with both score fields blank,
+two complete 11-starter lists (22 unique federation IDs) and separate
+bench sections. The private 148,475-byte snapshot has SHA-256
+`25d4f9b48e56c348edb47183194c2557850174506d2b815f1c4c6f94d5cba138`.
+The final HTTP Date was 16:20:03 GMT, Age 72 seconds and max-age 120.
+This proves availability before T−30, not the first publication time.
+
+Completed league sheets captured before the same target cutoff supplied
+three prior XIs per side, matched by official player IDs. Compared with
+those XIs in oldest-to-newest order, Gaziantep kept **7, 7 and 8** starters
+(6 had started all three); Beşiktaş kept **6, 5 and 8** (4 had started all
+three). These are descriptive overlap counts, not player ratings.
+
+The signed-out response passed the offline normalizer and digest-bound
+audit. Rechecks rejected a late capture, incomplete XI, swapped sides,
+absent/tampered evidence and a different fixture URL. With no capture,
+the fixture remains in the availability denominator. No player IDs, raw
+HTML or new forecast were published. This observation is separate from
+the December 18 pair and is not an accuracy measurement.
