@@ -40,3 +40,36 @@ The offline audit enumerated the earliest checksum-verified pretip production-le
 Local accuracy **35/48 (72.9%)**, one-probability Brier **0.199162**, log loss **0.584555**. Only the three not-yet-started December 13 games remained pending. This is local evaluation of published immutable predictions with newly matched finals, **not a published scorecard update or model improvement**. No future games, experimental #144 results, or changed forecasts entered the calculation. No collector behavior, original ledger, or model input is changed by the audit. The normal collector still does not scan weeks 5–11 during each refresh.
 
 Federation sources: [5](https://tbf.org.tr/ligler/bsl-/haber/turkiye-sigorta-basketbol-super-ligi-nde-5-hafta-heyecani-yasandi-2026-10-25), [6](https://www.tbf.org.tr/ligler/19080/haber/turkiye-sigorta-basketbol-super-ligi-nde-6-hafta-noktalandi-2026-11-02), [7](https://www.tbf.org.tr/ligler/kbbl/haber/turkiye-sigorta-basketbol-super-ligi-nde-7-hafta-karsilasmalari-oynandi-2026-11-09), [8](https://tbf.org.tr/haber/turkiye-sigorta-basketbol-super-ligi-nde-8-hafta-geride-kaldi-2026-11-15), [9](https://www.tbf.org.tr/ligler/bsl-1968-1969/haber/turkiye-sigorta-basketbol-super-ligi-nde-9-hafta-tamamlandi-2026-11-22), [10](https://www.tbf.org.tr/ligler/21278/haber/turkiye-sigorta-basketbol-super-ligi-nde-10-hafta-geride-kaldi-2026-12-07), [11](https://www.tbf.org.tr/ligler/17194/haber/turkiye-sigorta-basketbol-super-ligi-nde-11-hafta-heyecani-yasaniyor-2026-12-12). Use `scripts/audit_bsl_pending_rounds.py --repository PINNED_MAIN --evidence EVIDENCE_DIR` from this checkout with `PYTHONPATH=src:.`. Evidence names: `bein-r{5..11}.json`, matching `.utc` captures, `standings.html` + `standings.utc`, and `tbf-results.json` (normalized rows, see `tbf_results`). The JSON it prints includes individual frozen record checksums and input fingerprints; the raw publisher data are not committed.
+
+## Complete fixed 51-forecast replay, 2026-12-14 UTC
+
+The independent [TBF round-11 final report](https://tbf.org.tr/ligler/8873/haber/turkiye-sigorta-basketbol-super-ligi-nde-11-hafta-geride-kaldi-2026-12-13)
+now gives all eight finals. The three former pending matches passed the
+same beIN match ID, season/round, ordered teams, exact tip, standings
+corroboration and federation score gates:
+
+| beIN event | Official final | Tip (UTC) | Frozen production winner pick |
+| --- | --- | --- | --- |
+| 1518200 | Türk Telekom 99–82 Trabzonspor | Dec 13, 10:00 | Correct |
+| 1518197 | Bursaspor 87–81 Esenler Erokspor | Dec 13, 12:30 | Incorrect |
+| 1518196 | Beşiktaş 76–71 Denizli | Dec 13, 15:00 | Correct |
+
+On the **unchanged** pinned [main ledger](https://github.com/Bluetwinklez/basketbol-tahmin/tree/6a3fb88e3746dd210f5fbf8c62c0e1c368448246/data/basketball_ledger),
+the replay now matches **51/51** pretip records in round order:
+3 (round 5), then 8 each in rounds 6–11. The exact historical 48 match
+entries stay identical. The full fixed set scores **37/51 (72.55%)**,
+one-probability Brier **0.196355**, log loss **0.578096**. Round 11 alone:
+**6/8**, Brier **0.158602**, log loss **0.493293**. This is the local
+evaluation of production-ledger predictions previously left unresolved.
+It is **not** an update to the live scorecard, a promoted model or a
+combination with the independent #144 shadow experiment.
+
+A repeated run using the same inputs produced the [identical receipt](./rounds-5-11-federation-replay-2026-12-14.json),
+SHA-256 `64f9263286965446ac10477a0ea68d27daa4a668cfb58c21715c0d7fba8e968e`.
+Every local ledger input matched its pinned Git blob. Removing the three
+Sunday federation rows from the same later beIN capture recovered exactly
+the earlier 48 matched entries; changing just the Beşiktaş score in the
+federation input admitted 50 and held that one conflict. The 5–10 beIN
+boards were byte-identical to the prior captures. The observation time in
+the receipt is not the final whistle. Raw publisher bodies, forecasts,
+training archives and main scorecard were not committed or altered.
