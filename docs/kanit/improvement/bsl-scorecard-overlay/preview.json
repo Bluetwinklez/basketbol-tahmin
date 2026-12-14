@@ -1,0 +1,92 @@
+{
+  "spec": "bsl-scorecard-overlay-preview-v1",
+  "production_changed": false,
+  "audit_observed_at_utc": "2026-12-14T13:45:50.489437739+00:00",
+  "source_sha256": {
+    "standings.html": "a8189accdd252770968bb726d66c13c828431f3d43eba8f137fc41714750581e",
+    "standings.utc": "277b429561c9b09de21e323002140b9a3845f179f0c314448fe47d5f5a88d4c5",
+    "tbf-results.json": "d296483d33240f7c4d2b642761f8ef3f9fa69e5b63c97d06a6ae7e60b4f9f151",
+    "bein-r5.json": "1d9a2303724f2963f4d0ebe79911fe98adc2803ee5085d1f613319554df4c376",
+    "bein-r5.utc": "7634c82945839fc433f3cf7d50968492800f7a8cddbcd938609c6cde617670bc",
+    "bein-r6.json": "1ce8d1178bace4e4ca47d1732b46ceb27ecf9c6a59b3595fdec247b763f08c4d",
+    "bein-r6.utc": "c70bf1cc62c12f9e952315e484491ba630099ab3044c53c85c582bb3e979a03c",
+    "bein-r7.json": "53826c671be883807be43480278147b49a66119eb6e65cde0a449ff52747233b",
+    "bein-r7.utc": "ce1ac3b4531a796502afbef35238501effe8c3b2d5b3708b858f779799b44af3",
+    "bein-r8.json": "7d152224d4849c83d0f4df9ea8ee7aab99529a1739fa931b74d36ed2afaa2b9c",
+    "bein-r8.utc": "7541a687dd3ec6d42397b97ca47fc4d09e765a8a97ad571c826359c28d94401f",
+    "bein-r9.json": "0fb4cba2e05844f96cb4cfdc7863f9a23bf977146ab9bc1a35ee3a5bf7e3b41f",
+    "bein-r9.utc": "a86fada64a4f6ef1654a29f4491dc31504b3b1075755e143539f87652a7f0724",
+    "bein-r10.json": "c827508e9643adb068bf32eb620b8fe23d01518c4d78378bc76c526924044b79",
+    "bein-r10.utc": "c19a4efa1fe2ffae368d8230a587e8afc0aef9f12d19db875b8e84171016b9c6",
+    "bein-r11.json": "9d8139b2a361ffc81e4c73c18ce1216ee72c2461897c6e6a86f7d412caed4ebb",
+    "bein-r11.utc": "481486de97b70bb0a8e96f1dafa7fd11d6677eb01f5edb69b449dc3565075f4f"
+  },
+  "added": 51,
+  "basketball_before": {
+    "n": 538,
+    "accuracy": 0.6672862453531598,
+    "log_loss": 0.5781745631774018,
+    "brier": 0.1998956908129506,
+    "ci95": {
+      "accuracy": [
+        0.6264087566333998,
+        0.7057917368315447
+      ],
+      "log_loss": [
+        0.5455604386881535,
+        0.6101697706956958
+      ],
+      "brier": [
+        0.18566907972337424,
+        0.21369042284128273
+      ]
+    },
+    "correct": 359
+  },
+  "basketball_preview": {
+    "n": 589,
+    "accuracy": 0.6723259762308998,
+    "log_loss": 0.5781677454178192,
+    "brier": 0.19958914466375322,
+    "ci95": {
+      "accuracy": [
+        0.6334104327186203,
+        0.7090082645226563
+      ],
+      "log_loss": [
+        0.5476972647316741,
+        0.6083564532949087
+      ],
+      "brier": [
+        0.1862220513283559,
+        0.21280985133550698
+      ]
+    },
+    "correct": 396
+  },
+  "bsl": {
+    "metrics": {
+      "n": 51,
+      "accuracy": 0.7254901960784313,
+      "log_loss": 0.5780958247383013,
+      "brier": 0.1963553833251612,
+      "ci95": {
+        "accuracy": [
+          0.5905334923922092,
+          0.8288572476535512
+        ],
+        "log_loss": [
+          0.5021104469085037,
+          0.6594094138920495
+        ],
+        "brier": [
+          0.16129770321793396,
+          0.23331743052172513
+        ]
+      },
+      "correct": 37
+    },
+    "pending_before": 51,
+    "pending_preview": 0
+  }
+}

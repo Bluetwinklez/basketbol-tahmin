@@ -90,7 +90,7 @@ def tbf_results(path):
     return rows
 
 
-def replay(repository, evidence):
+def replay(repository, evidence, validated_finals=None):
     frozen = frozen_bsl(repository)
     registry = read(repository / "data/competitions/TR_BSL_fixture_ids.json")
     federation_path = evidence / "tbf-results.json"
@@ -157,6 +157,8 @@ def replay(repository, evidence):
             game = next(g for g in check["games"] if g["event_id"] == event)
             if game["status"] != "final":
                 raise ValueError("Exact result did not settle")
+            if validated_finals is not None:
+                validated_finals.append((record["payload_sha256"], game))
             bucket["matched_local"] += 1
             matches.append(dict(week=int(week), event_id=event, source_event_id=board["source_event_id"],
                                 frozen_sha256=record["payload_sha256"],
