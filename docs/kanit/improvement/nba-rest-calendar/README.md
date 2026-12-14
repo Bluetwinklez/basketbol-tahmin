@@ -40,3 +40,29 @@ PYTHONPATH=src:. python scripts/record_nba_rest_shadow.py /path/to/fresh-snapsho
 ```
 
 Both arms use one common fresh-input Elo history and cutoff, with the parameters verified from #154. Only the candidate adds the prepublished fixed logit coefficient (0.2789810801434027, signed against the short-rest side). No fitting or winner scores are produced here. An incomplete prior date, a changed manifest, or reaching the earliest game by the time the file is ready prevents recording. The output is exclusive-create, research only. Verify the receipt and commit it before the first tip. Tested with 13 actual dual-source prior finals from Dec 10 ET and a synthetic outcome-leakage control; this is not yet a target-day record or a measured accuracy benefit.
+
+
+## December 14 recording attempt: source conflict, no frozen pairs
+
+Refreshed 112 of 112 NBA.com and ESPN boards covering October 20–December 14
+ET. All five prespecified candidates passed actual prior tip/end verification
+at 22:46:04 UTC, before the first target's December 15 00:00 UTC tip. The
+preflight receipt SHA-256 is
+`87c905d87e9786fa424c2539e80459b1ed60ff053072183ec302b4321fbf7aad`.
+
+The full Elo recording stopped on the October 20 ET opening board.
+[Official NBA event 0022600003](https://www.nba.com/game/okc-vs-sas-0022600003)
+and [ESPN event 401909090](https://www.espn.com/nba/game/_/gameId/401909090)
+match on ordered clubs, venue status and the 104–116 final. The NBA board
+shows a scheduled tip of 01:30 UTC on October 21 and actual tip 01:52:14
+UTC; ESPN's dated board and separate game summary give 01:50 UTC. This
+is not an exact scheduled-tip match. The recorder correctly left no
+forecast receipt. No events were dropped, times rewritten or coefficient
+changed. All 25 focused tests passed. This is a source-integrity result,
+not a model or scorecard change.
+
+Separately, the official
+[5:30 p.m. ET injury report](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_30PM.pdf)
+fetched at 22:45:46 UTC showed submissions for all ten teams in the five
+target games. This is report coverage only, not a model feature and not a
+claim that the rosters were injury-free.
