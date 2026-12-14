@@ -34,7 +34,7 @@ def source_url(match):
 
 def fields(root, match):
     raw = (root / f"{match}.html").read_bytes()
-    captured = utc((root / f"{match}.utc").read_text().strip())
+    captured = utc((root / f"{match}.utc").read_text(encoding="utf-8").strip())
     if not raw or len(raw) > MAX_BYTES or not captured < CUTOFF:
         raise ValueError(f"Missing, oversized or late capture: {match}")
     p = MatchFields()
