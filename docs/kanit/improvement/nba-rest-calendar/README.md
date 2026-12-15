@@ -66,3 +66,36 @@ Separately, the official
 fetched at 22:45:46 UTC showed submissions for all ten teams in the five
 target games. This is report coverage only, not a model feature and not a
 claim that the rosters were injury-free.
+
+
+## December 15 UTC: actual-clock validation and next slate readiness
+
+This is timing evidence only. Compared the prespecified December 14 ET
+fixture IDs to the official NBA actual tip timestamps, with exact NBA/ESPN
+scheduled identity and corroborated final status and scores. All five
+retained the same unique short-rest side when using actual-to-actual tip gaps.
+
+| NBA ID | Short-rest side | Actual gap (hours) |
+| --- | --- | ---: |
+| 0022600355 | Away | 27.50 |
+| 0022600358 | Home | 28.54 |
+| 0022600359 | Home | 26.00 |
+| 0022600362 | Home | 26.51 |
+| 0022600365 | Away | 25.00 |
+
+Separately, the two December 16 ET targets, [CLE at ORL](https://www.nba.com/game/cle-vs-orl-0022600372)
+and [SAS at TOR](https://www.nba.com/game/sas-vs-tor-0022600374), remained jointly scheduled for December 17
+00:00 and 00:30 UTC. Both home-side priors had corroborated finals and official actual clocks.
+The common visiting-side prior, [SAS at CLE, NBA ID 0022600366](https://www.nba.com/game/sas-vs-cle-0022600366),
+was still scheduled at 01:00 UTC December 16 at the Dec 15 22:52 UTC capture. Neither
+candidate was eligible for a pregame rest receipt at that check. Recheck after
+that prior is final and before the earliest target tips; the full-history
+cross-source agreement requirement still applies.
+
+SHA-256 of the local receipt:
+`5e224ada0894602d7d948daf895d5cc3480ac922259cd539bed0d65242863d58`.
+Fourteen dated boards (NBA.com and ESPN, December 10–16 ET) were captured.
+An offline replay verified the above and rejected five corrupted inputs:
+duplicate ID, changed scheduled tip, unfinalized past prior, discrepant
+scores and impossible final time. No forecasts were constructed after tip
+or published; no model, settlement or scorecard changed.
