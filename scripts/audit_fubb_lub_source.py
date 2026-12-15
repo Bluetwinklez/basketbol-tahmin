@@ -96,8 +96,11 @@ def main():
     parser.add_argument("standings", type=Path)
     parser.add_argument("--captured-at", required=True, type=datetime.fromisoformat)
     args = parser.parse_args()
-    result = audit(json.loads(args.fixtures.read_text()), json.loads(args.standings.read_text()),
-                   args.captured_at)
+    result = audit(
+        json.loads(args.fixtures.read_text(encoding="utf8")),
+        json.loads(args.standings.read_text(encoding="utf8")),
+        args.captured_at,
+    )
     print(json.dumps(result, sort_keys=True))
 
 
