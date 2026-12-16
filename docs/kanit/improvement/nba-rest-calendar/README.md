@@ -99,3 +99,24 @@ An offline replay verified the above and rejected five corrupted inputs:
 duplicate ID, changed scheduled tip, unfinalized past prior, discrepant
 scores and impossible final time. No forecasts were constructed after tip
 or published; no model, settlement or scorecard changed.
+
+## December 16 UTC: both local preflight candidates pass; no forecasts
+
+Fresh December 14–16 ET boards and the original validator accepted both
+fixtures. The shared previous game, [SAS at CLE](https://www.nba.com/game/sas-vs-cle-0022600366),
+finished 117–113 to San Antonio. The NBA records actual tip at 01:12:58 UTC
+and actual end at 03:48:32 UTC; ESPN corroborates the fixture and final.
+The verified away-side gaps to scheduled tip are 22.784 h (CLE at ORL)
+and 23.284 h (SAS at TOR). Preflight receipt SHA-256:
+`43a81cbe6be26cc9e1cd889cc6d1b7ccf3f390321d92d97af5698b6d857d4415`.
+
+Refetched the opening-day boards, and the unchanged full-history exact-match
+gate still rejects October 20 ET. Passing the immediate preflight does not
+bypass this requirement. No paired prediction or score was generated, no
+historical row was excluded and nothing was promoted.
+
+The separately published December 16 production scorecard added 25 scored
+basketball matches. A replay confirmed that the 551 older forecast probabilities
+and labels were unchanged; 21 of the 25 new matches were correct. The ten new
+NBA winners were rechecked against both providers and eight forecasts were correct.
+These are existing in-production forecasts settling, not outputs of this rest experiment.
