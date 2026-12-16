@@ -3,8 +3,11 @@ from datetime import date, datetime, timezone
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 
-from scripts.evaluate_football_team_scoreless import EN2_PLAYOFFS, adjust_zero, profile, regular_stage, transform
+from scripts.evaluate_football_team_scoreless import (
+    EN2_PLAYOFFS, REVIEWED, adjust_zero, apply_reviewed, profile, regular_stage, transform,
+)
 
 
 def test_zero_mass_change_preserves_positive_shape_and_total():
@@ -46,3 +49,25 @@ def test_en2_only_all_exact_playoff_identities_are_removed():
     assert regular_stage([regular, *playoffs], 'EN2') == [regular]
     assert regular_stage([regular, *playoffs[:-1]], 'EN2') == []
     assert regular_stage([regular], 'EN2') == [regular]
+
+
+@pytest.mark.parametrize('league, expected', [('NL1', (2, 0)), ('FR1', None)])
+def test_reviewed_regulation_evidence(league, expected):
+    digest, mid, day, home, away, decided, _ = REVIEWED[league]
+    r = dict(event_id=mid, date=day, home=home, away=away, status='unverified',
+             home_goals=None, away_goals=None, season='2025-26', league=league)
+    data, absent, day_known = apply_reviewed([r], league, digest)
+    assert r['status'] == 'unverified' and r['home_goals'] is None
+    assert day_known.isoformat() == decided
+    if expected is None:
+        assert not data and absent == (home, away)
+    else:
+        assert absent is None and len(data) == 1 and data[0]['status'] == 'final'
+        assert (data[0]['home_goals'], data[0]['away_goals']) == expected
+        assert data[0]['date'] == day
+    with pytest.raises(ValueError, match='hash changed'):
+        apply_reviewed([r], league, 'wrong')
+    with pytest.raises(ValueError, match='no longer matches'):
+        apply_reviewed([dict(r, home=away, away=home)], league, digest)
+    with pytest.raises(ValueError, match='one unverified'):
+        apply_reviewed([r, r], league, digest)
