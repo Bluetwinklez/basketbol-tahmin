@@ -1,0 +1,97 @@
+{
+  "frozen_receipt_lf_sha256": "210527a806def6810587317c29b3f9d5ffa569d400eb59c1652d4c16d4a89d0d",
+  "games": [
+    {
+      "away": "BOS",
+      "away_score": 111,
+      "baseline": {
+        "accuracy": 1,
+        "away_abs_error": 0.7420423586508207,
+        "brier": 0.23650989422056048,
+        "home_abs_error": 14.242292752267815,
+        "log_loss": 0.6661602832595566,
+        "margin_abs_error": 13.500250393617002,
+        "total_abs_error": 14.984335110918636
+      },
+      "candidate": {
+        "accuracy": 1,
+        "away_abs_error": 1.3187711516638672,
+        "brier": 0.19222817160636163,
+        "home_abs_error": 10.423269616815816,
+        "log_loss": 0.5770336848842919,
+        "margin_abs_error": 11.74204076847969,
+        "total_abs_error": 9.104498465151948
+      },
+      "end_utc": "2026-12-09T02:30:01+00:00",
+      "event_id": "401937079",
+      "home": "ATL",
+      "home_score": 97,
+      "model": "skor",
+      "nba_id": "0022601229",
+      "tip": "2026-12-09T00:00Z"
+    },
+    {
+      "away": "SAS",
+      "away_score": 109,
+      "baseline": {
+        "accuracy": 1,
+        "away_abs_error": 8.722234228032875,
+        "brier": 0.07108661658131893,
+        "home_abs_error": 17.641627475371564,
+        "log_loss": 0.3100922968120491,
+        "margin_abs_error": 8.91939324733869,
+        "total_abs_error": 26.36386170340444
+      },
+      "candidate": {
+        "accuracy": 1,
+        "away_abs_error": 3.8272551084898367,
+        "brier": 0.14799811250783984,
+        "home_abs_error": 17.554919869041314,
+        "log_loss": 0.4856538220611335,
+        "margin_abs_error": 13.727664760551473,
+        "total_abs_error": 21.38217497753115
+      },
+      "end_utc": "2026-12-09T05:22:06+00:00",
+      "event_id": "401937080",
+      "home": "MEM",
+      "home_score": 91,
+      "model": "skor",
+      "nba_id": "0022601230",
+      "tip": "2026-12-09T02:30Z"
+    }
+  ],
+  "recorded_at": "2026-12-08T07:54:36.401929+00:00",
+  "scope": "prospective NBA freshness shadow only",
+  "sources": [
+    {
+      "captured_at": "2026-12-09T05:25:24+00:00",
+      "sha256": "ec6fe3500b020954d823de9f403f2d07a6d71a528caf36251003b42bfa0bff5a",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261208"
+    },
+    {
+      "captured_at": "2026-12-09T05:25:26+00:00",
+      "sha256": "db695456fbee9157504f600330f12313e3ac733298fc2c35f63f76fbaa129173",
+      "url": "https://www.nba.com/games?date=2026-12-08"
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "accuracy": 1,
+      "away_abs_error": 4.732138293341848,
+      "brier": 0.15379825540093972,
+      "home_abs_error": 15.94196011381969,
+      "log_loss": 0.4881262900358028,
+      "margin_abs_error": 11.209821820477845,
+      "total_abs_error": 20.674098407161537
+    },
+    "candidate": {
+      "accuracy": 1,
+      "away_abs_error": 2.573013130076852,
+      "brier": 0.17011314205710074,
+      "home_abs_error": 13.989094742928565,
+      "log_loss": 0.5313437534727127,
+      "margin_abs_error": 12.734852764515582,
+      "total_abs_error": 15.24333672134155
+    }
+  }
+}

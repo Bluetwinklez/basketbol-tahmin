@@ -1,0 +1,507 @@
+{
+  "archives_openers": 3,
+  "base_sha256": "b47d00dbc49469d0511f23e1f2282a123e40302cca080aa3e6dcd85e619262b4",
+  "holdout": {
+    "baseline": {
+      "accuracy": 0.6,
+      "brier": 0.2683534938753592,
+      "log_loss": 0.7513950429076972
+    },
+    "games": 40,
+    "history_tip_before": "2026-11-30 00:00:00+00:00",
+    "recent": {
+      "accuracy": 0.65,
+      "brier": 0.25563382898952436,
+      "log_loss": 0.720619363837557
+    },
+    "test_begin": "2026-12-01 00:00:00+00:00"
+  },
+  "missing_through_dec_6": 333,
+  "missing_through_dec_7": 337,
+  "new_by_team": {
+    "ATL": 22,
+    "BOS": 22,
+    "BRK": 22,
+    "CHI": 22,
+    "CHO": 21,
+    "CLE": 23,
+    "DAL": 22,
+    "DEN": 21,
+    "DET": 21,
+    "GSW": 22,
+    "HOU": 23,
+    "IND": 23,
+    "LAC": 22,
+    "LAL": 23,
+    "MEM": 24,
+    "MIA": 22,
+    "MIL": 24,
+    "MIN": 24,
+    "NOP": 24,
+    "NYK": 22,
+    "OKC": 22,
+    "ORL": 21,
+    "PHI": 23,
+    "PHO": 22,
+    "POR": 23,
+    "SAC": 22,
+    "SAS": 23,
+    "TOR": 22,
+    "UTA": 24,
+    "WAS": 23
+  },
+  "official_checks": [
+    {
+      "espn_id": "401909088",
+      "nba_id": "0022600001",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401909089",
+      "nba_id": "0022600002",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401909090",
+      "nba_id": "0022600003",
+      "tip_delta_minutes": 20.0
+    },
+    {
+      "espn_id": "401909938",
+      "nba_id": "0022600189",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401909939",
+      "nba_id": "0022600190",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401909940",
+      "nba_id": "0022600191",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401909941",
+      "nba_id": "0022600192",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401909942",
+      "nba_id": "0022600193",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401909943",
+      "nba_id": "0022600194",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401909944",
+      "nba_id": "0022600195",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937096",
+      "nba_id": "0022601205",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937097",
+      "nba_id": "0022601206",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937098",
+      "nba_id": "0022601207",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937099",
+      "nba_id": "0022601208",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937101",
+      "nba_id": "0022601210",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937100",
+      "nba_id": "0022601209",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937102",
+      "nba_id": "0022601211",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937103",
+      "nba_id": "0022601212",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937104",
+      "nba_id": "0022601213",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937105",
+      "nba_id": "0022601214",
+      "tip_delta_minutes": 0.0
+    },
+    {
+      "espn_id": "401937106",
+      "nba_id": "0022601215",
+      "tip_delta_minutes": 0.0
+    }
+  ],
+  "semifinal_shadow": {
+    "fixture_captured_at": "2026-12-08T05:32:11.790139+00:00",
+    "fixture_sha256": "7f72601ebaa59532190446c2f57a8d940708a395708b8dabeece2c1cd246b49f",
+    "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261208",
+    "games": [
+      {
+        "away": "BOS",
+        "baseline": {
+          "dep_skor": 111.74204235865082,
+          "ev_kazanir": 0.48632282922001563,
+          "ev_skor": 111.24229275226782,
+          "fark": -0.49974960638299937,
+          "toplam": 222.98433511091864
+        },
+        "candidate": {
+          "dep_skor": 109.68122884833613,
+          "ev_kazanir": 0.4384383327292011,
+          "ev_skor": 107.42326961681582,
+          "fark": -2.25795923152031,
+          "toplam": 217.10449846515195
+        },
+        "event_id": "401937079",
+        "home": "ATL",
+        "model": "skor",
+        "tip": "2026-12-09 00:00:00+00:00"
+      },
+      {
+        "away": "SAS",
+        "baseline": {
+          "dep_skor": 117.72223422803287,
+          "ev_kazanir": 0.2666207354676656,
+          "ev_skor": 108.64162747537156,
+          "fark": -9.08060675266131,
+          "toplam": 226.36386170340444
+        },
+        "candidate": {
+          "dep_skor": 112.82725510848984,
+          "ev_kazanir": 0.3847052280744828,
+          "ev_skor": 108.55491986904131,
+          "fark": -4.272335239448526,
+          "toplam": 221.38217497753115
+        },
+        "event_id": "401937080",
+        "home": "MEM",
+        "model": "skor",
+        "tip": "2026-12-09 02:30:00+00:00"
+      }
+    ],
+    "recorded_at": "2026-12-08T07:54:36.401929+00:00",
+    "research_only": true
+  },
+  "source_receipts": [
+    {
+      "captured_at": "2026-12-08T05:27:12.654468+00:00",
+      "date": "2026-10-20",
+      "finals": 3,
+      "sha256": "32f211fd656ca4126290d2f70400e3b89c07c1fc97be0ad3a4af7e2a2621ae7b"
+    },
+    {
+      "captured_at": "2026-12-08T05:27:18.765247+00:00",
+      "date": "2026-10-21",
+      "finals": 11,
+      "sha256": "b55eb19edbfded6138749770f113443e1c87c6e0c323f9bcafa9c1d03995fe7f"
+    },
+    {
+      "captured_at": "2026-12-08T05:27:24.835512+00:00",
+      "date": "2026-10-22",
+      "finals": 2,
+      "sha256": "7760b95fba479c2c18025036b72734fdf53ad32b0b65a4bfb836fa50d02942d7"
+    },
+    {
+      "captured_at": "2026-12-08T05:27:31.113524+00:00",
+      "date": "2026-10-23",
+      "finals": 12,
+      "sha256": "2e850ad0901ebd0bb59c7023f5a91e9c2f36cd49adceda97782fe6a344f02bd2"
+    },
+    {
+      "captured_at": "2026-12-08T05:27:37.060815+00:00",
+      "date": "2026-10-24",
+      "finals": 8,
+      "sha256": "fcb604f6162368e27edc6e5f44518671120a930f427890e063bd6124c1429224"
+    },
+    {
+      "captured_at": "2026-12-08T05:27:43.239256+00:00",
+      "date": "2026-10-25",
+      "finals": 7,
+      "sha256": "ac61ae5d5f540abe2452f299dafbb73a7606702a522872b82edcf7893128f3ba"
+    },
+    {
+      "captured_at": "2026-12-08T05:27:49.184438+00:00",
+      "date": "2026-10-26",
+      "finals": 9,
+      "sha256": "2eaaa35dd51320d294cabb7dbe748d776c8c399e9ed2af7f5da041ae63878358"
+    },
+    {
+      "captured_at": "2026-12-08T05:27:55.368745+00:00",
+      "date": "2026-10-27",
+      "finals": 4,
+      "sha256": "8054bd94260606ef8558e0eb1484bf168da645826e2cb8b6c276ae64b75b1671"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:01.627336+00:00",
+      "date": "2026-10-28",
+      "finals": 12,
+      "sha256": "1ea55b553dc5fe49c1c6264ccd65dd967cb53f4b759cb8c2ddba12e886ffb5fa"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:07.360211+00:00",
+      "date": "2026-10-29",
+      "finals": 3,
+      "sha256": "a2fd74e72d95fc086df2fe9b97ea91d4e4b2a60340d0f1ff5a1b118b4f49784e"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:13.802679+00:00",
+      "date": "2026-10-30",
+      "finals": 10,
+      "sha256": "bcef914153690b47eba82c50010337bbefa12229aaab394a9b065f989c47660c"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:19.792779+00:00",
+      "date": "2026-10-31",
+      "finals": 7,
+      "sha256": "b020c910cfb5acb0de54b6f16fe2f9a7fb1069a8fdc7fad75bfbbd8e5195782c"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:25.967524+00:00",
+      "date": "2026-11-01",
+      "finals": 4,
+      "sha256": "bfb31d3ff62a9bd04fa9c289a4e579b63b95521293e4a132810a9b0eca5b6307"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:32.013257+00:00",
+      "date": "2026-11-02",
+      "finals": 15,
+      "sha256": "90696d767677bc26d3b2606c0363e098e19252276df445927825fb1047c18ef7"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:38.143358+00:00",
+      "date": "2026-11-03",
+      "finals": 0,
+      "sha256": "acd38fd48396a95871169cc9337201f344b0005aea1e36cf0e33e9d5e6505df2"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:44.388922+00:00",
+      "date": "2026-11-04",
+      "finals": 14,
+      "sha256": "c882c74c543bc20cde9057ac2fc065db5a187c1d10d17289c4a4ebf30b2c5551"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:50.231735+00:00",
+      "date": "2026-11-05",
+      "finals": 2,
+      "sha256": "15d05908322abbf9fdf09f2f62359db93fffbcefbda6e0873b9e280db6ec990a"
+    },
+    {
+      "captured_at": "2026-12-08T05:28:56.545923+00:00",
+      "date": "2026-11-06",
+      "finals": 9,
+      "sha256": "c542bdf68b0b5ae82d14192bfac63b60081981d13480391fe0b01ec31976884a"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:02.389364+00:00",
+      "date": "2026-11-07",
+      "finals": 7,
+      "sha256": "120823165063202446babe85e02dca96080556c9d04a16a65f81f545e33141f8"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:08.464795+00:00",
+      "date": "2026-11-08",
+      "finals": 7,
+      "sha256": "0924051e941ab6276d394eb655e1f889c2cf070111bdc9f561dab034c4183869"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:14.895568+00:00",
+      "date": "2026-11-09",
+      "finals": 8,
+      "sha256": "8cff4116c83b0e7667a729a3f7bb05be11e1c214aaca9d532ed1b8b7dd8d6757"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:20.903265+00:00",
+      "date": "2026-11-10",
+      "finals": 6,
+      "sha256": "036c272a799e4326676a00c578b6edcbf5788cf7996cf8464623a2bf711e94d7"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:26.992962+00:00",
+      "date": "2026-11-11",
+      "finals": 10,
+      "sha256": "d2047e8da45dbad1d6fdc985a4f56480664d8b7db3ab658d86c2fa2c34c6439c"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:33.018771+00:00",
+      "date": "2026-11-12",
+      "finals": 4,
+      "sha256": "f8b66cc5e14806e1a0fcf7484b70672d0e548a0168d76172c1f6bf01d9dec9fa"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:39.058106+00:00",
+      "date": "2026-11-13",
+      "finals": 9,
+      "sha256": "e81abadc19e71d932dda918276df1aa54224dbbd742ecccb1a8802b4985f22ea"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:45.205757+00:00",
+      "date": "2026-11-14",
+      "finals": 5,
+      "sha256": "1b7986d00a6905b11c491d75a1ee901586cb602ea282aa96ca1a003bad209f66"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:51.202982+00:00",
+      "date": "2026-11-15",
+      "finals": 9,
+      "sha256": "a60aad8a7af2ab088485898400e75d70ad460463830d58324e695d788845af60"
+    },
+    {
+      "captured_at": "2026-12-08T05:29:57.979469+00:00",
+      "date": "2026-11-16",
+      "finals": 8,
+      "sha256": "1f4f8e889b9a5fa33f0929130b6ef9701c63f6fe93cd0083ddd46c34743c6278"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:03.696933+00:00",
+      "date": "2026-11-17",
+      "finals": 5,
+      "sha256": "46539fdde38c2fdc6f19aef18b932e8c5688fde1ed4385da0b826020081a4679"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:09.708494+00:00",
+      "date": "2026-11-18",
+      "finals": 12,
+      "sha256": "3b9845672d70b69db8eaebe89990ff8c88a809fb6b1456509d7a75106b93627a"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:15.661704+00:00",
+      "date": "2026-11-19",
+      "finals": 4,
+      "sha256": "17b72d3fc824659deb5b45e88178a8c9d2f26888741f6ecbc19a496f34193b03"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:21.640380+00:00",
+      "date": "2026-11-20",
+      "finals": 9,
+      "sha256": "429f356a10819a1abe561b80c9d904cb620368f3a91832dc071b6cf5672c2bf3"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:27.899947+00:00",
+      "date": "2026-11-21",
+      "finals": 6,
+      "sha256": "3b7f7cf21c4747dbff651c91e4421321a6f8900ba25f44d5a10a3278d6f2f7cf"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:33.867611+00:00",
+      "date": "2026-11-22",
+      "finals": 7,
+      "sha256": "3e2c37e16b523a85229e6e136e486ed84df6779123e4d3ce50a7f6ad4ef91be9"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:40.069436+00:00",
+      "date": "2026-11-23",
+      "finals": 10,
+      "sha256": "52adf3d3ed3cbf15015bd034f865de1f441a54c49c912723778fc854523e3290"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:46.453367+00:00",
+      "date": "2026-11-24",
+      "finals": 3,
+      "sha256": "4b4fa4c3d04cdd4847a9e0d70843c236a1cb31b85c7d53440bceb6d00bf7c9d9"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:52.459374+00:00",
+      "date": "2026-11-25",
+      "finals": 9,
+      "sha256": "7cc685d11a4931bbcb6b4874a2f1c4b0738e7990c49d656e9b7b88cf0c2bc7bc"
+    },
+    {
+      "captured_at": "2026-12-08T05:30:58.149386+00:00",
+      "date": "2026-11-26",
+      "finals": 0,
+      "sha256": "acd38fd48396a95871169cc9337201f344b0005aea1e36cf0e33e9d5e6505df2"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:04.319288+00:00",
+      "date": "2026-11-27",
+      "finals": 11,
+      "sha256": "534de1086f75fcb5f9278ceb1788e45b5faf5b366374a3a6d7e737823590aa71"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:10.635472+00:00",
+      "date": "2026-11-28",
+      "finals": 5,
+      "sha256": "e2dba33f8c6b3ff57049fdef917a53d318e471966b7527aa0770317fd9e5c8a7"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:16.452148+00:00",
+      "date": "2026-11-29",
+      "finals": 10,
+      "sha256": "37cda989c6b1a63720f951dbebd09b5b570df2f468f7f518140b1b6e9e595e47"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:22.693955+00:00",
+      "date": "2026-11-30",
+      "finals": 7,
+      "sha256": "d344ef9ababd99bf6e75bce0b7337f316d460df436d4e0faaceef961b795cda2"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:28.948842+00:00",
+      "date": "2026-12-01",
+      "finals": 8,
+      "sha256": "43b61c6bdc09bbd0a6b2381d1ab2c5d46d51e2d670ba91d9472abc8c29c0e9e3"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:34.934591+00:00",
+      "date": "2026-12-02",
+      "finals": 11,
+      "sha256": "1f5b199ad1c59c42738e8eacdaacb342f181e192ff4a0b00f6118bd9fef9f597"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:41.327778+00:00",
+      "date": "2026-12-03",
+      "finals": 3,
+      "sha256": "0243d56a424e0561314a053ba8a2f519e55fd3a10c5ad2d114f8979d93804e0f"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:47.801606+00:00",
+      "date": "2026-12-04",
+      "finals": 2,
+      "sha256": "4153c96501d81bb8d2c11efcbce14f7766ea970b428195462617bbdca279ea8b"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:54.391029+00:00",
+      "date": "2026-12-05",
+      "finals": 2,
+      "sha256": "6c34bfd418113f86f8c62751dfe118436d521d3d76cfcb285ae883af01e53ef5"
+    },
+    {
+      "captured_at": "2026-12-08T05:31:59.461231+00:00",
+      "date": "2026-12-06",
+      "finals": 7,
+      "sha256": "b290e9d5113016d746fd226b11c596c807120a67a0c38d5621e3d2372ecdc4a9"
+    },
+    {
+      "captured_at": "2026-12-08T05:32:05.586345+00:00",
+      "date": "2026-12-07",
+      "finals": 4,
+      "sha256": "02877058d04c85de5cabd06bcdf29597d1a46f5b5610c9420bcc49786b0ab189"
+    }
+  ]
+}
