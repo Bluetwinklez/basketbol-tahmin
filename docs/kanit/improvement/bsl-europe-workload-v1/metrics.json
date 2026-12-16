@@ -1,0 +1,183 @@
+{
+  "archive_sha256": "ccc185897ac7267a636b3f07104b14384be5fd44e4bf6cef6401b60b0f10ea50",
+  "european_bundle_sha256": "06ecf8b02204281456ba2f0374c5e3bc248727818e12d81ea8bda7e5f93997c9",
+  "sources": [
+    {
+      "code": "E2023",
+      "source_url": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2023/games",
+      "raw_sha256": "0ec2583e32408e2ae4bc407caf76644d209d45634d5e621882d7bed69e0d8fff",
+      "listed": 331,
+      "matched_games": 74
+    },
+    {
+      "code": "U2023",
+      "source_url": "https://api-live.euroleague.net/v2/competitions/U/seasons/U2023/games",
+      "raw_sha256": "d9e229df433b2bffa9eedabc5323a05f2de586b9e90aeea823011819bcacd363",
+      "listed": 195,
+      "matched_games": 42
+    },
+    {
+      "code": "E2024",
+      "source_url": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2024/games",
+      "raw_sha256": "2ffb03caaee2a2505cf5f46c296a433b4ded645fb1ee284d6b6e6656a3d279fd",
+      "listed": 330,
+      "matched_games": 76
+    },
+    {
+      "code": "U2024",
+      "source_url": "https://api-live.euroleague.net/v2/competitions/U/seasons/U2024/games",
+      "raw_sha256": "75d5916527e4d93cedbd8cb360b5e75a4055c48c3a0234777efdb3a6cf11f8c9",
+      "listed": 196,
+      "matched_games": 59
+    },
+    {
+      "code": "E2025",
+      "source_url": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2025/games",
+      "raw_sha256": "5aa4937a6915219985ae2eab1a30bbecf670c16c87f13d4ce5f83a1f6874950e",
+      "listed": 402,
+      "matched_games": 79
+    },
+    {
+      "code": "U2025",
+      "source_url": "https://api-live.euroleague.net/v2/competitions/U/seasons/U2025/games",
+      "raw_sha256": "36bda3bfe6cf9d9a39a8fbf41b36eda20e112fc8bdd60b665f8ac5f8f1ffc4d5",
+      "listed": 195,
+      "matched_games": 63
+    }
+  ],
+  "result_sha256": "7797eb2875b837af2963548d44ef27eaa5aa19d36f0214218de21e0fad6b9d27",
+  "overall": {
+    "matches": 525,
+    "days": 243,
+    "metrics": {
+      "accuracy": {
+        "domestic": 0.7028571428571428,
+        "with_europe": 0.7104761904761905,
+        "delta": 0.007619047619047619,
+        "paired_day_ci95": [
+          -0.010870058391856703,
+          0.02682250221043323
+        ]
+      },
+      "brier": {
+        "domestic": 0.1991241092142913,
+        "with_europe": 0.19683976067353626,
+        "delta": -0.0022843485407550413,
+        "paired_day_ci95": [
+          -0.0070456757448969344,
+          0.0025689381565682777
+        ]
+      },
+      "log_loss": {
+        "domestic": 0.5838766812012348,
+        "with_europe": 0.5852046779185005,
+        "delta": 0.0013279967172655132,
+        "paired_day_ci95": [
+          -0.011892753191286737,
+          0.015511157993794019
+        ]
+      }
+    }
+  },
+  "by_season": {
+    "2024-25": {
+      "matches": 264,
+      "days": 123,
+      "metrics": {
+        "accuracy": {
+          "domestic": 0.6704545454545454,
+          "with_europe": 0.6893939393939394,
+          "delta": 0.01893939393939394,
+          "paired_day_ci95": [
+            -0.012101731887890004,
+            0.053382141207791146
+          ]
+        },
+        "brier": {
+          "domestic": 0.20906003520064959,
+          "with_europe": 0.20660331077261837,
+          "delta": -0.0024567244280311964,
+          "paired_day_ci95": [
+            -0.011169368974370509,
+            0.0062024197321846365
+          ]
+        },
+        "log_loss": {
+          "domestic": 0.6037946765719664,
+          "with_europe": 0.6086666394109022,
+          "delta": 0.00487196283893576,
+          "paired_day_ci95": [
+            -0.018930797073317067,
+            0.03037429407508182
+          ]
+        }
+      }
+    },
+    "2025-26": {
+      "matches": 261,
+      "days": 120,
+      "metrics": {
+        "accuracy": {
+          "domestic": 0.735632183908046,
+          "with_europe": 0.7318007662835249,
+          "delta": -0.0038314176245210726,
+          "paired_day_ci95": [
+            -0.02371776773950687,
+            0.015811845159671236
+          ]
+        },
+        "brier": {
+          "domestic": 0.18907397718211277,
+          "with_europe": 0.18696398586067156,
+          "delta": -0.002109991321441229,
+          "paired_day_ci95": [
+            -0.006598465175383198,
+            0.0023398310381008993
+          ]
+        },
+        "log_loss": {
+          "domestic": 0.5637297433549778,
+          "with_europe": 0.5614730387077953,
+          "delta": -0.002256704647182555,
+          "paired_day_ci95": [
+            -0.014846252171991958,
+            0.011764325264449567
+          ]
+        }
+      }
+    }
+  },
+  "unequal_workload": {
+    "matches": 187,
+    "days": 119,
+    "metrics": {
+      "accuracy": {
+        "domestic": 0.7593582887700535,
+        "with_europe": 0.786096256684492,
+        "delta": 0.026737967914438502,
+        "paired_day_ci95": [
+          -0.010930462979643308,
+          0.06897010271460012
+        ]
+      },
+      "brier": {
+        "domestic": 0.17476012396895238,
+        "with_europe": 0.16860608007513908,
+        "delta": -0.006154043893813266,
+        "paired_day_ci95": [
+          -0.017958062821655928,
+          0.005517624433487027
+        ]
+      },
+      "log_loss": {
+        "domestic": 0.5323552292233544,
+        "with_europe": 0.5356440080285011,
+        "delta": 0.0032887788051466004,
+        "paired_day_ci95": [
+          -0.03132088842189788,
+          0.040239634029545016
+        ]
+      }
+    }
+  }
+}
