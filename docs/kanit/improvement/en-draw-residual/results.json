@@ -1,0 +1,582 @@
+{
+  "evidence_kind": "exploratory_retrospective_not_live",
+  "input_sha256": {
+    "data/football/EN1_2010-11.json.gz": "ebea0ebf8b5ab64d0b82142436acb9c21026dd7acb99956a6e44274fefa5217f",
+    "data/football/EN1_2011-12.json.gz": "27c553295a539b7a85251620922dc2fe8cb964fafa8aef4f5052b7863ebc9fac",
+    "data/football/EN1_2012-13.json.gz": "9c54d1ac6c73e323e7c836db6ebbe2c2ccc88465e991e3955792610fb4bea06e",
+    "data/football/EN1_2013-14.json.gz": "4644aed849c91f964fdf0193548596b500fed019ddbdf0b930dbe4a084025361",
+    "data/football/EN1_2014-15.json.gz": "dd55d9326bfdec20d358ba29e31ebf29081bd8177eeeb1704a8950b3a1680c3e",
+    "data/football/EN1_2015-16.json.gz": "3eabc8ff9d15063078f9e01ab90ca909db1f6d765759111c63ad7a2ffd550f1b",
+    "data/football/EN1_2016-17.json.gz": "3639319e8bfacedc92cea155812e563d5537f7aec030ccca55fe2d99108406a6",
+    "data/football/EN1_2017-18.json.gz": "cd0f1b52ed77f3c9575052b957d8e3b2e357ce1d3c49ec50b60fb8759800b1cc",
+    "data/football/EN1_2018-19.json.gz": "be46dc63deb49c2a714fefa773290492f36fb57e1dbaab0fd807aa70d12514a6",
+    "data/football/EN1_2019-20.json.gz": "729a9852431c8109f3d17926aba5ac4646edb54bd9ef19c33220b1a4955f0e67",
+    "data/football/EN1_2020-21.json.gz": "22ca3c15123f71a91a3272ef8052edee425e58af1d6ed5a030f50060a376d136",
+    "data/football/EN1_2021-22.json.gz": "90bce138aa974706b8dadf1e2139e70f934dee8537d4bf1d373b7d4044b48319",
+    "data/football/EN1_2022-23.json.gz": "8bc5daf79e2a19cbfa27ee7f51e5aba32772e4fa654840490ccd52f53a5267e5",
+    "data/football/EN1_2023-24.json.gz": "4701cee68149322739d36f52d9edae78f05b4bccb94c0d4631c7a93d948b91a9",
+    "data/football/EN1_2024-25.json.gz": "acbc644c070a5ff16c8f8413f0f8f7a6fe65514749a0079739c8ae33428e8c47",
+    "data/football/EN1_2025-26.json.gz": "4213ba20190386f46ac6ff5738d15aa0fe89be4f2d24306b9db71087375976e4",
+    "data/football/EN1_2026-27.json.gz": "49c56c144ae4719d1a2a6f30bb54d6783ed314acc04f0153ecb3fa0e7aa64209",
+    "data/football/EN2_2010-11.json.gz": "b39e1008a367616e14b3d162c46ec11155ed787c3dbc99a3a4ac112a11b6de54",
+    "data/football/EN2_2011-12.json.gz": "6c45404d9adc49692d5cf4d917859c0e4c8ae2b91281fa52af83dfe8010ad2b8",
+    "data/football/EN2_2012-13.json.gz": "ba0868038440a2304b73ee2282255cc3048356ac3ab5ab0bbb57eba506d48adb",
+    "data/football/EN2_2013-14.json.gz": "d71a75046e6b29e29bffefcb0a10c4e4d68955e355735f1b4ac9feb5fa2d391d",
+    "data/football/EN2_2014-15.json.gz": "705807270720fb1b44d6770bc4f1caff4e017cdf6e1a985ff7d15a85f0a2b024",
+    "data/football/EN2_2015-16.json.gz": "f4152a141d06e1fc605bf553e8de692702fa7d5461af1d0fbe2c2d3734fa09e1",
+    "data/football/EN2_2018-19.json.gz": "d20dec163b1995903e19de06ba4ce21e4167358a7df88f97622f1af367bd4b3a",
+    "data/football/EN2_2019-20.json.gz": "bd2287291ff73f42c8ea9ce0c66d4bb0841b295c7b4143c0aa7de3d9a8522438",
+    "data/football/EN2_2020-21.json.gz": "f2606d3d5f914b0c9a6ce8c1ca1a004c466f483c82d8ffe83afe8b35092e13f0",
+    "data/football/EN2_2021-22.json.gz": "99f66d17bbf3c5041c62ab713f92d5014ab507e48facc429db434da831eeb271",
+    "data/football/EN2_2022-23.json.gz": "2addb438fa9f2f89564b30cc65f0cba8aefe6dcdcbce00ad7060a1d97329169a",
+    "data/football/EN2_2023-24.json.gz": "e2964d01ed4151885b300133e3d884cab4815edd684ec6d11e3fd9729ebaeb06",
+    "data/football/EN2_2024-25.json.gz": "e5966b5f8d415aa04970e1e4c318a8db4477470189579c76cca19fcf29a6ace0",
+    "data/football/EN2_2025-26.json.gz": "bb8f92e53847343ef1217386918c70726886a6f4b2000ec60b3f7f529d8a31f2",
+    "data/football/EN2_2026-27.json.gz": "ffbc94de079513fcc10e31f114431290fe1963eddfe54d8cdb29460c171b6002",
+    "data/football/fixture_reviews.json": "9d65f5453756957703a4f5f522c509e90133a8b6dcd29df465bb21d91cb92f47"
+  },
+  "script_sha256": "88affc6d83c7acd4ac347942b8fc7115a410ba751feaa7a94433a282f8ebf24f",
+  "min_result_age_days": 2,
+  "lookback_days": 365,
+  "shrink_matches": 12,
+  "ridge": 0.005,
+  "production_changed": false,
+  "leagues": {
+    "EN1": {
+      "2025-26": {
+        "calibration_games": 380,
+        "intercept_only": [
+          0.1054115402873929
+        ],
+        "club_with_intercept": [
+          0.09687729807784783,
+          0.08206196405695727
+        ],
+        "opponent": {
+          "games": 380,
+          "accuracy": 0.46842105263157896,
+          "log_loss": 1.0328844916212157,
+          "brier": 0.6200175683243768,
+          "correct": 178,
+          "actual_draws": 104,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.2403166797704986
+        },
+        "draw_intercept": {
+          "games": 380,
+          "accuracy": 0.46842105263157896,
+          "log_loss": 1.0303967510641696,
+          "brier": 0.6190017497052158,
+          "correct": 178,
+          "actual_draws": 104,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.26002316135180287
+        },
+        "club_residual": {
+          "games": 380,
+          "accuracy": 0.46842105263157896,
+          "log_loss": 1.0303352405904063,
+          "brier": 0.6189549800005657,
+          "correct": 178,
+          "actual_draws": 104,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.25973730022386365
+        },
+        "changes_vs_opponent": {
+          "draw_intercept": {
+            "accuracy": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": -0.002487740557047599,
+              "day_block_95_interval": [
+                -0.007296744899553368,
+                0.002339650727501031
+              ]
+            },
+            "brier": {
+              "delta": -0.0010158186191602746,
+              "day_block_95_interval": [
+                -0.003793234933440551,
+                0.0018691264971873965
+              ]
+            }
+          },
+          "club_residual": {
+            "accuracy": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": -0.0025492510308106524,
+              "day_block_95_interval": [
+                -0.007243711367893031,
+                0.0022316081993844694
+              ]
+            },
+            "brier": {
+              "delta": -0.001062588323810693,
+              "day_block_95_interval": [
+                -0.0038825507053787773,
+                0.0017641421848791563
+              ]
+            }
+          }
+        }
+      },
+      "2026-27": {
+        "calibration_games": 380,
+        "intercept_only": [
+          0.17111782429175115
+        ],
+        "club_with_intercept": [
+          0.16435649340664507,
+          0.0811309898020935
+        ],
+        "opponent": {
+          "games": 140,
+          "accuracy": 0.45,
+          "log_loss": 1.039384857386874,
+          "brier": 0.6246252967877073,
+          "correct": 63,
+          "actual_draws": 42,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.24553724311110037
+        },
+        "draw_intercept": {
+          "games": 140,
+          "accuracy": 0.45,
+          "log_loss": 1.0328486344393708,
+          "brier": 0.6211225588561093,
+          "correct": 63,
+          "actual_draws": 42,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.2785140188498327
+        },
+        "club_residual": {
+          "games": 140,
+          "accuracy": 0.45,
+          "log_loss": 1.0320766637183163,
+          "brier": 0.6207623545152771,
+          "correct": 63,
+          "actual_draws": 42,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.2807211369260496
+        },
+        "changes_vs_opponent": {
+          "draw_intercept": {
+            "accuracy": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": -0.006536222947502974,
+              "day_block_95_interval": [
+                -0.019259748186527776,
+                0.006223544402045907
+              ]
+            },
+            "brier": {
+              "delta": -0.0035027379315983134,
+              "day_block_95_interval": [
+                -0.011447562883207614,
+                0.004312885897865075
+              ]
+            }
+          },
+          "club_residual": {
+            "accuracy": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": -0.007308193668557846,
+              "day_block_95_interval": [
+                -0.021525899382868034,
+                0.0063264665499954496
+              ]
+            },
+            "brier": {
+              "delta": -0.003862942272430676,
+              "day_block_95_interval": [
+                -0.012793152874566796,
+                0.0045039166169215696
+              ]
+            }
+          }
+        }
+      }
+    },
+    "EN2": {
+      "2025-26": {
+        "calibration_games": 557,
+        "intercept_only": [
+          0.10167621300916993
+        ],
+        "club_with_intercept": [
+          0.12043744385272513,
+          -0.24585122632114198
+        ],
+        "opponent": {
+          "games": 557,
+          "accuracy": 0.4380610412926391,
+          "log_loss": 1.063651388136236,
+          "brier": 0.6424684513059162,
+          "correct": 244,
+          "actual_draws": 149,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.26127683514309313
+        },
+        "draw_intercept": {
+          "games": 557,
+          "accuracy": 0.4380610412926391,
+          "log_loss": 1.0640292684293975,
+          "brier": 0.6427213238975024,
+          "correct": 244,
+          "actual_draws": 149,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.2813197249300389
+        },
+        "club_residual": {
+          "games": 557,
+          "accuracy": 0.4380610412926391,
+          "log_loss": 1.065019859176095,
+          "brier": 0.6433351651536648,
+          "correct": 244,
+          "actual_draws": 149,
+          "draw_picks": 4,
+          "draw_hits": 1,
+          "mean_draw_probability": 0.2838696312567158
+        },
+        "changes_vs_opponent": {
+          "draw_intercept": {
+            "accuracy": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": 0.0003778802931612988,
+              "day_block_95_interval": [
+                -0.0037114673025407906,
+                0.0043459252449457135
+              ]
+            },
+            "brier": {
+              "delta": 0.00025287259158663435,
+              "day_block_95_interval": [
+                -0.0022847934766766238,
+                0.0026398430832578444
+              ]
+            }
+          },
+          "club_residual": {
+            "accuracy": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                -0.004903996482313855,
+                0.005190536302195461
+              ]
+            },
+            "log_loss": {
+              "delta": 0.0013684710398595907,
+              "day_block_95_interval": [
+                -0.0033659561476788455,
+                0.0061555502091457225
+              ]
+            },
+            "brier": {
+              "delta": 0.0008667138477480796,
+              "day_block_95_interval": [
+                -0.002187599921662965,
+                0.003934173561978651
+              ]
+            }
+          }
+        }
+      },
+      "2026-27": {
+        "calibration_games": 557,
+        "intercept_only": [
+          0.03130094907036207
+        ],
+        "club_with_intercept": [
+          0.030285648568617346,
+          0.034795837847670485
+        ],
+        "opponent": {
+          "games": 240,
+          "accuracy": 0.43333333333333335,
+          "log_loss": 1.073647427561768,
+          "brier": 0.6500555751931534,
+          "correct": 104,
+          "actual_draws": 66,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.25334760610834095
+        },
+        "draw_intercept": {
+          "games": 240,
+          "accuracy": 0.43333333333333335,
+          "log_loss": 1.073062578098545,
+          "brier": 0.6497928998898652,
+          "correct": 104,
+          "actual_draws": 66,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.2592979980421338
+        },
+        "club_residual": {
+          "games": 240,
+          "accuracy": 0.43333333333333335,
+          "log_loss": 1.0730068421465402,
+          "brier": 0.649795963065402,
+          "correct": 104,
+          "actual_draws": 66,
+          "draw_picks": 0,
+          "draw_hits": 0,
+          "mean_draw_probability": 0.2593862384767159
+        },
+        "changes_vs_opponent": {
+          "draw_intercept": {
+            "accuracy": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": -0.0005848494632227135,
+              "day_block_95_interval": [
+                -0.0023360737243362777,
+                0.0009743126550917945
+              ]
+            },
+            "brier": {
+              "delta": -0.0002626753032882136,
+              "day_block_95_interval": [
+                -0.0013099988633256052,
+                0.0006928868106002049
+              ]
+            }
+          },
+          "club_residual": {
+            "accuracy": {
+              "delta": 0.0,
+              "day_block_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": -0.0006405854152276911,
+              "day_block_95_interval": [
+                -0.0023794252127431323,
+                0.0008186043440566344
+              ]
+            },
+            "brier": {
+              "delta": -0.0002596121277518203,
+              "day_block_95_interval": [
+                -0.0012985817329787695,
+                0.0006557511919389114
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "2025-26": {
+      "opponent": {
+        "games": 937,
+        "accuracy": 0.4503735325506937,
+        "log_loss": 1.0511738847470067,
+        "brier": 0.6333635040988879,
+        "correct": 422,
+        "actual_draws": 253,
+        "draw_picks": 0,
+        "draw_hits": 0,
+        "mean_draw_probability": 0.25277645196103765
+      },
+      "draw_intercept": {
+        "games": 937,
+        "accuracy": 0.4503735325506937,
+        "log_loss": 1.0503896135747688,
+        "brier": 0.633101859443853,
+        "correct": 422,
+        "actual_draws": 253,
+        "draw_picks": 0,
+        "draw_hits": 0,
+        "mean_draw_probability": 0.27268291152584495
+      },
+      "club_residual": {
+        "games": 937,
+        "accuracy": 0.4503735325506937,
+        "log_loss": 1.050953525064503,
+        "brier": 0.6334477901716176,
+        "correct": 422,
+        "actual_draws": 253,
+        "draw_picks": 4,
+        "draw_hits": 1,
+        "mean_draw_probability": 0.2740827734205538
+      },
+      "changes_vs_opponent": {
+        "draw_intercept": {
+          "accuracy": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0007842711722382541,
+            "day_block_95_interval": [
+              -0.003804835939310562,
+              0.002238728737775057
+            ]
+          },
+          "brier": {
+            "delta": -0.0002616446550343106,
+            "day_block_95_interval": [
+              -0.002103018524933638,
+              0.001536856741432986
+            ]
+          }
+        },
+        "club_residual": {
+          "accuracy": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              -0.0031480364968652728,
+              0.0030526661362379314
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0002203596825040083,
+            "day_block_95_interval": [
+              -0.003753662998660488,
+              0.0031270648284256065
+            ]
+          },
+          "brier": {
+            "delta": 8.428607272958058e-05,
+            "day_block_95_interval": [
+              -0.0021104278723917624,
+              0.002190597151367043
+            ]
+          }
+        }
+      }
+    },
+    "2026-27": {
+      "opponent": {
+        "games": 380,
+        "accuracy": 0.4394736842105263,
+        "log_loss": 1.0610243753920692,
+        "brier": 0.6406865252543048,
+        "correct": 167,
+        "actual_draws": 108,
+        "draw_picks": 0,
+        "draw_hits": 0,
+        "mean_draw_probability": 0.2504701039514628
+      },
+      "draw_intercept": {
+        "games": 380,
+        "accuracy": 0.4394736842105263,
+        "log_loss": 1.058246914645165,
+        "brier": 0.6392301426669027,
+        "correct": 167,
+        "actual_draws": 108,
+        "draw_picks": 0,
+        "draw_hits": 0,
+        "mean_draw_probability": 0.26637758465549655
+      },
+      "club_residual": {
+        "games": 380,
+        "accuracy": 0.4394736842105263,
+        "log_loss": 1.0579273027256157,
+        "brier": 0.6390993704416713,
+        "correct": 167,
+        "actual_draws": 108,
+        "draw_picks": 0,
+        "draw_hits": 0,
+        "mean_draw_probability": 0.26724646422120724
+      },
+      "changes_vs_opponent": {
+        "draw_intercept": {
+          "accuracy": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": -0.002777460746904915,
+            "day_block_95_interval": [
+              -0.00749738676812018,
+              0.001852229647255301
+            ]
+          },
+          "brier": {
+            "delta": -0.0014563825874024604,
+            "day_block_95_interval": [
+              -0.004293466706943179,
+              0.0012811333426692767
+            ]
+          }
+        },
+        "club_residual": {
+          "accuracy": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0030970726664545905,
+            "day_block_95_interval": [
+              -0.00845719990524419,
+              0.0019473807334043408
+            ]
+          },
+          "brier": {
+            "delta": -0.0015871548126335038,
+            "day_block_95_interval": [
+              -0.0048098394263845655,
+              0.0014793251324957788
+            ]
+          }
+        }
+      }
+    }
+  }
+}
