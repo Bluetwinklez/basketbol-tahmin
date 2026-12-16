@@ -1,0 +1,79 @@
+{
+  "archive_sha256": "ff8708583942a0c98e2225086a35e3c54daff09ba2d308f0c39b22d23de0c1db",
+  "baseline": "cba-ridge-per40-v1",
+  "shrink_zero_pseudogames": 40,
+  "same_date_finals_allowed": false,
+  "seasons": {
+    "2023-24": {
+      "games": 563,
+      "winner_correct_both": 420,
+      "accuracy_both": 0.7460035523978685,
+      "binary_brier_both": 0.17862036530475786,
+      "log_loss_both": 0.5332905000382883,
+      "baseline_total_mae": 16.838302006727716,
+      "candidate_total_mae": 15.73177262725898,
+      "baseline_total_bias_prediction_minus_actual": -8.932666362464104,
+      "candidate_total_bias_prediction_minus_actual": -2.762612196884067,
+      "candidate_minus_baseline_total_mae_week_bootstrap95": [
+        -1.5147939261533323,
+        -0.6920531438878764
+      ]
+    },
+    "2024-25": {
+      "games": 497,
+      "winner_correct_both": 373,
+      "accuracy_both": 0.7505030181086519,
+      "binary_brier_both": 0.16586047596927192,
+      "log_loss_both": 0.5021921464354744,
+      "baseline_total_mae": 15.931811279399074,
+      "candidate_total_mae": 15.976159178201662,
+      "baseline_total_bias_prediction_minus_actual": 1.3554076440759575,
+      "candidate_total_bias_prediction_minus_actual": 2.2296316312854554,
+      "candidate_minus_baseline_total_mae_week_bootstrap95": [
+        -0.21005816808662206,
+        0.293773105000842
+      ]
+    },
+    "2025-26": {
+      "games": 453,
+      "winner_correct_both": 329,
+      "accuracy_both": 0.7262693156732892,
+      "binary_brier_both": 0.17764090241479732,
+      "log_loss_both": 0.5209519832329,
+      "baseline_total_mae": 14.160717844882635,
+      "candidate_total_mae": 14.184029753346442,
+      "baseline_total_bias_prediction_minus_actual": -0.23810595723985345,
+      "candidate_total_bias_prediction_minus_actual": -0.5614505168104181,
+      "candidate_minus_baseline_total_mae_week_bootstrap95": [
+        -0.052559336047141324,
+        0.09675563689217806
+      ]
+    },
+    "2026-27": {
+      "games": 25,
+      "winner_correct_both": 14,
+      "accuracy_both": 0.56,
+      "binary_brier_both": 0.2716324223161417,
+      "log_loss_both": 0.7627625527410786,
+      "baseline_total_mae": 12.725820419921465,
+      "candidate_total_mae": 12.929604203800691,
+      "baseline_total_bias_prediction_minus_actual": -1.6853388857784126,
+      "candidate_total_bias_prediction_minus_actual": -1.2793103182588061,
+      "candidate_minus_baseline_total_mae_week_bootstrap95": [
+        0.0,
+        0.6099158865171261
+      ]
+    }
+  },
+  "all_archived_test_rows": {
+    "games": 1538,
+    "winner_correct_both": 1136,
+    "accuracy_both": 0.7386215864759428,
+    "binary_brier_both": 0.175720456160672,
+    "log_loss_both": 0.5233370354505967,
+    "baseline_total_mae": 15.689873166371205,
+    "candidate_total_mae": 15.309326842700901,
+    "baseline_total_bias_prediction_minus_actual": -2.9294206981376156,
+    "candidate_total_bias_prediction_minus_actual": -0.4769464162343616
+  }
+}
