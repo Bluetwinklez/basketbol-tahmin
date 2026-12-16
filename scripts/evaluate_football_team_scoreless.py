@@ -25,6 +25,15 @@ EN2_PLAYOFFS = {
     ('2026-05-12', 'southampton fc', 'middlesbrough fc'),
     ('2026-05-23', 'hull city afc', 'middlesbrough fc'),
 }
+# Exact historical controls, not a live collector or a generic cancellation rule.
+REVIEWED = {
+    'FR1': ('36b9239b431f57aa9c21d21d9f8dc7199a565c3fd31cdbed803798d0bc4a8933',
+            'FR1_3f96c85008e6ebd98fe22c78', '2026-05-17', 'fc nantes', 'toulouse fc',
+            '2026-05-27', None),
+    'NL1': ('edd79a3a226463f363e5b7369caf48eacbd133d0f0519ef6ce40bebab24febd6',
+            'NL1_408a28da043ec8734519bccc', '2026-05-10', 'nac breda', 'sc heerenveen',
+            '2026-05-11', (2, 0)),
+}
 SHRINKAGE = 0.5
 CAP = 0.10
 
@@ -42,11 +51,32 @@ def regular_stage(rows, league):
     return [row for row in rows if identity(row) not in EN2_PLAYOFFS]
 
 
-def profile(rows, league):
+def apply_reviewed(rows, league, digest):
+    """Return a separate regulation-only research view with exact provenance."""
+    expected, mid, match_day, home, away, decided, full_score = REVIEWED[league]
+    if digest != expected:
+        raise ValueError(f'{league}: reviewed archive hash changed')
+    partial = [r for r in rows if r.get('status') != 'final']
+    if len(partial) != 1:
+        raise ValueError(f'{league}: expected one unverified fixture')
+    [row] = partial
+    if (tuple(row[k] for k in ('event_id', 'date', 'home', 'away'))
+            != (mid, match_day, home, away)
+            or row['status'] != 'unverified'
+            or row['home_goals'] is not None or row['away_goals'] is not None
+            or row['season'] != PRIOR or row['league'] != league):
+        raise ValueError(f'{league}: reviewed fixture no longer matches')
+    result = [r for r in rows if r is not row]
+    if full_score is not None:
+        result.append(dict(row, status='final', home_goals=full_score[0], away_goals=full_score[1]))
+    return result, (home, away) if full_score is None else None, date.fromisoformat(decided)
+
+
+def profile(rows, league, *, nonregulation_pair=None):
     """Refuse non-complete or misidentified season aggregates."""
     rows = regular_stage(rows, league)
     n = TEAM_COUNTS[league]
-    if len(rows) != n * (n - 1):
+    if len(rows) != n * (n - 1) - int(nonregulation_pair is not None):
         return None
     teams = defaultdict(lambda: ([], []))
     pairs = set()
@@ -64,7 +94,7 @@ def profile(rows, league):
         teams[h][1].append(ga)
         teams[a][0].append(ga)
         teams[a][1].append(gf)
-    if len(teams) != n:
+    if len(teams) != n or nonregulation_pair in pairs:
         return None
     def residual(values):
         return float(np.mean(np.asarray(values) == 0) - math.exp(-np.mean(values)))
@@ -114,7 +144,7 @@ def scores(games, p):
                 picks_draw=int(sum(best == 1)), correct_draws=int(sum((best == 1) & (y == 1))))
 
 
-def report(root):
+def report(root, reviewed=()):
     ledger = root / 'data/football_ledger'
     records = [json.loads(p.read_text(encoding='utf8')) for p in sorted((ledger/'forecasts').glob('*.json'))]
     latest = json.loads((ledger/'latest.json').read_text(encoding='utf8'))
@@ -132,8 +162,19 @@ def report(root):
     for league in TEAM_COUNTS:
         path = root / f'data/football/{league}_{PRIOR}.json.gz'
         raw = path.read_bytes()
-        profiles[league] = profile(json.loads(gzip.decompress(raw))['rows'], league)
-        sources[league] = dict(sha256=sha256(raw).hexdigest(), complete=profiles[league] is not None)
+        digest = sha256(raw).hexdigest()
+        rows = json.loads(gzip.decompress(raw))['rows']
+        if league in reviewed:
+            projected, absent, decided = apply_reviewed(rows, league, digest)
+            if (fit := profile(projected, league, nonregulation_pair=absent)) is None:
+                raise ValueError(f'{league}: projected archive is not complete for regulation')
+            profiles[league] = (max(fit[0], decided), fit[1])
+            sources[league] = dict(sha256=digest, complete=absent is None,
+                                   regulation_games=len(projected), evidence_day=decided.isoformat(),
+                                   reviewed_case='resumed_final' if absent is None else 'administrative_excluded')
+        else:
+            profiles[league] = profile(rows, league)
+            sources[league] = dict(sha256=digest, complete=profiles[league] is not None)
     tested = [transform(g, index[g.league, g.event_id, g.frozen_at.isoformat()], profiles) for g in games]
     def paired(ids):
         subset = [games[i] for i in ids]
@@ -152,4 +193,6 @@ def report(root):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
-    print(json.dumps(report(cli.parse_args().root), indent=2, allow_nan=False))
+    cli.add_argument('--reviewed', action='append', choices=sorted(REVIEWED), default=[])
+    args = cli.parse_args()
+    print(json.dumps(report(args.root, args.reviewed), indent=2, allow_nan=False))
