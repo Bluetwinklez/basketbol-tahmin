@@ -1,0 +1,162 @@
+{
+  "league": "TR_BSL",
+  "provenance": {
+    "data/competitions/TR_BSL.parquet": "6a0f66e757432ac9a06f908d41d8128a276155fb59308a2570b775b8674229f7"
+  },
+  "excluded": 0,
+  "evidence": "exploratory historical; not a production model or live accuracy",
+  "brier": "sum over classes; divide by two for one-probability binary Brier",
+  "experiment": {
+    "columns": {
+      "reference": [
+        "elo_diff",
+        "home",
+        "margin_diff",
+        "rmarj_12",
+        "rest_diff"
+      ],
+      "candidate": [
+        "elo_diff",
+        "home",
+        "margin_diff",
+        "rmarj_12",
+        "rest_diff",
+        "surprise_diff"
+      ]
+    },
+    "window": 6,
+    "pseudo_games": 3,
+    "C": 1.0
+  },
+  "results": {
+    "2024-25": {
+      "train_n": 515,
+      "train_seasons": [
+        "2022-23",
+        "2023-24"
+      ],
+      "train_end": "2024-06-12 00:00:00+00:00",
+      "test_start": "2024-10-04 00:00:00+00:00",
+      "scores": {
+        "reference": {
+          "games": 264,
+          "accuracy": 0.7159090909090909,
+          "log_loss": 0.5628898405780559,
+          "brier": 0.3822809579971909
+        },
+        "candidate": {
+          "games": 264,
+          "accuracy": 0.7196969696969697,
+          "log_loss": 0.5633591818147071,
+          "brier": 0.3830145828459973
+        },
+        "paired": {
+          "accuracy": {
+            "delta": 0.003787878787878788,
+            "day_block_95_interval": [
+              -0.00819672131147541,
+              0.01646090534979424
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0004693412366508967,
+            "day_block_95_interval": [
+              -0.0025276350970029416,
+              0.0035532809772974953
+            ]
+          },
+          "brier": {
+            "delta": 0.0007336248488066705,
+            "day_block_95_interval": [
+              -0.001959279116629668,
+              0.0034103589853847613
+            ]
+          }
+        }
+      }
+    },
+    "2025-26": {
+      "train_n": 521,
+      "train_seasons": [
+        "2023-24",
+        "2024-25"
+      ],
+      "train_end": "2025-06-25 00:00:00+00:00",
+      "test_start": "2025-09-26 00:00:00+00:00",
+      "scores": {
+        "reference": {
+          "games": 261,
+          "accuracy": 0.7318007662835249,
+          "log_loss": 0.5556477421182845,
+          "brier": 0.37255721359610217
+        },
+        "candidate": {
+          "games": 261,
+          "accuracy": 0.7318007662835249,
+          "log_loss": 0.5545795879509766,
+          "brier": 0.37141278551713985
+        },
+        "paired": {
+          "accuracy": {
+            "delta": 0.0,
+            "day_block_95_interval": [
+              -0.018796992481203006,
+              0.01930688994642482
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0010681541673075996,
+            "day_block_95_interval": [
+              -0.004714822040999552,
+              0.002894234229088733
+            ]
+          },
+          "brier": {
+            "delta": -0.0011444280789622706,
+            "day_block_95_interval": [
+              -0.004228677153163433,
+              0.002115158579520184
+            ]
+          }
+        }
+      }
+    },
+    "pooled": {
+      "reference": {
+        "games": 525,
+        "accuracy": 0.7238095238095238,
+        "log_loss": 0.5592894830580547,
+        "brier": 0.3774468679235068
+      },
+      "candidate": {
+        "games": 525,
+        "accuracy": 0.7257142857142858,
+        "log_loss": 0.5589944694367386,
+        "brier": 0.3772468321739371
+      },
+      "paired": {
+        "accuracy": {
+          "delta": 0.0019047619047619048,
+          "day_block_95_interval": [
+            -0.009523809523809525,
+            0.013863457062837746
+          ]
+        },
+        "log_loss": {
+          "delta": -0.00029501362131704166,
+          "day_block_95_interval": [
+            -0.0029620376718969294,
+            0.002112278660560246
+          ]
+        },
+        "brier": {
+          "delta": -0.00020003574956988868,
+          "day_block_95_interval": [
+            -0.0024772556194748805,
+            0.001855855041939305
+          ]
+        }
+      }
+    }
+  }
+}
