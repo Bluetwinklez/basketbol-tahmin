@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-12-16T02:37:00.530383+00:00**.
+Data cutoff (UTC) **2026-12-16T17:35:02.558468+00:00**.
 
 ## Definitions
 
@@ -17,23 +17,23 @@ Data cutoff (UTC) **2026-12-16T02:37:00.530383+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-12-16T02:36:19.407035+00:00**.
+Ledger cutoff (UTC) **2026-12-16T17:34:00.664500+00:00**.
 Class order is home, away.
-Ledger availability: pending: 242, scored: 576.
+Ledger availability: pending: 251, scored: 580.
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---|---:|---:|---:|---:|
-| Total | Model | 576 | 67.5% [63.6%, 71.2%] | 0.5800 [0.5493, 0.6128] | 0.2002 [0.1868, 0.2143] |
-| Total | Always home | 576 | 57.8% [53.7%, 61.8%] | 14.5710 [13.1919, 15.9502] | 0.4219 [0.3819, 0.4618] |
-| Total | Expanding league rate | 576 | 54.2% [50.1%, 58.2%] | 0.6993 [0.6853, 0.7135] | 0.2526 [0.2458, 0.2592] |
+| Total | Model | 580 | 67.4% [63.5%, 71.1%] | 0.5809 [0.5524, 0.6118] | 0.2006 [0.1881, 0.2140] |
+| Total | Always home | 580 | 57.8% [53.7%, 61.7%] | 14.5897 [13.1605, 16.0188] | 0.4224 [0.3810, 0.4638] |
+| Total | Expanding league rate | 580 | 54.1% [50.1%, 58.2%] | 0.6988 [0.6842, 0.7122] | 0.2523 [0.2453, 0.2587] |
 | Total | Market (no market data) | 0 | — | — | — |
 | ABA | Model | 56 | 71.4% [58.5%, 81.6%] | 0.5274 [0.4228, 0.6434] | 0.1786 [0.1335, 0.2289] |
 | ABA | Always home | 56 | 62.5% [49.4%, 74.0%] | 12.9520 [8.6347, 17.2694] | 0.3750 [0.2500, 0.5000] |
 | ABA | Expanding league rate | 56 | 62.5% [49.4%, 74.0%] | 0.6681 [0.6181, 0.7181] | 0.2376 [0.2131, 0.2621] |
 | ABA | Market (no market data) | 0 | — | — | — |
-| ARG_LNB | Model | 65 | 61.5% [49.4%, 72.4%] | 0.6207 [0.5426, 0.7007] | 0.2172 [0.1810, 0.2543] |
-| ARG_LNB | Always home | 65 | 55.4% [43.3%, 66.8%] | 15.4096 [11.1587, 19.6605] | 0.4462 [0.3231, 0.5692] |
-| ARG_LNB | Expanding league rate | 65 | 56.9% [44.8%, 68.2%] | 0.6980 [0.6620, 0.7363] | 0.2523 [0.2346, 0.2712] |
+| ARG_LNB | Model | 66 | 62.1% [50.1%, 72.9%] | 0.6208 [0.5456, 0.7024] | 0.2172 [0.1823, 0.2549] |
+| ARG_LNB | Always home | 66 | 56.1% [44.1%, 67.4%] | 15.1761 [10.9896, 19.3626] | 0.4394 [0.3182, 0.5606] |
+| ARG_LNB | Expanding league rate | 66 | 57.6% [45.6%, 68.8%] | 0.6953 [0.6566, 0.7319] | 0.2510 [0.2319, 0.2691] |
 | ARG_LNB | Market (no market data) | 0 | — | — | — |
 | E | Model | 99 | 60.6% [50.8%, 69.7%] | 0.6477 [0.5659, 0.7344] | 0.2288 [0.1929, 0.2669] |
 | E | Always home | 99 | 55.6% [45.7%, 65.0%] | 15.3506 [12.2107, 18.8393] | 0.4444 [0.3535, 0.5455] |
@@ -47,13 +47,13 @@ Ledger availability: pending: 242, scored: 576.
 | FEC | Always home | 128 | 60.9% [52.3%, 69.0%] | 13.4917 [10.5235, 16.4599] | 0.3906 [0.3047, 0.4766] |
 | FEC | Expanding league rate | 128 | 60.2% [51.5%, 68.2%] | 0.6952 [0.6512, 0.7429] | 0.2491 [0.2292, 0.2710] |
 | FEC | Market (no market data) | 0 | — | — | — |
-| KBL | Model | 61 | 54.1% [41.7%, 66.0%] | 0.6809 [0.6202, 0.7485] | 0.2440 [0.2155, 0.2759] |
-| KBL | Always home | 61 | 59.0% [46.5%, 70.5%] | 14.1552 [10.1918, 18.6849] | 0.4098 [0.2951, 0.5410] |
-| KBL | Expanding league rate | 61 | 60.7% [48.1%, 71.9%] | 0.6810 [0.6492, 0.7113] | 0.2439 [0.2282, 0.2589] |
+| KBL | Model | 62 | 53.2% [41.0%, 65.1%] | 0.6844 [0.6208, 0.7475] | 0.2457 [0.2154, 0.2754] |
+| KBL | Always home | 62 | 59.7% [47.3%, 71.0%] | 13.9269 [10.0274, 17.8265] | 0.4032 [0.2903, 0.5161] |
+| KBL | Expanding league rate | 62 | 61.3% [48.8%, 72.4%] | 0.6792 [0.6490, 0.7112] | 0.2430 [0.2282, 0.2588] |
 | KBL | Market (no market data) | 0 | — | — | — |
-| NBA | Model | 39 | 53.8% [38.6%, 68.4%] | 0.7056 [0.6267, 0.7953] | 0.2550 [0.2182, 0.2960] |
-| NBA | Always home | 39 | 51.3% [36.2%, 66.1%] | 16.8266 [11.5129, 22.1402] | 0.4872 [0.3333, 0.6410] |
-| NBA | Expanding league rate | 39 | 51.3% [36.2%, 66.1%] | 0.6931 [0.6931, 0.6931] | 0.2500 [0.2500, 0.2500] |
+| NBA | Model | 41 | 53.7% [38.7%, 67.9%] | 0.7032 [0.6263, 0.7849] | 0.2539 [0.2178, 0.2916] |
+| NBA | Always home | 41 | 48.8% [34.3%, 63.5%] | 17.6906 [12.6361, 22.7450] | 0.5122 [0.3659, 0.6585] |
+| NBA | Expanding league rate | 41 | 48.8% [34.3%, 63.5%] | 0.6931 [0.6931, 0.6931] | 0.2500 [0.2500, 0.2500] |
 | NBA | Market (no market data) | 0 | — | — | — |
 | PBA_GOV | Model | 0 | — | — | — |
 | PBA_GOV | Always home | 0 | — | — | — |
@@ -72,7 +72,7 @@ Ledger availability: pending: 242, scored: 576.
 
 | League | Favourite probability | n | Forecast mean | Observed frequency |
 |---|---|---:|---:|---:|
-| Total | 50%–60% | 182 | 55.0% | 52.2% |
+| Total | 50%–60% | 186 | 55.0% | 52.2% |
 | Total | 60%–70% | 169 | 64.9% | 63.3% |
 | Total | 70%–80% | 121 | 75.2% | 76.0% |
 | Total | 80%–90% | 71 | 84.9% | 87.3% |
@@ -82,7 +82,7 @@ Ledger availability: pending: 242, scored: 576.
 | ABA | 70%–80% | 16 | 75.3% | 68.8% |
 | ABA | 80%–90% | 11 | 86.5% | 100.0% |
 | ABA | 90%–100% | 4 | 93.3% | 100.0% |
-| ARG_LNB | 50%–60% | 20 | 54.5% | 45.0% |
+| ARG_LNB | 50%–60% | 21 | 54.4% | 47.6% |
 | ARG_LNB | 60%–70% | 24 | 64.4% | 54.2% |
 | ARG_LNB | 70%–80% | 18 | 75.4% | 83.3% |
 | ARG_LNB | 80%–90% | 3 | 84.4% | 100.0% |
@@ -102,12 +102,12 @@ Ledger availability: pending: 242, scored: 576.
 | FEC | 70%–80% | 28 | 75.5% | 78.6% |
 | FEC | 80%–90% | 17 | 84.1% | 88.2% |
 | FEC | 90%–100% | 5 | 93.3% | 100.0% |
-| KBL | 50%–60% | 35 | 55.3% | 42.9% |
+| KBL | 50%–60% | 36 | 55.4% | 41.7% |
 | KBL | 60%–70% | 18 | 64.2% | 72.2% |
 | KBL | 70%–80% | 7 | 72.5% | 57.1% |
 | KBL | 80%–90% | 1 | 80.8% | 100.0% |
 | KBL | 90%–100% | 0 | — | — |
-| NBA | 50%–60% | 22 | 55.1% | 50.0% |
+| NBA | 50%–60% | 24 | 54.9% | 50.0% |
 | NBA | 60%–70% | 12 | 63.5% | 58.3% |
 | NBA | 70%–80% | 5 | 74.3% | 60.0% |
 | NBA | 80%–90% | 0 | — | — |
@@ -132,24 +132,24 @@ Ledger availability: pending: 242, scored: 576.
 
 | League | Measure | n | Value |
 |---|---|---:|---:|
-| Total | Margin MAE | 576 | 10.8185 |
-| Total | Total MAE | 576 | 13.8151 |
-| Total | 80% margin interval coverage | 576 | 82.5% |
-| Total | 80% total interval coverage | 576 | 78.3% |
-| Total | 80% margin interval mean width | 576 | 36.2678 |
-| Total | 80% total interval mean width | 576 | 43.1170 |
+| Total | Margin MAE | 580 | 10.8067 |
+| Total | Total MAE | 580 | 13.7833 |
+| Total | 80% margin interval coverage | 580 | 82.6% |
+| Total | 80% total interval coverage | 580 | 78.4% |
+| Total | 80% margin interval mean width | 580 | 36.2565 |
+| Total | 80% total interval mean width | 580 | 43.1312 |
 | ABA | Margin MAE | 56 | 8.3778 |
 | ABA | Total MAE | 56 | 13.9736 |
 | ABA | 80% margin interval coverage | 56 | 80.4% |
 | ABA | 80% total interval coverage | 56 | 76.8% |
 | ABA | 80% margin interval mean width | 56 | 29.0078 |
 | ABA | 80% total interval mean width | 56 | 45.4327 |
-| ARG_LNB | Margin MAE | 65 | 9.8752 |
-| ARG_LNB | Total MAE | 65 | 16.2111 |
-| ARG_LNB | 80% margin interval coverage | 65 | 83.1% |
-| ARG_LNB | 80% total interval coverage | 65 | 66.2% |
-| ARG_LNB | 80% margin interval mean width | 65 | 31.9782 |
-| ARG_LNB | 80% total interval mean width | 65 | 39.7370 |
+| ARG_LNB | Margin MAE | 66 | 9.9137 |
+| ARG_LNB | Total MAE | 66 | 16.1457 |
+| ARG_LNB | 80% margin interval coverage | 66 | 83.3% |
+| ARG_LNB | 80% total interval coverage | 66 | 66.7% |
+| ARG_LNB | 80% margin interval mean width | 66 | 31.9782 |
+| ARG_LNB | 80% total interval mean width | 66 | 39.7370 |
 | E | Margin MAE | 99 | 10.1716 |
 | E | Total MAE | 99 | 16.1358 |
 | E | 80% margin interval coverage | 99 | 78.8% |
@@ -168,18 +168,18 @@ Ledger availability: pending: 242, scored: 576.
 | FEC | 80% total interval coverage | 128 | 75.8% |
 | FEC | 80% margin interval mean width | 128 | 42.3996 |
 | FEC | 80% total interval mean width | 128 | 39.3057 |
-| KBL | Margin MAE | 61 | 8.9395 |
-| KBL | Total MAE | 61 | 12.4892 |
-| KBL | 80% margin interval coverage | 61 | 82.0% |
-| KBL | 80% total interval coverage | 61 | 82.0% |
-| KBL | 80% margin interval mean width | 61 | 31.8938 |
-| KBL | 80% total interval mean width | 61 | 43.9011 |
-| NBA | Margin MAE | 39 | 12.7617 |
-| NBA | Total MAE | 39 | 13.1313 |
-| NBA | 80% margin interval coverage | 39 | 79.5% |
-| NBA | 80% total interval coverage | 39 | 82.1% |
-| NBA | 80% margin interval mean width | 39 | 37.3549 |
-| NBA | 80% total interval mean width | 39 | 48.4967 |
+| KBL | Margin MAE | 62 | 8.9965 |
+| KBL | Total MAE | 62 | 12.4517 |
+| KBL | 80% margin interval coverage | 62 | 82.3% |
+| KBL | 80% total interval coverage | 62 | 82.3% |
+| KBL | 80% margin interval mean width | 62 | 31.8923 |
+| KBL | 80% total interval mean width | 62 | 43.9026 |
+| NBA | Margin MAE | 41 | 12.4216 |
+| NBA | Total MAE | 41 | 12.8505 |
+| NBA | 80% margin interval coverage | 41 | 80.5% |
+| NBA | 80% total interval coverage | 41 | 82.9% |
+| NBA | 80% margin interval mean width | 41 | 37.3549 |
+| NBA | 80% total interval mean width | 41 | 48.4967 |
 | PBA_GOV | Margin MAE | 0 | — |
 | PBA_GOV | Total MAE | 0 | — |
 | PBA_GOV | 80% margin interval coverage | 0 | — |
@@ -203,21 +203,21 @@ Ledger availability: pending: 242, scored: 576.
 
 | League | Compared | Disagreements | Probability pick correct | Margin pick correct |
 |---|---:|---:|---:|---:|
-| Total | 576 | 17 | 8 | 9 |
+| Total | 580 | 17 | 8 | 9 |
 | ABA | 56 | 0 | 0 | 0 |
-| ARG_LNB | 65 | 5 | 4 | 1 |
+| ARG_LNB | 66 | 5 | 4 | 1 |
 | E | 99 | 0 | 0 | 0 |
 | ECW | 98 | 0 | 0 | 0 |
 | FEC | 128 | 0 | 0 | 0 |
-| KBL | 61 | 10 | 4 | 6 |
-| NBA | 39 | 0 | 0 | 0 |
+| KBL | 62 | 10 | 4 | 6 |
+| NBA | 41 | 0 | 0 | 0 |
 | PBA_GOV | 0 | 0 | 0 | 0 |
 | TR_BSL | 0 | 0 | 0 | 0 |
 | UKR | 30 | 2 | 0 | 2 |
 
 ## Football
 
-Ledger cutoff (UTC) **2026-12-16T02:37:00.530383+00:00**.
+Ledger cutoff (UTC) **2026-12-16T17:35:02.558468+00:00**.
 Class order is home, draw, away.
 Excluded 128 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 7, FR1 11, IT1 27, NL1 15, PT1 13, TR1 5).
