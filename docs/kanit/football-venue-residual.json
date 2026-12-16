@@ -1,0 +1,290 @@
+{
+  "evidence_kind": "exploratory_retrospective",
+  "script_sha256": "8ac08bd4f1cd28f19b88c90977e12b705d2120e12de75fe2efb24b34da786abc",
+  "input_manifest_sha256": "7ba4a173edcb481dc0301a4e898f794b58533cc5f47372be9dc68ade249deaf0",
+  "seasons": {
+    "2025-26": {
+      "per_league": {
+        "EN1": {
+          "opponent": {
+            "games": 380,
+            "accuracy": 0.4868421052631579,
+            "log_loss": 1.029954415131812,
+            "brier": 0.6176653312950551,
+            "correct": 185,
+            "draws": 104,
+            "draws_predicted": 0,
+            "draws_correct": 0
+          },
+          "venue_residual": {
+            "games": 380,
+            "accuracy": 0.4789473684210526,
+            "log_loss": 1.0286300282569214,
+            "brier": 0.6168834082635031,
+            "correct": 182,
+            "draws": 104,
+            "draws_predicted": 0,
+            "draws_correct": 0
+          },
+          "paired": {
+            "accuracy": {
+              "delta": -0.007894736842105263,
+              "day_block_95_interval": [
+                -0.031092130829015543,
+                0.015114304251583843
+              ]
+            },
+            "log_loss": {
+              "delta": -0.0013243868748898909,
+              "day_block_95_interval": [
+                -0.006875710058691002,
+                0.004845519852580106
+              ]
+            },
+            "brier": {
+              "delta": -0.0007819230315529344,
+              "day_block_95_interval": [
+                -0.004744580822535579,
+                0.0035257720547265453
+              ]
+            }
+          }
+        },
+        "EN2": {
+          "opponent": {
+            "games": 557,
+            "accuracy": 0.4398563734290844,
+            "log_loss": 1.0627381854493907,
+            "brier": 0.6418482285660337,
+            "correct": 245,
+            "draws": 149,
+            "draws_predicted": 0,
+            "draws_correct": 0
+          },
+          "venue_residual": {
+            "games": 557,
+            "accuracy": 0.42908438061041293,
+            "log_loss": 1.063375468757337,
+            "brier": 0.642627200798334,
+            "correct": 239,
+            "draws": 149,
+            "draws_predicted": 0,
+            "draws_correct": 0
+          },
+          "paired": {
+            "accuracy": {
+              "delta": -0.010771992818671455,
+              "day_block_95_interval": [
+                -0.02794550898203593,
+                0.007921579434285373
+              ]
+            },
+            "log_loss": {
+              "delta": 0.0006372833079480074,
+              "day_block_95_interval": [
+                -0.0035451098990406725,
+                0.004937828097465797
+              ]
+            },
+            "brier": {
+              "delta": 0.0007789722323007309,
+              "day_block_95_interval": [
+                -0.002234283986875434,
+                0.003868542745554924
+              ]
+            }
+          }
+        }
+      },
+      "pooled": {
+        "opponent": {
+          "games": 937,
+          "accuracy": 0.4589114194236926,
+          "log_loss": 1.0494427396429005,
+          "brier": 0.6320408636108866,
+          "correct": 430,
+          "draws": 253,
+          "draws_predicted": 0,
+          "draws_correct": 0
+        },
+        "venue_residual": {
+          "games": 937,
+          "accuracy": 0.44930629669156885,
+          "log_loss": 1.0492844683409464,
+          "brier": 0.6321868153519773,
+          "correct": 421,
+          "draws": 253,
+          "draws_predicted": 0,
+          "draws_correct": 0
+        },
+        "paired": {
+          "accuracy": {
+            "delta": -0.0096051227321238,
+            "day_block_95_interval": [
+              -0.022893018563678105,
+              0.0038580303315705632
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0001582713019542351,
+            "day_block_95_interval": [
+              -0.0035532638592742066,
+              0.0031568190890548563
+            ]
+          },
+          "brier": {
+            "delta": 0.0001459517410900663,
+            "day_block_95_interval": [
+              -0.002277130260978304,
+              0.002551089072894607
+            ]
+          }
+        }
+      },
+      "first_day": "2025-08-08",
+      "last_day": "2026-05-24"
+    },
+    "2026-27": {
+      "per_league": {
+        "EN1": {
+          "opponent": {
+            "games": 140,
+            "accuracy": 0.45,
+            "log_loss": 1.0378656381814364,
+            "brier": 0.623089587093146,
+            "correct": 63,
+            "draws": 42,
+            "draws_predicted": 0,
+            "draws_correct": 0
+          },
+          "venue_residual": {
+            "games": 140,
+            "accuracy": 0.45714285714285713,
+            "log_loss": 1.0435639376017383,
+            "brier": 0.6276247906610432,
+            "correct": 64,
+            "draws": 42,
+            "draws_predicted": 0,
+            "draws_correct": 0
+          },
+          "paired": {
+            "accuracy": {
+              "delta": 0.007142857142857143,
+              "day_block_95_interval": [
+                0.0,
+                0.022560663021189312
+              ]
+            },
+            "log_loss": {
+              "delta": 0.005698299420301564,
+              "day_block_95_interval": [
+                -0.0016939966042768193,
+                0.013118018807495798
+              ]
+            },
+            "brier": {
+              "delta": 0.004535203567897186,
+              "day_block_95_interval": [
+                -0.0008280904401665591,
+                0.009873670245160521
+              ]
+            }
+          }
+        },
+        "EN2": {
+          "opponent": {
+            "games": 240,
+            "accuracy": 0.42916666666666664,
+            "log_loss": 1.0704482862623161,
+            "brier": 0.6476400346396383,
+            "correct": 103,
+            "draws": 66,
+            "draws_predicted": 0,
+            "draws_correct": 0
+          },
+          "venue_residual": {
+            "games": 240,
+            "accuracy": 0.45416666666666666,
+            "log_loss": 1.0715021356880992,
+            "brier": 0.648573934330407,
+            "correct": 109,
+            "draws": 66,
+            "draws_predicted": 0,
+            "draws_correct": 0
+          },
+          "paired": {
+            "accuracy": {
+              "delta": 0.025,
+              "day_block_95_interval": [
+                -0.004001214574898785,
+                0.04838887309933209
+              ]
+            },
+            "log_loss": {
+              "delta": 0.0010538494257820814,
+              "day_block_95_interval": [
+                -0.004911524353799862,
+                0.006809211823161547
+              ]
+            },
+            "brier": {
+              "delta": 0.0009338996907683523,
+              "day_block_95_interval": [
+                -0.003521643831506233,
+                0.005364369187397405
+              ]
+            }
+          }
+        }
+      },
+      "pooled": {
+        "opponent": {
+          "games": 380,
+          "accuracy": 0.4368421052631579,
+          "log_loss": 1.0584441527588357,
+          "brier": 0.6385951329119834,
+          "correct": 166,
+          "draws": 108,
+          "draws_predicted": 0,
+          "draws_correct": 0
+        },
+        "venue_residual": {
+          "games": 380,
+          "accuracy": 0.45526315789473687,
+          "log_loss": 1.0612091153404937,
+          "brier": 0.6408558287680094,
+          "correct": 173,
+          "draws": 108,
+          "draws_predicted": 0,
+          "draws_correct": 0
+        },
+        "paired": {
+          "accuracy": {
+            "delta": 0.018421052631578946,
+            "day_block_95_interval": [
+              0.0,
+              0.03463428932178931
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0027649625816576805,
+            "day_block_95_interval": [
+              -0.0015348440363297771,
+              0.006753329995567236
+            ]
+          },
+          "brier": {
+            "delta": 0.002260695856026344,
+            "day_block_95_interval": [
+              -0.0008977642659902847,
+              0.005356458574494548
+            ]
+          }
+        }
+      },
+      "first_day": "2026-08-14",
+      "last_day": "2026-12-09"
+    }
+  },
+  "note": "Same archive matches, no skipped matches or target tuning. Historical publisher availability cannot be reconstructed. Not live accuracy; no production change."
+}
