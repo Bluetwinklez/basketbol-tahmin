@@ -1,0 +1,215 @@
+{
+  "spec": "frozen-basketball-margin-replay-v1",
+  "research_only": true,
+  "cutoff_utc": "2026-12-13T22:09:31.395894+00:00",
+  "min_prior_finals": 30,
+  "margin_weight": 0.25,
+  "script_sha256": "6802840e4def23acd69637af8dbcf874ea7d780ad22c45aa8e4b2abcc8fe4c3a",
+  "pooled": {
+    "n": 538,
+    "active": 231,
+    "changed_picks": 2,
+    "baseline": {
+      "correct": 359,
+      "accuracy": 0.6672862453531598,
+      "log_loss": 0.5781745631774019,
+      "brier": 0.19989569081295055
+    },
+    "candidate": {
+      "correct": 359,
+      "accuracy": 0.6672862453531598,
+      "log_loss": 0.5775180153009231,
+      "brier": 0.19957576899175689
+    },
+    "paired_accuracy_delta_ci95": [
+      -0.0054367806905370845,
+      0.005485470724292216
+    ]
+  },
+  "by_league": {
+    "ABA": {
+      "pending": 16,
+      "n": 53,
+      "active": 12,
+      "changed_picks": 0,
+      "baseline": {
+        "correct": 38,
+        "accuracy": 0.7169811320754716,
+        "log_loss": 0.5238440829559261,
+        "brier": 0.1766460264768218
+      },
+      "candidate": {
+        "correct": 38,
+        "accuracy": 0.7169811320754716,
+        "log_loss": 0.525072361340453,
+        "brier": 0.17711533381607308
+      },
+      "paired_accuracy_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "ARG_LNB": {
+      "pending": 33,
+      "n": 63,
+      "active": 24,
+      "changed_picks": 0,
+      "baseline": {
+        "correct": 39,
+        "accuracy": 0.6190476190476191,
+        "log_loss": 0.6166759186876567,
+        "brier": 0.21536487068099916
+      },
+      "candidate": {
+        "correct": 39,
+        "accuracy": 0.6190476190476191,
+        "log_loss": 0.6191147731512263,
+        "brier": 0.21658416470528957
+      },
+      "paired_accuracy_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "E": {
+      "pending": 20,
+      "n": 92,
+      "active": 53,
+      "changed_picks": 0,
+      "baseline": {
+        "correct": 54,
+        "accuracy": 0.5869565217391305,
+        "log_loss": 0.6451931445229403,
+        "brier": 0.22956723314018912
+      },
+      "candidate": {
+        "correct": 54,
+        "accuracy": 0.5869565217391305,
+        "log_loss": 0.6407055022372453,
+        "brier": 0.22744404836134635
+      },
+      "paired_accuracy_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "ECW": {
+      "pending": 0,
+      "n": 98,
+      "active": 48,
+      "changed_picks": 1,
+      "baseline": {
+        "correct": 84,
+        "accuracy": 0.8571428571428571,
+        "log_loss": 0.4332697771835597,
+        "brier": 0.13917552281664325
+      },
+      "candidate": {
+        "correct": 83,
+        "accuracy": 0.8469387755102041,
+        "log_loss": 0.43275948581382456,
+        "brier": 0.13901969705424214
+      },
+      "paired_accuracy_delta_ci95": [
+        -0.05,
+        0.0
+      ]
+    },
+    "FEC": {
+      "pending": 24,
+      "n": 121,
+      "active": 73,
+      "changed_picks": 0,
+      "baseline": {
+        "correct": 86,
+        "accuracy": 0.7107438016528925,
+        "log_loss": 0.5685023978498167,
+        "brier": 0.1935266998029753
+      },
+      "candidate": {
+        "correct": 86,
+        "accuracy": 0.7107438016528925,
+        "log_loss": 0.5681158395188,
+        "brier": 0.19329227383518777
+      },
+      "paired_accuracy_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "KBL": {
+      "pending": 11,
+      "n": 59,
+      "active": 21,
+      "changed_picks": 1,
+      "baseline": {
+        "correct": 32,
+        "accuracy": 0.5423728813559322,
+        "log_loss": 0.6796562965151893,
+        "brier": 0.24335134544778256
+      },
+      "candidate": {
+        "correct": 33,
+        "accuracy": 0.559322033898305,
+        "log_loss": 0.6785999551497754,
+        "brier": 0.2427608829758899
+      },
+      "paired_accuracy_delta_ci95": [
+        0.0,
+        0.06
+      ]
+    },
+    "NBA": {
+      "pending": 54,
+      "n": 22,
+      "active": 0,
+      "changed_picks": 0,
+      "baseline": {
+        "correct": 8,
+        "accuracy": 0.36363636363636365,
+        "log_loss": 0.7558711922967721,
+        "brier": 0.28070475692722785
+      },
+      "candidate": {
+        "correct": 8,
+        "accuracy": 0.36363636363636365,
+        "log_loss": 0.7558711922967721,
+        "brier": 0.28070475692722785
+      },
+      "paired_accuracy_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "PBA_GOV": {
+      "pending": 4,
+      "n": 0
+    },
+    "TR_BSL": {
+      "pending": 51,
+      "n": 0
+    },
+    "UKR": {
+      "pending": 24,
+      "n": 30,
+      "active": 0,
+      "changed_picks": 0,
+      "baseline": {
+        "correct": 18,
+        "accuracy": 0.6,
+        "log_loss": 0.570257013020114,
+        "brier": 0.19681013354287533
+      },
+      "candidate": {
+        "correct": 18,
+        "accuracy": 0.6,
+        "log_loss": 0.570257013020114,
+        "brier": 0.19681013354287533
+      },
+      "paired_accuracy_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
