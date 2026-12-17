@@ -89,7 +89,7 @@ def test_scheduled_refresh_surfaces_gap_without_stopping_daily_forecasts(source,
     monkeypatch.setattr(refresh_sports,'basketball_run',lambda **kwargs: called.append(kwargs) or {'sources':{}})
     assert refresh_sports.refresh(SimpleNamespace(sport='basketball',backfill=True))==1
     assert len(called)==1 and called[0]['update']
-    report=json.loads(next(Path('data/refresh').glob('*.json')).read_text(encoding='utf8'))
+    report=json.loads(next(p for p in Path('data/refresh').glob('*.json') if p.name!='known_missing.json').read_text(encoding='utf8'))
     gap=report['basketball']['unexpected'][0]
     assert gap['league']=='UKR' and gap['stage']=='historical_backfill'
     assert gap['candidate_count']==2
