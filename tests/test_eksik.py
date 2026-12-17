@@ -24,7 +24,8 @@ def test_eksik_ozellik_gelecegi_kullanmaz(games, position):
     hedef = g.iloc[position]
     tam = eksik_ozellikleri(g, om).set_index('mac_id').loc[hedef.mac_id]
     gecmis = g[g.tarih_utc < hedef.tarih_utc.floor('D')]
-    kisa = pd.concat([gecmis, g[g.mac_id == hedef.mac_id].assign(ev_skor=np.nan, dep_skor=np.nan)], ignore_index=True)
+    sorgu = g[g.mac_id == hedef.mac_id].assign(ev_skor=np.nan, dep_skor=np.nan)
+    kisa = sorgu.reset_index(drop=True) if gecmis.empty else pd.concat([gecmis.astype({'ev_skor': float, 'dep_skor': float}), sorgu], ignore_index=True)
     # Hedef maçın katılım listesi kalır (yaklaşımın parçası), sonraki maçların hiçbir verisi kalmaz.
     om2 = om[om.mac_id.isin(set(gecmis.mac_id) | {hedef.mac_id})]
     kesik = eksik_ozellikleri(kisa, om2).set_index('mac_id').loc[hedef.mac_id]

@@ -17,6 +17,7 @@
       <div class="nav-label">WORKSPACE</div>
       <a class="nav" href="/football">Football · goals &amp; results</a>
       <a class="nav" href="/performance"><span>◔</span> Live performance</a>
+      <a class="nav" href="/simulate"><span>⚡</span> Simulator</a>
       <a class="nav active" href="#forecasts"><span>▦</span> Match board</a>
       <a class="nav" href="#results"><span>≋</span> Results & errors</a>
       <a class="nav" href="#checks"><span>◎</span> Input checks</a>
@@ -27,7 +28,7 @@
       </div>
     </aside>
     <main>
-      <nav class="sport-switch" aria-label="Sport"><a href="/" aria-current="page">Basketball</a><a href="/football">Football</a><a href="/performance">Performance</a></nav>
+      <nav class="sport-switch" aria-label="Sport"><a href="/" aria-current="page">Basketball</a><a href="/football">Football</a><a href="/performance">Performance</a><a href="/simulate">Simulator</a></nav>
       <header class="topbar">
         <span>Research workspace <span class="slash">/</span> Match board</span
         ><span id="today">Europe / Istanbul</span>
@@ -57,12 +58,19 @@
         <summary>
           Run settings
           <span id="settings-summary"
-            >5 leagues · next 48 hours · 65% filter</span
+            >12 leagues · next 48 hours · 65% filter</span
           >
         </summary>
         <div class="settings-content">
           <fieldset>
-            <legend>Leagues to process</legend>
+            <legend>
+              Leagues to process
+              <span class="league-actions">
+                <button id="leagues-all" type="button" class="link-btn">All</button>
+                ·
+                <button id="leagues-none" type="button" class="link-btn">Clear</button>
+              </span>
+            </legend>
             <div id="run-leagues" class="league-options"></div>
           </fieldset>
           <label
@@ -135,6 +143,10 @@
               aria-label="Search teams" /></label
           ><select id="league-filter" aria-label="Filter displayed league">
             <option value="">All leagues</option></select
+          ><select id="sort-order" aria-label="Sort displayed matches">
+            <option value="time">Sort: Tipoff time</option>
+            <option value="confidence">Sort: Highest confidence</option>
+            <option value="league">Sort: League</option></select
           ><label class="toggle"
             ><input id="passed-only" type="checkbox" /> Passed recorded filter
             only</label
@@ -156,7 +168,14 @@
             <h2>Results & point errors</h2>
             <p>Only verified finals enter the accuracy calculation.</p>
           </div>
-          <span class="neutral-pill">PROSPECTIVE RECORD</span>
+          <div class="results-controls">
+            <select id="results-filter" aria-label="Filter result records">
+              <option value="all">All records</option>
+              <option value="final">Verified finals only</option>
+              <option value="pending">Pending only</option>
+            </select>
+            <span class="neutral-pill">PROSPECTIVE RECORD</span>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
