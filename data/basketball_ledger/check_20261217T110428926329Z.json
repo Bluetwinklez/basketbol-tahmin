@@ -1,0 +1,133 @@
+{
+  "spec": "daily-research-v1",
+  "checked_at_utc": "2026-12-17T11:04:28.926329+00:00",
+  "settlements": [
+    {
+      "record": "data/basketball_ledger/forecasts/c5d22e702c16b9f3289fdfaa58d90c8f1d5d183c0e8cfaccc69f343ba5e6518e.json",
+      "forecast_sha256": "b987a35f10f9f6d89b3c51ecf47d1c51097989ee4b7c1406cc9ada208d41c71a",
+      "checked_at_utc": "2026-12-17T11:04:28.926329+00:00",
+      "games": [
+        {
+          "event_id": "401910121",
+          "home": "ORL",
+          "away": "CLE",
+          "status": "final",
+          "result_source": "https://www.nba.com/game/cle-vs-orl-0022600372/box-score",
+          "captured_at": "2026-12-17T11:04:28.926329+00:00",
+          "actual_home": 112,
+          "actual_away": 130,
+          "winner_correct": false,
+          "home_signed_error": -0.8981294729103269,
+          "away_signed_error": -20.45891256644323,
+          "home_absolute_error": 0.8981294729103269,
+          "away_absolute_error": 20.45891256644323,
+          "score_mae": 10.67852101967678,
+          "total_signed_error": -21.35704203935356,
+          "total_absolute_error": 21.35704203935356,
+          "total_percentage_error": 8.82522398320395,
+          "margin_signed_error": 19.560783093532912,
+          "margin_absolute_error": 19.560783093532912,
+          "home_percentage_error": 0.8019013150985062,
+          "away_percentage_error": 15.737625051110179,
+          "brier": 0.29446080728192675,
+          "log_loss": 0.7822897660395863,
+          "total_in_80": true,
+          "margin_in_80": false
+        }
+      ],
+      "settled_games": 1,
+      "pending_games": 0,
+      "winner_accuracy": 0.0,
+      "mean_total_absolute_error": 21.35704203935356,
+      "mean_score_mae": 10.67852101967678,
+      "note": "Percentage errors use actual positive scores as denominator. Signed errors = prediction minus actual. Winner accuracy is separate from score accuracy; this small batch is not a general benchmark."
+    },
+    {
+      "record": "data/basketball_ledger/forecasts/6dc2a4e399fc2967e713b0b9c1c1e82d3024b44e0d982d60cfa6dd17a3d33741.json",
+      "forecast_sha256": "f902c165a12a7034091034f6ee23249260cf4d9ec26223bbdc4ca6f5ecb4f223",
+      "checked_at_utc": "2026-12-17T11:04:28.926329+00:00",
+      "games": [
+        {
+          "event_id": "401910123",
+          "home": "TOR",
+          "away": "SAS",
+          "status": "final",
+          "result_source": "https://www.nba.com/game/sas-vs-tor-0022600374/box-score",
+          "captured_at": "2026-12-17T11:04:28.926329+00:00",
+          "actual_home": 93,
+          "actual_away": 106,
+          "winner_correct": true,
+          "home_signed_error": 16.41262931283879,
+          "away_signed_error": 4.369215724513168,
+          "home_absolute_error": 16.41262931283879,
+          "away_absolute_error": 4.369215724513168,
+          "score_mae": 10.390922518675978,
+          "total_signed_error": 20.781845037351957,
+          "total_absolute_error": 20.781845037351957,
+          "total_percentage_error": 10.443138209724603,
+          "margin_signed_error": 12.043413588325626,
+          "margin_absolute_error": 12.043413588325626,
+          "home_percentage_error": 17.647988508428806,
+          "away_percentage_error": 4.1219016268992155,
+          "brier": 0.22451842886199017,
+          "log_loss": 0.642138064023584,
+          "total_in_80": true,
+          "margin_in_80": true
+        }
+      ],
+      "settled_games": 1,
+      "pending_games": 0,
+      "winner_accuracy": 1.0,
+      "mean_total_absolute_error": 20.781845037351957,
+      "mean_score_mae": 10.390922518675978,
+      "note": "Percentage errors use actual positive scores as denominator. Signed errors = prediction minus actual. Winner accuracy is separate from score accuracy; this small batch is not a general benchmark."
+    }
+  ],
+  "sources": {
+    "NBA": {
+      "status": "two independently corroborated finals",
+      "sha256": {
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216": "107bf6122c277bb200985994954bc9c710726e45cc57c25301ed9f4246e7058c",
+        "https://www.nba.com/game/cle-vs-orl-0022600372/box-score": "407cc505eb496c6c964074e47b326e441b8c062a66819df06da1444b057d3ec2",
+        "https://www.nba.com/game/sas-vs-tor-0022600374/box-score": "6f50c3dbdd11d0105be76cf9620abba0c0d563102983acb0ae183bb231b50aa8"
+      }
+    }
+  },
+  "official_results": [
+    {
+      "event_id": "401910121",
+      "league": "NBA",
+      "home": "ORL",
+      "away": "CLE",
+      "home_name": "Orlando Magic",
+      "away_name": "Cleveland Cavaliers",
+      "start_utc": "2026-12-17T00:10:58+00:00",
+      "captured_at": "2026-12-17T11:04:28.926329+00:00",
+      "source_url": "https://www.nba.com/game/cle-vs-orl-0022600372/box-score",
+      "status": "final",
+      "home_score": 112,
+      "away_score": 130,
+      "official_id": "0022600372",
+      "actual_end_utc": "2026-12-17T02:28:41+00:00",
+      "scheduled_tip_utc": "2026-12-17T00:00:00+00:00"
+    },
+    {
+      "event_id": "401910123",
+      "league": "NBA",
+      "home": "TOR",
+      "away": "SAS",
+      "home_name": "Toronto Raptors",
+      "away_name": "San Antonio Spurs",
+      "start_utc": "2026-12-17T00:42:02+00:00",
+      "captured_at": "2026-12-17T11:04:28.926329+00:00",
+      "source_url": "https://www.nba.com/game/sas-vs-tor-0022600374/box-score",
+      "status": "final",
+      "home_score": 93,
+      "away_score": 106,
+      "official_id": "0022600374",
+      "actual_end_utc": "2026-12-17T02:56:46+00:00",
+      "scheduled_tip_utc": "2026-12-17T00:30:00+00:00"
+    }
+  ],
+  "note": "Settlement only; old primary ledger forecasts, not the unrecorded #166 experiment."
+}

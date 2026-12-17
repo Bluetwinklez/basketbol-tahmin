@@ -184,7 +184,7 @@ def test_daily_euroleague_source_failure_blocks_new_forecast_and_preserves_exist
     monkeypatch.setattr(
         daily,
         'refresh',
-        lambda leagues: {'E': dict(status='failed', error='RuntimeError: HTTP 503')},
+        lambda leagues, *, hours: {'E': dict(status='failed', error='RuntimeError: HTTP 503')},
     )
 
     failed = daily.run(['E'], update=True)
