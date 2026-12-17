@@ -1,0 +1,244 @@
+{
+  "spec": "football-shared-goals-replay-v1",
+  "cutoff_utc": "2026-12-16T17:35:02.558468+00:00",
+  "rule": {
+    "min_prior": 30,
+    "shrinkage": 50,
+    "cap": 0.3,
+    "floor": 0.05
+  },
+  "known_receipts": 429,
+  "max_fitted_shared": 0.0916512757692339,
+  "all": {
+    "reference": {
+      "n": 429,
+      "correct": 216,
+      "accuracy": 0.5034965034965035,
+      "brier": 0.6114879145354549,
+      "log_loss": 1.021331155524812,
+      "draws_picked": 0,
+      "draws_correct": 0
+    },
+    "candidate": {
+      "n": 429,
+      "correct": 216,
+      "accuracy": 0.5034965034965035,
+      "brier": 0.6112251610131983,
+      "log_loss": 1.0207037538762562,
+      "draws_picked": 0,
+      "draws_correct": 0
+    },
+    "changed_picks": 0,
+    "nonzero_shared": 224,
+    "actual_draws": 112
+  },
+  "leagues": {
+    "DE1": {
+      "reference": {
+        "n": 36,
+        "correct": 20,
+        "accuracy": 0.5555555555555556,
+        "brier": 0.585248949248546,
+        "log_loss": 0.9840831424165128,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "candidate": {
+        "n": 36,
+        "correct": 20,
+        "accuracy": 0.5555555555555556,
+        "brier": 0.5851033384797355,
+        "log_loss": 0.9826446950221916,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "changed_picks": 0,
+      "nonzero_shared": 16,
+      "actual_draws": 7
+    },
+    "EN1": {
+      "reference": {
+        "n": 52,
+        "correct": 22,
+        "accuracy": 0.4230769230769231,
+        "brier": 0.655480806015298,
+        "log_loss": 1.0832752230673544,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "candidate": {
+        "n": 52,
+        "correct": 22,
+        "accuracy": 0.4230769230769231,
+        "brier": 0.6555166065307048,
+        "log_loss": 1.0830464806196316,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "changed_picks": 0,
+      "nonzero_shared": 22,
+      "actual_draws": 19
+    },
+    "EN2": {
+      "reference": {
+        "n": 99,
+        "correct": 49,
+        "accuracy": 0.494949494949495,
+        "brier": 0.6448867019446776,
+        "log_loss": 1.0674926472381854,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "candidate": {
+        "n": 99,
+        "correct": 49,
+        "accuracy": 0.494949494949495,
+        "brier": 0.6440258984952307,
+        "log_loss": 1.0657992468373567,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "changed_picks": 0,
+      "nonzero_shared": 37,
+      "actual_draws": 27
+    },
+    "ES1": {
+      "reference": {
+        "n": 49,
+        "correct": 24,
+        "accuracy": 0.4897959183673469,
+        "brier": 0.6022426191367233,
+        "log_loss": 1.0096777937689114,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "candidate": {
+        "n": 49,
+        "correct": 24,
+        "accuracy": 0.4897959183673469,
+        "brier": 0.6013344604548779,
+        "log_loss": 1.008606603927584,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "changed_picks": 0,
+      "nonzero_shared": 33,
+      "actual_draws": 15
+    },
+    "FR1": {
+      "reference": {
+        "n": 40,
+        "correct": 20,
+        "accuracy": 0.5,
+        "brier": 0.6249751919018103,
+        "log_loss": 1.0364286609311486,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "candidate": {
+        "n": 40,
+        "correct": 20,
+        "accuracy": 0.5,
+        "brier": 0.6258998899302564,
+        "log_loss": 1.0380580377091284,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "changed_picks": 0,
+      "nonzero_shared": 21,
+      "actual_draws": 6
+    },
+    "IT1": {
+      "reference": {
+        "n": 51,
+        "correct": 24,
+        "accuracy": 0.47058823529411764,
+        "brier": 0.6057527032921118,
+        "log_loss": 1.0158360890130165,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "candidate": {
+        "n": 51,
+        "correct": 24,
+        "accuracy": 0.47058823529411764,
+        "brier": 0.604893874060399,
+        "log_loss": 1.0139889184744544,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "changed_picks": 0,
+      "nonzero_shared": 36,
+      "actual_draws": 13
+    },
+    "NL1": {
+      "reference": {
+        "n": 45,
+        "correct": 23,
+        "accuracy": 0.5111111111111111,
+        "brier": 0.6109137268645741,
+        "log_loss": 1.0231469998498854,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "candidate": {
+        "n": 45,
+        "correct": 23,
+        "accuracy": 0.5111111111111111,
+        "brier": 0.6113927495837398,
+        "log_loss": 1.0240469286270235,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "changed_picks": 0,
+      "nonzero_shared": 26,
+      "actual_draws": 10
+    },
+    "PT1": {
+      "reference": {
+        "n": 31,
+        "correct": 18,
+        "accuracy": 0.5806451612903226,
+        "brier": 0.5529338440892785,
+        "log_loss": 0.9366077439218701,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "candidate": {
+        "n": 31,
+        "correct": 18,
+        "accuracy": 0.5806451612903226,
+        "brier": 0.5530171826097818,
+        "log_loss": 0.9365523171017183,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "changed_picks": 0,
+      "nonzero_shared": 18,
+      "actual_draws": 9
+    },
+    "TR1": {
+      "reference": {
+        "n": 26,
+        "correct": 16,
+        "accuracy": 0.6153846153846154,
+        "brier": 0.5113929615423409,
+        "log_loss": 0.8806359611791463,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "candidate": {
+        "n": 26,
+        "correct": 16,
+        "accuracy": 0.6153846153846154,
+        "brier": 0.5115103180775372,
+        "log_loss": 0.8808248231389461,
+        "draws_picked": 0,
+        "draws_correct": 0
+      },
+      "changed_picks": 0,
+      "nonzero_shared": 15,
+      "actual_draws": 6
+    }
+  }
+}
