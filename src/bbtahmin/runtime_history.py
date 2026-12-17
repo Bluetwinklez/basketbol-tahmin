@@ -14,10 +14,29 @@ def merge(base,extra):
     return all_games.drop_duplicates('mac_id').sort_values(['tarih_utc','mac_id']).reset_index(drop=True)
 
 
-def load(path='data/maclar.parquet'):
-    g=pd.read_parquet(path)
-    if str(path)=='data/maclar.parquet' and PATH.exists():g=merge(g,pd.read_parquet(PATH))
-    return g
+def _capture_or_missing(value):
+    from .quality import timestamp
+    try:
+        return timestamp(value)
+    except (ValueError, TypeError, OverflowError):
+        return pd.NaT
+
+
+def load(path='data/maclar.parquet', *, as_of=None):
+    """Read an optional point-in-time view of the timestamped runtime overlay."""
+    from .quality import timestamp
+    cutoff = None if as_of is None else timestamp(as_of)
+    g = pd.read_parquet(path)
+    if str(path) != 'data/maclar.parquet' or not PATH.exists():
+        return g
+    overlay = pd.read_parquet(PATH)
+    if cutoff is not None:
+        if 'captured_at_utc' not in overlay:
+            return g
+        captured = pd.to_datetime(overlay.captured_at_utc.map(_capture_or_missing), utc=True)
+        tips = pd.to_datetime(overlay.tarih_utc, utc=True, errors='coerce')
+        overlay = overlay.loc[(captured <= cutoff) & (captured > tips)]
+    return merge(g, overlay) if not overlay.empty else g
 
 
 def refresh_europe(payload,captured_at,year=2026):
