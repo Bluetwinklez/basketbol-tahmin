@@ -26,14 +26,15 @@ def slow_form(code,fixture,clock,policy):
     from .prior_policy import calibrated
     from .runtime_history import load as core
     from pathlib import Path
-    if code=='E': games=core();games=games.loc[games.lig==code].copy()
+    if code=='E': games=core(as_of=clock);games=games.loc[games.lig==code].copy()
     else: games=pd.read_parquet(Path('data/asia' if code=='KBL' else 'data/competitions')/(code+'.parquet'))
     if set(games.lig)!={code} or games.mac_id.duplicated().any():raise ValueError('Mixed or duplicate challenger league history')
     forfeits=games.mac_id.isin(FORFEIT_GAMES);games=games.loc[~forfeits].copy()
     scores=games[['ev_skor','dep_skor']].to_numpy(float)
     if not np.isfinite(scores).all() or (scores<=0).any() or (scores[:,0]==scores[:,1]).any():
         raise ValueError('Invalid challenger basketball finals')
-    games=games.loc[games.tarih_utc<clock].sort_values(['tarih_utc','mac_id']).reset_index(drop=True)
+    history_cutoff = clock.floor('D') if code == 'E' else clock
+    games=games.loc[games.tarih_utc<history_cutoff].sort_values(['tarih_utc','mac_id']).reset_index(drop=True)
     start=pd.Timestamp(fixture['start_utc']);year=start.year if start.month>=7 else start.year-1
     season=f'{year}-{str(year+1)[-2:]}'
     query=dict(mac_id='SHADOW_QUERY',lig=code,sezon=season,tarih_utc=start,ev=fixture['home'],dep=fixture['away'],

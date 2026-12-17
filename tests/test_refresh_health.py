@@ -47,3 +47,41 @@ def test_duplicate_identity_is_rejected_not_silently_overwritten():
     import pytest
     a=dict(league='A',error='offline')
     with pytest.raises(ValueError): transitions({}, {'football':report(errors=[a,a])})
+
+
+def test_summarize_refresh_health_and_cli(tmp_path, capsys):
+    import json
+    from datetime import date
+    from bbtahmin.refresh_health import summarize_refresh_health
+    from scripts.check_refresh_health import main
+
+    known = [
+        dict(sport='basketball', league='PBA_GOV', reason='offline', review_by='2026-12-08'),
+        dict(sport='football', league='NO1', reason='offseason', review_by='2026-12-25'),
+    ]
+    (tmp_path / 'known_missing.json').write_text(json.dumps(known), encoding='utf8')
+    snap = dict(
+        basketball=dict(status='partial', errors=[dict(league='PBA_GOV', error='404')],
+                        known_missing=[dict(league='PBA_GOV', error='404')], unexpected=[], skipped_auto_disabled=[]),
+        football=dict(status='succeeded', errors=[], known_missing=[], unexpected=[], skipped_auto_disabled=[]),
+    )
+    (tmp_path / '20261206T010000Z.json').write_text(json.dumps(snap), encoding='utf8')
+
+    summary = summarize_refresh_health(tmp_path, today=date(2026, 12, 6), warn_within_days=7)
+    assert summary['exit_code'] == 0
+    assert summary['known_missing']['total'] == 2
+    assert summary['known_missing']['expired_count'] == 0
+    assert summary['known_missing']['expiring_soon_count'] == 1
+    assert summary['known_missing']['earliest_review_by'] == '2026-12-08'
+    assert summary['known_missing']['days_until_earliest_review'] == 2
+
+    rc_json = main(['--directory', str(tmp_path), '--json'])
+    assert rc_json == 0
+    out_json = json.loads(capsys.readouterr().out)
+    assert out_json['spec'] == 'refresh-health-summary-v1'
+
+    rc_expiring = main(['--directory', str(tmp_path), '--warn-days', '3650', '--fail-on-expiring'])
+    assert rc_expiring == 2
+    out_text = capsys.readouterr().out
+    assert 'Expiring soon:' in out_text
+    assert 'PBA_GOV' in out_text

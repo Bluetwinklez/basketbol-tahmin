@@ -59,8 +59,15 @@ def refresh(args):
                 if args.backfill:
                     from bbtahmin.veri import turkey,ukraine,argentina
                     for name,collector,first in [('TR_BSL',turkey.collect,2010),('UKR',ukraine.collect,2016),('ARG_LNB',argentina.collect,2022)]:
-                        try: collector(first=first)
-                        except Exception as exc: backfill_errors.append(dict(league=name,error=str(exc),stage='historical_backfill'))
+                        try:
+                            collector(first=first)
+                            if name=='UKR':
+                                path=Path('docs/kanit/competitions/UKR_collection.json')
+                                report=json.loads(path.read_text(encoding='utf8'))
+                                backfill_errors.extend(dict(e,league=name,stage='historical_backfill')
+                                                       for e in report.get('errors',[]))
+                        except Exception as exc:
+                            backfill_errors.append(dict(league=name,error=str(exc),stage='historical_backfill'))
                 report=basketball_run(leagues=list(LEAGUES),output='data/basketball_ledger',update=True,hours=168,
                                       skip_sources={item['league'] for item in skipped})
                 errors=backfill_errors+[dict(league=c,**s) for c,s in report['sources'].items() if s['status']=='failed']
