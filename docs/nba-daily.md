@@ -86,6 +86,8 @@ Additional fields on `results` entries (`status == 'final'`):
 
 All other abbreviations pass through unchanged and must belong to `ARCHIVE_CODES`.
 
+**NBA Cup placeholder:** ESPN may publish the upcoming final before its teams are known. A future scheduled NBA Cup Championship row with two distinct sentinel participants (-1/-2, both TBD with zero scores) is omitted from fixtures until both teams are known. Unrecognized codes on real matches, partially resolved rows and results still fail the refresh; no placeholder is scored or predicted.
+
 **Unknown codes:** `parse_espn` collects every unrecognized raw tricode across the scoreboard into a set and, after scanning all events, raises `ValueError('Unknown ESPN NBA team tricodes: ...')` with the sorted list of unknown codes. No partial snapshot is written when unknown codes appear.
 
 `parse_espn` also rejects payloads without a league entry whose `abbreviation == 'NBA'`, missing or non-list `events`, missing or duplicate `event_id`, competitions count other than `1`, competitor sets other than `{'home', 'away'}`, or identical home and away team codes.

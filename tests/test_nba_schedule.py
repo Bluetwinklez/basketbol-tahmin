@@ -140,3 +140,52 @@ def test_daily_includes_nba_when_snapshot_exists_and_settles_only_final(tmp_path
                                    completed=True, scores=(112, 107))), '2026-11-24T05:00Z')
     final_report = daily.run(['NBA'], now='2026-11-24T05:00Z')
     assert final_report['performance']['settled_games'] == 1
+
+
+def cup_placeholder():
+    row = event('401909456', '2026-11-28T01:00Z', 'pre', 'STATUS_SCHEDULED',
+                codes=('TBD', 'TBD'), scores=(0, 0))
+    game = row['competitions'][0]
+    game['timeValid'] = True
+    game['notes'] = [dict(type='event', headline='NBA Cup Championship')]
+    for side, identifier in zip(game['competitors'], ('-1', '-2')):
+        side['id'] = side['team']['id'] = identifier
+    return row
+
+
+def test_cup_placeholder_does_not_discard_real_fixtures_or_results():
+    real = scoreboard(scheduled(), final())
+    mixed = scoreboard(scheduled(), cup_placeholder(), final())
+    assert nba_schedule.parse_espn(mixed, NOW, SOURCE) == nba_schedule.parse_espn(real, NOW, SOURCE)
+
+
+@pytest.mark.parametrize('variant', ['real_team', 'wrong_ids', 'in_progress', 'final', 'missing_note',
+                                    'nonzero', 'past_tip', 'duplicate_id', 'unknown_other'])
+def test_only_evidenced_future_cup_placeholders_are_ignored(variant):
+    placeholder = cup_placeholder()
+    game = placeholder['competitions'][0]
+    teams = game['competitors']
+    more = []
+    if variant == 'real_team':
+        teams[1]['team']['abbreviation'] = 'NY'
+    elif variant == 'wrong_ids':
+        teams[1]['team']['id'] = '102'
+    elif variant == 'final':
+        game['status']['type'] = dict(state='post', name='STATUS_FINAL', completed=True)
+    elif variant == 'in_progress':
+        game['status']['type'] = dict(state='in', name='STATUS_IN_PROGRESS', completed=False)
+    elif variant == 'missing_note':
+        game.pop('notes')
+    elif variant == 'nonzero':
+        teams[1]['score'] = '3'
+    elif variant == 'past_tip':
+        placeholder['date'] = NOW
+    elif variant == 'duplicate_id':
+        placeholder['id'] = scheduled()['id']
+    else:
+        more.append(event('555', '2026-11-26T02:00Z', 'pre', 'STATUS_SCHEDULED', codes=('GS', 'ZZZ')))
+
+    reason = {'duplicate_id': 'duplicate ESPN NBA event ID',
+              'unknown_other': 'NBA team tricodes: ZZZ'}.get(variant, 'NBA team tricodes: TBD')
+    with pytest.raises(ValueError, match=reason):
+        nba_schedule.parse_espn(scoreboard(scheduled(), placeholder, *more), NOW, SOURCE)
