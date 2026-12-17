@@ -1,0 +1,237 @@
+{
+  "spec": "football-draw-headroom-v1",
+  "cutoff_utc": "2026-12-17T13:44:20.126837+00:00",
+  "status": "in_sample_hindsight_envelope_not_a_model",
+  "all": {
+    "n": 429,
+    "reference_correct": 216,
+    "reference_brier": 0.6114879145354549,
+    "reference_log_loss": 1.0213311555248117,
+    "actual_draws": 112,
+    "expected_draws": 100.94234020641595,
+    "actual_draw_by_rank": {
+      "1": 0,
+      "2": 33,
+      "3": 79
+    },
+    "target_correct": 301,
+    "additional_needed": 85,
+    "draw_probability": {
+      "best_gain": 3,
+      "switched_at_best": 12
+    },
+    "draw_vs_favorite_gap": {
+      "best_gain": 2,
+      "switched_at_best": 60
+    }
+  },
+  "leagues": {
+    "DE1": {
+      "n": 36,
+      "reference_correct": 20,
+      "reference_brier": 0.585248949248546,
+      "reference_log_loss": 0.9840831424165128,
+      "actual_draws": 7,
+      "expected_draws": 7.547542435715798,
+      "actual_draw_by_rank": {
+        "1": 0,
+        "2": 2,
+        "3": 5
+      },
+      "target_correct": 26,
+      "additional_needed": 6,
+      "draw_probability": {
+        "best_gain": 0,
+        "switched_at_best": 0
+      },
+      "draw_vs_favorite_gap": {
+        "best_gain": 0,
+        "switched_at_best": 0
+      }
+    },
+    "EN1": {
+      "n": 52,
+      "reference_correct": 22,
+      "reference_brier": 0.6554808060152981,
+      "reference_log_loss": 1.0832752230673544,
+      "actual_draws": 19,
+      "expected_draws": 12.863129896935202,
+      "actual_draw_by_rank": {
+        "1": 0,
+        "2": 8,
+        "3": 11
+      },
+      "target_correct": 37,
+      "additional_needed": 15,
+      "draw_probability": {
+        "best_gain": 6,
+        "switched_at_best": 22
+      },
+      "draw_vs_favorite_gap": {
+        "best_gain": 5,
+        "switched_at_best": 27
+      }
+    },
+    "EN2": {
+      "n": 99,
+      "reference_correct": 49,
+      "reference_brier": 0.6448867019446773,
+      "reference_log_loss": 1.0674926472381852,
+      "actual_draws": 27,
+      "expected_draws": 24.369814030528204,
+      "actual_draw_by_rank": {
+        "1": 0,
+        "2": 6,
+        "3": 21
+      },
+      "target_correct": 70,
+      "additional_needed": 21,
+      "draw_probability": {
+        "best_gain": 0,
+        "switched_at_best": 0
+      },
+      "draw_vs_favorite_gap": {
+        "best_gain": 0,
+        "switched_at_best": 0
+      }
+    },
+    "ES1": {
+      "n": 49,
+      "reference_correct": 24,
+      "reference_brier": 0.6022426191367233,
+      "reference_log_loss": 1.0096777937689114,
+      "actual_draws": 15,
+      "expected_draws": 11.493438129551558,
+      "actual_draw_by_rank": {
+        "1": 0,
+        "2": 5,
+        "3": 10
+      },
+      "target_correct": 35,
+      "additional_needed": 11,
+      "draw_probability": {
+        "best_gain": 3,
+        "switched_at_best": 11
+      },
+      "draw_vs_favorite_gap": {
+        "best_gain": 3,
+        "switched_at_best": 5
+      }
+    },
+    "FR1": {
+      "n": 40,
+      "reference_correct": 20,
+      "reference_brier": 0.6249751919018103,
+      "reference_log_loss": 1.0364286609311488,
+      "actual_draws": 6,
+      "expected_draws": 9.49209373542251,
+      "actual_draw_by_rank": {
+        "1": 0,
+        "2": 3,
+        "3": 3
+      },
+      "target_correct": 28,
+      "additional_needed": 8,
+      "draw_probability": {
+        "best_gain": 0,
+        "switched_at_best": 0
+      },
+      "draw_vs_favorite_gap": {
+        "best_gain": 0,
+        "switched_at_best": 0
+      }
+    },
+    "IT1": {
+      "n": 51,
+      "reference_correct": 24,
+      "reference_brier": 0.6057527032921118,
+      "reference_log_loss": 1.015836089013016,
+      "actual_draws": 13,
+      "expected_draws": 12.147377669368957,
+      "actual_draw_by_rank": {
+        "1": 0,
+        "2": 3,
+        "3": 10
+      },
+      "target_correct": 36,
+      "additional_needed": 12,
+      "draw_probability": {
+        "best_gain": 4,
+        "switched_at_best": 7
+      },
+      "draw_vs_favorite_gap": {
+        "best_gain": 4,
+        "switched_at_best": 14
+      }
+    },
+    "NL1": {
+      "n": 45,
+      "reference_correct": 23,
+      "reference_brier": 0.6109137268645742,
+      "reference_log_loss": 1.0231469998498854,
+      "actual_draws": 10,
+      "expected_draws": 9.380731979764532,
+      "actual_draw_by_rank": {
+        "1": 0,
+        "2": 1,
+        "3": 9
+      },
+      "target_correct": 32,
+      "additional_needed": 9,
+      "draw_probability": {
+        "best_gain": 2,
+        "switched_at_best": 5
+      },
+      "draw_vs_favorite_gap": {
+        "best_gain": 1,
+        "switched_at_best": 1
+      }
+    },
+    "PT1": {
+      "n": 31,
+      "reference_correct": 18,
+      "reference_brier": 0.5529338440892784,
+      "reference_log_loss": 0.9366077439218701,
+      "actual_draws": 9,
+      "expected_draws": 7.633457851655412,
+      "actual_draw_by_rank": {
+        "1": 0,
+        "2": 3,
+        "3": 6
+      },
+      "target_correct": 22,
+      "additional_needed": 4,
+      "draw_probability": {
+        "best_gain": 1,
+        "switched_at_best": 1
+      },
+      "draw_vs_favorite_gap": {
+        "best_gain": 0,
+        "switched_at_best": 0
+      }
+    },
+    "TR1": {
+      "n": 26,
+      "reference_correct": 16,
+      "reference_brier": 0.5113929615423408,
+      "reference_log_loss": 0.8806359611791461,
+      "actual_draws": 6,
+      "expected_draws": 6.014754477473781,
+      "actual_draw_by_rank": {
+        "1": 0,
+        "2": 2,
+        "3": 4
+      },
+      "target_correct": 19,
+      "additional_needed": 3,
+      "draw_probability": {
+        "best_gain": 1,
+        "switched_at_best": 1
+      },
+      "draw_vs_favorite_gap": {
+        "best_gain": 1,
+        "switched_at_best": 1
+      }
+    }
+  }
+}
