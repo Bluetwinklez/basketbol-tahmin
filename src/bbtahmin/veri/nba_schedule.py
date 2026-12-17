@@ -108,19 +108,25 @@ def parse_espn(payload, captured_at, source_url):
 
 
 def collect():
-    """Fetch today's board and seven days ahead, plus yesterday for finals."""
+    """Fetch seven dated boards through today for finals and seven ahead for fixtures."""
     today = pd.Timestamp.now(tz='America/New_York').date()
     http = CachedHTTP()
     fixtures, results = {}, {}
-    for offset in range(-1, 8):
+    for offset in range(-6, 8):
         day = today + timedelta(days=offset)
         url = f'{ESPN}?dates={day:%Y%m%d}'
         raw = http.get(url, nba=True, refresh=True)
         captured = pd.Timestamp.now(tz='UTC')
         scheduled, finals = parse_espn(json.loads(raw), captured, url)
-        for fixture in scheduled:
+        for fixture in scheduled if offset >= -1 else ():
             if timestamp(fixture['start_utc']) > captured:
                 fixtures[fixture['event_id']] = fixture
         if offset <= 0:
-            results.update((row['event_id'], row) for row in finals)
+            for row in finals:
+                event_id = row['event_id']
+                previous = results.get(event_id)
+                identity = ('home', 'away', 'start_utc', 'home_score', 'away_score')
+                if previous is not None and any(previous[key] != row[key] for key in identity):
+                    raise ValueError(f'Conflicting NBA finals across dated boards: {event_id}')
+                results.setdefault(event_id, row)
     return [row for event_id, row in fixtures.items() if event_id not in results], list(results.values())

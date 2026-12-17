@@ -110,8 +110,12 @@ def test_refresh_fetches_dated_boards_and_keeps_snapshot_on_failure(tmp_path, mo
     def get(self, url, nba=False, robots=True, refresh=False):
         assert nba and robots and refresh
         calls.append(url)
-        if url.endswith('20261122'):
-            payload = scoreboard(final())
+        if url.endswith('20261117'):
+            # An older completed game should be found after an interrupted refresh.
+            stale_fixture = event('401099', '2026-11-26T00:00Z', 'pre', 'STATUS_SCHEDULED')
+            older = final()
+            older['date'] = '2026-11-18T00:00Z'
+            payload = scoreboard(older, stale_fixture)
         elif url == SOURCE:
             payload = scoreboard(scheduled())
         else:
@@ -121,6 +125,7 @@ def test_refresh_fetches_dated_boards_and_keeps_snapshot_on_failure(tmp_path, mo
     monkeypatch.setattr(nba_schedule.CachedHTTP, 'get', get)
     assert daily.refresh(['NBA'])['NBA']['status'] == 'refreshed'
     assert calls == [f'{nba_schedule.ESPN}?dates={day}' for day in (
+        '20261117', '20261118', '20261119', '20261120', '20261121',
         '20261122', '20261123', '20261124', '20261125', '20261126',
         '20261127', '20261128', '20261129', '20261130')]
     fixtures, results = daily.source_facts('NBA')
@@ -182,6 +187,33 @@ def test_daily_includes_nba_when_snapshot_exists_and_settles_only_final(tmp_path
                                    completed=True, scores=(112, 107))), '2026-11-24T05:00Z')
     final_report = daily.run(['NBA'], now='2026-11-24T05:00Z')
     assert final_report['performance']['settled_games'] == 1
+
+
+@pytest.mark.parametrize('conflict', [False, True])
+def test_collect_cross_board_duplicate_final(monkeypatch, conflict):
+    clock = pd.Timestamp(NOW)
+    monkeypatch.setattr(nba_schedule, 'pd', SimpleNamespace(
+        Timestamp=SimpleNamespace(now=lambda tz: clock.tz_convert(tz))))
+
+    def get(self, url, **kwargs):
+        if url.endswith('20261123') and conflict:
+            payload = scoreboard(event('401002', '2026-11-23T00:00Z', 'post', 'STATUS_FINAL',
+                                       completed=True, codes=('GS', 'NY'), scores=(111, 107)))
+        elif url.endswith(('20261122', '20261123')):
+            payload = scoreboard(final())
+        else:
+            payload = scoreboard()
+        return json.dumps(payload).encode()
+
+    monkeypatch.setattr(nba_schedule.CachedHTTP, 'get', get)
+    if conflict:
+        with pytest.raises(ValueError, match='Conflicting NBA finals across dated boards: 401002'):
+            nba_schedule.collect()
+    else:
+        fixtures, results = nba_schedule.collect()
+        assert not fixtures
+        assert [row['event_id'] for row in results] == ['401002']
+        assert results[0]['source_url'].endswith('20261122')
 
 
 def cup_placeholder():
