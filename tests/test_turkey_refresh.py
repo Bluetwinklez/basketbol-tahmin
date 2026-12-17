@@ -156,7 +156,7 @@ def setup_next_round(provider, monkeypatch, variant=None):
     rows = [dict(old, id=112+i, round=11, stage={'id': 444}, liteMatchStatus='preMatch',
                  matchDate=(now + pd.Timedelta(hours=12+i)).isoformat(),
                  homeTeam={'id': home, 'name': str(home)}, awayTeam={'id': away, 'name': str(away)})
-            for i, (home, away) in enumerate(zip(list(turkey.BEIN_IDS)[:8:2], list(turkey.BEIN_IDS)[1:8:2]))]
+            for i, (home, away) in enumerate(zip(list(turkey.BEIN_IDS)[::2], list(turkey.BEIN_IDS)[1::2]))]
     delegate = turkey.fetch
     calls = []
     def fetch(url, **kwargs):
@@ -189,7 +189,7 @@ def test_expired_default_week_advances_to_verified_next_round(provider, monkeypa
     root, _, calls = setup_next_round(provider, monkeypatch)
     assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
     fixtures, _ = daily.source_facts('TR_BSL')
-    assert len(fixtures) == 4 and all(f['status'] == 'scheduled' for f in fixtures)
+    assert len(fixtures) == 8 and all(f['status'] == 'scheduled' for f in fixtures)
     assert fixtures[0]["event_id"] == "TR_BSL_next_legacy"
     assert fixtures[0]['source_url'] == 'https://beinsports.com.tr/api/fixture?a=l&o=393&s=777&r=11&st=0'
     assert sum('/api/fixture?' in c for c in calls) == 1
