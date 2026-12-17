@@ -52,6 +52,48 @@ def test_parse_scheduled_and_final_event_provenance():
                             source_url=SOURCE, status='final', home_score=112, away_score=107)]
 
 
+@pytest.mark.parametrize('neutral,notes', [
+    (True, []),
+    (None, [dict(type='event', headline='NBA Cup Championship')]),
+    (False, [dict(type='event', headline='NBA Cup Championship')]),
+])
+def test_neutral_nba_fixture_does_not_use_ordinary_home_model(tmp_path, monkeypatch, neutral, notes):
+    clock = '2026-12-08T22:00Z'
+    semi = event('401937079', '2026-12-09T00:00Z', 'pre', 'STATUS_SCHEDULED',
+                 codes=('ATL', 'BOS'))
+    semi['competitions'][0].update(neutralSite=False, notes=[
+        dict(type='event', headline='NBA Cup - Semifinals')])
+    cup = event('401909456', '2026-12-12T01:00Z', 'pre', 'STATUS_SCHEDULED',
+                codes=('MEM', 'ATL'))
+    cup['competitions'][0]['notes'] = notes
+    if neutral is not None:
+        cup['competitions'][0]['neutralSite'] = neutral
+    fixtures, results = nba_schedule.parse_espn(scoreboard(semi, cup), clock, SOURCE)
+    assert len(fixtures) == 2 and not results
+
+    monkeypatch.chdir(tmp_path)
+    SNAPSHOT.parent.mkdir(parents=True)
+    SNAPSHOT.write_text(json.dumps(dict(fixtures=fixtures, results=results)), encoding='utf8')
+    calls = []
+
+    def predict(league, teams, start):
+        calls.append((league, teams, start))
+        home, away = teams[0]
+        return [dict(lig=league, ev=home, dep=away, tarih_utc=start, model='test',
+                     ev_kazanir=.7, ev_skor=110., dep_skor=100., fark=10., toplam=210.,
+                     fark_80=[-5., 25.], toplam_80=[180., 240.], selection_eligible=True)]
+
+    monkeypatch.setattr(tahmin, 'tahmin_et', predict)
+    report = daily.run(['NBA'], now=clock, hours=96)
+    assert calls == [('NBA', [('ATL', 'BOS')], '2026-12-09T00:00:00+00:00')]
+    assert fixtures[1]['neutral_site'] is True
+    assert report['upcoming'][0]['record_status'] == 'new_immutable'
+    assert len(list(Path('rapor/daily/forecasts').glob('*.json'))) == 1
+    assert report['skipped'] == [dict(
+        league='NBA', event_id='401909456',
+        reason='Neutral NBA venue; ordinary home-court forecast not recorded')]
+
+
 def test_unknown_tricodes_are_reported_together():
     unknown = event('401005', '2026-11-24T02:00Z', 'pre', 'STATUS_SCHEDULED', codes=('ZZZ', 'XYZ'))
     with pytest.raises(ValueError, match='Unknown ESPN NBA team tricodes: XYZ, ZZZ'):
