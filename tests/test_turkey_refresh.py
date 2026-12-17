@@ -349,12 +349,16 @@ def test_previous_round_when_provider_advances(provider, monkeypatch, truncated)
                            awayTeam={'id': away, 'name': 'Other Away'}))
     current = dict(first, id=301, round=2, liteMatchStatus='preMatch',
                    matchDate=(pd.Timestamp.now(tz='UTC')+pd.Timedelta(hours=2)).isoformat())
+    # A regular-season default board must cover every standings team.
+    board = [current] + [dict(current, id=301+index, homeTeam={'id': home, 'name': 'Next Home'},
+                              awayTeam={'id': away, 'name': 'Next Away'})
+                         for index, (home, away) in enumerate(zip(teams[2::2], teams[3::2]), 1)]
     clock = pd.Timestamp.now(tz='UTC')
     year = clock.year if clock.month >= 7 else clock.year - 1
     base_fetch = turkey.fetch
     def fetch(url, **kwargs):
         if url.endswith('/fikstur'):
-            html = page(year, [current])
+            html = page(year, board)
             prefix, content = html.split('>', 1)
             payload = json.loads(content.removesuffix('</script>'))
             payload['props']['pageProps']['orgData'].update(
@@ -374,7 +378,8 @@ def test_previous_round_when_provider_advances(provider, monkeypatch, truncated)
     else:
         assert result['status'] == 'refreshed'
         fixtures, finals = daily.source_facts('TR_BSL')
-        assert [f['event_id'] for f in fixtures] == [f'TR_BSL_BID{year}_301']
+        assert len(fixtures) == len(board)
+        assert f'TR_BSL_BID{year}_301' in {f['event_id'] for f in fixtures}
         assert [f['event_id'] for f in finals] == ['TR_BSL_legacy']
         assert finals[0]['source_url'] == 'https://beinsports.com.tr/api/fixture?a=l&o=393&s=123&r=1&st=0'
 
