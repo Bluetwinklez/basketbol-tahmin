@@ -25,6 +25,25 @@ def _status(status):
     return 'other'
 
 
+def _future_cup_placeholder(event, game, home, away, tricodes, status, captured):
+    """Recognize ESPN's empty future NBA Cup bracket, not a real fixture."""
+    if (tricodes != ['TBD', 'TBD'] or status.get('state') != 'pre'
+            or status.get('name') != 'STATUS_SCHEDULED' or status.get('completed') is not False
+            or game.get('timeValid') is not True):
+        return False
+    ids = {home['team'].get('id'), away['team'].get('id')}
+    if ids != {'-1', '-2'} or any(
+        side.get('id') != side['team'].get('id') or side.get('score') != '0'
+        for side in (home, away)
+    ):
+        return False
+    notes = game.get('notes')
+    return (isinstance(notes, list) and any(
+        isinstance(note, dict) and note.get('type') == 'event' and note.get('headline') == 'NBA Cup Championship'
+        for note in notes
+    ) and timestamp(event['date']) > timestamp(captured))
+
+
 def parse_espn(payload, captured_at, source_url):
     """Return scheduled fixtures and completed results; ignore other states."""
     if not any(league.get('abbreviation') == 'NBA' for league in payload.get('leagues', [])):
@@ -50,6 +69,9 @@ def parse_espn(payload, captured_at, source_url):
             raise ValueError(f'Invalid ESPN NBA competitors for {event_id}')
         home, away = sides['home'], sides['away']
         tricodes = [side['team']['abbreviation'] for side in (home, away)]
+        status_type = game.get('status', event.get('status', {})).get('type', {})
+        if _future_cup_placeholder(event, game, home, away, tricodes, status_type, captured):
+            continue
         codes = [ESPN_CODES.get(code, code) for code in tricodes]
         invalid = [code for code, mapped in zip(tricodes, codes) if mapped not in ARCHIVE_CODES]
         if invalid:
@@ -57,7 +79,7 @@ def parse_espn(payload, captured_at, source_url):
             continue
         if codes[0] == codes[1]:
             raise ValueError(f'Identical ESPN NBA teams for {event_id}')
-        status = _status(game.get('status', event.get('status', {})).get('type', {}))
+        status = _status(status_type)
         if status == 'other' or game.get('timeValid') is False:
             continue
         row = dict(event_id=event_id, league='NBA', home=codes[0], away=codes[1],
@@ -65,6 +87,16 @@ def parse_espn(payload, captured_at, source_url):
                    away_name=away['team'].get('displayName') or codes[1],
                    start_utc=timestamp(event['date']).isoformat(), captured_at=captured,
                    source_url=source_url, status=status)
+        # ESPN's designated home team is not a venue assignment. The
+        # championship note is independently useful if the venue flag is absent
+        # or contradicts the tournament's published neutral-site format.
+        notes = game.get('notes')
+        cup_final = isinstance(notes, list) and any(
+            isinstance(note, dict) and note.get('type') == 'event'
+            and note.get('headline') == 'NBA Cup Championship' for note in notes
+        )
+        if game.get('neutralSite') is True or cup_final:
+            row['neutral_site'] = True
         if status == 'final':
             row.update(home_score=int(home['score']), away_score=int(away['score']))
             results.append(row)

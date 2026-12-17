@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-13T19:42:50.282852+00:00",
+  "fixture": {
+    "event_id": "TR1_03d2d34d8f6437ce7f2355d3",
+    "league": "TR1",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "istanbul basaksehir",
+    "away": "bb erzurumspor",
+    "home_name": "İstanbul Başakşehir",
+    "away_name": "BB Erzurumspor",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/turkey/2026-27_tr1.txt",
+    "captured_at_utc": "2026-12-13T19:33:18.246090+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-20",
+    "verified_start_utc": "2026-12-19T13:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401888218",
+      "league": "TR1",
+      "season_year": 2026,
+      "start_utc": "2026-12-19T13:00:00+00:00",
+      "captured_at": "2026-12-13T19:41:47.046644+00:00",
+      "home_name": "Istanbul Basaksehir",
+      "away_name": "Erzurum BB",
+      "provider_home_id": "7914",
+      "provider_away_id": "19267",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401888218",
+      "status": "scheduled",
+      "event_id": "TR1_03d2d34d8f6437ce7f2355d3",
+      "home": "istanbul basaksehir",
+      "away": "bb erzurumspor"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "TR1",
+    "home": "istanbul basaksehir",
+    "away": "bb erzurumspor",
+    "expected_home_goals": 2.104259943069823,
+    "expected_away_goals": 0.9533882099421495,
+    "probabilities": {
+      "home": 0.6382952778577785,
+      "draw": 0.20054842981304377,
+      "away": 0.16115629232917766
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      2,
+      0
+    ],
+    "over": {
+      "1.5": 0.8092982557588485,
+      "2.5": 0.5896006610125032,
+      "3.5": 0.3656813460800578
+    },
+    "both_teams_score": 0.5396293362434889,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-13",
+    "training_games": 793,
+    "prior_team_games": {
+      "istanbul basaksehir": 84,
+      "bb erzurumspor": 15
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "eadf5734dc8e899d06541805407440f8713f43cfcd9171c46e12b69865f321a7",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-13T19:42:47.383673+00:00",
+    "information_cutoff_exclusive": "2026-12-13",
+    "teams": {
+      "istanbul basaksehir": {
+        "prior_finals": 207,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "bb erzurumspor": {
+        "prior_finals": 89,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "5654b8f0f4a39e888b2cc1c898461c386e1f6b14e15d7558bb6da2d64052bc69"
+}
