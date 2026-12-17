@@ -79,5 +79,5 @@ if __name__ == "__main__":
     p = args.snapshot
     print(json.dumps(audit((p / "pfdk.html").read_bytes(), (p / "fixture.html").read_bytes(),
                            json.loads((p / "ledger.json").read_bytes()),
-                           (p / "pfdk.time").read_text().strip(), (p / "fixture.time").read_text().strip()),
+                           (p / "pfdk.time").read_text(encoding="utf8").strip(), (p / "fixture.time").read_text(encoding="utf8").strip()),
                      sort_keys=True))
