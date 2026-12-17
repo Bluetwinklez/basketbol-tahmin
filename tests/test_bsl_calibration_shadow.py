@@ -34,7 +34,7 @@ def test_observations_require_pregame_or_real_timestamped_final():
 def test_reject_duplicate_or_empty_publisher_fixture():
     row=item(1,'2026-12-07T16:00','preMatch')
     for data in ([],[row,row]):
-        with pytest.raises(ValueError,match='Empty or (duplicate|invalid)'):
+        with pytest.raises(ValueError,match='Empty or (duplicate|invalid)|Invalid or duplicate'):
             experiment.observations({'data':data},2026,CAPTURE,{})
 
 
