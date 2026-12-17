@@ -34,7 +34,7 @@ def test_observations_require_pregame_or_real_timestamped_final():
 def test_reject_duplicate_or_empty_publisher_fixture():
     row=item(1,'2026-12-07T16:00','preMatch')
     for data in ([],[row,row]):
-        with pytest.raises(ValueError,match='Empty or duplicate'):
+        with pytest.raises(ValueError,match='Empty or (duplicate|invalid)|Invalid or duplicate'):
             experiment.observations({'data':data},2026,CAPTURE,{})
 
 
@@ -78,7 +78,7 @@ def test_settle_by_stable_provider_and_reject_late_pair(tmp_path):
     assert {r['record_sha256'] for r in report['rows']}=={pair_file['sha256']}
     with pytest.raises(ValueError,match='pregame'):
         shadow.freeze(directory,key,fixture,pair,{},now=final_clock)
-    saved=shadow.checked(json.loads(shadow.forecast_path(directory,fixture).read_text()))
+    saved=shadow.checked(json.loads(shadow.forecast_path(directory,fixture).read_text(encoding='utf8')))
     assert saved['recorded_at_utc']==CAPTURE.isoformat()
 
 

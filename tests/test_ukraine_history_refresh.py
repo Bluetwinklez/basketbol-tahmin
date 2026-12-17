@@ -35,7 +35,7 @@ def source(tmp_path,monkeypatch):
     monkeypatch.setattr(ukraine,'widget_html',lambda text:text)
     monkeypatch.setattr(ukraine,'team_catalog',lambda html:{'A':'UKR_1','B':'UKR_2'})
     monkeypatch.setattr(ukraine,'fetch_bytes',lambda url,refresh: b'fake')
-    def export(raw,year,catalog,captured,url,scheduled):
+    def export(raw,year,catalog,captured,url,scheduled,*,diagnostics=None):
         row=dict(mac_id=f'UKR_{year}',lig='UKR',sezon=f'{year}-{str(year+1)[-2:]}',
                  tarih_utc=pd.Timestamp(year=year,month=9,day=1,tz='UTC'),
                  ev='UKR_1',dep='UKR_2',ev_skor=80,dep_skor=75)
@@ -89,7 +89,7 @@ def test_scheduled_refresh_surfaces_gap_without_stopping_daily_forecasts(source,
     monkeypatch.setattr(refresh_sports,'basketball_run',lambda **kwargs: called.append(kwargs) or {'sources':{}})
     assert refresh_sports.refresh(SimpleNamespace(sport='basketball',backfill=True))==1
     assert len(called)==1 and called[0]['update']
-    report=json.loads(next(Path('data/refresh').glob('*.json')).read_text())
+    report=json.loads(next(Path('data/refresh').glob('*.json')).read_text(encoding='utf8'))
     gap=report['basketball']['unexpected'][0]
     assert gap['league']=='UKR' and gap['stage']=='historical_backfill'
     assert gap['candidate_count']==2
