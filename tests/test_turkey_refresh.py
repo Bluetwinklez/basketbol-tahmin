@@ -117,6 +117,62 @@ def test_atomic_write_keeps_target_when_serializer_fails(tmp_path):
     assert list(tmp_path.iterdir()) == [target]
 
 
+def regular_board(provider, monkeypatch):
+    root, inputs = provider
+    original_fetch = turkey.fetch
+    first = inputs['fikstur'][0]
+    teams = [entry['team']['id'] for entry in inputs['puan-durumu']['general']]
+    inputs['fikstur'] = [
+        dict(first, id=111 + i, round=11, stage={'id': 444},
+             homeTeam={'id': h, 'name': str(h)}, awayTeam={'id': a, 'name': str(a)})
+        for i, (h, a) in enumerate(zip(teams[::2], teams[1::2], strict=True))
+    ]
+    stage = {'id': 444, 'name': 'Regular Season', 'roundInfo': {'currentRoundForFixture': 11}}
+
+    def decorated_fetch(url, **kwargs):
+        html = original_fetch(url, **kwargs)
+        if url.endswith('/fikstur'):
+            opening, data = html.split('>', 1)
+            doc = json.loads(data.removesuffix('</script>'))
+            doc['props']['pageProps']['orgData'].update(
+                activeStage=stage, activeRound={'round': 11, 'stageId': 444, 'addtoStandings': True})
+            html = f'{opening}>{json.dumps(doc)}</script>'
+        return html
+
+    monkeypatch.setattr(turkey, 'fetch', decorated_fetch)
+    return root, inputs['fikstur'], stage
+
+
+@pytest.mark.parametrize('damage', ['missing', 'repeated-team', 'wrong-round', 'wrong-stage'])
+def test_regular_default_board_preserves_previous_snapshot(provider, monkeypatch, damage):
+    root, rows, _ = regular_board(provider, monkeypatch)
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    assert len(daily.source_facts('TR_BSL')[0]) == 8
+    previous = {p: p.read_bytes() for p in root.iterdir()}
+    if damage == 'missing':
+        rows.pop()
+    elif damage == 'repeated-team':
+        rows[-1]['awayTeam'] = rows[0]['homeTeam']
+    elif damage == 'wrong-round':
+        rows[-1]['round'] = 10
+    elif damage == 'wrong-stage':
+        rows[-1]['stage'] = {'id': 445}
+
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'failed'
+    assert previous == {p: p.read_bytes() for p in root.iterdir()}
+    report = json.loads(Path('docs/kanit/competitions/TR_BSL_collection.json').read_text(encoding='utf8'))
+    assert report['errors'][0]['category'] == 'provider_payload'
+    assert report['errors'][0]['source'].endswith('/fikstur')
+
+
+def test_playoff_default_board_does_not_require_every_standings_team(provider, monkeypatch):
+    _, rows, stage = regular_board(provider, monkeypatch)
+    stage['name'] = 'Playoffs'
+    del rows[1:]
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    assert len(daily.source_facts('TR_BSL')[0]) == 1
+
+
 def test_matching_but_truncated_standings_keep_every_last_good_file(provider):
     root, inputs = provider
     assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
@@ -293,12 +349,16 @@ def test_previous_round_when_provider_advances(provider, monkeypatch, truncated)
                            awayTeam={'id': away, 'name': 'Other Away'}))
     current = dict(first, id=301, round=2, liteMatchStatus='preMatch',
                    matchDate=(pd.Timestamp.now(tz='UTC')+pd.Timedelta(hours=2)).isoformat())
+    # A regular-season default board must cover every standings team.
+    board = [current] + [dict(current, id=301+index, homeTeam={'id': home, 'name': 'Next Home'},
+                              awayTeam={'id': away, 'name': 'Next Away'})
+                         for index, (home, away) in enumerate(zip(teams[2::2], teams[3::2]), 1)]
     clock = pd.Timestamp.now(tz='UTC')
     year = clock.year if clock.month >= 7 else clock.year - 1
     base_fetch = turkey.fetch
     def fetch(url, **kwargs):
         if url.endswith('/fikstur'):
-            html = page(year, [current])
+            html = page(year, board)
             prefix, content = html.split('>', 1)
             payload = json.loads(content.removesuffix('</script>'))
             payload['props']['pageProps']['orgData'].update(
@@ -318,7 +378,8 @@ def test_previous_round_when_provider_advances(provider, monkeypatch, truncated)
     else:
         assert result['status'] == 'refreshed'
         fixtures, finals = daily.source_facts('TR_BSL')
-        assert [f['event_id'] for f in fixtures] == [f'TR_BSL_BID{year}_301']
+        assert len(fixtures) == len(board)
+        assert f'TR_BSL_BID{year}_301' in {f['event_id'] for f in fixtures}
         assert [f['event_id'] for f in finals] == ['TR_BSL_legacy']
         assert finals[0]['source_url'] == 'https://beinsports.com.tr/api/fixture?a=l&o=393&s=123&r=1&st=0'
 

@@ -334,6 +334,28 @@ def standings_rows(payload,year,captured):
         captured_at_utc=captured,source_url=CURRENT+'puan-durumu',tables=tables)
 
 
+def validate_default_round(payload, rows, table):
+    """Check a published regular-season board before replacing the last good one."""
+    org = payload['orgData']
+    stage = org.get('activeStage') or {}
+    if stage.get('name') != 'Regular Season':
+        # Playoff rounds do not involve all standings teams. Older payloads
+        # without stage metadata retain the existing per-fixture checks.
+        return
+    advertised = org['activeRound']
+    round_number, stage_id = advertised['round'], stage['id']
+    if (type(round_number) is not int or round_number < 1 or
+            type(stage_id) is not int or stage_id < 1 or advertised['stageId'] != stage_id):
+        raise ValueError('Invalid beIN default round metadata')
+    if any(type(game['round']) is not int or game['round'] != round_number or
+           game['stage']['id'] != stage_id for game in payload['data']):
+        raise ValueError('Mixed beIN default round/stage')
+    roster = {club['team_id'] for club in table['tables']['general']}
+    teams = [game[key] for game in rows for key in ('ev', 'dep')]
+    if len(teams) != len(roster) or set(teams) != roster:
+        raise ValueError('Incomplete or duplicate beIN default round team coverage')
+
+
 def collect(first=2016, last=None):
     now = pd.Timestamp.now(tz='UTC'); active = now.year if now.month>=7 else now.year-1
     last = active if last is None else last
@@ -384,6 +406,7 @@ def collect(first=2016, last=None):
                     raise ValueError('Invalid BSL prior settlement round')
                 boards.append((raw, rows, source))
             source=CURRENT+'fikstur'
+            validate_default_round(current,candidate_fixtures,candidate_table)
             query=next_round_query(current,candidate_fixtures,captured)
             if query:
                 source=query[0]
