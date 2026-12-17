@@ -22,7 +22,7 @@ def page(year, data):
 
 
 def tables():
-    team_ids = list(turkey.BEIN_IDS)[:8]
+    team_ids = list(turkey.BEIN_IDS)
     rows = [dict(team={'id': i, 'name': str(i)}, sportId=23,
                  position=n, played=0, won=0, lost=0, point=0, lastMatches=[])
             for n, i in enumerate(team_ids, 1)]
@@ -60,7 +60,7 @@ def test_valid_refresh_publishes_table_and_preserves_event_identity(provider):
     root, _ = provider
     assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
     table = json.loads((root/'TR_BSL_standings.json').read_text(encoding='utf8'))
-    assert table['round'] == 1 and len(table['tables']['general']) == 8
+    assert table['round'] == 1 and len(table['tables']['general']) == 16
     fixtures, results = daily.source_facts('TR_BSL')
     assert fixtures[0]['event_id'] == 'TR_BSL_legacy'
     assert fixtures[0]['status'] == 'scheduled' and results == []
@@ -86,12 +86,12 @@ def test_invalid_refresh_reports_failure_and_keeps_all_snapshots(provider, endpo
     assert report['errors'][0]['source'].endswith(endpoint)
 
 
-def test_mismatched_standings_coverage_rejected(provider):
+def test_one_incomplete_standings_split_rejected(provider):
     root, inputs = provider
     assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
     before = (root/'TR_BSL_standings.json').read_bytes()
     home = inputs['puan-durumu']['home']
-    home[-1]['team']['id'] = list(turkey.BEIN_IDS)[8]
+    home.pop()
     assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'failed'
     assert (root/'TR_BSL_standings.json').read_bytes() == before
 
@@ -115,3 +115,15 @@ def test_atomic_write_keeps_target_when_serializer_fails(tmp_path):
         competitions.atomic_write(target, fail)
     assert target.read_text(encoding='utf8') == 'old'
     assert list(tmp_path.iterdir()) == [target]
+
+
+def test_matching_but_truncated_standings_keep_every_last_good_file(provider):
+    root, inputs = provider
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'refreshed'
+    previous = {p: p.read_bytes() for p in root.iterdir()}
+    for split in ('general', 'home', 'away'):
+        inputs['puan-durumu'][split].pop()
+    assert daily.refresh(['TR_BSL'])['TR_BSL']['status'] == 'failed'
+    assert previous == {p: p.read_bytes() for p in root.iterdir()}
+    report = json.loads(Path('docs/kanit/competitions/TR_BSL_collection.json').read_text(encoding='utf8'))
+    assert report['errors'][0]['category'] == 'provider_payload'

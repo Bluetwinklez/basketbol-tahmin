@@ -173,11 +173,14 @@ def standings_rows(payload,year,captured):
     round_number=data['round']
     if type(round_number) is not int or round_number < 0:
         raise ValueError('Invalid beIN standings round')
-    tables={}; inventories={}
+    tables={}
     fields={'homeTeamName','awayTeamName','homeTeamScore','awayTeamScore','homeTeamLogo','awayTeamLogo','niceDate'}
     for split in ('general','home','away'):
         entries=data[split]
-        if not isinstance(entries,list) or len(entries)<8:
+        # An HTTP 200 can omit the same clubs from every split. The mapped
+        # competition roster has 16 teams; agreement between splits alone
+        # does not prove that this is a complete replacement snapshot.
+        if not isinstance(entries,list) or len(entries)!=len(BEIN_IDS):
             raise ValueError(f'Incomplete beIN standings table: {split}')
         rows=[]; team_ids=set()
         for entry in entries:
@@ -194,10 +197,7 @@ def standings_rows(payload,year,captured):
                     or any(not isinstance(m,dict) or not fields <= m.keys() for m in matches)):
                 raise ValueError(f'Incomplete beIN recent results: {split}')
             rows.append(dict(team_id=f'TR_BSL_{BEIN_IDS[provider_id]}',name=entry['team']['name'].strip(),**stats))
-        inventories[split]=team_ids
         tables[split]=rows
-    if not inventories['general']==inventories['home']==inventories['away']:
-        raise ValueError('Mismatched beIN standings team coverage')
     return dict(league='TR_BSL',season=f'{year}-{str(year+1)[-2:]}',round=round_number,
         captured_at_utc=captured,source_url=CURRENT+'puan-durumu',tables=tables)
 
