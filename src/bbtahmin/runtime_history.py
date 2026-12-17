@@ -21,10 +21,11 @@ def load(path='data/maclar.parquet'):
 
 
 def refresh_europe(payload,captured_at,year=2026):
+    from .euro_facts import official_rows
     from .veri.euroleague import collect
     class Response:
         def get(self,url,**kwargs):return json.dumps(payload).encode()
-    if any(row['season']['code']!=f'E{year}' for row in payload.get('data',[])):
+    if any(row['season']['code']!=f'E{year}' for row in official_rows(payload)):
         raise ValueError('Wrong official runtime-overlay season')
     rows,_=collect(Response(),'E',year)
     g=pd.DataFrame(rows);g['tarih_utc']=pd.to_datetime(g.tarih_utc,utc=True)
