@@ -14,7 +14,7 @@ EXCEPTION = dict(sport='basketball', league='PBA_GOV', reason='Repeated HTTP 503
 FAILURE = dict(league='PBA_GOV', status='failed', error='HTTP 503')
 
 
-def test_repository_nba_entry_classifies_by_league():
+def test_recovered_nba_source_reports_new_failures():
     path = Path(__file__).resolve().parents[1] / 'data' / 'refresh' / 'known_missing.json'
     entries = load_known_missing(path)
     blocked = dict(league='NBA', status='failed',
@@ -22,8 +22,8 @@ def test_repository_nba_entry_classifies_by_league():
     different_error = dict(blocked, error='ValueError: Invalid scoreboard payload')
 
     assert classify_errors('basketball', [blocked, different_error], entries) == {
-        'known_missing': [blocked, different_error],
-        'unexpected': [],
+        'known_missing': [],
+        'unexpected': [blocked, different_error],
     }
 
 

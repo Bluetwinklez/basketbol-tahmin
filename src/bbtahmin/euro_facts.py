@@ -2,10 +2,19 @@
 import pandas as pd
 
 
+def official_rows(payload):
+    """Validate the live season board before any fixture or result file is written."""
+    if not isinstance(payload, dict):
+        raise ValueError('Invalid official EuroLeague envelope: expected a JSON object')
+    rows, total = payload.get('data'), payload.get('total')
+    if (type(total) is not int or total <= 0 or not isinstance(rows, list)
+        or len(rows) != total or any(not isinstance(row, dict) for row in rows)):
+        raise ValueError('Invalid official EuroLeague envelope: expected positive integer total and matching data rows')
+    return rows
+
+
 def facts(payload, captured, season, url):
-    rows = payload.get('data', [])
-    if payload.get('total', len(rows)) != len(rows):
-        raise ValueError('Incomplete official schedule')
+    rows = official_rows(payload)
     fixtures, results, seen = [], [], set()
     for row in rows:
         if row['season']['code'] != season:
@@ -29,5 +38,7 @@ def facts(payload, captured, season, url):
                 results.append(dict(common, status='final', home_score=h, away_score=a))
         elif (row.get('confirmedDate') and row.get('confirmedHour') and
               row.get('gameStatus') == 'Confirmed' and start > pd.Timestamp(captured)):
-            fixtures.append(dict(common, status='scheduled'))
+            phase = (row.get('phaseType') or {}).get('code')
+            neutral = row.get('isNeutralVenue') is True or phase == 'FF'
+            fixtures.append(dict(common, status='scheduled', **({'neutral_venue': True} if neutral else {})))
     return fixtures, results

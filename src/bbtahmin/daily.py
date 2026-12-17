@@ -15,14 +15,14 @@ from uuid import uuid4
 import pandas as pd
 
 from .atomic import create_exclusive
-from .prospective import freeze, settle, verify
+from .prospective import NEUTRAL_EURO_REASON, freeze, settle, unsupported_euro_neutral, verify
 from .quality import timestamp
 
 LEAGUES = ('E', 'KBL', 'JP_B1', 'JP_B2', 'PBA_GOV', 'ABA', 'ECW', 'FEC', 'UKR', 'TR_BSL', 'ARG_LNB', 'NBA')
 EURO_URL = 'https://api-live.euroleague.net/v2/competitions/E/seasons/{season}/games'
 
 
-def refresh(leagues):
+def refresh(leagues, *, hours=168):
     """Refresh requested public sources independently; retain per-source errors."""
     outcomes = {}
     groups = [('E', ['E']), ('KBL', ['KBL']),
@@ -67,8 +67,8 @@ def refresh(leagues):
                         if staged is not None:
                             staged.unlink(missing_ok=True)
                 elif source == 'KBL':
-                    from .veri.korea import collect
-                    collect(first=today.year, last=today.year)
+                    from .veri.korea import collect_live
+                    collect_live(hours=hours)
                 elif source == 'Japan':
                     from .veri.japan import collect
                     collect(years=(year,), divisions=tuple(int(c[-1]) for c in codes))
@@ -131,6 +131,14 @@ def source_facts(code):
     finals = [convert(r, True) for r in archive.to_dict('records')
               if r.get('date_precision') == 'timestamp' and
               isinstance(r.get('source_url'), str) and pd.notna(r.get('captured_at_utc'))]
+    if code == 'TR_BSL':
+        from .veri.turkey import FINAL_KEYS, read_finals
+        exact = read_finals()
+        for historical in finals:
+            other = exact.get(historical['event_id'])
+            if other is not None and any(other[k] != historical[k] for k in FINAL_KEYS):
+                raise ValueError('Conflicting BSL archive and settlement result')
+        finals = [r for r in finals if r['event_id'] not in exact] + list(exact.values())
     fixtures = [convert(r) for r in pd.read_parquet(fixtures_path).to_dict('records')
                 if isinstance(r.get('source_url'), str) and pd.notna(r.get('captured_at_utc'))]
     if not fixtures:
@@ -153,7 +161,7 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
     root = Path(output)
     root.mkdir(parents=True, exist_ok=True)
     refresh_leagues = [code for code in leagues if code not in skip_sources] if skip_sources else leagues
-    refreshed = refresh(refresh_leagues) if update else {}
+    refreshed = refresh(refresh_leagues, hours=hours) if update else {}
     clock = timestamp(now or pd.Timestamp.now(tz='UTC'))
     report = dict(spec='daily-research-v1', checked_at_utc=clock.isoformat(), sources=refreshed,
                   probability_threshold=threshold, upcoming=[], skipped=[], settlements=[])
@@ -198,11 +206,18 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
             if not clock < timestamp(f['start_utc']) <= clock + pd.Timedelta(hours=hours):
                 continue
             entry = dict(fixture=f)
+            neutral_gate = unsupported_euro_neutral(f)
+            if neutral_gate:
+                entry['selection_blocker'] = NEUTRAL_EURO_REASON
             try:
                 key = (code, f['event_id'])
                 if key in seen:
                     raise ValueError('Duplicate fixture in schedule')
                 seen.add(key)
+                if code == 'NBA' and f.get('neutral_site') is True:
+                    # The ordinary NBA prediction entry point applies home
+                    # advantage. Do not present or freeze it for a neutral site.
+                    raise ValueError('Neutral NBA venue; ordinary home-court forecast not recorded')
                 path = record_path(root, f)
                 if key in known:
                     path, record, item = known[key]
@@ -213,6 +228,8 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
                     p = item['prediction']
                     entry['record_status'] = 'existing_immutable'
                 else:
+                    if neutral_gate:
+                        raise ValueError(NEUTRAL_EURO_REASON)
                     if source_skipped:
                         raise ValueError('Refresh skipped; no new forecast from this source')
                     if source_failed:
@@ -236,7 +253,7 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
                              source_confirmation_fresh=bool(timestamp(f['captured_at']) <= clock and
                                  clock-timestamp(f['captured_at']) <= pd.Timedelta(hours=24) and
                                  not source_skipped and not source_failed),
-                             selected=bool(p.get('selection_eligible', False) and
+                             selected=bool(not neutral_gate and p.get('selection_eligible', False) and
                                            timestamp(f['captured_at']) <= clock and
                                            clock-timestamp(f['captured_at']) <= pd.Timedelta(hours=24) and
                                            not source_skipped and not source_failed and

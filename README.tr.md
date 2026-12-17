@@ -33,7 +33,7 @@ Uygulama `http://127.0.0.1:8765` adresinde açılır. Futbol panosu `/football`,
 | Basketbol | Kazanan olasılığı, takım skorları, fark, toplam sayı ve belirsizlik aralıkları | NBA, EuroLeague, EuroCup ve Avustralya NBL çekirdek tarihsel modelleri. KBL, ABA, Türkiye BSL, EuroCup Women, FIBA Europe Cup ve diğer organizasyonlar için ayrı arşivler ve modeller. |
 | Futbol | Normal süre 1/X/2, beklenen goller, gol toplamları ve karşılıklı gol. Pano ayrıca 1/X/2’den çifte şans hesaplar. | Avrupa ve Amerika liglerinin arşivleri. Zamanlanmış tahmin için güncel ve bağımsız biçimde doğrulanmış başlangıç saati ile yeterli takım geçmişi gerekir. Varsayılan model rakibe göre düzeltme yapar. |
 
-Tarihsel kapsam, elle girilen tahminler ve zamanlanmış tahminler farklı kaynaklara dayanır. NBA geçmişi ve elle girilen NBA tahminleri kullanılabilir. Otomatik NBA fikstürü şu anda kaynak erişimine takılıyor. Japonya 2026–27 B.PREMIER/B.ONE için tahminler etkinleştirilmeden önce ayrı model doğrulaması gerekiyor. [Lig kapsamı](docs/delivery-scope.md) · [NBA durumu](docs/nba-daily.md) · [Kaynak istisnaları](docs/refresh-known-missing.md)
+Tarihsel kapsam, elle girilen tahminler ve zamanlanmış tahminler farklı kaynaklara dayanır. NBA geçmişi ve elle girilen NBA tahminleri kullanılabilir. Otomatik NBA fikstürü ESPN erişimine bağlıdır. [NBA kayıtlarından](data/schedules/NBA.json) verinin alınma zamanını kontrol edebilirsiniz. Japonya 2026–27 B.PREMIER/B.ONE için tahminler etkinleştirilmeden önce ayrı model doğrulaması gerekiyor. [Lig kapsamı](docs/delivery-scope.md) · [NBA durumu](docs/nba-daily.md) · [Kaynak istisnaları](docs/refresh-known-missing.md)
 
 ## Komutlar ve çıktılar
 

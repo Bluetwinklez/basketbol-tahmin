@@ -33,7 +33,7 @@ def team_catalog(html):
     return teams
 
 
-def parse_export(raw, year, catalog, captured, source_url, scheduled=False):
+def parse_export(raw, year, catalog, captured, source_url, scheduled=False, *, diagnostics=None):
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         if sum(f.file_size for f in archive.infolist()) > 15_000_000:
             raise ValueError('FBU workbook exceeds expanded size limit')
@@ -56,6 +56,12 @@ def parse_export(raw, year, catalog, captured, source_url, scheduled=False):
         identity = f'UKR_{year}_N{number}_{catalog[home]}_{catalog[away]}'
         if identity in seen: raise ValueError('Duplicate FBU fixture identity')
         seen.add(identity)
+        if scheduled and day is None and clock is None and points == '0-0':
+            # The federation sometimes lists scoreless fixtures without a date or clock.
+            # Keep their identity checked but never infer a kickoff or result.
+            if diagnostics is not None:
+                diagnostics['undated_placeholders'] = diagnostics.get('undated_placeholders', 0) + 1
+            continue
         local = pd.to_datetime(f'{day} {clock}', format='%d/%m/%Y %H:%M:%S')
         when = local.tz_localize('Europe/Kyiv', ambiguous='raise', nonexistent='raise').tz_convert('UTC')
         if not year <= local.year <= year+1: raise ValueError('FBU date outside requested season')
@@ -97,13 +103,21 @@ def collect(first=2020, last=None):
     seasons = {}
     for option in soup.select('select[id$="filter-season"] option'):
         label = option.get_text(strip=True)
-        if label in seasons: seasons[label] = None  # Ambiguous old seasons require manual review.
-        else: seasons[label] = option['value']
-    current_id = seasons.get(f'{active}-{active+1}')
+        seasons.setdefault(label,set()).add(option['value'])
+    current_ids = seasons.get(f'{active}-{active+1}',set())
+    current_id = next(iter(current_ids)) if len(current_ids)==1 else None
     records, fixtures, teams, sources, counts, errors = [], [], {}, [], [], []
     for year in range(first, last+1):
-        sid = seasons.get(f'{year}-{year+1}')
-        if sid is None: raise ValueError('Missing or ambiguous FBU senior season')
+        label = f'{year}-{year+1}'
+        candidates = seasons.get(label,set())
+        if len(candidates)!=1:
+            if year==active:
+                raise ValueError(f'Missing or ambiguous FBU senior season: {label}')
+            errors.append(dict(league='UKR',season=f'{year}-{str(year+1)[-2:]}',source=PAGE,
+                error='Missing or ambiguous FBU senior season',candidate_count=len(candidates),
+                retained_previous=True))
+            continue
+        sid = next(iter(candidates))
         season_html = initial_html if sid == current_id else initial(sid)
         selected = BeautifulSoup(season_html, 'html.parser').select_one('select[id$="filter-season"] option[selected]')
         if selected is None or selected.get('value') != sid: raise ValueError('FBU returned a different season')
@@ -114,10 +128,16 @@ def collect(first=2020, last=None):
         for kind in (['results_only', 'schedule_only'] if year == active else ['results_only']):
             url = SERVICE+'export/view/schedule_and_results?'+urlencode(dict(api=api[1], season_id=sid, lang='en', type=kind))
             raw = fetch_bytes(url, refresh=year == active)
-            r, f = parse_export(raw, year, catalog, now.isoformat(), url, kind == 'schedule_only')
+            diagnostics = {}
+            r, f = parse_export(raw, year, catalog, now.isoformat(), url, kind == 'schedule_only',
+                                diagnostics=diagnostics)
             records += r; fixtures += f; sources.append(url)
-            counts.append(dict(year=year, provider_season=sid, export_type=kind, finals=len(r), fixtures=len(f)))
+            counts.append(dict(year=year, provider_season=sid, export_type=kind, finals=len(r), fixtures=len(f),
+                               **diagnostics))
         print('Ukraine', year, counts[-1], flush=True)
+    if errors and not counts:
+        raise ValueError('No unambiguous FBU senior season in requested range: '+
+                         ', '.join(error['season'] for error in errors))
     result = save('UKR', records, fixtures, teams, sources, errors)
     target = Path('docs/kanit/competitions/UKR_collection.json'); report = json.loads(target.read_text(encoding='utf8'))
     report.update(counts=counts, source=PAGE, timezone='Europe/Kyiv',

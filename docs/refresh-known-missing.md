@@ -80,25 +80,8 @@ Each refresh writes `data/refresh/<YYYYMMDDTHHMMSSZ>.json` keyed by sport (`foot
 - `unexpected` — errors from `errors` that matched no entry in `data/refresh/known_missing.json`.
 - `skipped_auto_disabled` — included only when at least one source was auto-disabled; list of `{league, failure_count, last_failure}` objects.
 
-## Current known-missing entries
+## December 12 source review
 
-`data/refresh/known_missing.json` has 16 entries. The 14 football leagues and `PBA_GOV` are due for review on **`2026-12-08`**, and `NBA` is due on **`2026-12-09`**. The NBA entry matches all reported basketball errors for that league because the schema matches `league` and does not support matching `status` or `error` text.
+The December 9–11 UTC refresh reports logged the same 14 missing football sources. PBA_GOV returned HTTP 402 on December 7 and entered the seven-day retry window. The [15 scoped entries](../data/refresh/known_missing.json) are due for review on December 19. The reports retain the errors and skipped attempts.
 
-| Sport | League | Source | Collector | Reason | `review_by` |
-|---|---|---|---|---|---|
-| `football` | `DE2` | `football` | `football` | Current-season source file unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `ES2` | `football` | `football` | Current-season source file unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `IT2` | `football` | `football` | Current-season source file unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `FR2` | `football` | `football` | Current-season source file unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `AT1` | `football` | `football` | Current-season source file unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `BE1` | `football` | `football` | Current-season source file unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `GR1` | `football` | `football` | Current-season source file unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `SC1` | `football` | `football` | Current-season source file unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `BR2` | `BR2` | `BR2` | Current-season calendar source unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `AR1` | `AR1` | `AR1` | Current-season calendar source unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `CO1` | `CO1` | `CO1` | Current-season calendar source unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `US1` | `US1` | `US1` | Current-season calendar source unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `JP1` | `JP1` | `JP1` | Current-season calendar source unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `football` | `CN1` | `CN1` | `CN1` | Current-season calendar source unavailable in the November 17–23 refresh reports. | `2026-12-08` |
-| `basketball` | `PBA_GOV` | *(not set)* | *(not set)* | PBA source returned HTTP 503 in consecutive November 17–23 refresh reports. | `2026-12-08` |
-| `basketball` | `NBA` | *(not set)* | *(not set)* | ESPN and NBA CDN return HTTP 403 (bot protection) to automated clients, including robots.txt; no permitted schedule source. No bypass. | `2026-12-09` |
+The December 11 [NBA schedule](../data/schedules/NBA.json) contains timestamped ESPN fixtures. The last three reports recorded no NBA errors. Any future NBA collection error now requires investigation.

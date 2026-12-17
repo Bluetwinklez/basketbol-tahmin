@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-13T19:42:50.183783+00:00",
+  "fixture": {
+    "event_id": "PT1_4e66769d14801c2c2b5f683c",
+    "league": "PT1",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "fc alverca",
+    "away": "gil vicente fc",
+    "home_name": "FC Alverca",
+    "away_name": "Gil Vicente FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2026-27/pt.1.json",
+    "captured_at_utc": "2026-12-13T19:33:18.246090+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-20",
+    "verified_start_utc": "2026-12-19T18:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401885366",
+      "league": "PT1",
+      "season_year": 2026,
+      "start_utc": "2026-12-19T18:00:00+00:00",
+      "captured_at": "2026-12-13T19:41:46.021612+00:00",
+      "home_name": "Alverca",
+      "away_name": "Gil Vicente",
+      "provider_home_id": "21613",
+      "provider_away_id": "3699",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401885366",
+      "status": "scheduled",
+      "event_id": "PT1_4e66769d14801c2c2b5f683c",
+      "home": "fc alverca",
+      "away": "gil vicente fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "PT1",
+    "home": "fc alverca",
+    "away": "gil vicente fc",
+    "expected_home_goals": 1.2668663156290547,
+    "expected_away_goals": 1.1456667722970932,
+    "probabilities": {
+      "home": 0.3917429159203184,
+      "draw": 0.27513866423445177,
+      "away": 0.33311841984522966
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.6942777385071318,
+      "2.5": 0.4335622972488395,
+      "3.5": 0.22390075439254079
+    },
+    "both_teams_score": 0.4898632270574118,
+    "total_goals_80": [
+      1,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-13",
+    "training_games": 921,
+    "prior_team_games": {
+      "fc alverca": 47,
+      "gil vicente fc": 103
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "eadf5734dc8e899d06541805407440f8713f43cfcd9171c46e12b69865f321a7",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-13T19:42:47.383673+00:00",
+    "information_cutoff_exclusive": "2026-12-13",
+    "teams": {
+      "fc alverca": {
+        "prior_finals": 47,
+        "active_season_finals": 13,
+        "last_final_date": "2026-12-07",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      },
+      "gil vicente fc": {
+        "prior_finals": 116,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "08b366e05d3f441baa157631eb69f816f82fe76d190e27769dd318f225be5238"
+}

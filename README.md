@@ -33,7 +33,7 @@ The app opens at `http://127.0.0.1:8765`. Use the basketball board, `/football` 
 | Basketball | Winner probability, expected team scores, margin, total and uncertainty intervals | Core historical models for NBA, EuroLeague, EuroCup and Australian NBL. Separate archives and models cover KBL, ABA, Türkiye BSL, EuroCup Women, FIBA Europe Cup and other competitions. |
 | Football | Regulation-time 1/X/2, expected goals, goal totals and both teams to score. The board also derives double chance from 1/X/2. | European and American archives. Scheduled forecasts depend on a current, independently confirmed kickoff and adequate team history. The default is the opponent-adjusted model. |
 
-Historical coverage, manual forecasts and scheduled forecasts depend on different sources. NBA historical and manual forecasts are supported. Automated NBA schedules are currently blocked by source access. Japan's 2026–27 B.PREMIER/B.ONE requires separate model validation before forecasts can be enabled. [League coverage](docs/delivery-scope.md) · [NBA status](docs/nba-daily.md) · [Refresh exceptions](docs/refresh-known-missing.md)
+Historical coverage, manual forecasts and scheduled forecasts depend on different sources. NBA historical and manual forecasts are supported. Automated NBA schedules depend on ESPN availability. Check the capture times in the [latest NBA schedule](data/schedules/NBA.json). Japan's 2026–27 B.PREMIER/B.ONE requires separate model validation before forecasts can be enabled. [League coverage](docs/delivery-scope.md) · [NBA status](docs/nba-daily.md) · [Refresh exceptions](docs/refresh-known-missing.md)
 
 ## Commands and outputs
 

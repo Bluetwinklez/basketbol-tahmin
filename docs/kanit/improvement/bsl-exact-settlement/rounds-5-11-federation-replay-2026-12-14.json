@@ -1,0 +1,519 @@
+{
+  "spec": "bsl-pending-coverage-replay-v1",
+  "clock_utc": "2026-12-14T01:46:42.108000+00:00",
+  "pending_in_pinned_ledger": 51,
+  "weekly": {
+    "10": {
+      "frozen": 8,
+      "matched_local": 8
+    },
+    "11": {
+      "frozen": 8,
+      "matched_local": 8
+    },
+    "5": {
+      "frozen": 3,
+      "matched_local": 3
+    },
+    "6": {
+      "frozen": 8,
+      "matched_local": 8
+    },
+    "7": {
+      "frozen": 8,
+      "matched_local": 8
+    },
+    "8": {
+      "frozen": 8,
+      "matched_local": 8
+    },
+    "9": {
+      "frozen": 8,
+      "matched_local": 8
+    }
+  },
+  "matched_locally": 51,
+  "matches": [
+    {
+      "week": 5,
+      "event_id": "TR_BSL_B20261025_TR_BSL_10_TR_BSL_95",
+      "source_event_id": "1518153",
+      "frozen_sha256": "44c56e1352a44f33f1ec830c5a15d7c1474ba935bcb60b2bdc9432ecf457e226",
+      "correct": true,
+      "brier": 0.1567500787854191,
+      "log_loss": 0.504043271659449
+    },
+    {
+      "week": 5,
+      "event_id": "TR_BSL_B20261025_TR_BSL_11_TR_BSL_4",
+      "source_event_id": "1518147",
+      "frozen_sha256": "62b3f9801a50c2c45d8e602d48d8836cd4ab065989aa0ef199443ca657f63acb",
+      "correct": true,
+      "brier": 0.0704719197442421,
+      "log_loss": 0.30851828311110785
+    },
+    {
+      "week": 5,
+      "event_id": "TR_BSL_B20261025_TR_BSL_20_TR_BSL_81",
+      "source_event_id": "1518149",
+      "frozen_sha256": "dadf482ed38891406a11c8ee4d586909fd21e025a92f776c9164b1b00f2455f5",
+      "correct": false,
+      "brier": 0.3700855824506384,
+      "log_loss": 0.9373780071009521
+    },
+    {
+      "week": 6,
+      "event_id": "TR_BSL_BID2026_1518155",
+      "source_event_id": "1518155",
+      "frozen_sha256": "a975d15c4f932349beb3d9d9d365d867e5091f596b1a690476dd446cda9cfe15",
+      "correct": false,
+      "brier": 0.2831154807164653,
+      "log_loss": 0.7594706990215208
+    },
+    {
+      "week": 6,
+      "event_id": "TR_BSL_BID2026_1518156",
+      "source_event_id": "1518156",
+      "frozen_sha256": "122f390e172dcbe054fd4328516163459ff5e41a545e41ba468aae5f150b67ac",
+      "correct": true,
+      "brier": 0.05875679948818441,
+      "log_loss": 0.2775971219317426
+    },
+    {
+      "week": 6,
+      "event_id": "TR_BSL_BID2026_1518157",
+      "source_event_id": "1518157",
+      "frozen_sha256": "ea680ec8528ba371ef4103585857e0c917651876b06c08db866ec4ca8c088eb2",
+      "correct": true,
+      "brier": 0.02827140228508922,
+      "log_loss": 0.184092346569702
+    },
+    {
+      "week": 6,
+      "event_id": "TR_BSL_BID2026_1518158",
+      "source_event_id": "1518158",
+      "frozen_sha256": "681788d13c1b640c401c4dd6e89019f40aa4bb2288cd836f4b56d565fe920912",
+      "correct": true,
+      "brier": 0.08769553446107738,
+      "log_loss": 0.35116773403376367
+    },
+    {
+      "week": 6,
+      "event_id": "TR_BSL_BID2026_1518159",
+      "source_event_id": "1518159",
+      "frozen_sha256": "83cd14c9b19c939451d732229c832d4d810ba82df691a5ac3de09f86e4fb74c0",
+      "correct": true,
+      "brier": 0.22796185024120144,
+      "log_loss": 0.6490413150683365
+    },
+    {
+      "week": 6,
+      "event_id": "TR_BSL_BID2026_1518160",
+      "source_event_id": "1518160",
+      "frozen_sha256": "ddb5e393ce8c27b05033a05f21500b12fc3245c691c2f06b8eb03f67888e3c72",
+      "correct": false,
+      "brier": 0.27462869390135686,
+      "log_loss": 0.7424430564390572
+    },
+    {
+      "week": 6,
+      "event_id": "TR_BSL_BID2026_1518161",
+      "source_event_id": "1518161",
+      "frozen_sha256": "3e1b5fc1a27f89ce314e71f5d4e2ba840ca600417822c444405a207d76ce3bd9",
+      "correct": true,
+      "brier": 0.20217519957871405,
+      "log_loss": 0.5971807903169367
+    },
+    {
+      "week": 6,
+      "event_id": "TR_BSL_BID2026_1518162",
+      "source_event_id": "1518162",
+      "frozen_sha256": "9c257f043059bc05aef7c087e0ea2d77e00bbc24103f3dc51bb1f5891c67a870",
+      "correct": false,
+      "brier": 0.4425130541016933,
+      "log_loss": 1.0942713644490554
+    },
+    {
+      "week": 7,
+      "event_id": "TR_BSL_BID2026_1518163",
+      "source_event_id": "1518163",
+      "frozen_sha256": "4a3c16ca8393b6bff0b560f8f1e94333913702bfcba98f2d54a38ff3f97045d0",
+      "correct": true,
+      "brier": 0.04360521499225695,
+      "log_loss": 0.23422802959567454
+    },
+    {
+      "week": 7,
+      "event_id": "TR_BSL_BID2026_1518164",
+      "source_event_id": "1518164",
+      "frozen_sha256": "633390072580b9a99e83688531716a82b11bd0b4bbb20170b0138ce0fa615d43",
+      "correct": false,
+      "brier": 0.4387348029045722,
+      "log_loss": 1.0858064149801794
+    },
+    {
+      "week": 7,
+      "event_id": "TR_BSL_BID2026_1518165",
+      "source_event_id": "1518165",
+      "frozen_sha256": "892450dffd79865d6789f79544f7a7d4aec07b18a41dc1eee068eca3683924ec",
+      "correct": true,
+      "brier": 0.23206632175903663,
+      "log_loss": 0.6572640014765174
+    },
+    {
+      "week": 7,
+      "event_id": "TR_BSL_BID2026_1518166",
+      "source_event_id": "1518166",
+      "frozen_sha256": "fe88f1cee282c47d7f28b1afd7430469959603194938d0125c4ee3519be901d3",
+      "correct": false,
+      "brier": 0.6460562024282963,
+      "log_loss": 1.628499506512333
+    },
+    {
+      "week": 7,
+      "event_id": "TR_BSL_BID2026_1518167",
+      "source_event_id": "1518167",
+      "frozen_sha256": "15d3c66585e16bdc61319066123108ba543cca33ea8e6a652784283dcc240a93",
+      "correct": false,
+      "brier": 0.5058605054156275,
+      "log_loss": 1.242154925192141
+    },
+    {
+      "week": 7,
+      "event_id": "TR_BSL_BID2026_1518168",
+      "source_event_id": "1518168",
+      "frozen_sha256": "70c652e5c4130edc1a1848dbb6096e12ae6e799eaf5a59c03e746dc7a84194b4",
+      "correct": true,
+      "brier": 0.06719754703135614,
+      "log_loss": 0.3000582039729514
+    },
+    {
+      "week": 7,
+      "event_id": "TR_BSL_BID2026_1518169",
+      "source_event_id": "1518169",
+      "frozen_sha256": "4a7e106c161d3f3c5fb8b7196c9c72069ee7cb7ce1202de925ec058ba68c5f1e",
+      "correct": true,
+      "brier": 0.1720775078936361,
+      "log_loss": 0.535839649871426
+    },
+    {
+      "week": 7,
+      "event_id": "TR_BSL_BID2026_1518170",
+      "source_event_id": "1518170",
+      "frozen_sha256": "a6d73cda5e1ec1164c4ebe7b47ee63769ffa07f2661680cbaf429b6220cc66ed",
+      "correct": true,
+      "brier": 0.0418059344495219,
+      "log_loss": 0.22874042922863122
+    },
+    {
+      "week": 8,
+      "event_id": "TR_BSL_BID2026_1518171",
+      "source_event_id": "1518171",
+      "frozen_sha256": "9b26278bebbc670a69a25e010d47bcdc0df3b4a0cb2c6b5ad1d83fa6e8368efa",
+      "correct": true,
+      "brier": 0.03456895396722848,
+      "log_loss": 0.2057055820751113
+    },
+    {
+      "week": 8,
+      "event_id": "TR_BSL_BID2026_1518172",
+      "source_event_id": "1518172",
+      "frozen_sha256": "e29ec9431b97d13ab2a6af2825ee06889dd73e0d9236c347bbbeb81ac7abfc8e",
+      "correct": true,
+      "brier": 0.15625496752534057,
+      "log_loss": 0.5030079134327212
+    },
+    {
+      "week": 8,
+      "event_id": "TR_BSL_BID2026_1518173",
+      "source_event_id": "1518173",
+      "frozen_sha256": "116fbe11ad0e02f2f4aee73a63bb121026a8fbc06acd0c2fd43d9d18acb85aff",
+      "correct": true,
+      "brier": 0.2308451663004583,
+      "log_loss": 0.6548181939560344
+    },
+    {
+      "week": 8,
+      "event_id": "TR_BSL_BID2026_1518174",
+      "source_event_id": "1518174",
+      "frozen_sha256": "c046b2cc6f9e942f5aa4fb412937f9efc88d842912f3555cb7a7d625cebe663e",
+      "correct": true,
+      "brier": 0.12036178832517114,
+      "log_loss": 0.4260739667415366
+    },
+    {
+      "week": 8,
+      "event_id": "TR_BSL_BID2026_1518175",
+      "source_event_id": "1518175",
+      "frozen_sha256": "1d04725c0f9a788c64a0c73c5238f474790326ca4a95e584eaa8e848bb7f1b47",
+      "correct": false,
+      "brier": 0.26140392329363943,
+      "log_loss": 0.7159589170526863
+    },
+    {
+      "week": 8,
+      "event_id": "TR_BSL_BID2026_1518176",
+      "source_event_id": "1518176",
+      "frozen_sha256": "f1aa14d97d3d398e9146711e835c9bc9a72394da0d7023d8dfb693d7259e923b",
+      "correct": false,
+      "brier": 0.40503374958639976,
+      "log_loss": 1.0117631262453657
+    },
+    {
+      "week": 8,
+      "event_id": "TR_BSL_BID2026_1518177",
+      "source_event_id": "1518177",
+      "frozen_sha256": "8452022dd342c25c437a148824d9539470b66f4aca2928318e4de7991aa19c36",
+      "correct": false,
+      "brier": 0.30963103727412644,
+      "log_loss": 0.8129334698716636
+    },
+    {
+      "week": 8,
+      "event_id": "TR_BSL_BID2026_1518178",
+      "source_event_id": "1518178",
+      "frozen_sha256": "ac4200ffd4f479b7854b0fdd2f65ca5ba532d1164c31c4706a1fab7e903a28fb",
+      "correct": true,
+      "brier": 0.18269277000297113,
+      "log_loss": 0.5576128540442373
+    },
+    {
+      "week": 9,
+      "event_id": "TR_BSL_BID2026_1518179",
+      "source_event_id": "1518179",
+      "frozen_sha256": "ad25b36c6fbf06e22d974273175ccf612033fc3d1820982d68f62ef5efaed733",
+      "correct": false,
+      "brier": 0.30574542824623085,
+      "log_loss": 0.8050680976267801
+    },
+    {
+      "week": 9,
+      "event_id": "TR_BSL_BID2026_1518180",
+      "source_event_id": "1518180",
+      "frozen_sha256": "9f3afa48aca1b23b2714fc256f8a6cd9a07530b72196472650800da33bb2e171",
+      "correct": true,
+      "brier": 0.20350191109473892,
+      "log_loss": 0.5998606122505896
+    },
+    {
+      "week": 9,
+      "event_id": "TR_BSL_BID2026_1518181",
+      "source_event_id": "1518181",
+      "frozen_sha256": "a24dae17ac27f928424bda807d299e7eadb0ab048626b12720967abb205b20c9",
+      "correct": true,
+      "brier": 0.17200361350497909,
+      "log_loss": 0.5356874391679182
+    },
+    {
+      "week": 9,
+      "event_id": "TR_BSL_BID2026_1518182",
+      "source_event_id": "1518182",
+      "frozen_sha256": "5608e4efa8960525142b2cc6add4972b57614754e2176c96fd518a80f9374e18",
+      "correct": true,
+      "brier": 0.2374567646491138,
+      "log_loss": 0.6680553436456514
+    },
+    {
+      "week": 9,
+      "event_id": "TR_BSL_BID2026_1518183",
+      "source_event_id": "1518183",
+      "frozen_sha256": "8d60aedca18fa37b987f4d0eff20370eeda39a88ac56d446269cb766167acb09",
+      "correct": true,
+      "brier": 0.16456094416723682,
+      "log_loss": 0.5203056170119901
+    },
+    {
+      "week": 9,
+      "event_id": "TR_BSL_BID2026_1518184",
+      "source_event_id": "1518184",
+      "frozen_sha256": "6034329ec266927a5b19bd5ea835a8fc6cf54a52e088dd7a38990eaabc496ba2",
+      "correct": true,
+      "brier": 0.08088488537781093,
+      "log_loss": 0.33463767488752205
+    },
+    {
+      "week": 9,
+      "event_id": "TR_BSL_BID2026_1518185",
+      "source_event_id": "1518185",
+      "frozen_sha256": "bbb5457f204725258fb408ea093567ad423ea8cab4620a928d51fc4c7a541ef5",
+      "correct": true,
+      "brier": 0.10288256839154634,
+      "log_loss": 0.38677063408956175
+    },
+    {
+      "week": 9,
+      "event_id": "TR_BSL_BID2026_1518186",
+      "source_event_id": "1518186",
+      "frozen_sha256": "4055715841a642dff926cc0481d3277f7461c2c654eca5ec1eed4754c4dbffe6",
+      "correct": true,
+      "brier": 0.04381363059252578,
+      "log_loss": 0.23485822289196664
+    },
+    {
+      "week": 10,
+      "event_id": "TR_BSL_BID2026_1518187",
+      "source_event_id": "1518187",
+      "frozen_sha256": "35094a090a97cb284993fecaeb04cbb9a838e46bd961e936d66da60740ac08d0",
+      "correct": true,
+      "brier": 0.15131409488208222,
+      "log_loss": 0.4926437936080994
+    },
+    {
+      "week": 10,
+      "event_id": "TR_BSL_BID2026_1518188",
+      "source_event_id": "1518188",
+      "frozen_sha256": "8aa0265758c32596715218814214449afa94cfce62f682994d98cd7693963b39",
+      "correct": true,
+      "brier": 0.14140706323340535,
+      "log_loss": 0.4716711070703966
+    },
+    {
+      "week": 10,
+      "event_id": "TR_BSL_BID2026_1518189",
+      "source_event_id": "1518189",
+      "frozen_sha256": "4c275c4695354cfa92e444aa9a2f7c81e291f3b2c121901c88ddc890a332419f",
+      "correct": false,
+      "brier": 0.4004568751244899,
+      "log_loss": 1.0018938839380687
+    },
+    {
+      "week": 10,
+      "event_id": "TR_BSL_BID2026_1518190",
+      "source_event_id": "1518190",
+      "frozen_sha256": "1a3ec9f765e044841a6af40cf5cdbe17cf8b5ad7ff3ec8091fd3ef23e6260779",
+      "correct": true,
+      "brier": 0.20210751944994151,
+      "log_loss": 0.5970440406686992
+    },
+    {
+      "week": 10,
+      "event_id": "TR_BSL_BID2026_1518191",
+      "source_event_id": "1518191",
+      "frozen_sha256": "1fcae99f65b0cd2f75a9399ba75b09dd797ce6ceac1cbec0f7fe560a2c804ee1",
+      "correct": true,
+      "brier": 0.04349840074536409,
+      "log_loss": 0.23390462224491454
+    },
+    {
+      "week": 10,
+      "event_id": "TR_BSL_BID2026_1518192",
+      "source_event_id": "1518192",
+      "frozen_sha256": "6a7649e5ec3fe94a3552d02b1b7cdf3306e0ca0fd7f88261da85be07b4e08f82",
+      "correct": true,
+      "brier": 0.1428845679119062,
+      "log_loss": 0.47481639396953695
+    },
+    {
+      "week": 10,
+      "event_id": "TR_BSL_BID2026_1518193",
+      "source_event_id": "1518193",
+      "frozen_sha256": "a74af1def31fef5c4c9a2e01c10382201bc21d3fcedc8680fbb99560a2c3ac29",
+      "correct": true,
+      "brier": 0.21308309961283933,
+      "log_loss": 0.6191706811878155
+    },
+    {
+      "week": 10,
+      "event_id": "TR_BSL_BID2026_1518194",
+      "source_event_id": "1518194",
+      "frozen_sha256": "0863d42f61c50761cf3270beb51df8e5aa69efcc116b222ff3e9ce409c5055c8",
+      "correct": true,
+      "brier": 0.08908213583385173,
+      "log_loss": 0.3544863492712809
+    },
+    {
+      "week": 11,
+      "event_id": "TR_BSL_BID2026_1518195",
+      "source_event_id": "1518195",
+      "frozen_sha256": "70a72371bbfb4355cd29f9dc1ab9523218343549d827064ed3dc26df08d6e4bb",
+      "correct": true,
+      "brier": 0.07780070518008249,
+      "log_loss": 0.32701597710676056
+    },
+    {
+      "week": 11,
+      "event_id": "TR_BSL_BID2026_1518196",
+      "source_event_id": "1518196",
+      "frozen_sha256": "ce1486285414baf5c3b7464b37baec07fa59f8ac574694db7f450eaeb7d70bc3",
+      "correct": true,
+      "brier": 0.04089149253915584,
+      "log_loss": 0.2259179585808067
+    },
+    {
+      "week": 11,
+      "event_id": "TR_BSL_BID2026_1518197",
+      "source_event_id": "1518197",
+      "frozen_sha256": "a20f0702ddb5071b3c41aff2d7e660e24b7351479c6ff58867bd8872ef9b20dd",
+      "correct": false,
+      "brier": 0.32167035963748153,
+      "log_loss": 0.8373869184598844
+    },
+    {
+      "week": 11,
+      "event_id": "TR_BSL_BID2026_1518198",
+      "source_event_id": "1518198",
+      "frozen_sha256": "34a030652054e5b6abb11dbced138d990d1ea92aa7bca062248038ec748e3690",
+      "correct": false,
+      "brier": 0.32120865956467565,
+      "log_loss": 0.8364466569169371
+    },
+    {
+      "week": 11,
+      "event_id": "TR_BSL_BID2026_1518199",
+      "source_event_id": "1518199",
+      "frozen_sha256": "5d44f7ea5cd53f25298c5a638cc96e8985be153c3c3bb69727517958e3f8f51d",
+      "correct": true,
+      "brier": 0.16909888205812706,
+      "log_loss": 0.5296964711073167
+    },
+    {
+      "week": 11,
+      "event_id": "TR_BSL_BID2026_1518200",
+      "source_event_id": "1518200",
+      "frozen_sha256": "c8bc7ae696f8757daee6fd4ea066dbc50623fd413cfefbb2e6a1eca76aa24e1d",
+      "correct": true,
+      "brier": 0.09180291610936696,
+      "log_loss": 0.36095546432274933
+    },
+    {
+      "week": 11,
+      "event_id": "TR_BSL_BID2026_1518201",
+      "source_event_id": "1518201",
+      "frozen_sha256": "6c821c55d33fe3b478542f76b0a0da00bee1e3c74b4dd51a7f49c5e7eb3d967a",
+      "correct": true,
+      "brier": 0.20618317130115438,
+      "log_loss": 0.6052717907628246
+    },
+    {
+      "week": 11,
+      "event_id": "TR_BSL_BID2026_1518202",
+      "source_event_id": "1518202",
+      "frozen_sha256": "4ef38afca162251e04674c42d971fafee6e0a89236c9843c1dd2bc430c878d1b",
+      "correct": true,
+      "brier": 0.04016287147139685,
+      "log_loss": 0.22365213691445623
+    }
+  ],
+  "source_sha256": {
+    "standings.html": "12defcec61df6ab3653786ec272d8fdd999ed4468515430bff086f705b763aea",
+    "standings.utc": "140c229f94350c8ac7c574af42e621d3e1fb4e6555ff5d7c94be955fcc78c9fa",
+    "tbf-results.json": "b405fce7c5fa9b538fbe4411b3049bb0b41f4a10cccbed5683656c63794d256b",
+    "bein-r5.json": "1d9a2303724f2963f4d0ebe79911fe98adc2803ee5085d1f613319554df4c376",
+    "bein-r5.utc": "4cb907b9eccb37638949ed074baa5e348a08ce59c7a03d6119d31a4cf96328b2",
+    "bein-r6.json": "1ce8d1178bace4e4ca47d1732b46ceb27ecf9c6a59b3595fdec247b763f08c4d",
+    "bein-r6.utc": "71601f42decad571f7e6d6de3803ec73f1398c96954a758e8615cbb33dcf1beb",
+    "bein-r7.json": "53826c671be883807be43480278147b49a66119eb6e65cde0a449ff52747233b",
+    "bein-r7.utc": "70de5871f39eceae871b02af07452ea0d58fa3d9047d65789f2fdd040ef7c76e",
+    "bein-r8.json": "7d152224d4849c83d0f4df9ea8ee7aab99529a1739fa931b74d36ed2afaa2b9c",
+    "bein-r8.utc": "2e4cac3a1a284836ce85e993d98e30a6ffc2a48a27b0760fc827031e05d44852",
+    "bein-r9.json": "0fb4cba2e05844f96cb4cfdc7863f9a23bf977146ab9bc1a35ee3a5bf7e3b41f",
+    "bein-r9.utc": "028af0819b3b8a2109926eeb9eb5fcea1065da259930d386759a2d1f3af3c535",
+    "bein-r10.json": "c827508e9643adb068bf32eb620b8fe23d01518c4d78378bc76c526924044b79",
+    "bein-r10.utc": "8ff96f3ecde5ed976f8963d100e18500702e3663f5d75c90ab159aa50b8ca807",
+    "bein-r11.json": "9d8139b2a361ffc81e4c73c18ce1216ee72c2461897c6e6a86f7d412caed4ebb",
+    "bein-r11.utc": "b6760cca7f3ba68427997d685360956a80821bec58c31636765e293dc71b7ef1"
+  },
+  "published": false,
+  "reader_bsl_fixtures_at_checkout": 8,
+  "reader_bsl_finals_at_checkout": 0
+}

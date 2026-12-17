@@ -90,5 +90,6 @@ jobs:
         if: always()
         with:
           name: sports-rendered-ui
+          retention-days: 14
           path: .runtime/visual/
 

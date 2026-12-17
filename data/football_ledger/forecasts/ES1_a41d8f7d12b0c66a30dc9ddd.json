@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-13T22:04:17.843584+00:00",
+  "fixture": {
+    "event_id": "ES1_a41d8f7d12b0c66a30dc9ddd",
+    "league": "ES1",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "rc deportivo la coruna",
+    "away": "real madrid cf",
+    "home_name": "RC Deportivo La Coruña",
+    "away_name": "Real Madrid CF",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2026-27/es.1.json",
+    "captured_at_utc": "2026-12-13T22:04:12.136899+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-20",
+    "verified_start_utc": "2026-12-20T20:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401882763",
+      "league": "ES1",
+      "season_year": 2026,
+      "start_utc": "2026-12-20T20:00:00+00:00",
+      "captured_at": "2026-12-13T19:41:42.331030+00:00",
+      "home_name": "Deportivo",
+      "away_name": "Real Madrid",
+      "provider_home_id": "90",
+      "provider_away_id": "86",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401882763",
+      "status": "scheduled",
+      "event_id": "ES1_a41d8f7d12b0c66a30dc9ddd",
+      "home": "rc deportivo la coruna",
+      "away": "real madrid cf"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "ES1",
+    "home": "rc deportivo la coruna",
+    "away": "real madrid cf",
+    "expected_home_goals": 1.0433212077872291,
+    "expected_away_goals": 1.83509564127897,
+    "probabilities": {
+      "home": 0.2131253363430715,
+      "draw": 0.22777221414578325,
+      "away": 0.5591024495111455
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7819410428879081,
+      "2.5": 0.549026381813016,
+      "3.5": 0.3255512202021785
+    },
+    "both_teams_score": 0.5443427334246453,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-13",
+    "training_games": 1135,
+    "prior_team_games": {
+      "rc deportivo la coruna": 15,
+      "real madrid cf": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "1ca202d213e78b25f14fa8dd8d19fdc502e285dde9306ac79a9cbfb85b78d307",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-13T22:04:16.051094+00:00",
+    "information_cutoff_exclusive": "2026-12-13",
+    "teams": {
+      "rc deportivo la coruna": {
+        "prior_finals": 15,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "real madrid cf": {
+        "prior_finals": 243,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-06",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "e51dda33e34f34e7c1b73974c211b81cd4ec1a5ac790e01022a82ec5912869a8"
+}

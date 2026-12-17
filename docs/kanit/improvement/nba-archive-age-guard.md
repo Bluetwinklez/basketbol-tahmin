@@ -1,0 +1,10 @@
+# December–April NBA input-age diagnostic
+
+The [December 10 ET ESPN fixture board](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210) listed PHI–DET, event 401938680, as upcoming. The matching [official NBA game](https://www.nba.com/game/det-vs-phi-0022601227) is regular season. We ran the actual NBA prediction entry point on main `84f62c0` with the tracked model archive (2026–27 NBA: three opening games). The evaluation clock was December 10 at 01:47 UTC; the prior UTC day cutoff yielded 50.04 and 50.21 days since PHI and DET's last archive results. Both teams passed the ordinary 60-day diagnostic even though this is the middle of the NBA season.
+
+With the patch, the same model and inputs return exactly the same probability, margin and total; the data quality flag now blocks the stale estimate from qualifying as a new quality-eligible prediction. This fixture already fell below the default confidence threshold; the change corrects the independent data gate, not a claimed selection or winner. Existing immutable estimates, score records and the data archive are unchanged. Other leagues and NBA dates outside December–April retain 60 days.
+
+Retrospective impact check: iterate positive-score, non-tied NBA games in the tracked archive by UTC day; compute team ages before the day and update both teams only after that day. Count games in December–April whose two teams both passed 60 days but at least one exceeded 30 days. The four completed seasons recorded **0 additional age flags in 3,943 games** (970, 1,007, 985 and 981 games from 2022–23 to 2025–26). This is an archive sanity check, not a backtest of accuracy, a proof of source completeness or a promise that an unusual future schedule will never be flagged. The threshold is administrative and makes no claim about the model's confidence.
+
+- ESPN response SHA-256: `597999de64a469bd4e35392bc484287fa6562a68808e328c5206cc21061b6656`
+- `data/maclar.parquet` SHA-256: `b47d00dbc49469d0511f23e1f2282a123e40302cca080aa3e6dcd85e619262b4`

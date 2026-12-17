@@ -24,13 +24,13 @@ Manual checks found that `https://site.api.espn.com/robots.txt`, `https://cdn.nb
 - **Endpoint:** `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=YYYYMMDD` (using `ESPN` from `src/bbtahmin/live_feed.py`).
 - **HTTP client:** `CachedHTTP().get(url, nba=True, refresh=True)` (with `robots=True` default).
 - **Calendar anchor:** `pd.Timestamp.now(tz='America/New_York').date()`.
-- **Calendar window:** `range(-1, 8)` — **9 dated scoreboards in total**:
-  - Yesterday (`offset = -1`)
+- **Calendar window:** `range(-6, 8)`, **14 dated scoreboards in total**:
+  - Six prior New York calendar dates (`offset = -6..-1`)
   - Today (`offset = 0`)
   - Seven days ahead (`offset = 1..7`)
 - **Deduplication and filtering in `collect()`:**
-  - Scheduled fixtures are kept only when `timestamp(fixture['start_utc']) > captured` (strictly in the future relative to the fetch timestamp) and deduplicated by `event_id`.
-  - Finals (`results`) are collected only from `offset <= 0` (yesterday and today) and deduplicated by `event_id`.
+  - Scheduled fixtures are considered from yesterday through seven days ahead (unchanged) and are kept only when `timestamp(fixture['start_utc']) > captured` (strictly in the future relative to the fetch timestamp) and deduplicated by `event_id`.
+  - Finals (`results`) are collected from the seven dates through today and deduplicated by `event_id`. Identical repeat results keep the first observed provenance; conflicts abort the refresh and leave the prior snapshot intact. A longer outage still needs an independently verified recovery.
   - Any `event_id` present in `results` is excluded from the returned `fixtures` list.
 
 ## Snapshot file (`data/schedules/NBA.json`)
@@ -85,6 +85,8 @@ Additional fields on `results` entries (`status == 'final'`):
 | `WSH` | `WAS` |
 
 All other abbreviations pass through unchanged and must belong to `ARCHIVE_CODES`.
+
+**NBA Cup placeholder:** ESPN may publish the upcoming final before its teams are known. A future scheduled NBA Cup Championship row with two distinct sentinel participants (-1/-2, both TBD with zero scores) is omitted from fixtures until both teams are known. Unrecognized codes on real matches, partially resolved rows and results still fail the refresh; no placeholder is scored or predicted.
 
 **Unknown codes:** `parse_espn` collects every unrecognized raw tricode across the scoreboard into a set and, after scanning all events, raises `ValueError('Unknown ESPN NBA team tricodes: ...')` with the sorted list of unknown codes. No partial snapshot is written when unknown codes appear.
 
