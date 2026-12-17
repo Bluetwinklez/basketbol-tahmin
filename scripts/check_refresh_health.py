@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 from bbtahmin.refresh_health import summarize_refresh_health
@@ -47,9 +48,11 @@ def main(argv=None):
     parser.add_argument('--json', action='store_true', dest='as_json', help='Emit JSON summary')
     parser.add_argument('--fail-on-expiring', action='store_true',
                         help='Return exit code 2 when any known_missing entry expires within --warn-days')
+    parser.add_argument('--today', type=date.fromisoformat, default=None,
+                        help='Evaluate review_by dates as of this ISO date (default: today)')
     args = parser.parse_args(argv)
 
-    summary = summarize_refresh_health(Path(args.directory), warn_within_days=args.warn_days)
+    summary = summarize_refresh_health(Path(args.directory), today=args.today, warn_within_days=args.warn_days)
     if summary is None:
         print(f'No refresh health data found in {args.directory}', file=sys.stderr)
         return 1

@@ -7,6 +7,7 @@ import hashlib,json
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from scipy.special import logit
 from scipy.stats import norm
 from sklearn.linear_model import Ridge,LogisticRegression
 from sklearn.pipeline import make_pipeline
@@ -34,7 +35,7 @@ def load(code,expanded_history=False):
     return g
 
 
-def fit_fold(g,x,season,select=True):
+def fit_fold(g,x,season,select=True,*,calibration_challenger=False):
     counts=g.groupby('sezon').size()
     earlier=sorted(s for s,n in counts.items() if s<season and n>=50)
     if len(earlier)<2:raise ValueError('Two earlier seasons are required')
@@ -72,6 +73,19 @@ def fit_fold(g,x,season,select=True):
         final_training_games=int(final_train.sum()),calibration_season_gap=int(season[:4])-int(previous[:4]),
         selection_games=int(selection.sum()),selection_window_start_utc=boundary.isoformat(),selected=selected,extended_features=len(cols)>len(FEATURES),
         selection_log_loss=losses,rule='Lowest log loss on the second UTC-day half of the preceding season. Score probabilities calibrate on its first half. Fixed learners; test outcomes never select a candidate.')
+    if calibration_challenger:
+        # A research-only candidate; never enter the preceding-season selection
+        # or modify the established production probability outputs.
+        def log_odds(p):
+            return logit(np.clip(p,1e-6,1-1e-6)).reshape(-1,1)
+        labels=y[val][cal]
+        if np.unique(labels).size!=2:
+            raise ValueError('Calibration challenger needs both outcomes before selection')
+        calibrator=LogisticRegression(C=1.,max_iter=1000).fit(log_odds(pv['ensemble'][cal]),labels)
+        pt['calibrated_ensemble']=calibrator.predict_proba(log_odds(pt['ensemble']))[:,1]
+        info['challenger']=dict(calibration_games=int(cal.sum()),
+            intercept=float(calibrator.intercept_[0]),slope=float(calibrator.coef_[0,0]),
+            calibration_end_utc_exclusive=boundary.isoformat())
     return pt,score_predictions,calibration,info
 
 

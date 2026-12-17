@@ -75,12 +75,12 @@ def test_summarize_refresh_health_and_cli(tmp_path, capsys):
     assert summary['known_missing']['earliest_review_by'] == '2026-12-08'
     assert summary['known_missing']['days_until_earliest_review'] == 2
 
-    rc_json = main(['--directory', str(tmp_path), '--json'])
+    rc_json = main(['--directory', str(tmp_path), '--json', '--today', '2026-12-06'])
     assert rc_json == 0
     out_json = json.loads(capsys.readouterr().out)
     assert out_json['spec'] == 'refresh-health-summary-v1'
 
-    rc_expiring = main(['--directory', str(tmp_path), '--warn-days', '3650', '--fail-on-expiring'])
+    rc_expiring = main(['--directory', str(tmp_path), '--warn-days', '3650', '--fail-on-expiring', '--today', '2026-12-06'])
     assert rc_expiring == 2
     out_text = capsys.readouterr().out
     assert 'Expiring soon:' in out_text
