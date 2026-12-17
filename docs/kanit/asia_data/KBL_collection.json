@@ -10,7 +10,8 @@
     "https://api.kbl.or.kr/match/list?fromDate=20230101&toDate=20231231&seasonGrade=1",
     "https://api.kbl.or.kr/match/list?fromDate=20240101&toDate=20241231&seasonGrade=1",
     "https://api.kbl.or.kr/match/list?fromDate=20250101&toDate=20251231&seasonGrade=1",
-    "https://api.kbl.or.kr/match/list?fromDate=20260101&toDate=20261231&seasonGrade=1"
+    "https://api.kbl.or.kr/match/list?fromDate=20260101&toDate=20261231&seasonGrade=1",
+    "https://api.kbl.or.kr/match/list?fromDate=20260101&toDate=20261225&seasonGrade=1"
   ],
   "counts": [
     {
@@ -95,10 +96,22 @@
       "excluded": {
         "other_competitions": 42
       }
+    },
+    {
+      "kst_from": "20260101",
+      "kst_to": "20261225",
+      "horizon_hours": 168,
+      "returned": 296,
+      "accepted": 240,
+      "fixtures": 12,
+      "excluded": {
+        "other_competitions": 41
+      }
     }
   ],
-  "captured_at_utc": "2026-12-17T13:37:54.984932+00:00",
-  "limitations": "Senior men regular season only, exact source season/game identities; D-League/cups/playoffs excluded. Calendar-window responses are unpaginated in the observed client; independent completeness is unverified. Historical publication, relocations/ownership continuity and neutral venues require caution. Public web routing headers only; no authentication.",
+  "captured_at_utc": "2026-12-17T22:16:53.321420+00:00",
+  "limitations": "Senior men regular season; public web routing; independent completeness unverified.",
+  "archive_preserved": false,
   "games": 2619,
   "teams": 13,
   "seasons": {
