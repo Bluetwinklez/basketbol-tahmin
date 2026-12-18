@@ -1,0 +1,271 @@
+{
+  "spec": "reviewed-frozen-final-coverage-preview-v1",
+  "cutoff": "2026-12-18T13:18:03.483906+00:00",
+  "rows": [
+    {
+      "event_id": "DE1_217785cb8685ae1236f4528f",
+      "league": "DE1",
+      "home": "tsg 1899 hoffenheim",
+      "away": "fc bayern munchen",
+      "start_utc": "2026-12-13T16:30:00+00:00",
+      "known_at": "2026-12-13T19:41:41.130048+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401884707",
+      "forecast_sha256": "46f6797b2573b587a5b295aaced0eebe56ecb49edb6eaa5d7589de4baa93547b",
+      "official_url": "https://datencenter.dfb.de/en/data-center/bundesliga/2026-2027/13/2419476",
+      "pick": "away",
+      "actual": "home",
+      "correct": false,
+      "brier": 1.033995064903461,
+      "log_loss": 1.5829970784859195
+    },
+    {
+      "event_id": "DE1_f0de4fbb787c82a5e0ab8caf",
+      "league": "DE1",
+      "home": "sv werder bremen",
+      "away": "bayer 04 leverkusen",
+      "start_utc": "2026-12-13T18:30:00+00:00",
+      "known_at": "2026-12-13T22:09:34.194223+00:00",
+      "score": [
+        0,
+        3
+      ],
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401884702",
+      "forecast_sha256": "68d0a69de42bd9e86c1e72fcddba3e29e79580be90ada555ab122637cc36cfcc",
+      "official_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/13",
+      "pick": "away",
+      "actual": "away",
+      "correct": true,
+      "brier": 0.5314995046680151,
+      "log_loss": 0.8910817033403925
+    },
+    {
+      "event_id": "DE1_f87c8edc8e2165bb47937983",
+      "league": "DE1",
+      "home": "1. fsv mainz 05",
+      "away": "sc freiburg",
+      "start_utc": "2026-12-13T14:30:00+00:00",
+      "known_at": "2026-12-13T19:41:41.130048+00:00",
+      "score": [
+        1,
+        4
+      ],
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401884706",
+      "forecast_sha256": "38bd867da87b31fdbf315e4ee1ac10a844816015c2671604633536114d0da958",
+      "official_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/13",
+      "pick": "home",
+      "actual": "away",
+      "correct": false,
+      "brier": 0.6989843999974067,
+      "log_loss": 1.1163058561598451
+    },
+    {
+      "event_id": "FR1_2dbace1ed2fb4cfd110435e6",
+      "league": "FR1",
+      "home": "fc lorient",
+      "away": "lille osc",
+      "start_utc": "2026-12-13T14:00:00+00:00",
+      "known_at": "2026-12-13T19:41:43.065979+00:00",
+      "score": [
+        2,
+        0
+      ],
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401876372",
+      "forecast_sha256": "f156d8bf3cb3fd13d2ca10ed69776e5c7ddc09e5d5f62812f986bc14e7b7404d",
+      "official_url": "https://www.fclorient.bzh/calendrier-pro-2026-2027/",
+      "pick": "away",
+      "actual": "home",
+      "correct": false,
+      "brier": 0.647717362336793,
+      "log_loss": 1.069051326378598
+    },
+    {
+      "event_id": "FR1_dfa3b3af50da5e6b855940d7",
+      "league": "FR1",
+      "home": "stade rennais fc 1901",
+      "away": "as monaco fc",
+      "start_utc": "2026-12-13T16:15:00+00:00",
+      "known_at": "2026-12-13T19:41:43.065979+00:00",
+      "score": [
+        4,
+        2
+      ],
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401876369",
+      "forecast_sha256": "6d608d71f07890e795a7975cd40d826fc856801c525a164fe273c412e9c2d96d",
+      "official_url": "https://www.staderennais.com/matchs/2026-12-13-rennes-vs-monaco",
+      "pick": "home",
+      "actual": "home",
+      "correct": true,
+      "brier": 0.5287016120654978,
+      "log_loss": 0.8843963647640629
+    },
+    {
+      "event_id": "TR1_fde46b9b776b05aa972c7e86",
+      "league": "TR1",
+      "home": "corum",
+      "away": "amed",
+      "start_utc": "2026-12-11T17:00:00+00:00",
+      "known_at": "2026-12-11T23:55:00.370174+00:00",
+      "score": [
+        0,
+        4
+      ],
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401888364",
+      "forecast_sha256": "aa541615140844324afffe1a06fac0f4c61d7b68943f6f0ad7c0b76f4fdfefda",
+      "official_url": "https://www.tff.org/Default.aspx?macID=317915&pageID=29",
+      "pick": "away",
+      "actual": "away",
+      "correct": true,
+      "brier": 0.4655866844269922,
+      "log_loss": 0.8026858666135399
+    }
+  ],
+  "leagues": {
+    "DE1": {
+      "live": {
+        "n": 36,
+        "accuracy": 0.5555555555555556,
+        "log_loss": 0.9840831424165128,
+        "brier": 0.5852489492485459,
+        "ci95": {
+          "accuracy": [
+            0.395810617556973,
+            0.7045873125991978
+          ],
+          "log_loss": [
+            0.8177420678419284,
+            1.1514849321619354
+          ],
+          "brier": [
+            0.4670273011048273,
+            0.7058579588275676
+          ]
+        }
+      },
+      "added": {
+        "n": 3,
+        "correct": 1,
+        "accuracy": 0.3333333333333333,
+        "brier": 0.7548263231896276,
+        "log_loss": 1.196794879328719
+      },
+      "hypothetical": {
+        "n": 39,
+        "correct": 21,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.5982933626286291,
+        "log_loss": 1.0004455837174517
+      }
+    },
+    "FR1": {
+      "live": {
+        "n": 40,
+        "accuracy": 0.5,
+        "log_loss": 1.0364286609311486,
+        "brier": 0.6249751919018101,
+        "ci95": {
+          "accuracy": [
+            0.35199526933465386,
+            0.6480047306653461
+          ],
+          "log_loss": [
+            0.9205258448640329,
+            1.1565414707005481
+          ],
+          "brier": [
+            0.5422922581792274,
+            0.7106473945936904
+          ]
+        }
+      },
+      "added": {
+        "n": 2,
+        "correct": 1,
+        "accuracy": 0.5,
+        "brier": 0.5882094872011454,
+        "log_loss": 0.9767238455713304
+      },
+      "hypothetical": {
+        "n": 42,
+        "correct": 21,
+        "accuracy": 0.5,
+        "brier": 0.6232244440589213,
+        "log_loss": 1.0335855744854432
+      }
+    },
+    "TR1": {
+      "live": {
+        "n": 26,
+        "accuracy": 0.6153846153846154,
+        "log_loss": 0.8806359611791467,
+        "brier": 0.511392961542341,
+        "ci95": {
+          "accuracy": [
+            0.4253485008511553,
+            0.7757140556428721
+          ],
+          "log_loss": [
+            0.7339710116320955,
+            1.0345998820553697
+          ],
+          "brier": [
+            0.4045525115623606,
+            0.6209134561759435
+          ]
+        }
+      },
+      "added": {
+        "n": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "brier": 0.4655866844269922,
+        "log_loss": 0.8026858666135399
+      },
+      "hypothetical": {
+        "n": 27,
+        "correct": 17,
+        "accuracy": 0.6296296296296297,
+        "brier": 0.5096964327602911,
+        "log_loss": 0.8777489206396797
+      }
+    }
+  },
+  "live": {
+    "n": 429,
+    "accuracy": 0.5034965034965035,
+    "log_loss": 1.021331155524812,
+    "brier": 0.6114879145354549,
+    "ci95": {
+      "accuracy": [
+        0.4563630603758837,
+        0.5505678838275061
+      ],
+      "log_loss": [
+        0.9846600822532683,
+        1.058975063484934
+      ],
+      "brier": [
+        0.5850812523087633,
+        0.6380838399427394
+      ]
+    }
+  },
+  "added": {
+    "n": 6,
+    "correct": 3,
+    "accuracy": 0.5,
+    "brier": 0.6510807713996943,
+    "log_loss": 1.0577530326237263
+  },
+  "hypothetical": {
+    "n": 435,
+    "correct": 219,
+    "accuracy": 0.503448275862069,
+    "brier": 0.6120340229059962,
+    "log_loss": 1.0218335262434175
+  },
+  "note": "Coverage-only; not a live scorecard or a new forecast."
+}
