@@ -1,6 +1,6 @@
 {
   "spec": "live-scorecard-v1",
-  "data_cutoff_utc": "2026-12-17T22:25:11.089799+00:00",
+  "data_cutoff_utc": "2026-12-18T13:18:03.483906+00:00",
   "definitions": {
     "cohort": "One game per league and event ID, using the earliest checksum-verified frozen forecast. A timezone-aware start must be present and strictly later than the freeze. Basketball finals are joined by forecast checksum and fixture identity across saved settlement checks, including checks that reference earlier Argentina and prospective forecast records. Football uses publisher finals from the saved daily report joined to immutable forecasts by fixture identity and freeze time. Community publisher finals lack official verification. Football finals with date-only kickoff evidence, disputed finals and matches flagged for fixture review are excluded.",
     "cutoff": "Latest saved settlement check timestamp used, with each sport's cutoff reported separately. Basketball includes the per-record check timestamps, which can follow the report's start time.",
@@ -15,69 +15,69 @@
   },
   "sports": {
     "basketball": {
-      "cutoff_utc": "2026-12-17T22:22:59.247513+00:00",
+      "cutoff_utc": "2026-12-18T13:17:06.960157+00:00",
       "class_order": [
         "home",
         "away"
       ],
       "total": {
         "model": {
-          "n": 631,
-          "accuracy": 0.6751188589540412,
-          "log_loss": 0.5786824280570586,
-          "brier": 0.19969342807110968,
+          "n": 635,
+          "accuracy": 0.6740157480314961,
+          "log_loss": 0.5792008838276134,
+          "brier": 0.19991471341661626,
           "ci95": {
             "accuracy": [
-              0.6376130722786497,
-              0.7105053389078819
+              0.636605939639047,
+              0.7093327857654809
             ],
             "log_loss": [
-              0.5495326960195209,
-              0.6089513081943829
+              0.5496808319853347,
+              0.6084330349505674
             ],
             "brier": [
-              0.18697025709499812,
-              0.21285816978268896
+              0.18711881244519515,
+              0.21260663123822476
             ]
           }
         },
         "always_home": {
-          "n": 631,
-          "accuracy": 0.5784469096671949,
-          "log_loss": 14.559927925588433,
-          "brier": 0.4215530903328051,
+          "n": 635,
+          "accuracy": 0.5763779527559055,
+          "log_loss": 14.631387165718165,
+          "brier": 0.42362204724409447,
           "ci95": {
             "accuracy": [
-              0.5395567224655641,
-              0.6163877241745565
+              0.5375986622606073,
+              0.6142386968535973
             ],
             "log_loss": [
-              13.300986789165364,
-              15.92971061858787
+              13.271592819461821,
+              15.882397964274
             ],
             "brier": [
-              0.38510301109350237,
-              0.46121236133122007
+              0.384251968503937,
+              0.45984251968503936
             ]
           }
         },
         "expanding_rate": {
-          "n": 631,
-          "accuracy": 0.5451664025356577,
-          "log_loss": 0.6967219773605495,
-          "brier": 0.25133846591353437,
+          "n": 635,
+          "accuracy": 0.5448818897637795,
+          "log_loss": 0.6968862426058294,
+          "brier": 0.2514221801387943,
           "ci95": {
             "accuracy": [
-              0.5061568932372222,
-              0.5836293033131503
+              0.50599528640179,
+              0.583228728747794
             ],
             "log_loss": [
-              0.6832439311153293,
-              0.7106838709326099
+              0.6837278011234652,
+              0.7108491735069314
             ],
             "brier": [
-              0.24502038119135863,
-              0.25795001587420713
+              0.24516973182322474,
+              0.2580387503831186
             ]
           }
         },
@@ -110,16 +110,16 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "n": 206,
-            "forecast_mean": 0.5501394585938443,
-            "observed_frequency": 0.5339805825242718
+            "n": 209,
+            "forecast_mean": 0.5503495636067205,
+            "observed_frequency": 0.5311004784688995
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "n": 181,
-            "forecast_mean": 0.6480856612278361,
-            "observed_frequency": 0.6187845303867403
+            "n": 182,
+            "forecast_mean": 0.6481760680811105,
+            "observed_frequency": 0.6208791208791209
           },
           {
             "lower": 0.7,
@@ -145,43 +145,43 @@
         ],
         "basketball_diagnostics": {
           "winner_margin": {
-            "compared": 631,
+            "compared": 635,
             "different": 19,
             "probability_pick_correct": 9,
             "margin_pick_correct": 10
           },
           "score": {
             "margin_absolute_error": {
-              "n": 631,
-              "mean": 10.75374408509184
+              "n": 635,
+              "mean": 10.732246466688478
             },
             "total_absolute_error": {
-              "n": 631,
-              "mean": 13.829060791052681
+              "n": 635,
+              "mean": 13.810184024718303
             },
             "margin_in_80": {
-              "n": 631,
-              "mean": 0.8272583201267829
+              "n": 635,
+              "mean": 0.8283464566929134
             },
             "total_in_80": {
-              "n": 631,
-              "mean": 0.786053882725832
+              "n": 635,
+              "mean": 0.7874015748031497
             },
             "margin_width_80": {
-              "n": 631,
-              "mean": 36.262639066401505
+              "n": 635,
+              "mean": 36.2607745596451
             },
             "total_width_80": {
-              "n": 631,
-              "mean": 43.14011056313305
+              "n": 635,
+              "mean": 43.16675884347056
             }
           }
         }
       },
       "availability": {
         "total": {
-          "scored": 631,
-          "pending": 241
+          "scored": 635,
+          "pending": 240
         },
         "by_league": {
           "ABA": {
@@ -204,12 +204,12 @@
             "pending": 24
           },
           "KBL": {
-            "scored": 63,
-            "pending": 12
+            "scored": 64,
+            "pending": 14
           },
           "NBA": {
-            "scored": 54,
-            "pending": 57
+            "scored": 57,
+            "pending": 54
           },
           "PBA_GOV": {
             "pending": 4
@@ -1017,62 +1017,62 @@
         },
         "KBL": {
           "model": {
-            "n": 63,
-            "accuracy": 0.5396825396825397,
-            "log_loss": 0.682078951468202,
-            "brier": 0.24453874907853218,
+            "n": 64,
+            "accuracy": 0.53125,
+            "log_loss": 0.683215409593984,
+            "brier": 0.24510525645132128,
             "ci95": {
               "accuracy": [
-                0.4178925188089537,
-                0.6569113542395502
+                0.41072087051471007,
+                0.6482401257482395
               ],
               "log_loss": [
-                0.6182428500958078,
-                0.7448296318189384
+                0.6235550722930798,
+                0.743966626404782
               ],
               "brier": [
-                0.21459232336038195,
-                0.2743015811039025
+                0.2165299345103579,
+                0.2736768028290404
               ]
             }
           },
           "always_home": {
-            "n": 63,
-            "accuracy": 0.5873015873015873,
-            "log_loss": 14.254098194725037,
-            "brier": 0.4126984126984127,
+            "n": 64,
+            "accuracy": 0.578125,
+            "log_loss": 14.571046291602936,
+            "brier": 0.421875,
             "ci95": {
               "accuracy": [
-                0.4641531769742257,
-                0.7004153437324827
+                0.456100315400829,
+                0.6913021752565451
               ],
               "log_loss": [
-                10.416456373068296,
-                18.63997456233274
+                10.253699242239104,
+                18.88839334096677
               ],
               "brier": [
-                0.30158730158730157,
-                0.5396825396825397
+                0.296875,
+                0.546875
               ]
             }
           },
           "expanding_rate": {
-            "n": 63,
-            "accuracy": 0.6031746031746031,
-            "log_loss": 0.6819566594495203,
-            "brier": 0.2444061242184724,
+            "n": 64,
+            "accuracy": 0.59375,
+            "log_loss": 0.684923570540986,
+            "brier": 0.2458765347259059,
             "ci95": {
               "accuracy": [
-                0.47980918511657444,
-                0.7146808848095354
+                0.4714520812860451,
+                0.7054309075028039
               ],
               "log_loss": [
-                0.6513898130619273,
-                0.7159410713095709
+                0.6537387133181909,
+                0.7167779863420822
               ],
               "brier": [
-                0.22935888580024194,
-                0.261054929109295
+                0.2305246742892243,
+                0.26159609383501914
               ]
             }
           },
@@ -1105,9 +1105,9 @@
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 37,
-              "forecast_mean": 0.5549018516548772,
-              "observed_frequency": 0.43243243243243246
+              "n": 38,
+              "forecast_mean": 0.5542439382589011,
+              "observed_frequency": 0.42105263157894735
             },
             {
               "lower": 0.6,
@@ -1140,97 +1140,97 @@
           ],
           "basketball_diagnostics": {
             "winner_margin": {
-              "compared": 63,
+              "compared": 64,
               "different": 10,
               "probability_pick_correct": 4,
               "margin_pick_correct": 6
             },
             "score": {
               "margin_absolute_error": {
-                "n": 63,
-                "mean": 8.87536383158192
+                "n": 64,
+                "mean": 8.892613748822708
               },
               "total_absolute_error": {
-                "n": 63,
-                "mean": 12.57854076968807
+                "n": 64,
+                "mean": 12.555933968068548
               },
               "margin_in_80": {
-                "n": 63,
-                "mean": 0.8253968253968254
+                "n": 64,
+                "mean": 0.828125
               },
               "total_in_80": {
-                "n": 63,
-                "mean": 0.8253968253968254
+                "n": 64,
+                "mean": 0.828125
               },
               "margin_width_80": {
-                "n": 63,
-                "mean": 31.890843865055334
+                "n": 64,
+                "mean": 31.889455411989868
               },
               "total_width_80": {
-                "n": 63,
-                "mean": 43.90399947306046
+                "n": 64,
+                "mean": 43.90537380258392
               }
             }
           }
         },
         "NBA": {
           "model": {
-            "n": 54,
-            "accuracy": 0.5555555555555556,
-            "log_loss": 0.6790517251349987,
-            "brier": 0.24314902972899405,
+            "n": 57,
+            "accuracy": 0.5614035087719298,
+            "log_loss": 0.6764549124965301,
+            "brier": 0.2419042507212239,
             "ci95": {
               "accuracy": [
-                0.42375646526775257,
-                0.6799753582777035
+                0.43278009454231503,
+                0.6822730310020559
               ],
               "log_loss": [
-                0.6101150444132116,
-                0.7515148397768591
+                0.6113433012214516,
+                0.7451254329019561
               ],
               "brier": [
-                0.21066516805517738,
-                0.2770761119805136
+                0.2114043748474093,
+                0.27399174075402993
               ]
             }
           },
           "always_home": {
-            "n": 54,
-            "accuracy": 0.5,
-            "log_loss": 17.26938819745533,
-            "brier": 0.5,
+            "n": 57,
+            "accuracy": 0.49122807017543857,
+            "log_loss": 17.572359920217707,
+            "brier": 0.5087719298245614,
             "ci95": {
               "accuracy": [
-                0.3711458304022563,
-                0.6288541695977437
+                0.3661628241840743,
+                0.6174010150238727
               ],
               "log_loss": [
-                12.152532435246346,
-                21.746636989388193
+                13.330755801544468,
+                22.419907484415692
               ],
               "brier": [
-                0.35185185185185186,
-                0.6296296296296297
+                0.38596491228070173,
+                0.6491228070175439
               ]
             }
           },
           "expanding_rate": {
-            "n": 54,
-            "accuracy": 0.5,
-            "log_loss": 0.6931471805599448,
-            "brier": 0.25,
+            "n": 57,
+            "accuracy": 0.5087719298245614,
+            "log_loss": 0.6920930723005031,
+            "brier": 0.24947368421052632,
             "ci95": {
               "accuracy": [
-                0.3711458304022563,
-                0.6288541695977437
+                0.3825989849761273,
+                0.6338371758159258
               ],
               "log_loss": [
-                0.6931471805599448,
-                0.6931471805599448
+                0.687564053273305,
+                0.6956461295656167
               ],
               "brier": [
-                0.25,
-                0.25
+                0.2472124756335283,
+                0.2512475633528265
               ]
             }
           },
@@ -1263,16 +1263,16 @@
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 30,
-              "forecast_mean": 0.5464177790170061,
+              "n": 32,
+              "forecast_mean": 0.5486550797304701,
               "observed_frequency": 0.5
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 16,
-              "forecast_mean": 0.635246903675185,
-              "observed_frequency": 0.5625
+              "n": 17,
+              "forecast_mean": 0.6369700098427503,
+              "observed_frequency": 0.5882352941176471
             },
             {
               "lower": 0.7,
@@ -1298,34 +1298,34 @@
           ],
           "basketball_diagnostics": {
             "winner_margin": {
-              "compared": 54,
+              "compared": 57,
               "different": 0,
               "probability_pick_correct": 0,
               "margin_pick_correct": 0
             },
             "score": {
               "margin_absolute_error": {
-                "n": 54,
-                "mean": 12.386708813725646
+                "n": 57,
+                "mean": 12.07485800106009
               },
               "total_absolute_error": {
-                "n": 54,
-                "mean": 13.101796273864535
+                "n": 57,
+                "mean": 12.977101576570643
               },
               "margin_in_80": {
-                "n": 54,
-                "mean": 0.7777777777777778
+                "n": 57,
+                "mean": 0.7894736842105263
               },
               "total_in_80": {
-                "n": 54,
-                "mean": 0.8518518518518519
+                "n": 57,
+                "mean": 0.8596491228070176
               },
               "margin_width_80": {
-                "n": 54,
+                "n": 57,
                 "mean": 37.35487053547561
               },
               "total_width_80": {
-                "n": 54,
+                "n": 57,
                 "mean": 48.496714568096195
               }
             }
@@ -1781,7 +1781,7 @@
       }
     },
     "football": {
-      "cutoff_utc": "2026-12-17T22:25:11.089799+00:00",
+      "cutoff_utc": "2026-12-18T13:18:03.483906+00:00",
       "class_order": [
         "home",
         "draw",

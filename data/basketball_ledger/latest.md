@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-17T22:22:52.765615+00:00
+Checked: 2026-12-18T13:17:01.266981+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -20,7 +20,6 @@ Checked: 2026-12-17T22:22:52.765615+00:00
 | 23 Dec 22:00 | E | Crvena Zvezda Meridianbet Belgrade – Kosner Baskonia Vitoria-Gasteiz | 93.9–83.8 | 80.8% | passed |
 | 23 Dec 22:05 | E | Maccabi Rapyd Tel Aviv – Anadolu Efes Istanbul | 84.6–87.5 | 40.1% | not selected |
 | 23 Dec 22:30 | E | Armani Olimpia Milan – Paris Basketball | 86.6–85.0 | 55.2% | not selected |
-| 18 Dec 13:00 | KBL | 서울 삼성 썬더스 – 고양 소노 스카이거너스 | 81.6–79.6 | 53.0% | not selected |
 | 19 Dec 08:00 | KBL | 부산 KCC 이지스 – 울산 현대모비스 피버스 | 83.4–79.1 | 72.0% | passed |
 | 19 Dec 08:00 | KBL | 서울 SK 나이츠 – 원주 DB 프로미 | 80.2–77.0 | 58.5% | not selected |
 | 19 Dec 10:30 | KBL | 수원 KT 소닉붐 – 창원 LG 세이커스 | 82.1–80.6 | 49.6% | not selected |
@@ -32,6 +31,9 @@ Checked: 2026-12-17T22:22:52.765615+00:00
 | 23 Dec 13:00 | KBL | 고양 소노 스카이거너스 – 대구 한국가스공사 페가수스 | 79.7–79.7 | 58.0% | not selected |
 | 24 Dec 13:00 | KBL | 부산 KCC 이지스 – 원주 DB 프로미 | 81.1–81.9 | 52.8% | not selected |
 | 24 Dec 13:00 | KBL | 수원 KT 소닉붐 – 안양 정관장 레드부스터스 | 79.5–79.5 | 42.7% | not selected |
+| 25 Dec 08:00 | KBL | 고양 소노 스카이거너스 – 울산 현대모비스 피버스 | 82.8–76.3 | 74.5% | passed |
+| 25 Dec 08:00 | KBL | 창원 LG 세이커스 – 대구 한국가스공사 페가수스 | 77.6–77.3 | 62.4% | not selected |
+| 25 Dec 10:30 | KBL | 서울 SK 나이츠 – 서울 삼성 썬더스 | 77.3–74.3 | 64.9% | not selected |
 | 18 Dec 20:00 | ABA | Borac Mozzart – Cibona | 87.8–85.4 | 60.5% | not selected |
 | 18 Dec 22:00 | ABA | Bosna BH Telecom – Spartak Office Shoes | 82.8–80.9 | 57.1% | not selected |
 | 19 Dec 19:00 | ABA | Slovan Bratislava – Budućnost VOLI | 81.4–86.2 | 33.9% | passed |
@@ -53,14 +55,12 @@ Checked: 2026-12-17T22:22:52.765615+00:00
 | 23 Dec 18:00 | FEC | LANDAU Lions – Sport Lisboa e Benfica | 79.4–89.3 | 27.3% | passed |
 | 23 Dec 18:00 | FEC | Neftchi Sports Club Public Union – "Basketball Club Lokomotiv Plovdiv" Association | 75.7–85.4 | 27.8% | passed |
 | 23 Dec 19:00 | FEC | BC Vienna – Nitra Blue Wings | 85.0–79.4 | 63.2% | not selected |
-| 23 Dec 20:00 | FEC | BK Opava – Promitheas Patras BC | 80.7–84.3 | 41.4% | not selected |
 | 23 Dec 20:00 | FEC | Petrolina AEK Larnaca – Gymnastikos Syllogos Agias Iraklis KAE | 79.5–82.2 | 43.6% | not selected |
 | 23 Dec 20:00 | FEC | CSM CSU Oradea – Athilitikos Omilos Mykonoy KAE | 90.7–77.6 | 78.5% | passed |
 | 23 Dec 20:00 | FEC | VEF RIGA – Fribourg Olympic | 92.1–73.5 | 87.0% | passed |
 | 23 Dec 20:30 | FEC | BC Trepca – VET-CONCEPT Gladiators Trier | 73.5–91.6 | 13.7% | passed |
 | 23 Dec 20:30 | FEC | BC Kalev/Cramo – Elan Chalon | 81.3–86.0 | 38.8% | not selected |
 | 23 Dec 20:30 | FEC | Bakken Bears Aarhus – Yukatel Denizli Basket | 84.1–78.5 | 63.1% | not selected |
-| 23 Dec 21:00 | FEC | Basketball Club Split – BC Batumi 2010 | 101.7–69.9 | 97.3% | passed |
 | 23 Dec 21:00 | FEC | King Szczecin – Parnu Sadam | 96.8–67.9 | 96.0% | passed |
 | 23 Dec 21:00 | FEC | Basketball Club "Bashkimi" – Manisa BBSK | 85.7–88.0 | 44.5% | not selected |
 | 23 Dec 21:00 | FEC | BC Prievidza – Lions de Geneve | 83.6–79.2 | 60.6% | not selected |
@@ -93,9 +93,6 @@ Checked: 2026-12-17T22:22:52.765615+00:00
 | 23 Dec 03:00 | ARG_LNB | INDEPENDIENTE (O) – PLATENSE | 86.9–81.4 | 64.3% | not selected |
 | 23 Dec 03:30 | ARG_LNB | SAN MARTÍN (C) – LA UNION FSA | 82.0–79.2 | 57.5% | not selected |
 | 23 Dec 04:05 | ARG_LNB | LANÚS – SAN LORENZO | 81.7–72.4 | 75.7% | not selected |
-| 18 Dec 03:00 | NBA | Indiana Pacers – Portland Trail Blazers | 110.5–112.9 | 43.4% | not selected |
-| 18 Dec 03:00 | NBA | Philadelphia 76ers – Dallas Mavericks | 116.5–110.3 | 66.5% | not selected |
-| 18 Dec 05:00 | NBA | Denver Nuggets – Atlanta Hawks | 115.8–112.2 | 59.8% | not selected |
 | 19 Dec 03:00 | NBA | Charlotte Hornets – Oklahoma City Thunder | 109.8–110.7 | 47.5% | not selected |
 | 19 Dec 03:00 | NBA | Washington Wizards – New York Knicks | 106.6–117.3 | 23.2% | not selected |
 | 19 Dec 03:00 | NBA | Toronto Raptors – Golden State Warriors | 113.5–108.0 | 64.6% | not selected |
@@ -151,7 +148,7 @@ Checked: 2026-12-17T22:22:52.765615+00:00
 | 24 Dec 06:00 | NBA | Sacramento Kings – Dallas Mavericks | 115.4–115.1 | 50.8% | not selected |
 | 24 Dec 06:30 | NBA | LA Clippers – Golden State Warriors | 113.9–109.6 | 61.5% | not selected |
 
-Settled: 618; pending: 245; winner accuracy: 68.1%.
+Settled: 621; pending: 245; winner accuracy: 68.1%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -191,7 +188,7 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 | E2026_160 | final | 83–76 | False | 3.70 | 7.31 | 7.40 | True / True |
 | 401910117 | final | 119–114 | True | 3.81 | 7.63 | 6.29 | True / True |
 | FEC_F135826 | final | 80–74 | True | 6.18 | 12.36 | 2.64 | True / True |
-| 401910130 | pending | — | — | — | — | — | — |
+| 401910130 | final | 100–108 | True | 7.67 | 15.34 | 5.57 | True / True |
 | 401937112 | pending | — | — | — | — | — | — |
 | ECW_F135317 | final | 76–82 | True | 6.32 | 12.64 | 4.32 | True / True |
 | E2026_145 | final | 89–77 | True | 7.62 | 15.25 | 3.21 | True / True |
@@ -335,6 +332,7 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 | ECW_F135394 | final | 74–81 | True | 2.56 | 5.12 | 3.31 | True / True |
 | ABA_2026_59 | final | 81–88 | True | 2.45 | 3.34 | 4.89 | True / True |
 | KBL_S49G01N51 | final | 71–77 | True | 4.56 | 9.13 | 3.58 | True / True |
+| KBL_S49G01N115 | pending | — | — | — | — | — | — |
 | KBL_S49G01N77 | final | 85–75 | False | 6.12 | 0.90 | 12.23 | True / True |
 | UKR_2026_N46_UKR_4680419_UKR_4657261 | final | 85–68 | True | 1.84 | 3.32 | 3.68 | True / True |
 | E2026_186 | pending | — | — | — | — | — | — |
@@ -393,7 +391,7 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 | E2026_175 | pending | — | — | — | — | — | — |
 | KBL_S49G01N89 | final | 86–70 | True | 4.85 | 2.31 | 9.71 | True / True |
 | ECW_F135381 | final | 64–60 | True | 14.40 | 28.80 | 1.83 | False / True |
-| 401909456 | final | 94–84 | False | 20.66 | 41.31 | 10.26 | False / True |
+| 401909456 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518166 | pending | — | — | — | — | — | — |
 | 401910096 | final | 123–137 | True | 13.24 | 26.47 | 8.22 | False / True |
 | 401910178 | pending | — | — | — | — | — | — |
@@ -402,6 +400,7 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 | 401937114 | pending | — | — | — | — | — | — |
 | FEC_F135805 | final | 63–96 | True | 11.33 | 2.81 | 22.65 | True / False |
 | ARG_LNB_6116c7958cee91989685f779 | final | 85–100 | False | 10.86 | 16.83 | 21.71 | True / False |
+| KBL_S49G01N117 | pending | — | — | — | — | — | — |
 | KBL_S49G01N71 | final | 83–81 | True | 1.01 | 2.02 | 1.36 | True / True |
 | UKR_2026_N10_UKR_4638193_UKR_4704541 | final | 88–67 | True | 7.15 | 6.11 | 14.30 | True / True |
 | ECW_F135390 | final | 88–50 | True | 8.46 | 3.54 | 16.91 | True / True |
@@ -612,7 +611,7 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 | ARG_LNB_4e653fb7b84a45d993c7c9ca | final | 97–93 | True | 11.78 | 23.56 | 4.74 | False / True |
 | TR_BSL_BID2026_1518185 | pending | — | — | — | — | — | — |
 | UKR_2026_N76_UKR_4656005_UKR_2226 | pending | — | — | — | — | — | — |
-| 401910132 | pending | — | — | — | — | — | — |
+| 401910132 | final | 115–122 | False | 5.31 | 9.06 | 10.62 | True / True |
 | ARG_LNB_a7472fbe8c7499a733a39f87 | final | 75–71 | True | 5.32 | 10.65 | 4.90 | True / True |
 | ECW_F135293 | final | 70–100 | True | 12.98 | 25.95 | 12.04 | False / True |
 | ABA_2026_101 | pending | — | — | — | — | — | — |
@@ -674,7 +673,7 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 | 401910176 | pending | — | — | — | — | — | — |
 | ABA_2026_64 | final | 93–102 | False | 12.58 | 25.15 | 19.52 | False / False |
 | UKR_2026_N54_UKR_4680419_UKR_334833 | pending | — | — | — | — | — | — |
-| KBL_S49G01N103 | pending | — | — | — | — | — | — |
+| KBL_S49G01N103 | final | 71–79 | False | 5.57 | 11.13 | 9.98 | True / True |
 | 401910150 | pending | — | — | — | — | — | — |
 | E2026_76 | final | 80–75 | True | 8.68 | 17.36 | 8.57 | True / True |
 | ECW_F135335 | final | 82–61 | True | 2.71 | 2.78 | 5.43 | True / True |
@@ -851,7 +850,7 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 | 401910148 | pending | — | — | — | — | — | — |
 | ECW_F135350 | final | 86–80 | False | 13.40 | 15.24 | 26.81 | True / False |
 | FEC_F135781 | pending | — | — | — | — | — | — |
-| 401910131 | pending | — | — | — | — | — | — |
+| 401910131 | final | 111–108 | True | 3.90 | 7.80 | 3.19 | True / True |
 | KBL_S49G01N64 | final | 101–72 | True | 14.95 | 9.47 | 29.90 | True / False |
 | ECW_F135266 | final | 67–48 | True | 13.40 | 26.81 | 15.58 | False / True |
 | FEC_F135707 | final | 90–66 | True | 3.13 | 6.26 | 5.27 | True / True |
@@ -947,6 +946,7 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 | E2026_187 | pending | — | — | — | — | — | — |
 | 401937108 | pending | — | — | — | — | — | — |
 | E2026_181 | pending | — | — | — | — | — | — |
+| KBL_S49G01N116 | pending | — | — | — | — | — | — |
 | E2026_157 | final | 104–117 | False | 22.25 | 44.50 | 20.74 | False / False |
 | E2026_169 | final | 89–76 | True | 5.74 | 2.45 | 11.49 | True / True |
 | FEC_F135742 | final | 79–78 | True | 6.88 | 4.09 | 13.77 | True / True |
@@ -1021,11 +1021,6 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 
 ## Unresolved inputs
 
-- JP_B1_506672: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506673: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506674: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506676: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506675: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B1_506671: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B1_506682: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B1_506683: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
@@ -1047,7 +1042,8 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 - JP_B1_506690: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B1_506692: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B1_506696: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507497: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
+- JP_B1_506697: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
+- JP_B1_506698: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B2_507489: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B2_507495: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B2_507498: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
@@ -1071,6 +1067,9 @@ Settled: 618; pending: 245; winner accuracy: 68.1%.
 - JP_B2_507484: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B2_507492: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - JP_B2_507494: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
+- JP_B2_507519: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
+- FEC_F135691: Fixture changed; original forecast retained, manual review required
+- FEC_F135693: Fixture changed; original forecast retained, manual review required
 - data/basketball_ledger/forecasts/0c5b33bf9264fa036fbd9da2c10bebe5fe997ef378bbad0856b469539ddde9cd.json: Rescheduled fixture requires explicit review
 - data/basketball_ledger/forecasts/0fa837773ac906528cc6ed5387e04961dce919c97afb29cc3f130ef381ede57d.json: Rescheduled fixture requires explicit review
 - data/basketball_ledger/forecasts/57f3a131963185bb48315d171aebc0295abf63b28ae362172c923e77a03cd9df.json: Rescheduled fixture requires explicit review
