@@ -1,0 +1,216 @@
+{
+  "anchor_utc": "2026-12-17T04:55:24+00:00",
+  "candidate": {
+    "accuracy": 0.5,
+    "brier": 0.2209760136318684,
+    "correct": 3,
+    "log_loss": 0.6193038555136096,
+    "n": 6
+  },
+  "chronology": "official local day only, not actual tip",
+  "date": "2026-12-18",
+  "pair_manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "reference": {
+    "accuracy": 0.5,
+    "brier": 0.23129608098332,
+    "correct": 3,
+    "log_loss": 0.6409448694825941,
+    "n": 6
+  },
+  "research_only": true,
+  "rows": [
+    {
+      "away": "BES",
+      "candidate_home": 0.7853670449737992,
+      "event_id": "E2026_175",
+      "fixture_source": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games",
+      "home": "RED",
+      "league": "E",
+      "plays_url": "https://live.euroleague.net/api/PlaybyPlay?gamecode=175&seasoncode=E2026",
+      "prior_same_league": 92,
+      "quarters": [
+        [
+          26,
+          32,
+          27,
+          28
+        ],
+        [
+          13,
+          24,
+          15,
+          21
+        ]
+      ],
+      "reference_frozen_at": "2026-12-11T23:54:32.846851+00:00",
+      "reference_home": 0.8191110987699467,
+      "reference_sha256": "a410ab30692abccb457d273dd4688335a3f370cb529443e8a5ddd791d55ca0c3",
+      "scheduled_tip_utc": "2026-12-18T19:30:00+00:00",
+      "score": [
+        113,
+        73
+      ]
+    },
+    {
+      "away": "MIL",
+      "candidate_home": 0.5702545441902053,
+      "event_id": "E2026_176",
+      "fixture_source": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games",
+      "home": "IST",
+      "league": "E",
+      "plays_url": "https://live.euroleague.net/api/PlaybyPlay?gamecode=176&seasoncode=E2026",
+      "prior_same_league": 92,
+      "quarters": [
+        [
+          20,
+          18,
+          13,
+          21
+        ],
+        [
+          25,
+          20,
+          21,
+          11
+        ]
+      ],
+      "reference_frozen_at": "2026-12-11T23:54:27.706462+00:00",
+      "reference_home": 0.6215199508183704,
+      "reference_sha256": "7ab9aeaa13136221ad49cb48720ad3bae667d3f61449f28b5bbd79a2451f9df4",
+      "scheduled_tip_utc": "2026-12-18T17:30:00+00:00",
+      "score": [
+        72,
+        77
+      ]
+    },
+    {
+      "away": "PRS",
+      "candidate_home": 0.379909048334867,
+      "event_id": "E2026_177",
+      "fixture_source": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games",
+      "home": "BAS",
+      "league": "E",
+      "plays_url": "https://live.euroleague.net/api/PlaybyPlay?gamecode=177&seasoncode=E2026",
+      "prior_same_league": 92,
+      "quarters": [
+        [
+          31,
+          32,
+          24,
+          13
+        ],
+        [
+          20,
+          24,
+          25,
+          14
+        ]
+      ],
+      "reference_frozen_at": "2026-12-11T23:54:34.534526+00:00",
+      "reference_home": 0.43123371551418554,
+      "reference_sha256": "63e059d534e67564a0fdb51c82ef4d2d31970c7e745826f1163942dd793f616a",
+      "scheduled_tip_utc": "2026-12-18T19:30:00+00:00",
+      "score": [
+        100,
+        83
+      ]
+    },
+    {
+      "away": "VIR",
+      "candidate_home": 0.6822746744086602,
+      "event_id": "E2026_178",
+      "fixture_source": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games",
+      "home": "BAR",
+      "league": "E",
+      "plays_url": "https://live.euroleague.net/api/PlaybyPlay?gamecode=178&seasoncode=E2026",
+      "prior_same_league": 92,
+      "quarters": [
+        [
+          20,
+          26,
+          30,
+          21
+        ],
+        [
+          26,
+          26,
+          30,
+          24
+        ]
+      ],
+      "reference_frozen_at": "2026-12-11T23:54:36.231820+00:00",
+      "reference_home": 0.7265840611605956,
+      "reference_sha256": "63ed01ad9fb35f25e8276335e74fff1eeac667eb69d2379dcd13492c6e1c9355",
+      "scheduled_tip_utc": "2026-12-18T19:45:00+00:00",
+      "score": [
+        97,
+        106
+      ]
+    },
+    {
+      "away": "PAN",
+      "candidate_home": 0.2581593062894921,
+      "event_id": "E2026_179",
+      "fixture_source": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games",
+      "home": "MUN",
+      "league": "E",
+      "plays_url": "https://live.euroleague.net/api/PlaybyPlay?gamecode=179&seasoncode=E2026",
+      "prior_same_league": 92,
+      "quarters": [
+        [
+          17,
+          18,
+          13,
+          22
+        ],
+        [
+          24,
+          22,
+          10,
+          29
+        ]
+      ],
+      "reference_frozen_at": "2026-12-11T23:54:31.109587+00:00",
+      "reference_home": 0.30102055785373916,
+      "reference_sha256": "5b2fa40296c3c32cf89ebabb54c791b1f3dee38acf18139f002fea4e8f4f14c8",
+      "scheduled_tip_utc": "2026-12-18T19:00:00+00:00",
+      "score": [
+        70,
+        85
+      ]
+    },
+    {
+      "away": "PAR",
+      "candidate_home": 0.8052160578023251,
+      "event_id": "E2026_180",
+      "fixture_source": "https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games",
+      "home": "OLY",
+      "league": "E",
+      "plays_url": "https://live.euroleague.net/api/PlaybyPlay?gamecode=180&seasoncode=E2026",
+      "prior_same_league": 92,
+      "quarters": [
+        [
+          18,
+          17,
+          18,
+          27
+        ],
+        [
+          18,
+          20,
+          16,
+          17
+        ]
+      ],
+      "reference_frozen_at": "2026-12-11T23:54:29.408677+00:00",
+      "reference_home": 0.8364892006764213,
+      "reference_sha256": "326d504c61222076980c49c3d409828052281d29b19e9ba949f57efa6946879e",
+      "scheduled_tip_utc": "2026-12-18T18:30:00+00:00",
+      "score": [
+        80,
+        71
+      ]
+    }
+  ],
+  "spec": "euroleague-venue-pair-date-bound-v1"
+}
