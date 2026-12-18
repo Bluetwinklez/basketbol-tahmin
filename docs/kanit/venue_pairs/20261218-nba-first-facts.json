@@ -47,19 +47,21 @@
     "home": "DEN",
     "away": "ATL",
     "nba_id": "0022600383",
-    "status": "held",
+    "status": "final",
     "score": [
       115,
       122
     ],
-    "scheduled_tip_utc": "2026-12-18T02:00:00+00:00",
-    "actual_tip_utc": null,
-    "actual_end_utc": null,
-    "captured_utc": "2026-12-18T04:43:45.486805424Z",
+    "scheduled_tip_utc": "2026-12-18T02:00:00Z",
+    "actual_tip_utc": "2026-12-18T02:10:44Z",
+    "actual_end_utc": "2026-12-18T04:26:22Z",
+    "captured_utc": "2026-12-18T10:43:40Z",
     "nba_source": "https://www.nba.com/game/atl-vs-den-0022600383/box-score",
-    "nba_body_sha256": "19c32c7be3397a917d5fc880ac28108ae76c2e963598703fa3696f84d4d28534",
-    "espn_body_sha256": "50b00157a947d8f392ecdddecc906d09f5bd112f1cb2ed477fc3153d5f876d1d",
-    "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261217",
-    "note": "Official top-level final and ESPN agree; official clock header still non-final with no actual tip/end."
+    "nba_body_sha256": "a9330e41fb8bf4e97fe13ced74bd885dbe55a8654869cc26a7e9d7715cbcbc73",
+    "espn_body_sha256": "03ab9ba9e2f26d93da1fe642c444bb12037b7fc7e867b1ca6648447687a84c9f",
+    "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910132",
+    "note": "Official final header and blueprint agree; ESPN corroborates opening jumpball and end-of-game wall clocks.",
+    "nba_blueprint_sha256": "6c91f7ae2cceaa8ca86a2b8a594bddac5f552882730bcaaafa8bdc82f14d8246",
+    "nba_blueprint_source": "https://www.nba.com/inside-the-game/blueprint/0022600383/postgame"
   }
 ]
