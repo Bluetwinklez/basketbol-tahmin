@@ -1,0 +1,94 @@
+{
+  "research_only": true,
+  "exact_actual_tip_not_asserted": true,
+  "date": "2026-12-18",
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "rows": [
+    {
+      "away": "ABA_CIB",
+      "candidate_home": 0.6060585284755045,
+      "event_id": "ABA_2026_114",
+      "fixture_source": "https://www.aba-liga.com/match/114/26/1/Overview/q1/1/home/borac-mozzart-cibona/",
+      "home": "ABA_BOR",
+      "league": "ABA",
+      "prior_same_league": 51,
+      "reference_frozen_at": "2026-12-11T23:54:37.869230+00:00",
+      "reference_home": 0.6053075350850338,
+      "reference_sha256": "fd0e4d61d359f5a0f2cd4f479b62a42d6c4669e8495e8c24e9a3f869d6d869c7",
+      "scheduled_tip_utc": "2026-12-18T17:00:00+00:00",
+      "score": [
+        72,
+        88
+      ],
+      "quarters_home_away": [
+        [
+          18,
+          20
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          18,
+          31
+        ]
+      ],
+      "source_sha256": "a852d430a0a5ac38cf96babfc507d561c5e1aa04b08c6e8bfa46a66047a75aa6"
+    },
+    {
+      "away": "ABA_SPA",
+      "candidate_home": 0.5720243869916245,
+      "event_id": "ABA_2026_119",
+      "fixture_source": "https://www.aba-liga.com/match/119/26/1/Overview/q1/1/home/bosna-bh-telecom-spartak-office-shoes/",
+      "home": "ABA_BOS",
+      "league": "ABA",
+      "prior_same_league": 51,
+      "reference_frozen_at": "2026-12-11T23:54:38.169530+00:00",
+      "reference_home": 0.5712544114653758,
+      "reference_sha256": "f46dd959b854020aa153a5609cbcd8b784faecb65b83c092b7942b084261856c",
+      "scheduled_tip_utc": "2026-12-18T19:00:00+00:00",
+      "score": [
+        76,
+        83
+      ],
+      "quarters_home_away": [
+        [
+          16,
+          19
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          21,
+          17
+        ]
+      ],
+      "source_sha256": "f29dca0b68120a8e648f34e0fbbcde8875e2cfd89f2fb7d69f9f45ea4109cd9d"
+    }
+  ],
+  "reference": {
+    "n": 2,
+    "correct": 0,
+    "accuracy": 0.0,
+    "brier": 0.34636440732468615,
+    "log_loss": 0.8882699784232191
+  },
+  "candidate": {
+    "n": 2,
+    "correct": 0,
+    "accuracy": 0.0,
+    "brier": 0.34725941962551876,
+    "log_loss": 0.8901209970625366
+  }
+}
