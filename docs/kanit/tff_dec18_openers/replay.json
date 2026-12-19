@@ -1,0 +1,55 @@
+{
+  "research_only": true,
+  "rows": [
+    {
+      "fixture_id": "317920",
+      "event_id": "TR1_36971df9a52e414b4ae081a7",
+      "forecast_sha256": "7afd69f94dd8d979c9d936f65b956027647eed60e3ccb196268b21170b296125",
+      "frozen_at": "2026-12-13T19:42:50.303887+00:00",
+      "score": [
+        0,
+        0
+      ],
+      "actual": "draw",
+      "pick": "away",
+      "probabilities": {
+        "home": 0.2925271366863577,
+        "draw": 0.2364899770579754,
+        "away": 0.470982886255667
+      },
+      "correct": false,
+      "brier": 0.8903445599765685,
+      "log_loss": 1.4418494522527636,
+      "tff_url": "https://www.tff.org/Default.aspx?macID=317920&pageID=29",
+      "espn_url": "https://www.espn.com/soccer/game/_/gameId/401888219",
+      "broadcaster_url": "https://beinsports.com.tr/mac-merkezi/kasimpasa-fenerbahce/1515884"
+    },
+    {
+      "fixture_id": "317922",
+      "event_id": "TR1_ac98f0971c2fafc0ba228e81",
+      "forecast_sha256": "c4fc625026b0a0fe4a8285d068846a80e862bd814467179a77e11e62e450a91b",
+      "frozen_at": "2026-12-13T19:42:50.384830+00:00",
+      "score": [
+        3,
+        0
+      ],
+      "actual": "home",
+      "pick": "home",
+      "probabilities": {
+        "home": 0.4900575184493841,
+        "draw": 0.2234732067706538,
+        "away": 0.2864692747799623
+      },
+      "correct": true,
+      "brier": 0.3920462540273172,
+      "log_loss": 0.7132325101759169,
+      "tff_url": "https://www.tff.org/Default.aspx?macID=317922&pageID=29",
+      "espn_url": "https://www.espn.com/soccer/game/_/gameId/401888363",
+      "broadcaster_url": "https://beinsports.com.tr/mac-merkezi/amedspor-goztepe/1515879"
+    }
+  ],
+  "n": 2,
+  "correct": 1,
+  "brier": 0.6411954070019428,
+  "log_loss": 1.0775409812143404
+}
