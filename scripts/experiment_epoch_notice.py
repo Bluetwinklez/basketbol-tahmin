@@ -7,7 +7,6 @@ pooled across epochs. This read-only check names what changed so a merge that
 resets the running experiment is a visible choice, not a side effect.
 """
 import argparse
-import hashlib
 import json
 import re
 import ast
@@ -45,8 +44,19 @@ def _read(ref, path, root):
     return _show(ref, path, root)
 
 
-def _digest(raw):
-    return None if raw is None else hashlib.sha256(raw).hexdigest()
+def _blob(ref, path, root):
+    """Git blob id of path at ref, or of the working-tree file after Git's line-ending filters.
+
+    Comparing blob ids keeps a CRLF checkout (core.autocrlf on Windows) from reading as a change.
+    """
+    if ref is None:
+        if not (Path(root) / path).exists():
+            return None
+        command = ['git', '-C', str(root), 'hash-object', '--path', path, path]
+    else:
+        command = ['git', '-C', str(root), 'rev-parse', '--verify', '--quiet', f'{ref}:{path}']
+    result = subprocess.run(command, capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else None
 
 
 def pins(raw):
@@ -62,11 +72,11 @@ def epoch_changes(base, root=Path('.'), head=None):
     # Both sides' reviewed lists: a module added to or dropped from the scope counts as a change.
     names = prediction_modules(_read(base, PROSPECTIVE, root)) | prediction_modules(_read(head, PROSPECTIVE, root))
     modules = sorted(f'src/bbtahmin/{name}' for name in names)
-    changed = [m for m in modules if _digest(_read(base, m, root)) != _digest(_read(head, m, root))]
+    changed = [m for m in modules if _blob(base, m, root) != _blob(head, m, root)]
     if changed:
         changes.append(dict(kind='prediction_code', files=changed))
     for kind, path in (('cycle_script', CYCLE_SCRIPT), ('pipeline_registry', REGISTRY)):
-        if _digest(_read(base, path, root)) != _digest(_read(head, path, root)):
+        if _blob(base, path, root) != _blob(head, path, root):
             changes.append(dict(kind=kind, files=[path]))
     before, after = pins(_read(base, LOCK, root)), pins(_read(head, LOCK, root))
     moved = {name: [before[name], after[name]] for name in PACKAGES if before[name] != after[name]}
