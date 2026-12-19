@@ -1,0 +1,48 @@
+{
+  "event_id": "IT1_310d5888db206093146de5dc",
+  "league": "IT1",
+  "home": "atalanta bc",
+  "away": "ssc napoli",
+  "kickoff": "2026-12-20T19:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401874777",
+    "league": "IT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T19:45:00+00:00",
+    "captured_at": "2026-12-13T19:41:44.215001+00:00",
+    "home_name": "Atalanta",
+    "away_name": "Napoli",
+    "provider_home_id": "105",
+    "provider_away_id": "114",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401874777",
+    "status": "scheduled",
+    "event_id": "IT1_310d5888db206093146de5dc",
+    "home": "atalanta bc",
+    "away": "ssc napoli"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.3237275106890771,
+    1.2997942737976251
+  ],
+  "reference": [
+    0.37433064336307775,
+    0.2625086866107193,
+    0.36316067002620306
+  ],
+  "candidate": [
+    0.3617849573073122,
+    0.28722569722868757,
+    0.35098934546400024
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T22:04:18.063463+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.865208+00:00"
+}

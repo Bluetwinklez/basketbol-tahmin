@@ -1,0 +1,48 @@
+{
+  "event_id": "TR1_80ea4f17c4a8aadfab88bde5",
+  "league": "TR1",
+  "home": "genclerbirligi",
+  "away": "corum",
+  "kickoff": "2026-12-20T10:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401888362",
+    "league": "TR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T10:30:00+00:00",
+    "captured_at": "2026-12-13T19:41:47.064171+00:00",
+    "home_name": "Genclerbirligi",
+    "away_name": "Çorum FK",
+    "provider_home_id": "996",
+    "provider_away_id": "132334",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401888362",
+    "status": "scheduled",
+    "event_id": "TR1_80ea4f17c4a8aadfab88bde5",
+    "home": "genclerbirligi",
+    "away": "corum"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.5579589291876559,
+    1.5128879614376394
+  ],
+  "reference": [
+    0.389942729131747,
+    0.239730100255486,
+    0.370327170612767
+  ],
+  "candidate": [
+    0.3729208600422697,
+    0.27291757559304713,
+    0.35416156436468316
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:50.364690+00:00",
+  "frozen_utc": "2026-12-19T20:51:29.075297+00:00"
+}

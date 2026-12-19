@@ -1,0 +1,81 @@
+{
+  "event_id": "EN1_e6a47b8463bc337f2fe6fdf5",
+  "league": "EN1",
+  "home": "nottingham forest fc",
+  "away": "everton fc",
+  "kickoff": "2026-12-20T14:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401879198",
+    "league": "EN1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T14:00:00+00:00",
+    "captured_at": "2026-12-12T22:40:56.929057+00:00",
+    "home_name": "Nottingham Forest",
+    "away_name": "Everton",
+    "provider_home_id": "393",
+    "provider_away_id": "368",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401879198",
+    "status": "scheduled",
+    "event_id": "EN1_e6a47b8463bc337f2fe6fdf5",
+    "home": "nottingham forest fc",
+    "away": "everton fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.377802171053886,
+    1.0098718549189474
+  ],
+  "reference": [
+    0.4531052786684404,
+    0.27159050106509575,
+    0.2753042202664639
+  ],
+  "candidate": [
+    0.44681105439794333,
+    0.28170906062046025,
+    0.27147988498159636
+  ],
+  "picks": [
+    "12",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:33:26.905839+00:00",
+  "shot_snapshot": "EN1-945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610-70b906612b149384.json",
+  "shots": [
+    {
+      "events": [
+        "EN1_1ecfd79a0fb9ba04c4bc9440",
+        "EN1_333e61243f2f1a33a2a0034d",
+        "EN1_29df11477f7621d597740701",
+        "EN1_c02c5ece2474ccb4ba560438",
+        "EN1_d2b916c602f69ab1a31a6d52",
+        "EN1_0b18e432a43461f6b00a4cea",
+        "EN1_50e624fca7f379044427797e",
+        "EN1_607716b410c961bc6699539a"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": 0.0625
+    },
+    {
+      "events": [
+        "EN1_d92270c3ae1dad6a91bb733a",
+        "EN1_150902d8773699de1444f1c8",
+        "EN1_17d13b215a5ab42ec4b29185",
+        "EN1_e3b29026e2c4aacc013fb426",
+        "EN1_5a12260843bef919c27d0ac3",
+        "EN1_9bde785a6a4ec54399160a24",
+        "EN1_e20081e702db5b2026f21e68",
+        "EN1_7f6905d837d1568bb63892fa"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -0.125
+    }
+  ],
+  "frozen_utc": "2026-12-19T20:51:28.806026+00:00"
+}

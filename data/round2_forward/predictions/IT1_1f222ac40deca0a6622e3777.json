@@ -1,0 +1,48 @@
+{
+  "event_id": "IT1_1f222ac40deca0a6622e3777",
+  "league": "IT1",
+  "home": "acf fiorentina",
+  "away": "bologna fc 1909",
+  "kickoff": "2026-12-20T11:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401874836",
+    "league": "IT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T11:30:00+00:00",
+    "captured_at": "2026-12-13T19:41:44.215001+00:00",
+    "home_name": "Fiorentina",
+    "away_name": "Bologna",
+    "provider_home_id": "109",
+    "provider_away_id": "107",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401874836",
+    "status": "scheduled",
+    "event_id": "IT1_1f222ac40deca0a6622e3777",
+    "home": "acf fiorentina",
+    "away": "bologna fc 1909"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.269062880785734,
+    1.3652016268178735
+  ],
+  "reference": [
+    0.34683923062991706,
+    0.2615488254981047,
+    0.39161194387197823
+  ],
+  "candidate": [
+    0.33604991533640416,
+    0.2845202250600742,
+    0.37942985960352177
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:49.815424+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.853105+00:00"
+}

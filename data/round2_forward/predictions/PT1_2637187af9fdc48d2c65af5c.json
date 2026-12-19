@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_2637187af9fdc48d2c65af5c",
+  "league": "PT1",
+  "home": "cf estrela da amadora",
+  "away": "cs maritimo",
+  "kickoff": "2026-12-20T18:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401885365",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T18:00:00+00:00",
+    "captured_at": "2026-12-13T19:41:46.271612+00:00",
+    "home_name": "Estrela",
+    "away_name": "Maritimo",
+    "provider_home_id": "21610",
+    "provider_away_id": "552",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885365",
+    "status": "scheduled",
+    "event_id": "PT1_2637187af9fdc48d2c65af5c",
+    "home": "cf estrela da amadora",
+    "away": "cs maritimo"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.7759935417037938,
+    1.2931258693264251
+  ],
+  "reference": [
+    0.4879112779753596,
+    0.2325264798813657,
+    0.27956224214327463
+  ],
+  "candidate": [
+    0.4743318641720882,
+    0.25388659386764384,
+    0.271781541960268
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:50.163804+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.952997+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_342608d9742ed98ecf64c1e3",
+  "league": "ES1",
+  "home": "deportivo alaves",
+  "away": "elche cf",
+  "kickoff": "2026-12-20T17:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401882766",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T17:30:00+00:00",
+    "captured_at": "2026-12-13T19:41:42.331030+00:00",
+    "home_name": "Alavés",
+    "away_name": "Elche",
+    "provider_home_id": "96",
+    "provider_away_id": "3751",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882766",
+    "status": "scheduled",
+    "event_id": "ES1_342608d9742ed98ecf64c1e3",
+    "home": "deportivo alaves",
+    "away": "elche cf"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.6264209443743154,
+    1.1339430617101103
+  ],
+  "reference": [
+    0.4882006009700733,
+    0.24614670160382776,
+    0.2656526974260988
+  ],
+  "candidate": [
+    0.47861245235740113,
+    0.2609522086900813,
+    0.2604353389525176
+  ],
+  "picks": [
+    "12",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:49.593822+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.815050+00:00"
+}

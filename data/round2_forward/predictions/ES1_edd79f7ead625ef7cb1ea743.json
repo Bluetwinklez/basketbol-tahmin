@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_edd79f7ead625ef7cb1ea743",
+  "league": "ES1",
+  "home": "rc celta de vigo",
+  "away": "club atletico de madrid",
+  "kickoff": "2026-12-20T15:15:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401882764",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T15:15:00+00:00",
+    "captured_at": "2026-12-13T19:41:42.331030+00:00",
+    "home_name": "Celta Vigo",
+    "away_name": "Atlético Madrid",
+    "provider_home_id": "85",
+    "provider_away_id": "1068",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882764",
+    "status": "scheduled",
+    "event_id": "ES1_edd79f7ead625ef7cb1ea743",
+    "home": "rc celta de vigo",
+    "away": "club atletico de madrid"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.2228003601564992,
+    1.4953530157813903
+  ],
+  "reference": [
+    0.3103584591460528,
+    0.2544239849449805,
+    0.4352175559089667
+  ],
+  "candidate": [
+    0.302074380089622,
+    0.27432487847399445,
+    0.4236007414363836
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:49.727939+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.844383+00:00"
+}

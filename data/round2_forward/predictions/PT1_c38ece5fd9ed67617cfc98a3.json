@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_c38ece5fd9ed67617cfc98a3",
+  "league": "PT1",
+  "home": "fc famalicao",
+  "away": "fc porto",
+  "kickoff": "2026-12-21T20:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401885362",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-21T20:45:00+00:00",
+    "captured_at": "2026-12-15T02:32:03.541925+00:00",
+    "home_name": "FC Famalicao",
+    "away_name": "FC Porto",
+    "provider_home_id": "12698",
+    "provider_away_id": "437",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885362",
+    "status": "scheduled",
+    "event_id": "PT1_c38ece5fd9ed67617cfc98a3",
+    "home": "fc famalicao",
+    "away": "fc porto"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    0.9384735561825597,
+    1.6452167389719983
+  ],
+  "reference": [
+    0.21467994862888626,
+    0.24556344760560883,
+    0.5397566037655048
+  ],
+  "candidate": [
+    0.21314351926084604,
+    0.25096282692736166,
+    0.5358936538117922
+  ],
+  "picks": [
+    "X2",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-15",
+  "reference_at": "2026-12-15T02:32:38.192879+00:00",
+  "frozen_utc": "2026-12-19T20:51:29.011993+00:00"
+}

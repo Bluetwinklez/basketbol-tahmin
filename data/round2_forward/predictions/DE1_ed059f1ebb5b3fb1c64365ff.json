@@ -1,0 +1,48 @@
+{
+  "event_id": "DE1_ed059f1ebb5b3fb1c64365ff",
+  "league": "DE1",
+  "home": "1. fc union berlin",
+  "away": "tsg 1899 hoffenheim",
+  "kickoff": "2026-12-20T16:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401884694",
+    "league": "DE1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T16:30:00+00:00",
+    "captured_at": "2026-12-12T22:40:57.457563+00:00",
+    "home_name": "1. FC Union Berlin",
+    "away_name": "TSG Hoffenheim",
+    "provider_home_id": "598",
+    "provider_away_id": "7911",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401884694",
+    "status": "scheduled",
+    "event_id": "DE1_ed059f1ebb5b3fb1c64365ff",
+    "home": "1. fc union berlin",
+    "away": "tsg 1899 hoffenheim"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.5020555762056107,
+    1.5844663853738967
+  ],
+  "reference": [
+    0.3626669560109391,
+    0.23888812367163353,
+    0.39844492031742745
+  ],
+  "candidate": [
+    0.3471799809934043,
+    0.2713899009052088,
+    0.3814301181013868
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:33:26.753659+00:00",
+  "frozen_utc": "2026-12-19T20:51:27.928979+00:00"
+}

@@ -1,0 +1,81 @@
+{
+  "event_id": "EN1_8928f5ca578e18b72d3f0564",
+  "league": "EN1",
+  "home": "sunderland afc",
+  "away": "crystal palace fc",
+  "kickoff": "2026-12-20T14:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401878738",
+    "league": "EN1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T14:00:00+00:00",
+    "captured_at": "2026-12-12T22:40:56.929057+00:00",
+    "home_name": "Sunderland",
+    "away_name": "Crystal Palace",
+    "provider_home_id": "366",
+    "provider_away_id": "384",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401878738",
+    "status": "scheduled",
+    "event_id": "EN1_8928f5ca578e18b72d3f0564",
+    "home": "sunderland afc",
+    "away": "crystal palace fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.4995080112262682,
+    1.1199357375889323
+  ],
+  "reference": [
+    0.45950333472938726,
+    0.2571916963310346,
+    0.283304968939578
+  ],
+  "candidate": [
+    0.45029661883488725,
+    0.2720747766028748,
+    0.277628604562238
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:33:26.862527+00:00",
+  "shot_snapshot": "EN1-945f5a52692e63ecbb6eb228ef0678b9302571b8328674b7c0d56b4be224a610-70b906612b149384.json",
+  "shots": [
+    {
+      "events": [
+        "EN1_0bcbeea323142a25cb1cdf93",
+        "EN1_338ac2fa509e9057e6ad143f",
+        "EN1_921a9c9d9b2fee0f6fbc96e0",
+        "EN1_ab0ae78395e60662c0d17090",
+        "EN1_cf0e4a1b68ffd3af9475250b",
+        "EN1_bd1ab0b32d2a2bf86c1df3fc",
+        "EN1_8f473733886dd5fc15994c3f",
+        "EN1_cc403285a5f4ab8c00ec5beb"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -1.5625
+    },
+    {
+      "events": [
+        "EN1_734b181611f8b867feb381ff",
+        "EN1_2e707fbb31a586bbfb5cbe0d",
+        "EN1_ae272eaaa96f5fa7bd4afe43",
+        "EN1_67abd5c97e6e78c74a4a33b2",
+        "EN1_f2a06c2e2ac3e6544239cb65",
+        "EN1_012f93b4faf0c10d0156ef60",
+        "EN1_2fc1a60c346cbfc3e7ab9b78",
+        "EN1_40179dd1c0be314d79cdb93e"
+      ],
+      "prior": 8,
+      "n": 8,
+      "signal": -1.8125
+    }
+  ],
+  "frozen_utc": "2026-12-19T20:51:28.336755+00:00"
+}

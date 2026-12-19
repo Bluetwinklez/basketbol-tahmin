@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_f54ef667a54281bad045d53c",
+  "league": "PT1",
+  "home": "cd nacional",
+  "away": "moreirense fc",
+  "kickoff": "2026-12-20T15:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401885361",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T15:30:00+00:00",
+    "captured_at": "2026-12-13T19:41:46.271612+00:00",
+    "home_name": "C.D. Nacional",
+    "away_name": "Moreirense",
+    "provider_home_id": "3472",
+    "provider_away_id": "3696",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885361",
+    "status": "scheduled",
+    "event_id": "PT1_f54ef667a54281bad045d53c",
+    "home": "cd nacional",
+    "away": "moreirense fc"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.340602602742975,
+    1.2155883933295704
+  ],
+  "reference": [
+    0.39652610295857355,
+    0.2659212660847473,
+    0.33755263095667914
+  ],
+  "candidate": [
+    0.38543926118279614,
+    0.2864460555327994,
+    0.3281146832844043
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:50.223345+00:00",
+  "frozen_utc": "2026-12-19T20:51:29.039702+00:00"
+}

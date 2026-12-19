@@ -1,0 +1,48 @@
+{
+  "event_id": "NL1_44c99d76a510b64e1d9f53a3",
+  "league": "NL1",
+  "home": "go ahead eagles",
+  "away": "afc ajax",
+  "kickoff": "2026-12-20T15:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401875507",
+    "league": "NL1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T15:45:00+00:00",
+    "captured_at": "2026-12-13T19:41:45.242187+00:00",
+    "home_name": "Go Ahead Eagles",
+    "away_name": "Ajax Amsterdam",
+    "provider_home_id": "3706",
+    "provider_away_id": "139",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875507",
+    "status": "scheduled",
+    "event_id": "NL1_44c99d76a510b64e1d9f53a3",
+    "home": "go ahead eagles",
+    "away": "afc ajax"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.2429732776651146,
+    2.1878199771722713
+  ],
+  "reference": [
+    0.209678582808453,
+    0.20170474131297647,
+    0.5886166758785708
+  ],
+  "candidate": [
+    0.20542165643265087,
+    0.21791185267774063,
+    0.5766664908896085
+  ],
+  "picks": [
+    "12",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:50.067394+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.929941+00:00"
+}

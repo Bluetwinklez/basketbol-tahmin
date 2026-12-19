@@ -1,0 +1,48 @@
+{
+  "event_id": "NL1_091a589ceba5f774c9938098",
+  "league": "NL1",
+  "home": "sc cambuur-leeuwarden",
+  "away": "fc groningen",
+  "kickoff": "2026-12-20T13:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401875504",
+    "league": "NL1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T13:30:00+00:00",
+    "captured_at": "2026-12-13T19:41:45.242187+00:00",
+    "home_name": "SC Cambuur",
+    "away_name": "FC Groningen",
+    "provider_home_id": "3736",
+    "provider_away_id": "145",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875504",
+    "status": "scheduled",
+    "event_id": "NL1_091a589ceba5f774c9938098",
+    "home": "sc cambuur-leeuwarden",
+    "away": "fc groningen"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    2.1292030932472708,
+    1.9304233552936687
+  ],
+  "reference": [
+    0.4357929787398294,
+    0.2044743399403188,
+    0.35973268131985153
+  ],
+  "candidate": [
+    0.40970296190510275,
+    0.25210080221933884,
+    0.33819623587555847
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:50.027920+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.911317+00:00"
+}

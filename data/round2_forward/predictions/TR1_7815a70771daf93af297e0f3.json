@@ -1,0 +1,48 @@
+{
+  "event_id": "TR1_7815a70771daf93af297e0f3",
+  "league": "TR1",
+  "home": "samsunspor",
+  "away": "gaziantep fk",
+  "kickoff": "2026-12-20T13:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401888214",
+    "league": "TR1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T13:00:00+00:00",
+    "captured_at": "2026-12-13T19:41:47.064171+00:00",
+    "home_name": "Samsunspor",
+    "away_name": "Gaziantep FK",
+    "provider_home_id": "11429",
+    "provider_away_id": "20070",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401888214",
+    "status": "scheduled",
+    "event_id": "TR1_7815a70771daf93af297e0f3",
+    "home": "samsunspor",
+    "away": "gaziantep fk"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.7034519239388983,
+    1.1975840978079677
+  ],
+  "reference": [
+    0.49225952548066026,
+    0.23904575581970983,
+    0.26869471869963
+  ],
+  "candidate": [
+    0.481034361102117,
+    0.2563980588901955,
+    0.26256758000768754
+  ],
+  "picks": [
+    "12",
+    "12",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:50.344588+00:00",
+  "frozen_utc": "2026-12-19T20:51:29.066779+00:00"
+}

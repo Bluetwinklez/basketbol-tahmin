@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_7930b1b975f15e91485e220c",
+  "league": "PT1",
+  "home": "sporting clube de portugal",
+  "away": "gd estoril praia",
+  "kickoff": "2026-12-22T20:45:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401885358",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-22T20:45:00+00:00",
+    "captured_at": "2026-12-15T02:32:03.804197+00:00",
+    "home_name": "Sporting CP",
+    "away_name": "Estoril",
+    "provider_home_id": "2250",
+    "provider_away_id": "12216",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885358",
+    "status": "scheduled",
+    "event_id": "PT1_7930b1b975f15e91485e220c",
+    "home": "sporting clube de portugal",
+    "away": "gd estoril praia"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    2.6603441526690093,
+    0.8846938584015269
+  ],
+  "reference": [
+    0.7506574409244027,
+    0.1489339053054655,
+    0.10040865377013176
+  ],
+  "candidate": [
+    0.7505100549619315,
+    0.14910100575455823,
+    0.10038893928351038
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-16",
+  "reference_at": "2026-12-16T02:31:30.941054+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.984402+00:00"
+}

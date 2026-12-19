@@ -1,0 +1,48 @@
+{
+  "event_id": "NL1_a1bbc4008d9fa6c5bc246fe4",
+  "league": "NL1",
+  "home": "psv",
+  "away": "pec zwolle",
+  "kickoff": "2026-12-20T19:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401875505",
+    "league": "NL1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T19:00:00+00:00",
+    "captured_at": "2026-12-13T19:41:45.242187+00:00",
+    "home_name": "PSV Eindhoven",
+    "away_name": "PEC Zwolle",
+    "provider_home_id": "148",
+    "provider_away_id": "2565",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401875505",
+    "status": "scheduled",
+    "event_id": "NL1_a1bbc4008d9fa6c5bc246fe4",
+    "home": "psv",
+    "away": "pec zwolle"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    3.0695570901084968,
+    0.98122189968044
+  ],
+  "reference": [
+    0.7874718818182999,
+    0.12535070578806973,
+    0.08717741239363051
+  ],
+  "candidate": [
+    0.7854979645899375,
+    0.1275431463697365,
+    0.08695888904032613
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T19:42:50.102762+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.940059+00:00"
+}

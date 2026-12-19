@@ -1,0 +1,48 @@
+{
+  "event_id": "ES1_a41d8f7d12b0c66a30dc9ddd",
+  "league": "ES1",
+  "home": "rc deportivo la coruna",
+  "away": "real madrid cf",
+  "kickoff": "2026-12-20T20:00:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401882763",
+    "league": "ES1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T20:00:00+00:00",
+    "captured_at": "2026-12-13T19:41:42.331030+00:00",
+    "home_name": "Deportivo",
+    "away_name": "Real Madrid",
+    "provider_home_id": "90",
+    "provider_away_id": "86",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401882763",
+    "status": "scheduled",
+    "event_id": "ES1_a41d8f7d12b0c66a30dc9ddd",
+    "home": "rc deportivo la coruna",
+    "away": "real madrid cf"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.0433212077872291,
+    1.83509564127897
+  ],
+  "reference": [
+    0.2131253363430715,
+    0.22777221414578325,
+    0.5591024495111455
+  ],
+  "candidate": [
+    0.21053534717994368,
+    0.23715665257598936,
+    0.5523080002440669
+  ],
+  "picks": [
+    "X2",
+    "X2",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T22:04:17.843584+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.835360+00:00"
+}

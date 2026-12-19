@@ -1,0 +1,48 @@
+{
+  "event_id": "PT1_3ca24ff283b262ae7fc93e36",
+  "league": "PT1",
+  "home": "cd santa clara",
+  "away": "vitoria guimaraes",
+  "kickoff": "2026-12-20T20:30:00+00:00",
+  "policy": "dc109-forward-v1",
+  "source_revision": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "source": {
+    "provider_event_id": "401885359",
+    "league": "PT1",
+    "season_year": 2026,
+    "start_utc": "2026-12-20T20:30:00+00:00",
+    "captured_at": "2026-12-13T19:41:46.271612+00:00",
+    "home_name": "Santa Clara",
+    "away_name": "Vitória de Guimaraes",
+    "provider_home_id": "12215",
+    "provider_away_id": "5309",
+    "source_url": "https://www.espn.com/soccer/game/_/gameId/401885359",
+    "status": "scheduled",
+    "event_id": "PT1_3ca24ff283b262ae7fc93e36",
+    "home": "cd santa clara",
+    "away": "vitoria guimaraes"
+  },
+  "model": "football-opponent-v1",
+  "expected_goals": [
+    1.1994472460853833,
+    0.8946037183893149
+  ],
+  "reference": [
+    0.43030728194759243,
+    0.2953534505208524,
+    0.2743392675315553
+  ],
+  "candidate": [
+    0.4272263323756313,
+    0.3003986370098555,
+    0.27237503061451324
+  ],
+  "picks": [
+    "1X",
+    "1X",
+    "1X"
+  ],
+  "training_cutoff": "2026-12-13",
+  "reference_at": "2026-12-13T22:04:18.214083+00:00",
+  "frozen_utc": "2026-12-19T20:51:28.967021+00:00"
+}
