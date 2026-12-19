@@ -11,7 +11,8 @@
     "https://api.kbl.or.kr/match/list?fromDate=20240101&toDate=20241231&seasonGrade=1",
     "https://api.kbl.or.kr/match/list?fromDate=20250101&toDate=20251231&seasonGrade=1",
     "https://api.kbl.or.kr/match/list?fromDate=20260101&toDate=20261231&seasonGrade=1",
-    "https://api.kbl.or.kr/match/list?fromDate=20260101&toDate=20261225&seasonGrade=1"
+    "https://api.kbl.or.kr/match/list?fromDate=20260101&toDate=20261225&seasonGrade=1",
+    "https://api.kbl.or.kr/match/list?fromDate=20260101&toDate=20261226&seasonGrade=1"
   ],
   "counts": [
     {
@@ -99,20 +100,20 @@
     },
     {
       "kst_from": "20260101",
-      "kst_to": "20261225",
+      "kst_to": "20261226",
       "horizon_hours": 168,
-      "returned": 296,
-      "accepted": 241,
-      "fixtures": 14,
+      "returned": 298,
+      "accepted": 244,
+      "fixtures": 13,
       "excluded": {
         "other_competitions": 41
       }
     }
   ],
-  "captured_at_utc": "2026-12-18T13:11:04.594213+00:00",
+  "captured_at_utc": "2026-12-19T12:38:45.154566+00:00",
   "limitations": "Senior men regular season; public web routing; independent completeness unverified.",
   "archive_preserved": false,
-  "games": 2620,
+  "games": 2623,
   "teams": 13,
   "seasons": {
     "2016-17": 147,
@@ -125,8 +126,8 @@
     "2023-24": 269,
     "2024-25": 268,
     "2025-26": 270,
-    "2026-27": 103
+    "2026-27": 106
   },
-  "dataset_sha256": "85f3d053bf909dfbe6d5209d6cf03358a03ade7d92749c3465c1f1caa5f9e56a",
+  "dataset_sha256": "a761468d3e071994ac233539cb5738dd660acfba68cae1e084aad386a5a53a8f",
   "trained": false
 }

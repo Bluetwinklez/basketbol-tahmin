@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-12-18T13:17:15.085587+00:00",
+  "checked_at_utc": "2026-12-19T12:44:15.415553+00:00",
   "leagues": [
     {
       "league": "DE1",
-      "added_candidates": 0,
+      "added_candidates": 1,
       "skipped": [],
       "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga"
     },
@@ -15,7 +15,7 @@
     },
     {
       "league": "EN2",
-      "added_candidates": 0,
+      "added_candidates": 1,
       "skipped": [],
       "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
     },
@@ -33,13 +33,13 @@
     },
     {
       "league": "IT1",
-      "added_candidates": 0,
+      "added_candidates": 2,
       "skipped": [],
       "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
     },
     {
       "league": "NL1",
-      "added_candidates": 0,
+      "added_candidates": 1,
       "skipped": [],
       "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie"
     },
@@ -52,12 +52,21 @@
     {
       "league": "TR1",
       "added_candidates": 0,
-      "skipped": [],
+      "skipped": [
+        {
+          "event_id": "TR1_ac98f0971c2fafc0ba228e81",
+          "reason": "No exact licensed club/score pair"
+        },
+        {
+          "event_id": "TR1_36971df9a52e414b4ae081a7",
+          "reason": "No exact licensed club/score pair"
+        }
+      ],
       "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_S%C3%BCper_Lig"
     }
   ],
   "errors": [],
-  "licensed_finals": 837,
-  "new_unique_finals": 0,
+  "licensed_finals": 842,
+  "new_unique_finals": 5,
   "note": "Partial CC BY-SA supplement; original CC0 archives and frozen forecasts retained. Same-day, unknown date, name mismatch and conflicting results are excluded; calendar completeness is unverified."
 }
