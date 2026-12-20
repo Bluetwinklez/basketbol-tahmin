@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-20T10:26:45.429066+00:00",
+  "fixture": {
+    "event_id": "EN1_b1d558d18f25ea4ec2363a77",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "newcastle united fc",
+    "away": "manchester city fc",
+    "home_name": "Newcastle United FC",
+    "away_name": "Manchester City FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-20T10:26:39.342900+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-26",
+    "verified_start_utc": "2026-12-26T20:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401878732",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-26T20:00:00+00:00",
+      "captured_at": "2026-12-19T12:44:10.130990+00:00",
+      "home_name": "Newcastle United",
+      "away_name": "Manchester City",
+      "provider_home_id": "361",
+      "provider_away_id": "382",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401878732",
+      "status": "scheduled",
+      "event_id": "EN1_b1d558d18f25ea4ec2363a77",
+      "home": "newcastle united fc",
+      "away": "manchester city fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "newcastle united fc",
+    "away": "manchester city fc",
+    "expected_home_goals": 1.3818620200307237,
+    "expected_away_goals": 1.6423199291421053,
+    "probabilities": {
+      "home": 0.32322908902727404,
+      "draw": 0.23969624168630085,
+      "away": 0.43707466928642497
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8044345751155235,
+      "2.5": 0.5822057935048287,
+      "3.5": 0.35818570352691753
+    },
+    "both_teams_score": 0.6039564717359281,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-20",
+    "training_games": 1115,
+    "prior_team_games": {
+      "newcastle united fc": 112,
+      "manchester city fc": 112
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "d11eb71833fe4158e24ba9fc2242a8a17ab38cd2a727cd09f6131930c56f32a1",
+  "source_code_sha256": "0c006318a06af2fb9225b7efae03e8c4e54625646b720efe9baaf0763035609f",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-20T10:26:43.911338+00:00",
+    "information_cutoff_exclusive": "2026-12-20",
+    "teams": {
+      "newcastle united fc": {
+        "prior_finals": 243,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "manchester city fc": {
+        "prior_finals": 243,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "cf29243094354dab1af4f12650d24a3798d7580e80ff3f657328dcb64c8907f8"
+}
