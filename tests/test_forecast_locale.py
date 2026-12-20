@@ -26,7 +26,7 @@ def test_utf8_forecast_survives_non_utf8_process_locale(tmp_path):
 from pathlib import Path
 import pandas as pd
 from bbtahmin.football import daily
-daily.load=lambda root:pd.DataFrame(json.loads(Path({str(tmp_path/'frame.json')!r}).read_text(encoding='utf8')))
+daily.load=lambda root, **_:pd.DataFrame(json.loads(Path({str(tmp_path/'frame.json')!r}).read_text(encoding='utf8')))
 report=daily.run(root={str(root)!r},output={str(output)!r},now='2026-10-25T13:00Z',require_fixture_confirmation=False)
 print(report['publisher_performance']['games'])
 ''',encoding='utf8')
