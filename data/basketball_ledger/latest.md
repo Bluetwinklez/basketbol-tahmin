@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-20T10:33:54.724071+00:00
+Checked: 2026-12-20T12:51:12.823805+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -27,7 +27,6 @@ Checked: 2026-12-20T10:33:54.724071+00:00
 | 27 Dec 08:00 | KBL | 서울 SK 나이츠 – 울산 현대모비스 피버스 | 80.0–74.3 | 71.8% | passed |
 | 27 Dec 08:00 | KBL | 대구 한국가스공사 페가수스 – 서울 삼성 썬더스 | 79.2–74.6 | 65.4% | passed |
 | 27 Dec 10:30 | KBL | 창원 LG 세이커스 – 고양 소노 스카이거너스 | 80.5–78.0 | 62.8% | not selected |
-| 20 Dec 15:00 | ABA | Crvena zvezda Meridianbet – FMP MrBit | 93.5–77.7 | 89.9% | passed |
 | 20 Dec 19:00 | ABA | Zadar – U-BT Cluj-Napoca | 84.9–79.5 | 65.1% | passed |
 | 20 Dec 20:00 | ABA | BC Vienna – Dubai Basketball | 76.6–90.0 | 14.1% | passed |
 | 20 Dec 21:30 | ABA | Mega Superbet – Partizan Mozzart Bet | 77.9–93.5 | 11.7% | passed |
@@ -35,6 +34,7 @@ Checked: 2026-12-20T10:33:54.724071+00:00
 | 25 Dec 18:30 | ABA | Dubai Basketball – Bosna BH Telecom | 93.2–78.4 | 88.4% | passed |
 | 26 Dec 18:00 | ABA | U-BT Cluj-Napoca – Partizan Mozzart Bet | 80.1–90.6 | 20.1% | passed |
 | 26 Dec 20:30 | ABA | Budućnost VOLI – FMP MrBit | 89.4–73.7 | 89.1% | passed |
+| 27 Dec 15:00 | ABA | Krka – Cibona | 84.6–79.4 | 67.0% | passed |
 | 22 Dec 17:00 | FEC | Gence BC – Sport Club Municipal Craiova | 86.8–83.8 | 57.2% | not selected |
 | 22 Dec 19:00 | FEC | Kolossos H Hotels BC – BC Rilski Sportist | 93.7–67.1 | 94.6% | passed |
 | 22 Dec 20:00 | FEC | Dinamo Bucharest Sports Club – Grono Sportowa Spolka Akcyjna W Restrukturyzacji | 78.2–83.6 | 37.2% | not selected |
@@ -55,10 +55,8 @@ Checked: 2026-12-20T10:33:54.724071+00:00
 | 23 Dec 21:00 | FEC | BC Prievidza – Lions de Geneve | 83.6–79.2 | 60.6% | not selected |
 | 23 Dec 22:00 | FEC | Manchester Basketball Club – Valmiera Glass VIA | 83.3–87.0 | 41.2% | not selected |
 | 23 Dec 22:30 | FEC | Sporting CP – Esenler Erokspor | 71.0–90.9 | 11.5% | passed |
-| 20 Dec 14:00 | UKR | KYIV-BASKET (Kyiv) – PRYKARPATTIA-GOVERLA-KFV (Iv-Frankivsk) | 77.7–71.5 | 71.8% | passed |
 | 20 Dec 16:00 | UKR | RIVNE (Rivne) – NIKO-BASKET (Mykolaiv) | 86.9–78.3 | 72.3% | passed |
 | 20 Dec 17:00 | UKR | KHARKIVSKI SOKOLY (Kharkiv) – KHMELNYTSKYI (Khmelnytskyi) | 88.6–68.2 | 82.6% | passed |
-| 20 Dec 15:30 | TR_BSL | Fenerbahçe Tarfin – Türk Telekom | 88.0–81.4 | 70.3% | passed |
 | 20 Dec 18:00 | TR_BSL | Anadolu Efes – Bahçeşehir Koleji | 85.9–83.0 | 56.9% | not selected |
 | 20 Dec 20:30 | TR_BSL | Esenler Erokspor – Beşiktaş Fuzul | 79.9–84.7 | 36.3% | not selected |
 | 21 Dec 02:30 | ARG_LNB | ATENAS (C) – PLATENSE | 82.9–78.3 | 62.7% | not selected |
@@ -121,7 +119,7 @@ Checked: 2026-12-20T10:33:54.724071+00:00
 | 27 Dec 04:00 | NBA | Dallas Mavericks – Phoenix Suns | 111.9–113.7 | 45.0% | not selected |
 | 27 Dec 06:30 | NBA | LA Clippers – Memphis Grizzlies | 117.9–109.5 | 71.8% | not selected |
 
-Settled: 652; pending: 235; winner accuracy: 67.6%.
+Settled: 653; pending: 235; winner accuracy: 67.7%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -688,7 +686,7 @@ Settled: 652; pending: 235; winner accuracy: 67.6%.
 | FEC_F135864 | final | 77–69 | True | 12.26 | 24.53 | 6.19 | False / True |
 | ABA_2026_76 | final | 81–74 | False | 7.80 | 3.47 | 15.61 | True / False |
 | FEC_F135888 | final | 65–97 | True | 12.95 | 9.55 | 25.90 | True / False |
-| TR_BSL_BID2026_1518207 | pending | — | — | — | — | — | — |
+| TR_BSL_BID2026_1518207 | final | 100–79 | True | 8.64 | 11.30 | 17.27 | True / False |
 | ARG_LNB_e3a8f5cadf56cfc11d1de034 | final | 101–79 | True | 5.93 | 11.86 | 11.28 | True / True |
 | 401910125 | final | 113–106 | False | 8.01 | 16.02 | 12.06 | True / True |
 | TR_BSL_BID2026_1518165 | pending | — | — | — | — | — | — |
@@ -950,6 +948,7 @@ Settled: 652; pending: 235; winner accuracy: 67.6%.
 | TR_BSL_BID2026_1518195 | final | 91–101 | True | 12.53 | 25.06 | 1.99 | False / True |
 | TR_BSL_BID2026_1518181 | pending | — | — | — | — | — | — |
 | ARG_LNB_6f5613a48a6cda872bac6abf | pending | — | — | — | — | — | — |
+| ABA_2026_124 | pending | — | — | — | — | — | — |
 | KBL_S49G01N113 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518184 | pending | — | — | — | — | — | — |
 | FEC_F135868 | final | 94–74 | True | 8.69 | 1.69 | 17.38 | True / True |

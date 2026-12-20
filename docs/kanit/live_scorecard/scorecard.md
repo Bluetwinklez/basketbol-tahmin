@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-12-20T10:35:08.606592+00:00**.
+Data cutoff (UTC) **2026-12-20T12:52:17.194216+00:00**.
 
 ## Definitions
 
@@ -17,15 +17,15 @@ Data cutoff (UTC) **2026-12-20T10:35:08.606592+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-12-20T10:34:27.294001+00:00**.
+Ledger cutoff (UTC) **2026-12-20T12:51:18.242317+00:00**.
 Class order is home, away.
-Ledger availability: pending: 216, scored: 680.
+Ledger availability: pending: 216, scored: 681.
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---|---:|---:|---:|---:|
-| Total | Model | 680 | 66.6% [63.0%, 70.1%] | 0.5871 [0.5596, 0.6148] | 0.2034 [0.1913, 0.2153] |
-| Total | Always home | 680 | 57.6% [53.9%, 61.3%] | 14.6282 [13.3571, 15.9488] | 0.4235 [0.3867, 0.4618] |
-| Total | Expanding league rate | 680 | 54.7% [50.9%, 58.4%] | 0.6961 [0.6832, 0.7087] | 0.2511 [0.2449, 0.2570] |
+| Total | Model | 681 | 66.7% [63.0%, 70.1%] | 0.5870 [0.5597, 0.6162] | 0.2034 [0.1914, 0.2163] |
+| Total | Always home | 681 | 57.7% [54.0%, 61.4%] | 14.6067 [13.3375, 15.8747] | 0.4229 [0.3862, 0.4596] |
+| Total | Expanding league rate | 681 | 54.8% [51.0%, 58.5%] | 0.6961 [0.6834, 0.7082] | 0.2511 [0.2450, 0.2568] |
 | Total | Market (no market data) | 0 | — | — | — |
 | ABA | Model | 61 | 65.6% [53.0%, 76.3%] | 0.5680 [0.4651, 0.6723] | 0.1974 [0.1522, 0.2436] |
 | ABA | Always home | 61 | 60.7% [48.1%, 71.9%] | 13.5890 [9.0594, 18.1187] | 0.3934 [0.2623, 0.5246] |
@@ -59,9 +59,9 @@ Ledger availability: pending: 216, scored: 680.
 | PBA_GOV | Always home | 0 | — | — | — |
 | PBA_GOV | Expanding league rate | 0 | — | — | — |
 | PBA_GOV | Market (no market data) | 0 | — | — | — |
-| TR_BSL | Model | 12 | 75.0% [46.8%, 91.1%] | 0.5234 [0.4066, 0.6401] | 0.1713 [0.1165, 0.2262] |
-| TR_BSL | Always home | 12 | 75.0% [46.8%, 91.1%] | 8.6347 [0.0000, 17.2694] | 0.2500 [0.0000, 0.5000] |
-| TR_BSL | Expanding league rate | 12 | 75.0% [46.8%, 91.1%] | 0.6931 [0.6931, 0.6931] | 0.2500 [0.2500, 0.2500] |
+| TR_BSL | Model | 13 | 76.9% [49.7%, 91.8%] | 0.5273 [0.4147, 0.6363] | 0.1728 [0.1208, 0.2235] |
+| TR_BSL | Always home | 13 | 76.9% [49.7%, 91.8%] | 7.9705 [0.0000, 15.9410] | 0.2308 [0.0000, 0.4615] |
+| TR_BSL | Expanding league rate | 13 | 76.9% [49.7%, 91.8%] | 0.6931 [0.6931, 0.6931] | 0.2500 [0.2500, 0.2500] |
 | TR_BSL | Market (no market data) | 0 | — | — | — |
 | UKR | Model | 34 | 64.7% [47.9%, 78.5%] | 0.5402 [0.4417, 0.6455] | 0.1828 [0.1383, 0.2307] |
 | UKR | Always home | 34 | 70.6% [53.8%, 83.2%] | 10.1585 [5.0792, 15.2377] | 0.2941 [0.1471, 0.4412] |
@@ -72,7 +72,7 @@ Ledger availability: pending: 216, scored: 680.
 
 | League | Favourite probability | n | Forecast mean | Observed frequency |
 |---|---|---:|---:|---:|
-| Total | 50%–60% | 228 | 55.1% | 53.5% |
+| Total | 50%–60% | 229 | 55.1% | 53.7% |
 | Total | 60%–70% | 194 | 64.8% | 61.3% |
 | Total | 70%–80% | 142 | 75.2% | 73.9% |
 | Total | 80%–90% | 80 | 84.7% | 88.8% |
@@ -117,7 +117,7 @@ Ledger availability: pending: 216, scored: 680.
 | PBA_GOV | 70%–80% | 0 | — | — |
 | PBA_GOV | 80%–90% | 0 | — | — |
 | PBA_GOV | 90%–100% | 0 | — | — |
-| TR_BSL | 50%–60% | 7 | 55.1% | 57.1% |
+| TR_BSL | 50%–60% | 8 | 55.2% | 62.5% |
 | TR_BSL | 60%–70% | 2 | 68.6% | 100.0% |
 | TR_BSL | 70%–80% | 3 | 77.3% | 100.0% |
 | TR_BSL | 80%–90% | 0 | — | — |
@@ -132,12 +132,12 @@ Ledger availability: pending: 216, scored: 680.
 
 | League | Measure | n | Value |
 |---|---|---:|---:|
-| Total | Margin MAE | 680 | 10.6896 |
-| Total | Total MAE | 680 | 13.8935 |
-| Total | 80% margin interval coverage | 680 | 82.6% |
-| Total | 80% total interval coverage | 680 | 78.5% |
-| Total | 80% margin interval mean width | 680 | 36.0595 |
-| Total | 80% total interval mean width | 680 | 43.3038 |
+| Total | Margin MAE | 681 | 10.6993 |
+| Total | Total MAE | 681 | 13.8897 |
+| Total | 80% margin interval coverage | 681 | 82.5% |
+| Total | 80% total interval coverage | 681 | 78.6% |
+| Total | 80% margin interval mean width | 681 | 36.0516 |
+| Total | 80% total interval mean width | 681 | 43.3027 |
 | ABA | Margin MAE | 61 | 8.6349 |
 | ABA | Total MAE | 61 | 13.6123 |
 | ABA | 80% margin interval coverage | 61 | 78.7% |
@@ -186,12 +186,12 @@ Ledger availability: pending: 216, scored: 680.
 | PBA_GOV | 80% total interval coverage | 0 | — |
 | PBA_GOV | 80% margin interval mean width | 0 | — |
 | PBA_GOV | 80% total interval mean width | 0 | — |
-| TR_BSL | Margin MAE | 12 | 8.1673 |
-| TR_BSL | Total MAE | 12 | 14.5233 |
-| TR_BSL | 80% margin interval coverage | 12 | 83.3% |
-| TR_BSL | 80% total interval coverage | 12 | 75.0% |
-| TR_BSL | 80% margin interval mean width | 12 | 30.6580 |
-| TR_BSL | 80% total interval mean width | 12 | 42.5972 |
+| TR_BSL | Margin MAE | 13 | 8.8677 |
+| TR_BSL | Total MAE | 13 | 14.2750 |
+| TR_BSL | 80% margin interval coverage | 13 | 76.9% |
+| TR_BSL | 80% total interval coverage | 13 | 76.9% |
+| TR_BSL | 80% margin interval mean width | 13 | 30.6580 |
+| TR_BSL | 80% total interval mean width | 13 | 42.5972 |
 | UKR | Margin MAE | 34 | 11.9188 |
 | UKR | Total MAE | 34 | 12.7861 |
 | UKR | 80% margin interval coverage | 34 | 79.4% |
@@ -203,7 +203,7 @@ Ledger availability: pending: 216, scored: 680.
 
 | League | Compared | Disagreements | Probability pick correct | Margin pick correct |
 |---|---:|---:|---:|---:|
-| Total | 680 | 21 | 10 | 11 |
+| Total | 681 | 21 | 10 | 11 |
 | ABA | 61 | 0 | 0 | 0 |
 | ARG_LNB | 75 | 5 | 4 | 1 |
 | E | 112 | 0 | 0 | 0 |
@@ -212,19 +212,19 @@ Ledger availability: pending: 216, scored: 680.
 | KBL | 70 | 12 | 5 | 7 |
 | NBA | 73 | 0 | 0 | 0 |
 | PBA_GOV | 0 | 0 | 0 | 0 |
-| TR_BSL | 12 | 2 | 1 | 1 |
+| TR_BSL | 13 | 2 | 1 | 1 |
 | UKR | 34 | 2 | 0 | 2 |
 
 ## Football
 
-Ledger cutoff (UTC) **2026-12-20T10:35:08.606592+00:00**.
+Ledger cutoff (UTC) **2026-12-20T12:52:17.194216+00:00**.
 Class order is home, draw, away.
 Excluded 128 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 7, FR1 11, IT1 27, NL1 15, PT1 13, TR1 5).
 Source errors in the football daily report: 8.
 - Excluded FR1 `FR1_f23f9ab69c3d540ea9e3dbe6`: provider teams, source or kickoff disagree with frozen fixture.
 - Excluded EN1 `EN1_e0b9b93d53ab08bc0a483f15`: provider teams, source or kickoff disagree with frozen fixture.
-Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff: 128, pending: 56, scored: 482.
+Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff: 128, pending: 63, scored: 482.
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---|---:|---:|---:|---:|
