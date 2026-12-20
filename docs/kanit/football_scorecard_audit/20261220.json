@@ -1,0 +1,480 @@
+{
+  "spec": "football-scorecard-cohort-delta-v1",
+  "before_inputs": {
+    "cutoff": "2026-12-19T12:44:45.101253+00:00",
+    "conflicts": [
+      {
+        "league": "FR1",
+        "event_id": "FR1_f23f9ab69c3d540ea9e3dbe6",
+        "reason": "provider teams, source or kickoff disagree with frozen fixture"
+      },
+      {
+        "league": "EN1",
+        "event_id": "EN1_e0b9b93d53ab08bc0a483f15",
+        "reason": "provider teams, source or kickoff disagree with frozen fixture"
+      }
+    ],
+    "scorecard_sha256": "9428e1c3c1c2d1ec25f06437e13b54851d6eb4edec5869d18d5939e7a6f411cf",
+    "daily_sha256": "53a0e2042a0edf2cbd53fe75de234aa578ca0be83505c2cffebc1c0b04c54eaf",
+    "evidence_sha256": "ff61505411c53eb5554c15494909dc54acfcc8a26540674a6875ea929bd13fd1"
+  },
+  "after_inputs": {
+    "cutoff": "2026-12-20T12:52:17.194216+00:00",
+    "conflicts": [
+      {
+        "league": "FR1",
+        "event_id": "FR1_f23f9ab69c3d540ea9e3dbe6",
+        "reason": "provider teams, source or kickoff disagree with frozen fixture"
+      },
+      {
+        "league": "EN1",
+        "event_id": "EN1_e0b9b93d53ab08bc0a483f15",
+        "reason": "provider teams, source or kickoff disagree with frozen fixture"
+      }
+    ],
+    "scorecard_sha256": "984a8a53354111f356f09b3fd39a5a8c76421de1d00a043f5f5ea6fb4566f03a",
+    "daily_sha256": "f99c7936ff3e533f26c38267259d0e6f02d5dc9449155213dd5b95e9ffaadce6",
+    "evidence_sha256": "456bd97f9329dc5bd365859a8bb6d29d764a73ca14883206d58f5fef4d75dd36"
+  },
+  "unchanged_forecast_files": 685,
+  "modified_forecast_files": [],
+  "absent_old_forecast_files": [],
+  "ligue1_shadow": {
+    "published_sha256": "7335cd303967ff580251a6f9d2485f32f2f2f6756a73e4df038704ca81be7332",
+    "checked_at_utc": "2026-12-20T12:52:16.595480+00:00",
+    "experiment_ids": [
+      "4a887ac1c09a63f8897d4a2c21a7e8127a4a333e24b16903a3aebc0bfe1171f1",
+      "8f01095d70e7d6d69a01caf91e746a5a0c25108a8bb43866474d1c516027f179",
+      "8fd1506dc2aafa54e7a326827750e832198171e90e38287a6ae47f80dbe4ccd0",
+      "fd9681e8b3fc59009c667a765153e93d11fba9c8d457218bd83b63a6666dabe1"
+    ],
+    "unique_events": 16,
+    "forecast_days": 5,
+    "picks_changed": 0,
+    "reference": {
+      "n": 16,
+      "correct": 7,
+      "accuracy": 0.4375,
+      "brier": 0.6556837919104684,
+      "log_loss": 1.0804023884522993,
+      "actual": {
+        "home": 8,
+        "draw": 3,
+        "away": 5
+      },
+      "picks": {
+        "home": 10,
+        "away": 6
+      }
+    },
+    "candidate": {
+      "n": 16,
+      "correct": 7,
+      "accuracy": 0.4375,
+      "brier": 0.6803954918189726,
+      "log_loss": 1.122647219058633,
+      "actual": {
+        "home": 8,
+        "draw": 3,
+        "away": 5
+      },
+      "picks": {
+        "home": 10,
+        "away": 6
+      }
+    }
+  },
+  "before": {
+    "n": 434,
+    "correct": 221,
+    "accuracy": 0.5092165898617511,
+    "brier": 0.6079867473305056,
+    "log_loss": 1.0163547764904606,
+    "actual": {
+      "away": 138,
+      "home": 184,
+      "draw": 112
+    },
+    "picks": {
+      "home": 287,
+      "away": 147
+    }
+  },
+  "after": {
+    "n": 482,
+    "correct": 243,
+    "accuracy": 0.504149377593361,
+    "brier": 0.6097872660956261,
+    "log_loss": 1.0182702436963842,
+    "actual": {
+      "away": 149,
+      "home": 207,
+      "draw": 126
+    },
+    "picks": {
+      "home": 324,
+      "away": 158
+    }
+  },
+  "common": 434,
+  "changed": [],
+  "observation_time_changes": [],
+  "added": {
+    "n": 48,
+    "correct": 22,
+    "accuracy": 0.4583333333333333,
+    "brier": 0.626066956596924,
+    "log_loss": 1.0355892596832792,
+    "actual": {
+      "home": 23,
+      "draw": 14,
+      "away": 11
+    },
+    "picks": {
+      "home": 37,
+      "away": 11
+    }
+  },
+  "removed": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "brier": null,
+    "log_loss": null,
+    "actual": {},
+    "picks": {}
+  },
+  "removed_ids": [],
+  "added_by_league": {
+    "DE1": {
+      "n": 8,
+      "correct": 4,
+      "accuracy": 0.5,
+      "brier": 0.6656175283644269,
+      "log_loss": 1.0901297927870242,
+      "actual": {
+        "home": 4,
+        "draw": 2,
+        "away": 2
+      },
+      "picks": {
+        "home": 6,
+        "away": 2
+      }
+    },
+    "EN1": {
+      "n": 11,
+      "correct": 7,
+      "accuracy": 0.6363636363636364,
+      "brier": 0.5315519294119355,
+      "log_loss": 0.906166466350118,
+      "actual": {
+        "home": 7,
+        "draw": 2,
+        "away": 2
+      },
+      "picks": {
+        "home": 8,
+        "away": 3
+      }
+    },
+    "EN2": {
+      "n": 12,
+      "correct": 4,
+      "accuracy": 0.3333333333333333,
+      "brier": 0.6680636906548282,
+      "log_loss": 1.0928883705566936,
+      "actual": {
+        "draw": 5,
+        "home": 5,
+        "away": 2
+      },
+      "picks": {
+        "away": 2,
+        "home": 10
+      }
+    },
+    "ES1": {
+      "n": 4,
+      "correct": 3,
+      "accuracy": 0.75,
+      "brier": 0.3812307758775991,
+      "log_loss": 0.6887262693654176,
+      "actual": {
+        "home": 2,
+        "away": 2
+      },
+      "picks": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    "FR1": {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5,
+      "brier": 0.5882094872011454,
+      "log_loss": 0.9767238455713304,
+      "actual": {
+        "home": 2
+      },
+      "picks": {
+        "away": 1,
+        "home": 1
+      }
+    },
+    "IT1": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333333333333333,
+      "brier": 0.721487838387391,
+      "log_loss": 1.1807898099393552,
+      "actual": {
+        "away": 1,
+        "home": 1,
+        "draw": 1
+      },
+      "picks": {
+        "home": 3
+      }
+    },
+    "NL1": {
+      "n": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "brier": 0.8722548689677991,
+      "log_loss": 1.3989801278674348,
+      "actual": {
+        "away": 1,
+        "draw": 1
+      },
+      "picks": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    "PT1": {
+      "n": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "brier": 0.7705524240919529,
+      "log_loss": 1.2266784624699425,
+      "actual": {
+        "away": 1,
+        "draw": 1
+      },
+      "picks": {
+        "home": 2
+      }
+    },
+    "TR1": {
+      "n": 4,
+      "correct": 2,
+      "accuracy": 0.5,
+      "brier": 0.6777544997883351,
+      "log_loss": 1.1006787917181051,
+      "actual": {
+        "draw": 2,
+        "home": 2
+      },
+      "picks": {
+        "away": 1,
+        "home": 3
+      }
+    }
+  },
+  "added_ids": [
+    [
+      "DE1",
+      "DE1_1550efa213f20e39a5ae5bfb"
+    ],
+    [
+      "DE1",
+      "DE1_217785cb8685ae1236f4528f"
+    ],
+    [
+      "DE1",
+      "DE1_3710214a13aae6a3c62a7ad2"
+    ],
+    [
+      "DE1",
+      "DE1_8a9fd95e730c501ba7386bf5"
+    ],
+    [
+      "DE1",
+      "DE1_cde163b3a2ed90b12cf5f3da"
+    ],
+    [
+      "DE1",
+      "DE1_e21923f8f3f5fb11b9370c8e"
+    ],
+    [
+      "DE1",
+      "DE1_f0de4fbb787c82a5e0ab8caf"
+    ],
+    [
+      "DE1",
+      "DE1_f87c8edc8e2165bb47937983"
+    ],
+    [
+      "EN1",
+      "EN1_028503e0a4c25dfdba3cfc58"
+    ],
+    [
+      "EN1",
+      "EN1_25ed61d6b4aa8cf8ad178fd8"
+    ],
+    [
+      "EN1",
+      "EN1_2652c84149dd0fe9d52315e9"
+    ],
+    [
+      "EN1",
+      "EN1_3acecf0b5bba1c8dd6ed27fa"
+    ],
+    [
+      "EN1",
+      "EN1_525a2e4b6a9de4a48ed0e03c"
+    ],
+    [
+      "EN1",
+      "EN1_8438ca52f8888ad5ed3c9972"
+    ],
+    [
+      "EN1",
+      "EN1_8a4665c5be76cf60cb963f3e"
+    ],
+    [
+      "EN1",
+      "EN1_b0f78f8f981594ba910d1a06"
+    ],
+    [
+      "EN1",
+      "EN1_b9516607cb974694a5c3cec8"
+    ],
+    [
+      "EN1",
+      "EN1_c758d212cd2fd30cde385331"
+    ],
+    [
+      "EN1",
+      "EN1_e2612d3b84c88190cfad323d"
+    ],
+    [
+      "EN2",
+      "EN2_31547acce5f23e5f3dfa2de8"
+    ],
+    [
+      "EN2",
+      "EN2_596d459e9a4585d58b119411"
+    ],
+    [
+      "EN2",
+      "EN2_61f9de3c78c7989dee1bb120"
+    ],
+    [
+      "EN2",
+      "EN2_6deab2b044a4d7f6203d2144"
+    ],
+    [
+      "EN2",
+      "EN2_767a30e60080b17b0b235393"
+    ],
+    [
+      "EN2",
+      "EN2_783abf9bb62e41d491846b8d"
+    ],
+    [
+      "EN2",
+      "EN2_7a2b308b9e1c6cda20458a27"
+    ],
+    [
+      "EN2",
+      "EN2_97f96a33a224905a56ae1270"
+    ],
+    [
+      "EN2",
+      "EN2_ac3ce338f9666ddad90cf0a0"
+    ],
+    [
+      "EN2",
+      "EN2_b328433addecb94be453eda7"
+    ],
+    [
+      "EN2",
+      "EN2_df561fd58bc018e1baf75d31"
+    ],
+    [
+      "EN2",
+      "EN2_f4edb4e04255c5269fa23fb6"
+    ],
+    [
+      "ES1",
+      "ES1_057c11f17dba4fa6fec941c7"
+    ],
+    [
+      "ES1",
+      "ES1_384dc180ed80a3a0557dcc06"
+    ],
+    [
+      "ES1",
+      "ES1_88675c2d2672f8fc5bbfdeea"
+    ],
+    [
+      "ES1",
+      "ES1_d1193b8094a40a25c5e2100c"
+    ],
+    [
+      "FR1",
+      "FR1_2dbace1ed2fb4cfd110435e6"
+    ],
+    [
+      "FR1",
+      "FR1_dfa3b3af50da5e6b855940d7"
+    ],
+    [
+      "IT1",
+      "IT1_1fb72bca807a5cd458fa0415"
+    ],
+    [
+      "IT1",
+      "IT1_cf01044eaf9b8d0c35ac5b5b"
+    ],
+    [
+      "IT1",
+      "IT1_fbe07d9252448a6045f9b470"
+    ],
+    [
+      "NL1",
+      "NL1_55071c04a0ac314f07d96d53"
+    ],
+    [
+      "NL1",
+      "NL1_79fec82fc94d013644ef7dea"
+    ],
+    [
+      "PT1",
+      "PT1_4e66769d14801c2c2b5f683c"
+    ],
+    [
+      "PT1",
+      "PT1_7c1c15e4a8f371c659cff52a"
+    ],
+    [
+      "TR1",
+      "TR1_36971df9a52e414b4ae081a7"
+    ],
+    [
+      "TR1",
+      "TR1_ac98f0971c2fafc0ba228e81"
+    ],
+    [
+      "TR1",
+      "TR1_e1a685aeaf48dc955bc363ea"
+    ],
+    [
+      "TR1",
+      "TR1_f3adcebf0e2a1c9e80d3e83d"
+    ]
+  ]
+}
