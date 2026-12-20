@@ -50,7 +50,7 @@ def test_known_fixture_conflict_blocks_new_forecast(tmp_path,monkeypatch):
     from bbtahmin.football import daily
     from bbtahmin.football.data import row,write_json
     game=row('EN1','2026-27','2026-10-27','A','B',None,'https://example.com','2026-10-25T11:00Z')
-    monkeypatch.setattr(daily,'load',lambda root:pd.DataFrame([game]))
+    monkeypatch.setattr(daily,'load',lambda root, **_:pd.DataFrame([game]))
     write_json(tmp_path/'collection.json',dict(checked_at_utc='2026-10-25T11:00Z',errors=[]))
     write_json(tmp_path/'fixture_reviews.json',dict(spec='football-fixture-reviews-v1',reviews={game['event_id']:dict(status='quarantined_date_conflict')}))
     report=daily.run(root=tmp_path,output=tmp_path/'ledger',now='2026-10-25T12:00Z')
