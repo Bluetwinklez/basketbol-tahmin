@@ -138,8 +138,8 @@ def run(folder, manifest_path, prior_path, ledger_path):
         espn_bytes = (folder / f"{event_id}.json").read_bytes()
         payload = re.search(rb'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', nba_html)
         nba = json.loads(payload[1])["props"]["pageProps"]
-        captured = (folder / f"{slug}.play-by-play.utc").read_text().strip()
-        espn_captured = (folder / f"{event_id}.utc").read_text().strip()
+        captured = (folder / f"{slug}.play-by-play.utc").read_text(encoding="utf8").strip()
+        espn_captured = (folder / f"{event_id}.utc").read_text(encoding="utf8").strip()
         result = reviewed(rows[event_id], nba, json.loads(espn_bytes), slug.rsplit("-", 1)[-1],
                           min((captured, espn_captured), key=utc))
         result.update(rows[event_id], nba_source=f"https://www.nba.com/game/{slug}/play-by-play",
