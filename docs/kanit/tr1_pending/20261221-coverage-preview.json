@@ -1,0 +1,104 @@
+{
+  "base": "ed652dc4017a5f98bd2113f306bb0d5827fdf225",
+  "cutoff_utc": "2026-12-20T12:52:17.194216+00:00",
+  "football": {
+    "coverage_only_preview": {
+      "accuracy": 0.5051546391752577,
+      "brier": 0.6103553537647172,
+      "correct": 245,
+      "log_loss": 1.0188812334917392,
+      "n": 485
+    },
+    "published": {
+      "accuracy": 0.504149377593361,
+      "brier": 0.6097872660956262,
+      "correct": 243,
+      "log_loss": 1.0182702436963849,
+      "n": 482
+    }
+  },
+  "original_input_sha256": {
+    "latest.json": "f99c7936ff3e533f26c38267259d0e6f02d5dc9449155213dd5b95e9ffaadce6",
+    "scorecard.json": "984a8a53354111f356f09b3fd39a5a8c76421de1d00a043f5f5ea6fb4566f03a",
+    "settlement_finals.json": "456bd97f9329dc5bd365859a8bb6d29d764a73ca14883206d58f5fef4d75dd36"
+  },
+  "retrospective_coverage_only": true,
+  "rows": [
+    {
+      "actual": "draw",
+      "brier": 1.0725150253672158,
+      "correct": false,
+      "espn_body_sha256": "e03307cece6d9d509b61b1fc52b1c23462a8c3bacf471a830d850cfa2d4b8db0",
+      "espn_captured_at": "2026-12-21T07:50:18+00:00",
+      "event_id": "TR1_03d2d34d8f6437ce7f2355d3",
+      "forecast_sha256": "5654b8f0f4a39e888b2cc1c898461c386e1f6b14e15d7558bb6da2d64052bc69",
+      "known_at": "2026-12-20T10:34:32.056571+00:00",
+      "log_loss": 1.6066995162006454,
+      "pick": "home",
+      "provider_id": "401888218",
+      "score": [
+        1,
+        1
+      ],
+      "tff_body_sha256": "8e5d195cde349af58bfae14240508e6e7e4772ce0517ed3af2953a02dc941aff",
+      "tff_captured_at": "2026-12-21T07:50:09+00:00",
+      "tff_url": "https://www.tff.org/Default.aspx?macID=317921&pageID=29"
+    },
+    {
+      "actual": "home",
+      "brier": 0.5667826080017838,
+      "correct": true,
+      "espn_body_sha256": "382af1b7ca33c0dc6694d3f2dce863b2a83f8fe6ea034d7918dc68a7f7fb2298",
+      "espn_captured_at": "2026-12-21T07:50:18+00:00",
+      "event_id": "TR1_80ea4f17c4a8aadfab88bde5",
+      "forecast_sha256": "9cf023695432f0c459b70794cf4abec7330efe744421240d2035666e4cff9f24",
+      "known_at": "2026-12-20T12:51:22.892998+00:00",
+      "log_loss": 0.9417553990218599,
+      "pick": "home",
+      "provider_id": "401888362",
+      "score": [
+        2,
+        1
+      ],
+      "tff_body_sha256": "8e5d195cde349af58bfae14240508e6e7e4772ce0517ed3af2953a02dc941aff",
+      "tff_captured_at": "2026-12-21T07:50:09+00:00",
+      "tff_url": "https://www.tff.org/Default.aspx?macID=317923&pageID=29"
+    },
+    {
+      "actual": "away",
+      "brier": 0.4655866844269922,
+      "correct": true,
+      "espn_body_sha256": "73f02ba2580bd105e2cd792ad8a234b1a247b5f964f03bd808cdf39ec605683e",
+      "espn_captured_at": "2026-12-21T13:51:10+00:00",
+      "event_id": "TR1_fde46b9b776b05aa972c7e86",
+      "forecast_sha256": "aa541615140844324afffe1a06fac0f4c61d7b68943f6f0ad7c0b76f4fdfefda",
+      "known_at": "2026-12-11T23:55:00.370174+00:00",
+      "log_loss": 0.8026858666135399,
+      "pick": "away",
+      "provider_id": "401888364",
+      "score": [
+        0,
+        4
+      ],
+      "tff_body_sha256": "93715f64b8d434849f068cde15a60c63ca6e2c7189053a0b73bbb878878e8a5a",
+      "tff_captured_at": "2026-12-21T13:51:11+00:00",
+      "tff_url": "https://www.tff.org/Default.aspx?macID=317915&pageID=29"
+    }
+  ],
+  "tr1": {
+    "coverage_only_preview": {
+      "accuracy": 0.6060606060606061,
+      "brier": 0.5488521005166728,
+      "correct": 20,
+      "log_loss": 0.9287997254353417,
+      "n": 33
+    },
+    "published": {
+      "accuracy": 0.6,
+      "brier": 0.5335744999751403,
+      "correct": 18,
+      "log_loss": 0.9099750052510077,
+      "n": 30
+    }
+  }
+}
