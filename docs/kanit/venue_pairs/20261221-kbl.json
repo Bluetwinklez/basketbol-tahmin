@@ -1,0 +1,100 @@
+{
+  "main": "7f0151da952cdf27a327ee2f05e3a3d1cbfca246",
+  "research_only": true,
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "n_registered": 114,
+  "prior_sha256": "bf5096e0ecb1f235a2688e3d43c21d761f009bfdb1a1eaef12be4dab51307c5f",
+  "ledger_sha256": "e54230df70847bb52e30fc76a58db4a54aed1e893d170e9c44de375691db3ab4",
+  "scorecard_sha256": "f43f343aa414bbaadd8677dddfc5bbc0da1ed7d3f4f2795566f309897c2190a1",
+  "board_sha256": "c47f496cf4ba87a88ba022fa6e1e7a11895857a164d3e77279827b06de8451a7",
+  "detail_sha256": "d1eca8c42f4472313dc96e2247f12891e8a7ece4b4497afead16075554474304",
+  "detail_captured_at": "2026-12-21T16:47:41+00:00",
+  "board_captured_at": "2026-12-21T16:48:20+00:00",
+  "board_url": "https://api.kbl.or.kr/match/list?fromDate=20261221&toDate=20261221&seasonGrade=1",
+  "detail_url": "https://api.kbl.or.kr/match/S49G01N110",
+  "ledger_capture": "2026-12-21T15:56:52.533585+00:00",
+  "league": "KBL",
+  "match": {
+    "event_id": "KBL_S49G01N110",
+    "score": [
+      86,
+      90
+    ],
+    "league": "KBL",
+    "verified_korean_game_date": "20261221",
+    "scheduled_tip_utc": "2026-12-21T10:00:00+00:00",
+    "official_reported_end_minute_utc": "2026-12-21T12:09:00+00:00",
+    "exact_actual_tip_not_asserted": true,
+    "reference_sha256": "a774938673680ea0d4b1fe8afc7920d1e9cc306c85a19ba899271788b9ab12a4",
+    "already_in_main_ledger": true,
+    "reference": {
+      "prob_home": 0.46656256334668295,
+      "correct": 1,
+      "brier": 0.21768062551662754,
+      "log_loss": 0.6284134847452213
+    },
+    "candidate": {
+      "prob_home": 0.48586289428771534,
+      "correct": 1,
+      "brier": 0.23606275204563565,
+      "log_loss": 0.6652653064655584
+    },
+    "prior_same_league": 60
+  },
+  "epoch": {
+    "reference": {
+      "n": 31,
+      "correct": 18,
+      "brier": 0.22746225688034927,
+      "log_loss": 0.6363103362236966
+    },
+    "candidate": {
+      "n": 31,
+      "correct": 17,
+      "brier": 0.22971001091404308,
+      "log_loss": 0.6417364932242008
+    }
+  },
+  "published": {
+    "basketball": {
+      "n": 704,
+      "accuracy": 0.6747159090909091,
+      "log_loss": 0.5832864683144294,
+      "brier": 0.20161365481996382,
+      "ci95": {
+        "accuracy": [
+          0.6392425551659445,
+          0.7082928949472073
+        ],
+        "log_loss": [
+          0.5556701906656746,
+          0.6105981000612742
+        ],
+        "brier": [
+          0.18980929824091583,
+          0.21363196710230126
+        ]
+      }
+    },
+    "football": {
+      "n": 505,
+      "accuracy": 0.5089108910891089,
+      "log_loss": 1.0149286795006092,
+      "brier": 0.607453216566791,
+      "ci95": {
+        "accuracy": [
+          0.46540676219112054,
+          0.5522804758355503
+        ],
+        "log_loss": [
+          0.9790796953390071,
+          1.0484397143617032
+        ],
+        "brier": [
+          0.5821540052600053,
+          0.6312866520839738
+        ]
+      }
+    }
+  }
+}
