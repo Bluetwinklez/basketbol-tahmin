@@ -62,7 +62,7 @@ def replay(root, capture, score_pair):
         g["playingQuarter"] != "X" for g in [*slate, detail["game"]]
     ):
         raise ValueError("Unexpected scheduled slate or nonterminal period")
-    stamps = [(capture / name).read_text().strip() for name in ("official.utc", "list.utc")]
+    stamps = [(capture / name).read_text(encoding="utf-8").strip() for name in ("official.utc", "list.utc")]
     result = score_pair(manifest, EVENT, board, detail, settlement, min(stamps))
     if int(settlement["winner_correct"]) != result["reference"]["correct"] or any(
         abs(settlement[k] - result["reference"][k]) > 1e-12 for k in ("brier", "log_loss")
