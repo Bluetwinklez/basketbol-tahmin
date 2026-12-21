@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-20T12:52:17.194216+00:00",
-  "collection_checked_at_utc": "2026-12-20T12:44:48.519564+00:00",
+  "checked_at_utc": "2026-12-21T16:03:39.049915+00:00",
+  "collection_checked_at_utc": "2026-12-21T15:56:40.044143+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -2577,8 +2577,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:33:26.730574+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.026745148380342632
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1350788695900219
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.1687576969891913
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.13158322574085285
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.15296600090066104,
+        "away_absolute_error": 0.4129271326658386,
+        "total_absolute_error": 0.25996113176517754,
+        "margin_absolute_error": 0.5658931335664996,
+        "total_in_80": true,
+        "log_loss": 0.7378184573857511,
+        "brier": 0.4108744462661824,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga"
+      },
       "fixture_review": null
     },
     {
@@ -7654,8 +7690,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:33:26.753659+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 5,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.03481679272984256
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.16328678178073536
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.3942022736842356
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.14597646717608306
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.5020555762056107,
+        "away_absolute_error": 3.4155336146261033,
+        "total_absolute_error": 2.9134780384204926,
+        "margin_absolute_error": 3.917589190831714,
+        "total_in_80": false,
+        "log_loss": 0.9201860078269287,
+        "brier": 0.5504633705055004,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga"
+      },
       "fixture_review": null
     },
     {
@@ -8146,8 +8218,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:33:26.775509+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.05940025992957384
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.237094428345112
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.08524613192134714
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.20197789919148004
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.5211443586278808,
+        "away_absolute_error": 0.24859803777013578,
+        "total_absolute_error": 0.272546320857745,
+        "margin_absolute_error": 0.7697423963980166,
+        "total_in_80": true,
+        "log_loss": 0.8548341871622307,
+        "brier": 0.49745468754181443,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga"
+      },
       "fixture_review": null
     },
     {
@@ -11418,8 +11526,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:33:26.839545+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 4,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.03513754113037877
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.16435699518943978
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.3959104584340603
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2718911133525344
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.8029461412861032,
+        "away_absolute_error": 0.8833959592150963,
+        "total_absolute_error": 0.9195501820710068,
+        "margin_absolute_error": 2.6863421005011996,
+        "total_in_80": true,
+        "log_loss": 0.3960749935424473,
+        "brier": 0.1617261457558808,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -14477,8 +14621,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:33:26.862527+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 2,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06951263178212089
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.26374320708021576
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.5354800331090253
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.2272403699258104
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.5004919887737318,
+        "away_absolute_error": 0.8800642624110677,
+        "total_absolute_error": 1.3805562511847995,
+        "margin_absolute_error": 0.3795722736373359,
+        "total_in_80": true,
+        "log_loss": 1.357933572011401,
+        "brier": 0.8431691960528486,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -18032,8 +18212,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:33:26.884408+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 2,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.03974791092642463
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.17936983533269074
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.41933717549929217
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.23594903093892122
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.8793929874350632,
+        "away_absolute_error": 1.1220826254384924,
+        "total_absolute_error": 2.0014756128735556,
+        "margin_absolute_error": 0.24268963800342913,
+        "total_in_80": true,
+        "log_loss": 0.4161958078688786,
+        "brier": 0.1751817387641661,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -18986,8 +19202,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:33:26.905839+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.09680458344217664
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.32825154333890677
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.04783178304509174
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2751576154395027
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.6221978289461141,
+        "away_absolute_error": 0.009871854918947376,
+        "total_absolute_error": 0.6123259740271667,
+        "margin_absolute_error": 0.6320696838650615,
+        "total_in_80": true,
+        "log_loss": 0.7916307772589627,
+        "brier": 0.4486476501856397,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -39823,8 +40075,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:49.593822+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.056602819163037756
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2714879010061559
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.08955508841499207
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.29688836930678525
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.3735790556256846,
+        "away_absolute_error": 1.1339430617101103,
+        "total_absolute_error": 0.7603640060844254,
+        "margin_absolute_error": 1.5075221173357949,
+        "total_in_80": true,
+        "log_loss": 0.7170288900324879,
+        "brier": 0.39309817920760043,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -41682,8 +41970,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:49.640311+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.42458615182260284
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.14754483977297572
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.034478854173356804
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.20306466106227108
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.12821166525292815,
+        "away_absolute_error": 1.097288221560007,
+        "total_absolute_error": 1.2254998868129352,
+        "margin_absolute_error": 0.9690765563070789,
+        "total_in_80": true,
+        "log_loss": 1.0130503817768182,
+        "brier": 0.6101461536094768,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -43431,8 +43755,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T22:04:17.843584+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 3,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.04754970877681313
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.20337720430065964
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.10598359697512733
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2963090114322145
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.0433212077872291,
+        "away_absolute_error": 1.16490435872103,
+        "total_absolute_error": 0.12158315093380079,
+        "margin_absolute_error": 2.208225566508259,
+        "total_in_80": true,
+        "log_loss": 0.581422549790926,
+        "brier": 0.2916932405552919,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -45562,8 +45922,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:49.727939+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06021387506362087
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2609288170953379
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.08405013081789879
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2996713767180584
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.2228003601564992,
+        "away_absolute_error": 0.5046469842186097,
+        "total_absolute_error": 0.7181533759378897,
+        "margin_absolute_error": 1.7274473443751088,
+        "total_in_80": true,
+        "log_loss": 0.831909244389681,
+        "brier": 0.48003314643223693,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -54482,8 +54878,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:49.815424+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 3,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06803619018662486
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2599593242596256
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.5307524731234723
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.21590182481214445
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.26906288078573404,
+        "away_absolute_error": 1.6347983731821265,
+        "total_absolute_error": 1.3657354923963925,
+        "margin_absolute_error": 1.9038612539678605,
+        "total_in_80": true,
+        "log_loss": 0.9374838686070974,
+        "brier": 0.5588412668626237,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
+      },
       "fixture_review": null
     },
     {
@@ -55439,8 +55871,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T22:04:18.063463+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 2,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06910344280917832
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.26269798353736606
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.5341781182431921
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.2173259869424309
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.6762724893109229,
+        "away_absolute_error": 0.7002057262023749,
+        "total_absolute_error": 1.3764782155132975,
+        "margin_absolute_error": 0.023933236891451992,
+        "total_in_80": true,
+        "log_loss": 1.3374711056476225,
+        "brier": 0.8159025401391425,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
+      },
       "fixture_review": null
     },
     {
@@ -58324,8 +58792,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:49.861264+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.07790816426534412
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.21761333628906646
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.06304083236612279
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2579584952574278
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.4526316068197918,
+        "away_absolute_error": 0.9122985314231946,
+        "total_absolute_error": 0.5403330753965969,
+        "margin_absolute_error": 2.364930138242986,
+        "total_in_80": true,
+        "log_loss": 1.2621451858559092,
+        "brier": 0.7895865733772391,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
+      },
       "fixture_review": null
     },
     {
@@ -61450,8 +61954,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:49.905817+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.48181452915588713
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.18782033576533813
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.050066807773069925
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.23270443467532226
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.3734555809994802,
+        "away_absolute_error": 1.0383876715898859,
+        "total_absolute_error": 1.411843252589366,
+        "margin_absolute_error": 0.6649320905904057,
+        "total_in_80": true,
+        "log_loss": 0.8092399990101676,
+        "brier": 0.461792721799594,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
+      },
       "fixture_review": null
     },
     {
@@ -62035,8 +62575,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:49.927595+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06291698141089018
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.24656234807880884
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.08024771781689376
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.2067115943507395
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.2795229169347484,
+        "away_absolute_error": 0.5914489731088484,
+        "total_absolute_error": 0.31192605617409974,
+        "margin_absolute_error": 0.8709718900435968,
+        "total_in_80": true,
+        "log_loss": 0.9146366161297896,
+        "brier": 0.5422453198994954,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
+      },
       "fixture_review": null
     },
     {
@@ -63982,8 +64558,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:50.027920+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.00762237266240185
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.052668465737356694
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.3341894872037672
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.060892142194753966
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.1292030932472708,
+        "away_absolute_error": 0.06957664470633129,
+        "total_absolute_error": 1.0596264485409392,
+        "margin_absolute_error": 1.198779737953602,
+        "total_in_80": true,
+        "log_loss": 1.0223940752494898,
+        "brier": 0.6416675153828292,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie"
+      },
       "fixture_review": null
     },
     {
@@ -66219,8 +66831,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:50.047584+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 4,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.024855860579787125
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1280733058639969
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.33481003986241165
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1198528526354573
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.6846422158833632,
+        "away_absolute_error": 2.3768966645410163,
+        "total_absolute_error": 1.692254448657653,
+        "margin_absolute_error": 3.0615388804243793,
+        "total_in_80": true,
+        "log_loss": 0.9885033473836419,
+        "brier": 0.6054697614851395,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie"
+      },
       "fixture_review": null
     },
     {
@@ -66711,8 +67359,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:50.067394+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 0,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.7337874560501433
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.4437723354897772
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.20102886456296215
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.39901354296970226
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 1.2429732776651146,
+        "away_absolute_error": 2.1878199771722713,
+        "total_absolute_error": 3.430793254837386,
+        "margin_absolute_error": 0.9448466995071567,
+        "total_in_80": false,
+        "log_loss": 1.6009503275408064,
+        "brier": 1.0277100192530817,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie"
+      },
       "fixture_review": null
     },
     {
@@ -69316,8 +70000,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:50.102762+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.8318752564804462
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.5917348580753765
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.33222188001407704
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.35535226089371014
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 2.0695570901084968,
+        "away_absolute_error": 0.98122189968044,
+        "total_absolute_error": 3.0507789897889364,
+        "margin_absolute_error": 1.0883351904280567,
+        "total_in_80": false,
+        "log_loss": 0.23892761454736575,
+        "brier": 0.06848090169107104,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie"
+      },
       "fixture_review": null
     },
     {
@@ -72681,8 +73401,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:50.163804+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.03574354477706007
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.3506011959683371
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.1356078316290874
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.15781928911285273
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.7759935417037938,
+        "away_absolute_error": 0.29312586932642515,
+        "total_absolute_error": 1.069119411030219,
+        "margin_absolute_error": 0.4828676723773686,
+        "total_in_80": true,
+        "log_loss": 1.45875116847706,
+        "brier": 0.9052280664910112,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -73116,8 +73872,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T22:04:18.214083+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.14527315504405244
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.12163499372783414
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.025674983375801604
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.34450232177752366
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.19944724608538333,
+        "away_absolute_error": 0.10539628161068515,
+        "total_absolute_error": 0.09405096447469807,
+        "margin_absolute_error": 0.3048435276960685,
+        "total_in_80": true,
+        "log_loss": 1.2195825024772537,
+        "brier": 0.756953150299744,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -78213,8 +79005,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-13T19:42:50.223345+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.07615367522304259
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.22138688917046692
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.06477032446785785
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.23099909740203745
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.34060260274297494,
+        "away_absolute_error": 0.21558839332957036,
+        "total_absolute_error": 0.5561909960725453,
+        "margin_absolute_error": 0.12501420941340458,
+        "total_in_80": true,
+        "log_loss": 1.3245550061773683,
+        "brier": 0.8100463165799097,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -84356,18 +85184,6 @@
   ],
   "skipped": [
     {
-      "event_id": "EN1_1c27415f20ffc0fbc30b7e95",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "EN1_46f4663a52253945187d3df6",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "EN1_9bb2c2bed3fb834a8d6c60b1",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
       "event_id": "PT1_19b66040aa3d6f52f6c66e1b",
       "reason": "Fresh independent future scheduled fixture required"
     },
@@ -84382,10 +85198,6 @@
     {
       "event_id": "PT1_46ecda4ff098a514400d81c4",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "PT1_52ed4f8a40eb5f789504e10f",
-      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "PT1_848a184d183cd7f59a553e32",
@@ -84462,38 +85274,82 @@
     {
       "event_id": "EN2_fcbe1a6bc84e031c49d9ffa7",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_33176ff86cf730ff859b9b46",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_358d5883b225a36a3ee8b69d",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_5960cdfcc70a42ebb776b7bc",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_72085a5a9782441c912358b9",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_d2c1a5fb9479c311b6c45d77",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_d72db0e4cf37fbc787bad554",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_f1ba78d70c13a4ce4a861191",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_1c27415f20ffc0fbc30b7e95.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_46f4663a52253945187d3df6.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_9bb2c2bed3fb834a8d6c60b1.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/PT1_52ed4f8a40eb5f789504e10f.json",
+      "reason": "Forecast was recorded after requested clock"
     }
   ],
-  "pending": 90,
+  "pending": 67,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 612,
-    "winner_accuracy": 0.5277777777777778,
-    "log_loss": 1.0068254182569152,
-    "brier": 0.6015827249820449,
-    "total_mae": 1.4098074436355228,
-    "margin_mae": 1.3822690576618117,
-    "total_in_80": 0.8823529411764706,
-    "team_score_games": 612,
-    "home_score_mae": 0.9993788576176723,
-    "away_score_mae": 0.9674519983653735,
-    "team_score_mae": 0.983415427991523,
+    "games": 635,
+    "winner_accuracy": 0.5307086614173229,
+    "log_loss": 1.0045824908021765,
+    "brier": 0.6000236847199197,
+    "total_mae": 1.4014909921911514,
+    "margin_mae": 1.3773065949888104,
+    "total_in_80": 0.8818897637795275,
+    "team_score_games": 635,
+    "home_score_mae": 0.9903343820083467,
+    "away_score_mae": 0.9670246364074605,
+    "team_score_mae": 0.9786795092079036,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.8055555555555556,
-        "brier": 0.1569679092461613
+        "accuracy": 0.8062992125984252,
+        "brier": 0.15689853308731108
       },
       "over_2.5": {
-        "accuracy": 0.5604575163398693,
-        "brier": 0.2432585559487128
+        "accuracy": 0.5622047244094488,
+        "brier": 0.24301304257544543
       },
       "over_3.5": {
-        "accuracy": 0.6650326797385621,
-        "brier": 0.2220080061745627
+        "accuracy": 0.662992125984252,
+        "brier": 0.22191546828714132
       },
       "both_teams_score": {
-        "accuracy": 0.5604575163398693,
-        "brier": 0.24348969302318849
+        "accuracy": 0.5622047244094488,
+        "brier": 0.24315029151732276
       }
     }
   },
