@@ -5,7 +5,7 @@ forecasts, so it never changes a probability or a forecast record.
 """
 import hashlib
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 
 from .football.daily import digest as football_digest
 from .football.exports import _double_chance
@@ -258,6 +258,22 @@ def _row(n, good):
     return dict(n=n, hits=good, hit_rate=good / n if n else None, ci95=wilson(good / n, n) if n else None)
 
 
+def _score_row(n, good, probability_sum):
+    row = _row(n, good)
+    mean = probability_sum / n if n else None
+    return dict(row, mean_probability=mean, gap=mean - row["hit_rate"] if n else None)
+
+
+def _percent(value):
+    return "—" if value is None else f"{value:.1%}"
+
+
+def _gap_text(value):
+    if value is None:
+        return "—"
+    return f"{round(value * 100, 1) + 0.0:+.1f} pp"
+
+
 def _listed(policy, games, suspended):
     """Settled listed picks in (start, event id) order.
 
@@ -273,6 +289,7 @@ def _listed(policy, games, suspended):
             continue
         rows.append(dict(order=(start, str(fixture["event_id"]), sport, fixture["league"]),
                          key=(sport, fixture["league"], chosen["market"]),
+                         probability=chosen["probability"],
                          hit=hit(chosen["market"], chosen["pick"], home, away),
                          always_12=home != away))
     return sorted(rows, key=lambda row: row["order"])
@@ -345,34 +362,42 @@ def score_list(policy, games, looks=()):
     counts = Counter(row["key"] for row in rows)
     hits = Counter(row["key"] for row in rows if row["hit"])
     always_12 = Counter(row["key"] for row in rows if row["always_12"])
+    probability_sums = defaultdict(float)
+    for row in rows:
+        probability_sums[row["key"]] += row["probability"]
     rules = []
     for rule in policy["rules"]:
         key = rule["sport"], rule["league"], rule["market"]
         item = dict(sport=key[0], league=key[1], market=key[2], threshold=required(policy, rule),
-                    history=rule.get("history", rule["confirm"]), **_row(counts[key], hits[key]))
+                    history=rule.get("history", rule["confirm"]),
+                    **_score_row(counts[key], hits[key], probability_sums[key]))
         if key[2] == "double_chance":
             item["always_12_hit_rate"] = always_12[key] / counts[key] if counts[key] else None
         rules.append(item)
     return dict(registered_at_utc=registered.isoformat(),
                 scored_games=sum(game[1] >= registered for game in games),
-                total=_row(len(rows), sum(hits.values())), rules=rules,
-                stop_rule=policy.get("stop_rule"), suspended=list(suspended.values()))
+                total=_score_row(len(rows), sum(hits.values()), sum(row["probability"] for row in rows)),
+                rules=rules, stop_rule=policy.get("stop_rule"), suspended=list(suspended.values()))
 
 
 def score_markdown(section):
+    total = section["total"]
     lines = ["", "## Target picks", "",
              f"Games that started at or after {section['registered_at_utc']}, scored with the rules fixed "
              "before then. Earlier results are never added. " + NOTE]
     lines += _stop_lines(section["stop_rule"], section["suspended"])
     lines += ["", "\"Always 12\" is the hit rate of picking no draw on the same games as a double chance rule. "
-              "It is descriptive only.", "",
-              "| League | Market | Threshold | n | Hit rate (95% CI) | Always 12, same games | "
-              "Rule's hit rate, last completed season |",
-              "|---|---|---:|---:|---:|---:|---:|",
-              f"| Total | All | | {section['total']['n']} | {_rate(section['total'])} | | |"]
+              "It is descriptive only. Gap is mean probability minus hit rate in percentage points; "
+              "it is descriptive only and no rule uses it.", "",
+              "| League | Market | Threshold | n | Hit rate (95% CI) | Mean probability | Gap | "
+              "Always 12, same games | Rule's hit rate, last completed season |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+              f"| Total | All | | {total['n']} | {_rate(total)} | {_percent(total['mean_probability'])} | "
+              f"{_gap_text(total['gap'])} | | |"]
     for row in section["rules"]:
         base = row.get("always_12_hit_rate")
         base = "" if row["market"] != "double_chance" else "—" if base is None else f"{base:.1%}"
         lines.append(f"| {row['league']} | {MARKET_NAMES[row['market']]} | {row['threshold']:.0%} | {row['n']} | "
-                     f"{_rate(row)} | {base} | {_rate(row['history'])} |")
+                     f"{_rate(row)} | {_percent(row['mean_probability'])} | {_gap_text(row['gap'])} | "
+                     f"{base} | {_rate(row['history'])} |")
     return lines
