@@ -1,0 +1,359 @@
+{
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "source_cohort": 114,
+  "prior_sha256": "809e10af269c47dcc415d8fc1c26ff568028b48be3956c82fee82bf73e0050c2",
+  "ledger_sha256": "e54230df70847bb52e30fc76a58db4a54aed1e893d170e9c44de375691db3ab4",
+  "research_only": true,
+  "rows": [
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        107,
+        96
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T00:10:18Z",
+        "2026-12-22T02:30:19Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "PHI",
+      "candidate_home": 0.6367318128380409,
+      "event_id": "401910159",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "CHO",
+      "league": "NBA",
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:36.506644+00:00",
+      "reference_home": 0.6363833745221421,
+      "reference_sha256": "6a5ebaf6a2cd6ff28d65f650e83e89909e6ac64fd8eb85309fec2cccb68fcb14",
+      "scheduled_tip_utc": "2026-12-22T00:00:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600410/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910159",
+      "nba_capture_utc": "2026-12-22T10:45:51.527133968Z",
+      "espn_capture_utc": "2026-12-22T10:45:50.624208365Z",
+      "nba_sha256": "db0f7714f7bfeb132d36b900365b6bb7a0466dc76e33d811b0058ca561116fcb",
+      "espn_sha256": "7958161fcae5842a9a4f00958b9286e2ff170f0fe0b7a4d7c77bab13e1e70229",
+      "pinned_ledger_status": "pending"
+    },
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        107,
+        100
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T00:11:03Z",
+        "2026-12-22T02:27:26Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "NYK",
+      "candidate_home": 0.44483680398150816,
+      "event_id": "401910160",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "CLE",
+      "league": "NBA",
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:39.530358+00:00",
+      "reference_home": 0.4444648939905098,
+      "reference_sha256": "17163c1205b4937d3e3515fc41565ec459639ef45d9f7d2d7df20b41984ce899",
+      "scheduled_tip_utc": "2026-12-22T00:00:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600411/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910160",
+      "nba_capture_utc": "2026-12-22T10:45:38.752510817Z",
+      "espn_capture_utc": "2026-12-22T10:45:50.682376188Z",
+      "nba_sha256": "88c48206856b2e369090205087e9fdd131f2b773747c7b05e983937988af69cf",
+      "espn_sha256": "66771e40695234015f0786db2f55e897fc68ff73f493cc191e7d4d95fee20afb",
+      "pinned_ledger_status": "pending"
+    },
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        136,
+        103
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T00:10:44Z",
+        "2026-12-22T02:29:27Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "SAC",
+      "candidate_home": 0.6968132646370213,
+      "event_id": "401910161",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "ORL",
+      "league": "NBA",
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:42.681717+00:00",
+      "reference_home": 0.6964949856955776,
+      "reference_sha256": "b4836f71b5a0ec7bae8ef1de78daf48a70be8c3fcb1a9114e5052a4d3f66f102",
+      "scheduled_tip_utc": "2026-12-22T00:00:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600412/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910161",
+      "nba_capture_utc": "2026-12-22T10:45:39.470225384Z",
+      "espn_capture_utc": "2026-12-22T10:45:51.512259325Z",
+      "nba_sha256": "92cc36fd49e90331490211c14634710111712a3594b46eb22350aa75ced18f14",
+      "espn_sha256": "708462fe458189e6f41dd4b8c944e3b935b6a12203389999f352eda6e0769e35",
+      "pinned_ledger_status": "pending"
+    },
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        112,
+        95
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T00:40:46Z",
+        "2026-12-22T03:03:38Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "POR",
+      "candidate_home": 0.35434848856882356,
+      "event_id": "401910162",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "BRK",
+      "league": "NBA",
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:45.650121+00:00",
+      "reference_home": 0.3540039910926731,
+      "reference_sha256": "06ec3ebec1b3b828f874ba8e1dc02a780993ca72dd242833ce9fa7b312e58d00",
+      "scheduled_tip_utc": "2026-12-22T00:30:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600413/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910162",
+      "nba_capture_utc": "2026-12-22T10:45:39.858104751Z",
+      "espn_capture_utc": "2026-12-22T10:45:50.839518187Z",
+      "nba_sha256": "6306367b22934560ccfa1fd1f772d9ca63e397e3fd26bfceb871c235411d6608",
+      "espn_sha256": "e119b0e132c2ec75310e3e0f75dfca27429863c45691ae4fe6cb7039148ca9f9",
+      "pinned_ledger_status": "pending"
+    },
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        128,
+        122
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T00:41:44Z",
+        "2026-12-22T03:11:52Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "CHI",
+      "candidate_home": 0.6570335193244171,
+      "event_id": "401910163",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "MIA",
+      "league": "NBA",
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:48.863536+00:00",
+      "reference_home": 0.6566940547371545,
+      "reference_sha256": "ae85862880d614841f10fdb54e3e74bc5ed041b783b2c931d2e450e0501c499a",
+      "scheduled_tip_utc": "2026-12-22T00:30:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600414/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910163",
+      "nba_capture_utc": "2026-12-22T10:45:39.717259647Z",
+      "espn_capture_utc": "2026-12-22T10:45:51.515537258Z",
+      "nba_sha256": "c0507606a419c6fec18b5ddd8136c466ea32bda58927670aaf39c93108d5afa1",
+      "espn_sha256": "c4bc5c56aa14bc3abc8c184d42977df6f332536fccda1d3ef473d42f42349823",
+      "pinned_ledger_status": "pending"
+    },
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        113,
+        119
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T01:10:42Z",
+        "2026-12-22T03:34:04Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "PHO",
+      "candidate_home": 0.5682169253070944,
+      "event_id": "401910164",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "MIN",
+      "league": "NBA",
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:52.085834+00:00",
+      "reference_home": 0.5678473721225692,
+      "reference_sha256": "329dfcef9b7f15a6c9d5d2feeab999a733eb54d693f358dee3361f9fd2f5e765",
+      "scheduled_tip_utc": "2026-12-22T01:00:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600415/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910164",
+      "nba_capture_utc": "2026-12-22T10:45:39.411533010Z",
+      "espn_capture_utc": "2026-12-22T10:45:50.783518558Z",
+      "nba_sha256": "c20a8b32dec680714e578cf7617b7cfadc1a86308ab5eb33e413db89301d60d3",
+      "espn_sha256": "37068190661ff7b6bf49cf90093cfcb0721c1ef17808d7138ae1fbe72725fe07",
+      "pinned_ledger_status": "pending"
+    },
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        90,
+        102
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T01:10:25Z",
+        "2026-12-22T03:25:48Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "MEM",
+      "candidate_home": 0.6552239136875365,
+      "event_id": "401910165",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "NOP",
+      "league": "NBA",
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:55.087763+00:00",
+      "reference_home": 0.6548835987880498,
+      "reference_sha256": "6300a8309999f571341e307791389ec242f26c1e502496b0b1372ac71c7068cf",
+      "scheduled_tip_utc": "2026-12-22T01:00:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600416/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910165",
+      "nba_capture_utc": "2026-12-22T10:45:52.248395371Z",
+      "espn_capture_utc": "2026-12-22T10:45:50.806344830Z",
+      "nba_sha256": "c8fac6d7f74508b4df1740b07659ba08749a499cd16856d89a4382dbc8c0751d",
+      "espn_sha256": "26f3f7e801ed4523b9eea3841564293e4baa9fcaa1c42ea32b264ccd473f353a",
+      "pinned_ledger_status": "pending"
+    },
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        118,
+        103
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T01:10:27Z",
+        "2026-12-22T03:20:20Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "MIL",
+      "candidate_home": 0.7862649838737719,
+      "event_id": "401910166",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "SAS",
+      "league": "NBA",
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:58.128116+00:00",
+      "reference_home": 0.786011771780915,
+      "reference_sha256": "d3a6aac435834a21b36b73d5a4e3f82045e8a37e88b0cb3e62d5b76177fd2aab",
+      "scheduled_tip_utc": "2026-12-22T01:00:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600417/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910166",
+      "nba_capture_utc": "2026-12-22T10:45:39.247862618Z",
+      "espn_capture_utc": "2026-12-22T10:45:51.351949284Z",
+      "nba_sha256": "bac2517b622c5af2b999d0e02d8184903bb924c064dd4c12b46d241de4f5fb71",
+      "espn_sha256": "6d3eec09dd32af8dfa93bfc5835c72201ffbc7fc8190c00370de89dc92de60de",
+      "pinned_ledger_status": "pending"
+    },
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        109,
+        108
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T03:10:21Z",
+        "2026-12-22T05:24:51Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "IND",
+      "candidate_home": 0.6779180426919066,
+      "event_id": "401910167",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "LAL",
+      "league": "NBA",
+      "prior_same_league": 39,
+      "reference_frozen_at": "2026-12-16T02:36:09.610150+00:00",
+      "reference_home": 0.6717906229961935,
+      "reference_sha256": "f411d2bbe70ddcb62621ef713fb9f66e6d27a3c063d8c487f86ce077ee28bf24",
+      "scheduled_tip_utc": "2026-12-22T03:00:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600418/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910167",
+      "nba_capture_utc": "2026-12-22T10:45:39.244203933Z",
+      "espn_capture_utc": "2026-12-22T10:45:50.737855332Z",
+      "nba_sha256": "fbc2daec583171662ac06444d3dfd9b053578813248ab7b6192788b145d651d4",
+      "espn_sha256": "bf6a08a324361775f8cc36a57b4c08977903fc2a3b79497f8878c9645568881f",
+      "pinned_ledger_status": "pending"
+    },
+    {
+      "nba_actions_with_exact_utc": 0,
+      "score": [
+        88,
+        126
+      ],
+      "periods": 4,
+      "espn_actual_utc": [
+        "2026-12-22T03:40:23Z",
+        "2026-12-22T05:49:04Z"
+      ],
+      "nba_action_actual_utc": null,
+      "status": "withheld_nba_exact_clock",
+      "away": "DEN",
+      "candidate_home": 0.5126485037770228,
+      "event_id": "401910168",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "home": "LAC",
+      "league": "NBA",
+      "prior_same_league": 39,
+      "reference_frozen_at": "2026-12-16T02:36:12.414848+00:00",
+      "reference_home": 0.5056696121651094,
+      "reference_sha256": "3d4a57b922567e4442562cb23859500b5eb8bf6e1d119ea53cba14c55ca3f767",
+      "scheduled_tip_utc": "2026-12-22T03:30:00+00:00",
+      "nba_source": "https://www.nba.com/game/0022600419/play-by-play",
+      "espn_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910168",
+      "nba_capture_utc": "2026-12-22T10:45:39.796669079Z",
+      "espn_capture_utc": "2026-12-22T10:45:51.409134011Z",
+      "nba_sha256": "c73d74879c7394406ba1844a3de195405691937e106d2390e49322cc7c5ef367",
+      "espn_sha256": "edd652d0d46b0258c4495e76ea78dc95049cb6d8f753fba41ed7f43d290045d9",
+      "pinned_ledger_status": "pending"
+    }
+  ],
+  "scored": 0,
+  "held": 10,
+  "slate": {
+    "reference": {
+      "n": 0,
+      "correct": 0,
+      "brier": null,
+      "log_loss": null
+    },
+    "candidate": {
+      "n": 0,
+      "correct": 0,
+      "brier": null,
+      "log_loss": null
+    }
+  },
+  "epoch_progress": {
+    "reference": {
+      "brier": 0.24965709152377796,
+      "correct": 18,
+      "log_loss": 0.684913914244589,
+      "n": 34
+    },
+    "candidate": {
+      "brier": 0.2482472635507029,
+      "correct": 17,
+      "log_loss": 0.6815642342431708,
+      "n": 34
+    }
+  }
+}
