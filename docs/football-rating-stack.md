@@ -22,3 +22,60 @@ python scripts/evaluate_football_rating_stack.py select --cache CACHE
 git commit docs/kanit/football_rating_stack/selection.json
 python scripts/evaluate_football_rating_stack.py confirm --cache CACHE
 ```
+
+## Result
+
+**The bar was passed.** `pi_elo_context` with penalty 100 was selected. On 3,185 games of 2025-26 its log loss is lower and it gets 10 more picks right. The gain in correct picks is not distinguishable from zero. The gain is in the probabilities.
+
+| Pooled 2025-26 | Base | Stack | Stack minus base (95% interval) |
+|---|---:|---:|---:|
+| Log loss | 1.00244 | 0.99448 | −0.00796 [−0.01216, −0.00357] |
+| Brier | 0.59855 | 0.59374 | −0.00481 [−0.00733, −0.00219] |
+| Correct 1X2 | 1,624 (51.0%) | 1,634 (51.3%) | +0.31 pp [−0.40, +1.03] |
+| Double chance | 2,446 (76.8%) | 2,484 (78.0%) | +1.19 pp [−0.16, +2.62] |
+| Draws predicted (823 occurred) | 1 | 0 | |
+
+| League | Games | Correct 1X2 | Double chance | Brier | Log loss | Log loss change (95% interval) |
+|---|---:|---:|---:|---:|---:|---:|
+| EN1 | 362 | 172 → 174 | 274 → 277 | 0.6201 → 0.6176 | 1.0331 → 1.0266 | −0.0065 [−0.0198, +0.0071] |
+| EN2 | 521 | 233 → 238 | 396 → 394 | 0.6386 → 0.6364 | 1.0580 → 1.0545 | −0.0034 [−0.0110, +0.0038] |
+| ES1 | 359 | 194 → 197 | 265 → 271 | 0.5838 → 0.5754 | 0.9836 → 0.9742 | −0.0095 [−0.0220, +0.0041] |
+| IT1 | 364 | 198 → 190 | 280 → 280 | 0.5943 → 0.5937 | 0.9964 → 0.9961 | −0.0003 [−0.0134, +0.0127] |
+| DE1 | 292 | 163 → 163 | 225 → 235 | 0.5787 → 0.5665 | 0.9779 → 0.9596 | −0.0182 [−0.0347, −0.0012] |
+| FR1 | 290 | 144 → 148 | 227 → 227 | 0.6005 → 0.5986 | 1.0043 → 1.0008 | −0.0035 [−0.0154, +0.0086] |
+| NL1 | 288 | 149 → 148 | 221 → 227 | 0.5855 → 0.5778 | 0.9856 → 0.9719 | −0.0137 [−0.0289, +0.0023] |
+| PT1 | 285 | 158 → 162 | 228 → 231 | 0.5577 → 0.5493 | 0.9414 → 0.9262 | −0.0152 [−0.0268, −0.0038] |
+| TR1 | 75 | 34 → 36 | 53 → 63 | 0.6088 → 0.5909 | 1.0173 → 0.9793 | −0.0380 [−0.0568, −0.0199] |
+| BR1 (2025) | 349 | 179 → 178 | 277 → 279 | 0.5929 → 0.5930 | 0.9930 → 0.9922 | −0.0007 [−0.0084, +0.0071] |
+
+Log loss falls in all ten leagues, but the interval excludes zero only in DE1, PT1 and TR1. Italy loses eight correct picks, and that interval excludes zero.
+
+Picks of at least 75% under the published rules. The two arms pick partly different games, so these rates are not a paired comparison.
+
+| | Base | Stack |
+|---|---:|---:|
+| All | 1,383 of 1,725 (80.2%) | 1,397 of 1,667 (83.8%) |
+| Double chance | 1,375 of 1,717 (80.1%) | 1,373 of 1,641 (83.7%) |
+| 1X2 | 8 of 8 | 24 of 26 (92.3%) |
+
+**Where the gain comes from** (descriptive, same games). Each row is the change against the base.
+
+| Arm | Correct 1X2 | Log loss change (95% interval) |
+|---|---:|---:|
+| `recalibration`, no ratings | −5 | −0.0037 [−0.0056, −0.0019] |
+| `pi` | +11 | −0.0075 [−0.0113, −0.0035] |
+| `pi_elo` | +11 | −0.0076 [−0.0119, −0.0033] |
+| Selected, ratings updated monthly | +2 | −0.0073 [−0.0111, −0.0033] |
+
+Nearly half of the gain is recalibration of the current model. Pi-ratings give most of the rest. Elo, rest and stage add almost nothing. Fresher ratings explain little of the log loss gain.
+
+## Limits
+
+- Earlier model work already looked at 2025-26, including Davidson–Elo on these leagues. The season is unseen by this stack, not by the project. Games from a prospective shadow run would be the clean check.
+- In 2024-25, the season that chose the candidate, the selected stack had 1,744 correct picks against 1,750 for the base, with lower log loss (0.98553 against 0.99256).
+- The base is refitted monthly here and daily in production, so the gain over the production forecast may be smaller. That was not measured.
+- The published pick thresholds were chosen for the base model, not for the stack.
+- TR1 has 75 games, all from the first part of the season. Rest days ignore cups and European games.
+- Archive results have day precision and no verified publication time.
+
+Evidence: [selection.json](kanit/football_rating_stack/selection.json), [evidence.json](kanit/football_rating_stack/evidence.json). Nothing is wired into live forecasts.
