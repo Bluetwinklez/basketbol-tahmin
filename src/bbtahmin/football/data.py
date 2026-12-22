@@ -32,6 +32,46 @@ def key(name):
     return ALIASES.get(text, text)
 
 
+# Verified date correction. These 2019-20 seasons finished in July 2020, but the games reached the
+# archive dated July 2019: the football.json export for AT1, EN1 and EN2 (EN1 is since fixed upstream)
+# and our own year rule for the TR1 text. The source texts give the weekdays and season ranges that
+# prove 2020 (docs/football.md). No real game of a season is dated before the day listed here.
+MISDATED_BEFORE = {('AT1', '2019-20'): '2019-07-26', ('EN1', '2019-20'): '2019-08-01',
+                   ('EN2', '2019-20'): '2019-08-01', ('TR1', '2019-20'): '2019-08-01'}
+
+
+def corrected_day(code, season, day):
+    before = MISDATED_BEFORE.get((code, season))
+    return '2020'+day[4:] if before and day < before else day
+
+
+def event_id(code, season, day, home, away):
+    return code+'_'+hashlib.sha256(f'{code}|{season}|{day}|{key(home)}|{key(away)}'.encode()).hexdigest()[:24]
+
+
+def correct_dates(rows):
+    """Redate stored misdated rows. A copy already dated correctly is kept only once."""
+    result, position = [], {}
+    for item in rows:
+        day = corrected_day(item['league'], item['season'], item['date'])
+        if day != item['date']:
+            item = dict(item, date=day, event_id=event_id(item['league'], item['season'], day,
+                                                          item['home'], item['away']))
+        elif (item['league'], item['season']) not in MISDATED_BEFORE:
+            result.append(item)
+            continue
+        index = position.setdefault(item['event_id'], len(result))
+        if index == len(result):
+            result.append(item)
+            continue
+        finals = [r for r in (result[index], item) if r['status'] == 'final']
+        if len(finals) == 2 and any(finals[0][k] != finals[1][k] for k in ('home_goals', 'away_goals')):
+            raise ValueError('Conflicting scores for a redated fixture')
+        if finals:
+            result[index] = finals[0]
+    return result
+
+
 def write_json(path, data):
     path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix+'.part')
@@ -87,7 +127,7 @@ def git_source(name, refresh=True):
 
 
 def row(code, season, day, home, away, score, source, captured):
-    day = pd.Timestamp(day).strftime('%Y-%m-%d')
+    day = corrected_day(code, season, pd.Timestamp(day).strftime('%Y-%m-%d'))
     pandemic_extension = code == 'BR2' and season == '2020' and '2021-01-01' <= day <= '2021-01-29'
     if not pandemic_extension and not (int(season[:4]) <= int(day[:4]) <= int(season[:4])+(len(season)>4)):
         raise ValueError('Date outside source season')
@@ -96,10 +136,9 @@ def row(code, season, day, home, away, score, source, captured):
     if score is not None and (not isinstance(score, list) or len(score)!=2 or
                              any(type(n) is not int or not 0 <= n <= 30 for n in score)):
         raise ValueError('Invalid regulation score')
-    event = hashlib.sha256(f'{code}|{season}|{day}|{key(home)}|{key(away)}'.encode()).hexdigest()[:24]
     # Same-day scores are unverified; a future score never becomes training data.
     status = 'final' if score is not None and day < captured[:10] else ('scheduled' if score is None and day > captured[:10] else 'unverified')
-    return dict(event_id=code+'_'+event, league=code, season=season, date=day, home=key(home), away=key(away),
+    return dict(event_id=event_id(code, season, day, home, away), league=code, season=season, date=day, home=key(home), away=key(away),
                 home_name=home.strip(), away_name=away.strip(), home_goals=score[0] if status=='final' else None,
                 away_goals=score[1] if status=='final' else None, status=status, date_precision='day',
                 source_url=source, captured_at_utc=captured, source_kind='community_CC0_not_official')
@@ -209,6 +248,7 @@ def load(root=ROOT,include_licensed=True):
     rows=[]
     for path in sorted(Path(root).glob('*_20*.json.gz')):
         rows.extend(json.loads(gzip.decompress(path.read_bytes()).decode('utf8'))['rows'])
+    rows=correct_dates(rows)
     if include_licensed:
         overlays=[]
         for path in sorted((Path(root)/'licensed_overlays').glob('*.json.gz')):

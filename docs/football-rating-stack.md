@@ -15,7 +15,7 @@ Written and committed before any result was computed. Code: `scripts/evaluate_fo
 - **Confirmation.** 2025-26 (2025 for BR1) once, after `selection.json` is committed. Paired 95% intervals resample match dates. The other candidates, and the chosen one with ratings updated only at month starts like the base, are descriptive and decide nothing.
 - **Promotion bar.** The pooled log loss gain has an interval that excludes zero, and correct picks do not fall.
 
-**Archive fault found on the way.** The archive files July 2020 games of EN1, EN2 and TR1 under July 2019. The 66 EN1 rows are also duplicates of correctly dated games. The base model could therefore see later results during 2019-20. This study drops the misfiled rows and that season's forecasts for the three leagues. The archive itself is not changed.
+**Archive fault found on the way.** The archive files July 2020 games of EN1, EN2 and TR1 under July 2019. The 66 EN1 rows are also duplicates of correctly dated games. The base model could therefore see later results during 2019-20. This study drops the misfiled rows and that season's forecasts for the three leagues. The archive itself is not changed. The dates have since been [corrected on load](football.md#corrected-dates-in-2019-20), after these results were computed: a rerun would not reproduce them exactly.
 
 ```sh
 python scripts/evaluate_football_rating_stack.py select --cache CACHE
