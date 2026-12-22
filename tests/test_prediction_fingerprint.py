@@ -46,6 +46,7 @@ NON_PREDICTION = {
     'live_scorecard.py': 'Post-hoc performance reporting.',
     'market_estimates.py': 'Display estimates derived from a finished forecast.',
     'market_history.py': 'Reads and presents archived odds observations.',
+    'market_join.py': 'Matches archived odds to frozen forecasts for scoring only.',
     'match_detail.py': 'Read-only native ledger inspection and offline exchange export.',
     'mcp_server.py': 'MCP tool wrappers.',
     'monitoring.py': 'Diagnostics for distribution shift and reliability.',
