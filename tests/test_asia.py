@@ -127,39 +127,81 @@ def test_pba_cross_source_duplicates_and_ambiguous_matches():
     with pytest.raises(ValueError,match='Ambiguous'):cross_source_pba(pd.concat([g,other],ignore_index=True))
 
 
-def test_pba_publisher_references_and_campaign_do_not_use_july_boundary():
-    from bbtahmin.veri.pba_current import parse,resolve
-    season=dict(id='pba-gov-cup-50',label="PBA 50th Season Governors' Cup",league='PBA')
-    team=lambda name:dict(id=name+'-pba-gov-cup-50',name=name,shortName=name,league='PBA',seasonId='pba-gov-cup-50')
-    game=dict(id='game',league='PBA',seasonId='pba-gov-cup-50',homeTeam='$2:props:teams:0',awayTeam='$2:props:teams:1',
-              startTime='2026-10-21T09:15:00Z',status='FINAL',homeScore=80,awayScore=75)
-    data=['$','div',None,dict(seasons=[season],teams=[team('phoenix'),team('rainorshine')],games=[game])]
-    html='<script>self.__next_f.push('+json.dumps([1,'2:'+json.dumps(data)+'\n'])+')</script>'
-    games,fixtures,teams,box,rejected=parse(html,'2026-10-23T07:00Z')
-    assert len(games)==1 and games[0]['sezon']=='2025-26' and games[0]['date_precision']=='day'
-    assert games[0]['ev']=='PBA_1744' and games[0]['dep']=='PBA_938'
-    with pytest.raises(ValueError,match='Cyclic'):resolve('$1:x',{'1':{'x':'$1:x'}})
+def pba_card(n,label,away,home,scores=('','')):
+    row=lambda name,score:(f'<div class="gc-row"><span data-team-mark="{name[:3].upper()}"></span><p title="{name}">{name}</p>'
+                           +(f'<span class="type-score-md">{score}</span>' if score else '')+'</div>')
+    return (f'<a href="/games/00000000-0000-0000-0000-{n:012d}"><article><div class="gc-head"><span class="num">{label}</span></div>'
+            +row(away,scores[0])+row(home,scores[1])+'<div class="gc-foot"><span class="truncate">Test Arena</span></div></article></a>')
 
 
-def test_pba_refresh_revokes_previously_accepted_invalid_player_rows(tmp_path,monkeypatch):
+def pba_page(*days):
+    from bbtahmin.veri.pba_current import TITLE
+    sections=''.join(f'<section id="schedule-day-{day}"><div><h2>day</h2><span>{len(cards)} <!-- -->GAME</span></div>{"".join(cards)}</section>'
+                     for day,cards in days)
+    return f'<html><head><title>{TITLE.replace("&","&amp;")}</title></head><body><div data-testid="season-schedule">{sections}</div></body></html>'
+
+
+PHOENIX,ROS,TNT='Phoenix Super LPG Fuel Masters','Rain or Shine Elasto Painters','TNT Tropang 5G'
+
+
+def test_pba_publisher_schedule_lists_away_first_and_keeps_source_campaign():
+    from bbtahmin.veri.pba_current import parse
+    html=pba_page(('2026-12-25',[pba_card(1,'Fri, Dec 25 · 7:00 PM',TNT,ROS)]),
+                  ('2026-10-21',[pba_card(2,'FINAL/OT · Wed, Oct 21',PHOENIX,ROS,('80','75'))]))
+    games,fixtures,teams,started=parse(html,'2026-10-23T07:00Z')
+    game=games[0]
+    assert len(games)==1 and game['sezon']=='2025-26' and game['date_precision']=='day'
+    assert (game['ev'],game['dep'],game['ev_skor'],game['dep_skor'])==('PBA_938','PBA_1744',75,80)
+    assert game['tarih_utc']==pd.Timestamp('2026-10-21T00:00Z') and game['mac_id'].startswith('PBA_SM_')
+    assert fixtures[0]['tarih_utc']==pd.Timestamp('2026-12-25T11:00Z') and fixtures[0]['ev']=='PBA_938'
+    assert teams['PBA_1744']['name']==PHOENIX and not started
+    games,fixtures,_,started=parse(html,'2026-12-26T00:00Z')
+    assert not fixtures and len(started)==1
+
+
+@pytest.mark.parametrize('change,message',[
+    (lambda h:h.replace('Governors','Commissioners'),'senior PBA'),
+    (lambda h:h.replace(PHOENIX,'New Club'),'Unknown publisher team names: New Club'),
+    (lambda h:h.replace('>75<','>80<'),'Invalid publisher final score'),
+    (lambda h:h.replace('>75<','>0<'),'Invalid publisher final score'),
+    (lambda h:h.replace('FINAL · Wed','LIVE · Wed'),'status/date'),
+    (lambda h:h.replace('Wed, Oct 21','Thu, Oct 22'),'status/date'),
+    (lambda h:h.replace('2026-10-21','2025-10-21'),'season'),
+    (lambda h:h.replace('1 <!-- -->GAME','2 <!-- -->GAME'),'count mismatch'),
+    (lambda h:h.replace('000000000001','000000000002'),'Duplicate'),
+    (lambda h:h.replace('</body>','<a href="/games/x">x</a></body>'),'outside the schedule'),
+])
+def test_pba_publisher_rejects_unexpected_structure(change,message):
+    from bbtahmin.veri.pba_current import parse
+    html=pba_page(('2026-10-23',[pba_card(1,'Fri, Oct 23 · 7:00 PM',TNT,ROS)]),
+                  ('2026-10-21',[pba_card(2,'FINAL · Wed, Oct 21',PHOENIX,ROS,('80','75'))]))
+    with pytest.raises(ValueError,match=message):parse(change(html),'2026-10-22T07:00Z')
+
+
+def test_pba_publisher_without_finals_fails():
+    from bbtahmin.veri.pba_current import parse
+    with pytest.raises(ValueError,match='No publisher final'):
+        parse(pba_page(('2026-12-25',[pba_card(1,'Fri, Dec 25 · 7:00 PM',TNT,ROS)])),'2026-10-23T07:00Z')
+
+
+def test_pba_refresh_skips_archived_games_and_keeps_stored_boxes(tmp_path,monkeypatch):
     from bbtahmin.veri import pba_current as source
     monkeypatch.chdir(tmp_path);root=tmp_path/'data/asia';root.mkdir(parents=True)
-    path=root/'PBA_GOV_player_boxes.parquet'
-    pd.DataFrame([dict(mac_id='old',team='bad',player_id='revoked')]).to_parquet(path)
-    team=lambda name:dict(id=name+'-pba-gov-cup-50',name=name,shortName=name,league='PBA',seasonId='pba-gov-cup-50')
-    def player(pid,pts,fgm,ftm):
-        return dict(playerId=pid,pts=pts,fgM=fgm,fgA=fgm,ftM=ftm,ftA=ftm,threeM=0,threeA=0,
-                    reb=0,ast=0,stl=0,blk=0,to=0,pf=0,min='30:00')
-    game=dict(id='game',league='PBA',seasonId='pba-gov-cup-50',homeTeam=team('phoenix'),awayTeam=team('rainorshine'),
-        startTime='2026-10-21T09:15:00Z',status='FINAL',homeScore=80,awayScore=75,
-        boxScore=dict(home=[player('valid',80,40,0)],away=[player('invalid',75,30,0)]))
-    data=dict(seasons=[dict(id='pba-gov-cup-50',label="PBA 50th Season Governors' Cup",league='PBA')],games=[game])
-    html='<script>self.__next_f.push('+json.dumps([1,'2:'+json.dumps(data)+'\n'])+')</script>'
+    boxes=root/'PBA_GOV_player_boxes.parquet'
+    pd.DataFrame([dict(mac_id='old',team='PBA_938',player_id='kept')]).to_parquet(boxes);before=boxes.read_bytes()
+    archived=dict(mac_id='PBA_R1',lig='PBA_GOV',sezon='2025-26',tarih_utc=pd.Timestamp('2026-10-21T00:00Z'),
+                  ev='PBA_1744',dep='PBA_938',ev_skor=80,dep_skor=75)
+    pd.DataFrame([archived]).to_parquet(root/'PBA_GOV.parquet')
+    html=pba_page(('2026-10-23',[pba_card(1,'FINAL · Fri, Oct 23',TNT,ROS,('90','99'))]),
+                  ('2026-10-21',[pba_card(2,'FINAL · Wed, Oct 21',PHOENIX,ROS,('80','75'))]))
     monkeypatch.setattr(source,'fetch',lambda *a,**k:html)
-    monkeypatch.setattr(source,'save',lambda *a,**k:None)
-    source.collect()
-    rows=pd.read_parquet(path)
-    assert rows.player_id.tolist()==['valid']
+    source.collect();source.collect()
+    g=pd.read_parquet(root/'PBA_GOV.parquet')
+    assert len(g)==2 and 'PBA_R1' in set(g.mac_id) and boxes.read_bytes()==before
+    report=json.loads((tmp_path/'docs/kanit/asia_data/PBA_GOV_collection.json').read_text(encoding='utf8'))
+    assert report['new_final_games']==0 and report['player_boxes'].startswith('Not refreshed')
+    html=html.replace('>75<','>74<')
+    with pytest.raises(ValueError,match='disagrees'):source.collect()
 
 
 @pytest.mark.parametrize('code',['JP_B1','JP_B2'])
