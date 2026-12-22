@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from bbtahmin.daily import LEAGUES, run as basketball_run
+from bbtahmin.daily import LEAGUES, overdue_summary, run as basketball_run
 from bbtahmin.football.data import collect, write_json, source_refresh_session
 from bbtahmin.football.daily import run as football_run
 from bbtahmin.football.calendar import collect as calendar_collect
@@ -34,6 +34,7 @@ def refresh(args):
     for sport in ('football','basketball'):
         if args.sport not in (sport,'all'): continue
         skipped=[]
+        overdue=[]
         try:
             if sport=='football':
                 from refresh_screenshot_leagues import run as screenshot_refresh
@@ -74,12 +75,15 @@ def refresh(args):
                             backfill_errors.append(dict(league=name,error=str(exc),stage='historical_backfill'))
                 report=basketball_run(leagues=list(LEAGUES),output='data/basketball_ledger',update=True,hours=168,
                                       skip_sources={item['league'] for item in skipped})
+                overdue=overdue_summary(report.get('overdue',[]))
                 errors=backfill_errors+[dict(league=c,**s) for c,s in report['sources'].items() if s['status']=='failed']
                 errors+=[dict(league=w['league'],error=w['reason'],stage='model_history') for w in report.get('warnings',[])]
             results[sport]=dict(status='partial' if errors else 'succeeded',errors=errors)
         except Exception as exc:
             results[sport]=dict(status='failed',error=f'{type(exc).__name__}: {exc}')
         results[sport].update(classify_errors(sport,results[sport].get('errors',[]),entries))
+        if overdue:
+            results[sport]['overdue']=overdue
         if skipped:
             results[sport]['skipped_auto_disabled']=skipped
     finished=pd.Timestamp.now(tz='UTC')

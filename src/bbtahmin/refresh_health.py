@@ -39,7 +39,9 @@ def classify_errors(sport, errors, entries):
 
 
 def refresh_exit_code(results, entries, today):
-    return int(any(report['status'] == 'failed' or report['unexpected'] for report in results.values())
+    return int(any(report['status'] == 'failed' or report['unexpected']
+                   or any(not row['known'] for row in report.get('overdue', []))
+                   for report in results.values())
                or any(date.fromisoformat(entry['review_by']) < today for entry in entries))
 
 

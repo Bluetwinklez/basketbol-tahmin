@@ -356,6 +356,34 @@ def validate_default_round(payload, rows, table):
         raise ValueError('Incomplete or duplicate beIN default round team coverage')
 
 
+def backfill_finals(missing, latest_round, season_id, year, registry, scores):
+    """Read earlier rounds, newest first, until every missing fixture has an exact final."""
+    path = Path('data/competitions/TR_BSL.parquet')
+    stored = []
+    if path.exists():
+        g = pd.read_parquet(path).reindex(columns=['mac_id', 'ev_skor', 'dep_skor', 'date_precision', 'source_url'])
+        stored = g[(g.date_precision == 'day') & (g.source_url == CURRENT+'puan-durumu')].to_dict('records')
+    missing, found = set(missing), []
+    for number in range(latest_round - 1, 0, -1):
+        if not missing:
+            break
+        url = FIXTURE_API + urlencode(dict(a='l', o=393, s=season_id, r=number, st=0))
+        try:
+            raw = json.loads(fetch(url, refresh=True, cache=False))['Data']
+            if any(r['round'] != number for r in raw):
+                raise ValueError('Wrong beIN round')
+            captured = pd.Timestamp.now(tz='UTC').isoformat()
+            rows = fixtures({'data': raw}, year, captured, registry)
+            finals = exact_finals(raw, rows, stored + scores, captured, url)
+        except (URLError, TimeoutError, ConnectionError, IncompleteRead,
+                KeyError, TypeError, AttributeError, ValueError) as exc:
+            print(f'BSL result backfill stopped at round {number}: {type(exc).__name__}: {exc}', flush=True)
+            break
+        found += [f for f in finals if f['event_id'] in missing]
+        missing -= {f['event_id'] for f in finals}
+    return found
+
+
 def collect(first=2016, last=None):
     now = pd.Timestamp.now(tz='UTC'); active = now.year if now.month>=7 else now.year-1
     last = active if last is None else last
@@ -448,6 +476,16 @@ def collect(first=2016, last=None):
                     if old and any(old[k] != final[k] for k in FINAL_KEYS):
                         raise ValueError(f'Conflicting previously confirmed BSL final: {event}')
                     merged.setdefault(event, final)
+            prefix = f'{active}:'
+            # Fixtures on the boards just read need no second request.
+            read = {r['mac_id'] for r in candidate_fixtures} | {r['mac_id'] for _, rows, _ in boards for r in rows}
+            missing = {event for key, event in registry.items() if key.startswith(prefix)} - set(merged) - read
+            org = current.get('orgData', {})
+            number = org.get('activeRound', {}).get('round')
+            season_id = org.get('activeSeason', {}).get('id')
+            if missing and type(number) is int and type(season_id) is int:
+                for final in backfill_finals(missing, number, season_id, active, registry, close_results):
+                    merged.setdefault(final['event_id'], final)
             if merged != old_finals:
                 final_update = dict(spec='bsl-exact-finals-v1',
                                     results=sorted(merged.values(), key=lambda r: r['event_id']))

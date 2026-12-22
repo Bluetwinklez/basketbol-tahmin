@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from uuid import uuid4
@@ -21,6 +22,12 @@ from .quality import timestamp
 LEAGUES = ('E', 'KBL', 'JP_B1', 'JP_B2', 'PBA_GOV', 'ABA', 'ECW', 'FEC', 'UKR', 'TR_BSL', 'ARG_LNB', 'NBA')
 # Administrative limit: the model may trail the newest scheduled final by this many days.
 NBA_HISTORY_LAG_DAYS = 3
+OVERDUE_DAYS = 3
+# Source result IDs can change between collections (row numbers, rotating URL tokens).
+UNSTABLE_ID_LEAGUES = ('UKR', 'ARG_LNB')
+# No later refresh can settle these under the settlement rules.
+UNRECOVERABLE = ('start_moved', 'no_exact_time')
+KNOWN_OVERDUE = Path('data/refresh/known_overdue.json')
 EURO_URL = 'https://api-live.euroleague.net/v2/competitions/E/seasons/{season}/games'
 
 
@@ -188,6 +195,90 @@ def source_facts(code):
     return fixtures, finals
 
 
+def stored_nba_results():
+    """Finals kept in the NBA overlay, for games that left the schedule window."""
+    path = Path('data/recent/NBA.parquet')
+    if not path.exists():
+        return []
+    return [dict(event_id=str(r['source_event_id']), league='NBA', home=r['ev'], away=r['dep'],
+                 start_utc=timestamp(r['tarih_utc']).isoformat(),
+                 captured_at=timestamp(r['captured_at_utc']).isoformat(), source_url=r['kaynak'],
+                 status='final', home_score=int(r['ev_skor']), away_score=int(r['dep_skor']))
+            for r in pd.read_parquet(path).to_dict('records')]
+
+
+def older_results(known, results):
+    """Stored finals for frozen fixtures whose ID is missing from the current results."""
+    found = {r['event_id'] for r in results}
+    frozen = [item['fixture'] for _, _, item in known.values()]
+    missing = [f for f in frozen if f['event_id'] not in found]
+    extra = []
+    if any(f['league'] == 'NBA' for f in missing):
+        wanted = {f['event_id'] for f in missing if f['league'] == 'NBA'}
+        extra += [r for r in stored_nba_results() if r['event_id'] in wanted]
+    for f in missing:
+        if f['league'] not in UNSTABLE_ID_LEAGUES:
+            continue
+        same = [r for r in results if all(r[k] == f[k] for k in ('league', 'home', 'away'))
+                and timestamp(r['start_utc']) == timestamp(f['start_utc'])]
+        if len(same) == 1:
+            extra.append(dict(same[0], event_id=f['event_id']))
+    return extra
+
+
+def recorded_finals(root):
+    """Earliest final of each frozen game in the append-only checks."""
+    finals = {}
+    for path in sorted(root.glob('check_*.json')):
+        for batch in json.loads(path.read_text(encoding='utf8'))['settlements']:
+            for game in batch['games']:
+                if game['status'] != 'final':
+                    continue
+                key = (batch['forecast_sha256'], game['event_id'])
+                if key not in finals or timestamp(game['captured_at']) < timestamp(finals[key]['captured_at']):
+                    finals[key] = game
+    return finals
+
+
+def overdue_reason(fixture, results):
+    """Name why a started game is still pending."""
+    start = timestamp(fixture['start_utc'])
+    pair = [r for r in results if all(r[k] == fixture[k] for k in ('league', 'home', 'away'))]
+    if any(r['event_id'] == fixture['event_id'] for r in pair):
+        moved = any(abs(timestamp(r['start_utc']) - start) > pd.Timedelta(hours=6)
+                    for r in pair if r['event_id'] == fixture['event_id'])
+        return 'start_moved' if moved else 'settlement_rejected'
+    if any(timestamp(r['start_utc']) != start and abs(timestamp(r['start_utc']) - start) <= pd.Timedelta(days=5)
+           for r in pair):
+        return 'start_moved'
+    # The PBA publisher gives past games a date only, never a tipoff time.
+    path = Path('data/asia/PBA_GOV.parquet')
+    if fixture['league'] == 'PBA_GOV' and path.exists():
+        games = pd.read_parquet(path)
+        games = games[(games.ev == fixture['home']) & (games.dep == fixture['away'])
+                      & (games.date_precision == 'day')]
+        if any(abs(timestamp(t) - start) <= pd.Timedelta(days=1) for t in games.tarih_utc):
+            return 'no_exact_time'
+    return 'no_result'
+
+
+def overdue_games(known, settled, results, clock, leagues):
+    acknowledged = {}
+    if KNOWN_OVERDUE.exists():
+        acknowledged = {(r['league'], r['event_id']): r['reason']
+                        for r in json.loads(KNOWN_OVERDUE.read_text(encoding='utf8'))}
+    rows = []
+    for key, (_, _, item) in sorted(known.items()):
+        f = item['fixture']
+        if (f['league'] not in leagues or key in settled or
+                clock - timestamp(f['start_utc']) <= pd.Timedelta(days=OVERDUE_DAYS)):
+            continue
+        reason = overdue_reason(f, results)
+        rows.append(dict(league=f['league'], event_id=f['event_id'], start_utc=f['start_utc'], reason=reason,
+                         known=reason in UNRECOVERABLE or key in acknowledged))
+    return rows
+
+
 def record_path(root, fixture):
     identity = f"{fixture['league']}:{fixture['event_id']}"
     return root / 'forecasts' / (hashlib.sha256(identity.encode()).hexdigest() + '.json')
@@ -306,11 +397,17 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
                 report['upcoming'].append(entry)
             except Exception as exc:
                 report['skipped'].append(dict(league=code, event_id=f['event_id'], reason=str(exc)))
+    extra = older_results(known, all_results)
+    matched = {r['event_id'] for r in extra}
+    earlier = recorded_finals(root)
+    settled = set()
     for path, record in sorted(records.items()):
         try:
             if not any(item['fixture']['league'] in leagues for item in record['forecasts']):
                 continue
-            check = settle(record, all_results, now=clock if now is not None else pd.Timestamp.now(tz='UTC'))
+            ids = {item['fixture']['event_id'] for item in record['forecasts']}
+            usable = all_results + [r for r in extra if r['event_id'] in ids & matched]
+            check = settle(record, usable, now=clock if now is not None else pd.Timestamp.now(tz='UTC'))
             # Count each fixture once, using its earliest frozen forecast.
             fixtures_by_id = {item['fixture']['event_id']: item['fixture'] for item in record['forecasts']}
             retained = []
@@ -318,6 +415,12 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
                 f = fixtures_by_id[game['event_id']]
                 key = (f['league'], f['event_id'])
                 if f['league'] in leagues and str(known[key][0]) == path:
+                    # A result that left the source window stays settled, as first recorded.
+                    old = earlier.get((check['forecast_sha256'], game['event_id']))
+                    if game['status'] == 'pending' and old is not None and timestamp(old['captured_at']) <= clock:
+                        game = old
+                    if game['status'] == 'final':
+                        settled.add(key)
                     retained.append(game)
             check['games'] = retained
             if not check['games']:
@@ -328,6 +431,11 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
             report['settlements'].append(dict(record=str(path), **check))
         except Exception as exc:
             report['skipped'].append(dict(record=str(path), reason=str(exc)))
+    # A record that failed to settle now may still have been settled by an earlier check.
+    for key, (_, record, item) in known.items():
+        if (record['payload_sha256'], item['fixture']['event_id']) in earlier:
+            settled.add(key)
+    report['overdue'] = overdue_games(known, settled, all_results, clock, leagues)
     games = [g for check in report['settlements'] for g in check['games']]
     finals = [g for g in games if g['status'] == 'final']
     report['performance'] = dict(settled_games=len(finals), pending_games=len(games)-len(finals),
@@ -351,6 +459,12 @@ def write_check(root, stamp, report):
     except FileExistsError:
         # Distinct runs can share a timestamp on hosts with a coarse clock.
         create_exclusive(root / f'check_{stamp}_{uuid4().hex}.json', payload)
+
+
+def overdue_summary(rows):
+    counts = Counter((r['league'], r['reason'], r['known']) for r in rows)
+    return [dict(league=league, reason=reason, known=known, count=count)
+            for (league, reason, known), count in sorted(counts.items())]
 
 
 def markdown(report):
@@ -380,6 +494,9 @@ def markdown(report):
                              f"{g['margin_absolute_error']:.2f} | {g['total_in_80']} / {g['margin_in_80']} |")
             else:
                 lines.append(f"| {cell(g['event_id'])} | pending | — | — | — | — | — | — |")
+    if report.get('overdue'):
+        lines += ['', f'## Pending more than {OVERDUE_DAYS} days', '', '| League | Reason | Games |', '|---|---|---|']
+        lines += [f"| {r['league']} | {r['reason']} | {r['count']} |" for r in overdue_summary(report['overdue'])]
     if report['skipped']:
         lines += ['', '## Unresolved inputs', '']
         lines += [f"- {cell(item.get('event_id', item.get('league', item.get('record', ''))))}: {cell(item['reason'])}"
