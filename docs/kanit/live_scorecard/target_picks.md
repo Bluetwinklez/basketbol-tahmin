@@ -1,6 +1,6 @@
 # Target picks
 
-Generated 22 Dec 2026 21:19 (Istanbul). 143 upcoming frozen forecasts checked, 22 picks.
+Generated 22 Dec 2026 23:21 (Istanbul). 157 upcoming frozen forecasts checked, 31 picks.
 
 The policy takes effect at 2026-12-24T00:00:00+00:00. Earlier games are not listed.
 
@@ -30,6 +30,15 @@ Only picks with a model probability of at least 75% are listed. With the same ru
 | Sun 27 Dec 22:00 | EN1 | Crystal Palace FC – Arsenal FC | Double chance: X2 | 80.7% | 78.2% [72.7%, 82.9%] | 248 |
 | Mon 28 Dec 21:00 | PT1 | CS Marítimo – Sporting Clube de Braga | Double chance: X2 | 78.4% | 88.2% [82.6%, 92.2%] | 178 |
 | Mon 28 Dec 23:45 | PT1 | FC Porto – CD Nacional | Double chance: 1X | 88.9% | 88.2% [82.6%, 92.2%] | 178 |
+| Tue 29 Dec 22:45 | EN2 | Middlesbrough FC – Bolton Wanderers FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
+| Tue 29 Dec 22:45 | EN2 | Swansea City AFC – Queens Park Rangers FC | Double chance: 12 | 75.2% | 78.5% [71.9%, 83.8%] | 181 |
+| Tue 29 Dec 22:45 | EN2 | Norwich City FC – Charlton Athletic FC | Double chance: 1X | 80.9% | 78.5% [71.9%, 83.8%] | 181 |
+| Tue 29 Dec 22:45 | EN2 | Burnley FC – Lincoln City FC | Double chance: 12 | 76.9% | 78.5% [71.9%, 83.8%] | 181 |
+| Tue 29 Dec 22:45 | EN2 | Watford FC – Wolverhampton Wanderers FC | Double chance: X2 | 75.1% | 78.5% [71.9%, 83.8%] | 181 |
+| Tue 29 Dec 22:45 | EN2 | West Bromwich Albion FC – Preston North End FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
+| Tue 29 Dec 23:00 | EN2 | Birmingham City FC – Cardiff City FC | Double chance: 12 | 78.5% | 78.5% [71.9%, 83.8%] | 181 |
+| Tue 29 Dec 23:15 | EN1 | Everton FC – Manchester City FC | Double chance: 12 | 75.4% | 78.2% [72.7%, 82.9%] | 248 |
+| Tue 29 Dec 23:15 | EN2 | Southampton FC – West Ham United FC | Double chance: 12 | 76.9% | 78.5% [71.9%, 83.8%] | 181 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
 
