@@ -1,0 +1,164 @@
+{
+  "board_capture_utc": "2026-12-19T22:51:44.830271+00:00",
+  "board_sha256": "02f4c4c4cfdb9e2b1d3c79326123863f15f8712f664e2dfa744242418bb9cc22",
+  "board_url": "https://www.laliganacional.com.ar/laliga/fixture?handler=ProximosPartidos&fechaInicio=2026-12-18&fechaFin=2026-12-19",
+  "capture_utc": "2026-12-19T22:51:22Z",
+  "epoch_progress": {
+    "candidate": {
+      "accuracy": 0.5,
+      "brier": 0.24002261779751718,
+      "correct": 10,
+      "log_loss": 0.6682686363241978,
+      "n": 20
+    },
+    "reference": {
+      "accuracy": 0.55,
+      "brier": 0.23992325636864825,
+      "correct": 11,
+      "log_loss": 0.6675419760834466,
+      "n": 20
+    }
+  },
+  "ledger_sha256": "906da01588c84f9109d0693fdde29499504f5fb8422fb75b8d26340c70461ada",
+  "local_cohort": {
+    "candidate": {
+      "accuracy": 0.8,
+      "brier": 0.17671075923618917,
+      "correct": 4,
+      "log_loss": 0.5371488670565834,
+      "n": 5
+    },
+    "reference": {
+      "accuracy": 0.8,
+      "brier": 0.16837336333697786,
+      "correct": 4,
+      "log_loss": 0.518058141118406,
+      "n": 5
+    }
+  },
+  "main_sha": "af50582d23746bb59f8bc79806ab872023c3ba01",
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "research_only": true,
+  "rows": [
+    {
+      "already_in_main_ledger": false,
+      "candidate": {
+        "brier": 0.18410316548504949,
+        "correct": 1,
+        "log_loss": 0.5604929562339466
+      },
+      "detail_sha256": "be8afd3ee8512993475c346fe59a523a1888f31bcaaadd02de92ffd91d252e55",
+      "event_id": "ARG_LNB_09fc7a2bf252bc4b69e4601f",
+      "match_local_date": "2026-12-19",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2NHnpgA80hDZqAyx9gbo61zZ9ORuEyTrWZ_V1nx6aafaZLM-jdlXf8Q==/olimpico-lb-vs-gimnasia-cr",
+      "periods": 4,
+      "reference": {
+        "brier": 0.20229029524894923,
+        "correct": 1,
+        "log_loss": 0.5974133348164462
+      },
+      "reference_sha256": "79b3c3980277eb28d81dc1e675561d3b2e02cd51c8e71395e0ad3ff1259c226c",
+      "scheduled_tip_utc": "2026-12-19T14:30:00+00:00",
+      "scores": [
+        73,
+        94
+      ]
+    },
+    {
+      "already_in_main_ledger": true,
+      "candidate": {
+        "brier": 0.19937916719464666,
+        "correct": 1,
+        "log_loss": 0.5915277529386813
+      },
+      "detail_sha256": "5111f19f8d240e2d5b1ebcf494451eacea89ace7036c1e3a25d2b71380b78887",
+      "event_id": "ARG_LNB_16797a92c0808e7976122b0b",
+      "match_local_date": "2026-12-18",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2coVzXFr_dbSiuzidV1yPX_qMxr50MxotqQBNyK31fMtiAqZBq72BIQ==/regatas-c-vs-independiente-o",
+      "periods": 5,
+      "reference": {
+        "brier": 0.18135523879842916,
+        "correct": 1,
+        "log_loss": 0.5548789408783301
+      },
+      "reference_sha256": "edb6227d5cd46f16923232550eaa62120a1a511f305b67f53a41d5dcc1bf9802",
+      "scheduled_tip_utc": "2026-12-19T00:30:00+00:00",
+      "scores": [
+        98,
+        94
+      ]
+    },
+    {
+      "already_in_main_ledger": true,
+      "candidate": {
+        "brier": 0.07068208168486712,
+        "correct": 1,
+        "log_loss": 0.30905692154913417
+      },
+      "detail_sha256": "89072edb198d00883d3ed77d51d0e2a9c6d717cf03ea9c26f802bfa29a54f393",
+      "event_id": "ARG_LNB_415d59c597dcc9c7adacd838",
+      "match_local_date": "2026-12-18",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2YWCqsfrvg4XVFhcVVhoqNba4ai6G1KxgZpReZqCZn0BCQs3l_98ZGw==/racing-ch-vs-san-lorenzo",
+      "periods": 4,
+      "reference": {
+        "brier": 0.06239352855314083,
+        "correct": 1,
+        "log_loss": 0.28739806790435823
+      },
+      "reference_sha256": "57e88479f984c7f42e678c87c099765dbeeb80087d04b4ef574e7fa36aa8a54a",
+      "scheduled_tip_utc": "2026-12-19T00:00:00+00:00",
+      "scores": [
+        78,
+        71
+      ]
+    },
+    {
+      "already_in_main_ledger": true,
+      "candidate": {
+        "brier": 0.07506415064383344,
+        "correct": 1,
+        "log_loss": 0.3201754797992821
+      },
+      "detail_sha256": "4a021b2c02568522135605317c6d8627bd8fd44503ed1f841e01b441ab12983f",
+      "event_id": "ARG_LNB_d67b91a1d93edc363ac2b49b",
+      "match_local_date": "2026-12-18",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2J8fy862Y9MANsTfS6XGHJJ52114boEfEIICMFxl8mfiTK6NFRq6cNA==/instituto-vs-platense",
+      "periods": 4,
+      "reference": {
+        "brier": 0.06536680630050432,
+        "correct": 1,
+        "log_loss": 0.2952698939568477
+      },
+      "reference_sha256": "f4621ad7796a5ac0c65a0a96595d36d4b8a84765de06d7280bb22e78b815294d",
+      "scheduled_tip_utc": "2026-12-18T23:05:00+00:00",
+      "scores": [
+        75,
+        72
+      ]
+    },
+    {
+      "already_in_main_ledger": true,
+      "candidate": {
+        "brier": 0.35432523117254916,
+        "correct": 0,
+        "log_loss": 0.9044912247618726
+      },
+      "detail_sha256": "c7d6400877ff35fb466a76470f04be957fd70bf4c0d512b37703531585193672",
+      "event_id": "ARG_LNB_fdd827b783c3bd448465f828",
+      "match_local_date": "2026-12-18",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2e1efq01tXbZwrJJ2euILcHcl-KaVzpDuUxgSZ-Zmd7uyMiDV8JBaRQ==/obera-vs-quimsa",
+      "periods": 4,
+      "reference": {
+        "brier": 0.33046094778386575,
+        "correct": 0,
+        "log_loss": 0.8553304680360474
+      },
+      "reference_sha256": "65c8b35973744002e2da73262c0301571a40d8a82033bce92987d0d96e7a7c5a",
+      "scheduled_tip_utc": "2026-12-19T00:00:00+00:00",
+      "scores": [
+        98,
+        86
+      ]
+    }
+  ]
+}
