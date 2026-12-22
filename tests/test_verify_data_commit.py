@@ -35,6 +35,7 @@ def repo(tmp_path):
     write(tmp_path, 'data/football_stack_shadow/forecasts/a.json', '{"p": 0.5}\n')
     write(tmp_path, 'data/football_stack_shadow/primary_read.json', '{}\n')
     write(tmp_path, 'data/football_stack_shadow/latest.json', '{}\n')
+    write(tmp_path, 'data/market_comparison/basketball/primary_read.json', '{}\n')
     write(tmp_path, 'data/schedules/NBA.json', '{}\n')
     write(tmp_path, 'data/target_pick_looks/a.json', '{}\n')
     git(tmp_path, 'add', '-A')
@@ -69,6 +70,7 @@ def test_new_forecasts_and_ordinary_data_updates_pass(repo):
     'data/football_stack_shadow/forecasts/a.json',
     'data/target_pick_looks/a.json',
     'data/football_stack_shadow/primary_read.json',
+    'data/market_comparison/basketball/primary_read.json',
 ])
 def test_frozen_records_cannot_be_edited_or_deleted(repo, rel):
     write(repo, rel, '{"p": 0.99}\n')

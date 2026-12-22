@@ -1,6 +1,6 @@
 {
   "spec": "target-picks-v1",
-  "generated_at_utc": "2026-12-22T21:12:28.159507+00:00",
+  "generated_at_utc": "2026-12-22T22:18:29.505587+00:00",
   "registered_at_utc": "2026-12-24T00:00:00+00:00",
   "in_force": false,
   "minimum_probability": 0.75,
@@ -924,5 +924,11 @@
     }
   ],
   "withheld": [],
+  "stop_rule": {
+    "look_every": 200,
+    "min_picks": 30,
+    "upper_bound_below": 0.75
+  },
+  "suspended": [],
   "note": "Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results."
 }
