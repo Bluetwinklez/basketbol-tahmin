@@ -171,7 +171,8 @@ def test_published_policy_matches_its_evidence_and_every_rule_passed(tmp_path):
     evidence = json.loads((root / "evidence.json").read_text(encoding="utf-8"))
     passed = {(p["league"], p["market"]): p for p in evidence["pairs"] if p["status"] == "passed"}
     added = [item for item in published["rules"] if item.get("basis") == "extension"]
-    for item in (item for item in published["rules"] if item not in added):
+    japanese = [item for item in published["rules"] if item.get("basis") == "japan-transfer"]
+    for item in (item for item in published["rules"] if item not in added + japanese):
         pair = passed[item["league"], item["market"]]
         assert pair["threshold"] == item["threshold"] and item["confirm"]["hit_rate"] >= .7
         assert item["select"]["ci95"][0] >= .7 and item["select"]["n"] >= 100
@@ -186,13 +187,33 @@ def test_published_policy_matches_its_evidence_and_every_rule_passed(tmp_path):
         assert item["threshold"] == .75 and row["confirm"]["hit_rate"] >= .7 and row["confirm"]["n"] >= 20
         assert row["together"]["n"] >= 100 and row["together"]["ci95"][0] >= .7
         assert row["together"]["n"] == sum(row[name]["n"] for name in ("select", "confirm", "live"))
+    japan = json.loads((root / "japan.json").read_text(encoding="utf-8"))
+    tested = json.loads((root / japan["transfer"]["file"]).read_text(encoding="utf-8"))
+    assert hashlib.sha256(canonical(tested)).hexdigest() == japan["transfer"]["canonical_sha256"]
+    rows = {row["league"]: row for row in japan["leagues"]}
+    assert {item["league"] for item in japanese} == {"JP_B1", "JP_B2"}
+    for item in japanese:
+        row, run_ = rows[item["league"]], tested["leagues"][item["league"]]
+        assert row["passed"] and run_["passed"] and item["threshold"] == .75
+        assert item["models"] == ["asia-separate-prior-policy-v1"]
+        assert item["confirm"] == item["history"] == dict(season="2025-26", **row["confirm"])
+        assert item["select"] == row["select"] and row["transfer"] == run_["season_picks"]
+        for key in ("n", "hits"):
+            assert sum(row[name][key] for name in ("select", "confirm", "transfer")) == run_["all_seasons_picks"][key]
     for name in ("select", "confirm", "live"):
         assert published["record"][name]["n"] == (floor["minimums"]["0.75"][name]["n"]
-                                                  + sum(leagues[item["league"]][name]["n"] for item in added))
+                                                  + sum(leagues[item["league"]][name]["n"] for item in added)
+                                                  + sum(rows[item["league"]].get(name, {}).get("n", 0)
+                                                        for item in japanese))
     (tmp_path / "policy.json").write_text(json.dumps(published), encoding="utf-8")
     (tmp_path / "evidence.json").write_text(json.dumps(evidence), encoding="utf-8")
     (tmp_path / "extension.json").write_text(json.dumps(extension), encoding="utf-8")
+    (tmp_path / "japan.json").write_text(json.dumps(japan), encoding="utf-8")
     assert load_policy(tmp_path / "policy.json") == published
+    (tmp_path / "japan.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="japan"):
+        load_policy(tmp_path / "policy.json")
+    (tmp_path / "japan.json").write_text(json.dumps(japan), encoding="utf-8")
     (tmp_path / "extension.json").write_text("{}", encoding="utf-8")
     with pytest.raises(ValueError):
         load_policy(tmp_path / "policy.json")
@@ -306,7 +327,7 @@ def test_invalid_stop_rule_is_rejected(tmp_path, change):
     root = evaluation.OUTPUT
     published = load_policy(root / "policy.json")
     assert published["stop_rule"] == dict(look_every=200, min_picks=30, upper_bound_below=.75)
-    for name in ("evidence.json", "extension.json"):
+    for name in ("evidence.json", "extension.json", "japan.json"):
         (tmp_path / name).write_bytes((root / name).read_bytes())
     published["stop_rule"].update(change)
     (tmp_path / "policy.json").write_text(json.dumps(published), encoding="utf-8")
@@ -332,3 +353,13 @@ def test_scorecard_script_records_looks_only_when_asked(tmp_path, monkeypatch):
     assert [path.name for path in (tmp_path / LOOKS).iterdir()] == ["20261224T000000Z_000004.json"]
     live_scorecard.run(tmp_path, tmp_path / "out", record_looks=True, now=LOOKED)
     assert len(list((tmp_path / LOOKS).iterdir())) == 1
+
+
+@pytest.mark.parametrize("league", ["JP_B1", "JP_B2"])
+def test_published_japan_rules_need_the_minimum_and_the_data_gate(league):
+    published = load_policy(evaluation.OUTPUT / "policy.json")
+    prediction = dict(model="asia-separate-prior-policy-v1/elo", ev_kazanir=.25, selection_eligible=True)
+    chosen = choose_pick(published, "basketball", dict(league=league), prediction)
+    assert (chosen["pick"], chosen["market"]) == ("away", "winner")
+    assert choose_pick(published, "basketball", dict(league=league), dict(prediction, ev_kazanir=.74)) is None
+    assert choose_pick(published, "basketball", dict(league=league), dict(prediction, selection_eligible=False)) is None

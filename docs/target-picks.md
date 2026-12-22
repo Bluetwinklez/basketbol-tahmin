@@ -47,6 +47,22 @@ Added on 22 December 2026, before the list took effect. This departs from the pr
 
 Numbers: [extension.json](kanit/target_picks/extension.json).
 
+## Japan
+
+Added on 22 December 2026, before the list took effect. JP_B1 and JP_B2 had passed the original rules but had no 2026-27 model. Their model then passed [one test on the reorganised leagues](japan-transfer.md), so both get a winner rule at the 75% minimum. No threshold was tuned.
+
+| League | Earlier seasons | 2025-26 | 2026-27 to 20 December |
+|---|---|---|---|
+| JP_B1 (B.PREMIER) | 84.1% (534) | 80.3% (254) | 87.5% (88) |
+| JP_B2 (B.ONE) | 86.1% (267) | 88.2% (119) | 83.2% (143) |
+
+- The list shows the 2025-26 numbers, as for the other rules. Those games were in the old B1 and B2. The table under "Rules" below still shows the status at the first registration.
+- 224 of the 2026-27 games had been scored in October, so the test is not untouched. Only games from registration on are clean evidence.
+- **The evaluated picks had no data gate; listed picks must pass it.**
+- The record shown with the list now includes these leagues: 80.9% (2,900) in 2025-26 and 81.4% (25,577) in earlier seasons.
+
+Numbers: [japan.json](kanit/target_picks/japan.json).
+
 ## Stop rule
 
 Added on 22 December 2026, before the list took effect. It is fixed and not tuned. The constants are `stop_rule` in [policy.json](kanit/target_picks/policy.json).
@@ -65,13 +81,14 @@ The daily workflow records due looks (`scripts/live_scorecard.py --record-looks`
 
 | Rule's share of picks | True 80%: suspended | True 65%: suspended |
 |---|---:|---:|
-| 10.1% (NBA) | 0.4% | 31.4% |
-| 8.5% (FR1) | 0.2% | 23.3% |
-| 6.9% (BR1) | 0.2% | 9.6% |
-| 4.4% or less (9 rules) | 0.1% or less | 0.1% or less |
-| Any of the 18 rules | 2.3% | 89.0% (all rules at 65%) |
+| 8.8% (JP_B1, NBA) | 0.3 to 0.4% | 24.4 to 24.5% |
+| 8.4% (NL1) | 0.3% | 22.1% |
+| 7.4% (FR1) | 0.1% | 14.1% |
+| 6.0% (BR1) | 0.1% | 3.3% |
+| 4.1% or less (10 rules) | 0.1% or less | 0.1% or less |
+| Any of the 20 rules | 2.0% | 81.1% (all rules at 65%) |
 
-The rule is cautious: it rarely stops a good rule, and it is slow to stop a bad one. After 400 picks a rule that truly hits 65% is still listed in most runs, and a small league almost never reaches 30 picks. It is no proof that the remaining rules are good. The simulation assumes independent games and constant shares and hit rates.
+The table includes the two Japanese rules added above. The rule is cautious: it rarely stops a good rule, and it is slow to stop a bad one. After 400 picks a rule that truly hits 65% is still listed in most runs, and a small league almost never reaches 30 picks. It is no proof that the remaining rules are good. The simulation assumes independent games and constant shares and hit rates.
 
 ## Protocol
 
@@ -105,7 +122,7 @@ EuroLeague and NBA games marked neutral are left out, because production does no
 
 **CONFIRM.** A pair passes with a CONFIRM hit rate of at least 70% on at least 20 picks. Fewer picks means unconfirmed. Pairs that fail or stay unconfirmed are not published.
 
-**Headline.** All pairs with a SELECT threshold, pooled over CONFIRM, at most one market per game (the pair with the highest SELECT lower bound). Only leagues whose production model can forecast 2026-27 count; Japan is shown apart because its model refuses the reorganised 2026-27 leagues. Dropping the pairs that fail uses CONFIRM, so the number after dropping is no longer clean evidence. Both are reported.
+**Headline.** All pairs with a SELECT threshold, pooled over CONFIRM, at most one market per game (the pair with the highest SELECT lower bound). Only leagues whose production model can forecast 2026-27 count; Japan is shown apart because at that time its model refused the reorganised 2026-27 leagues. Dropping the pairs that fail uses CONFIRM, so the number after dropping is no longer clean evidence. Both are reported.
 
 **The list.** At most one market per game, the published pair with the highest CONFIRM lower bound. Basketball forecasts must also pass the existing data gate (`selection_eligible`), since stale history is not what the backtest measured. This gate does not look at outcomes. The historical games were not filtered by it.
 

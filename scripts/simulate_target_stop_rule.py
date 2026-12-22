@@ -19,6 +19,8 @@ def shares(folder, policy):
     listed = read("floor.json")["minimums"]["0.75"]["confirm"]["by_league"]
     counts = {league: row["n"] for league, row in listed.items() if league in rules}
     counts.update({row["league"]: row["confirm"]["n"] for row in read("extension.json")["leagues"] if row["passed"]})
+    if "japan" in policy:
+        counts.update({row["league"]: row["confirm"]["n"] for row in read("japan.json")["leagues"] if row["passed"]})
     return dict(sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])))
 
 

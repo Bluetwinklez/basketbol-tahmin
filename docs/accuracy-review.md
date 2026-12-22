@@ -77,6 +77,12 @@ The market beats the model in every one of the six seasons. The model adds almos
 - **Roster continuity and transfers**, especially for European pre-season and early rounds.
 - **Player availability** (injuries, rest) as a validated model input, not only display context.
 
+## Japan in the reorganised 2026-27 leagues (December 2026)
+
+| Change | Result |
+|---|---|
+| Serve B.PREMIER and B.ONE with the existing model ([protocol and result](japan-transfer.md)) | Passed. Picks of at least 75%: 77/88 and 119/143. All games: accuracy 70.0% and 69.8%, log loss 0.574 and 0.583 against 0.691 for the home-win rate. Not an untouched test: 224 of the games had been scored in October. No model change. |
+
 ## Tried in December 2026 (closed pull requests)
 
 Figures are taken from each PR body. "not stated" means the PR body does not give the value.
