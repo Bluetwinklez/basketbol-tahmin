@@ -25,6 +25,8 @@ def save(rows, code, season, root, metadata=None):
     if target.exists():
         old = json.loads(gzip.decompress(target.read_bytes()))['rows']
         validate(old, code, season)
+        from .data import correct_dates
+        old = correct_dates(old)  # A stored misdated row must not return beside its corrected one.
         merged = {r['event_id']: r for r in rows}
         for previous in old:
             fresh = merged.get(previous['event_id'])

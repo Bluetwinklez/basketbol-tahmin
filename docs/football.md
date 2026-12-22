@@ -357,3 +357,16 @@ The independent fixture check keeps its rolling schedule report in [`latest.json
 The initial archive was reconstructed from 41 first-parent versions of the checked-in fixture report through `341fa69`. It contains 647 distinct publisher fixture identities. In a settlement-only reconstruction at the 26 November 2026 report cutoff, the archive restored scores for 220 distinct matches across older experiments. The diagnostic deduplicates by league and publisher event ID. Each experiment still reports its own results.
 
 The evidence retains publisher and ordered team identities, score, kickoff, first capture time and source URL. A conflicting score, kickoff or status published after a final keeps the match pending until reviewed. Explicitly interrupted or postponed fixtures remain quarantined, and the grader checks the frozen publisher identity and pregame timestamp before scoring.
+
+## Corrected dates in 2019-20
+
+Games played in July 2020 were stored as July 2019, so earlier 2019-20 forecasts could use later results. `football/data.py` moves them to 2020 when rows are imported and loaded. The stored snapshots are not edited; the next import of the season writes corrected rows.
+
+| League | Rows | Cause | Proof of 2020, from the OpenFootball source text |
+|---|---:|---|---|
+| EN1 | 66 | football.json export, since fixed upstream; the old rows stayed beside the new ones | the corrected export has the same 66 games one year later, same scores |
+| EN2 | 77 | football.json export | `england` 2019-20/2-championship.txt: season Aug 2 2019 to Wed Jul 22 2020 |
+| AT1 | 12 | football.json export | `austria` 2019-20/1-bundesliga.txt: season Jul 26 2019 to Wed Jul 15 2020 |
+| TR1 | 45 | our year rule read an undated July as the first year | `europe` turkey/2019-20_tr1.txt: opens Fri Aug 16 2019, July weekdays fit 2020 only |
+
+The 66 EN1 copies are dropped, so 134 games change date. No other season had this fault. A test checks that dates lie inside their season and that once-a-season pairings are not repeated.
