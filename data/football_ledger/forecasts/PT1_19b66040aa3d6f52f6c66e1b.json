@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-22T14:35:44.295854+00:00",
+  "fixture": {
+    "event_id": "PT1_19b66040aa3d6f52f6c66e1b",
+    "league": "PT1",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "fc porto",
+    "away": "cd nacional",
+    "home_name": "FC Porto",
+    "away_name": "CD Nacional",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2026-27/pt.1.json",
+    "captured_at_utc": "2026-12-22T14:28:55.033435+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-27",
+    "verified_start_utc": "2026-12-28T20:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401885352",
+      "league": "PT1",
+      "season_year": 2026,
+      "start_utc": "2026-12-28T20:45:00+00:00",
+      "captured_at": "2026-12-22T14:35:02.315562+00:00",
+      "home_name": "FC Porto",
+      "away_name": "C.D. Nacional",
+      "provider_home_id": "437",
+      "provider_away_id": "3472",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401885352",
+      "status": "scheduled",
+      "event_id": "PT1_19b66040aa3d6f52f6c66e1b",
+      "home": "fc porto",
+      "away": "cd nacional"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "PT1",
+    "home": "fc porto",
+    "away": "cd nacional",
+    "expected_home_goals": 2.185687906597567,
+    "expected_away_goals": 0.7297457139221163,
+    "probabilities": {
+      "home": 0.7075640243435569,
+      "draw": 0.18181356962636064,
+      "away": 0.11062240603008236
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      2,
+      0
+    ],
+    "over": {
+      "1.5": 0.787859722849934,
+      "2.5": 0.5575991472161163,
+      "3.5": 0.33382933932176695
+    },
+    "both_teams_score": 0.45974859764283743,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-22",
+    "training_games": 924,
+    "prior_team_games": {
+      "fc porto": 103,
+      "cd nacional": 83
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "65a76f7076bd0e90c6000498c6f60cdbb5e39166479a42c60ec152ecb7e0d82f",
+  "source_code_sha256": "0c006318a06af2fb9225b7efae03e8c4e54625646b720efe9baaf0763035609f",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-22T14:35:42.558833+00:00",
+    "information_cutoff_exclusive": "2026-12-22",
+    "teams": {
+      "fc porto": {
+        "prior_finals": 287,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-21",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "cd nacional": {
+        "prior_finals": 151,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "c900c5101ffea325a90104d77585d0de87bf6c2d906192f67d48bed585bbb0aa"
+}
