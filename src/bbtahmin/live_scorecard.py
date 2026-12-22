@@ -8,6 +8,7 @@ import pandas as pd
 
 from .experiment_metrics import losses, validate
 from .football.daily import digest as football_digest
+from .football.exports import _double_chance
 from .football.fixture_confirmation import settlement_finals
 from .prospective import verify
 from .quality import timestamp
@@ -18,6 +19,21 @@ MODEL_NAMES = {"model": "Model", "always_home": "Always home",
                "expanding_rate": "Expanding league rate", "market": "Market"}
 SEED = 20261124
 REPLICATES = 2000
+_EXCLUSION_REASON = ("Favourites were overstated or below the always-home baseline "
+                     "when the policy was registered.")
+# Fixed before the prospective games were played. Any change needs a new registration time.
+SELECTION_POLICY = {
+    "registered_at_utc": "2026-12-23T00:00:00+00:00",
+    "min_favourite_probability": {"basketball": .65, "football": .60},
+    "excluded_leagues": {
+        "basketball": dict.fromkeys(("ABA", "E", "KBL"), _EXCLUSION_REASON),
+        "football": {},
+    },
+}
+SELECTION_COHORTS = {
+    "prospective": "Frozen at or after registration (the only prospective evidence)",
+    "retrospective": "Retrospective, thresholds chosen after these results were seen",
+}
 DEFINITIONS = {
     "cohort": (
         "One game per league and event ID, using the earliest checksum-verified frozen forecast. "
@@ -61,6 +77,19 @@ DEFINITIONS = {
         "Group by highest forecast probability in left-closed 10 percentage-point bins, with 100% "
         "included in the last bin. Observed frequency is the fraction whose top pick occurred. "
         "Bins begin at 50% for basketball and 30% for football to cover all 1X2 favourites."
+    ),
+    "selected_forecasts": (
+        "Games whose highest forecast probability is at least 65% (basketball) or 60% (football 1X2), "
+        f"a policy registered {SELECTION_POLICY['registered_at_utc']}. ABA, E (EuroLeague) and KBL "
+        "basketball games are left out of this tier only. Games frozen at or after registration are "
+        "the only prospective evidence. Earlier games are retrospective, with thresholds and exclusions "
+        "chosen after those results were seen. The two are never pooled. Coverage is selected games over "
+        "all scored games of the same cohort; league share is the league's part of the selected games."
+    ),
+    "double_chance": (
+        "Football only. The two most likely 1X2 classes (1X, X2 or 12, ties in that order) count as a "
+        "hit when either occurs, with a 95% Wilson interval. The base rate always takes home or draw on "
+        "the same games. This is an easier target than 1X2 and must not be compared with 1X2 accuracy."
     ),
 }
 
@@ -315,6 +344,14 @@ def expanding_rates(games, class_count):
     return rates
 
 
+def _wilson(accuracy, n):
+    z = 1.959963984540054
+    denominator = 1 + z**2 / n
+    center = (accuracy + z**2 / (2 * n)) / denominator
+    radius = z * np.sqrt(accuracy * (1 - accuracy) / n + z**2 / (4 * n**2)) / denominator
+    return [float(max(0, center - radius)), float(min(1, center + radius))]
+
+
 def _metrics(outcomes, probabilities, sport):
     names = ("accuracy", "log_loss", "brier")
     n = len(outcomes)
@@ -324,11 +361,6 @@ def _metrics(outcomes, probabilities, sport):
     if sport == "basketball":
         values[:, 2] /= 2
     means = values.mean(axis=0)
-    accuracy = means[0]
-    z = 1.959963984540054
-    denominator = 1 + z**2 / n
-    center = (accuracy + z**2 / (2 * n)) / denominator
-    radius = z * np.sqrt(accuracy * (1 - accuracy) / n + z**2 / (4 * n**2)) / denominator
 
     rng = np.random.default_rng(SEED)
     samples = np.empty((REPLICATES, 2))
@@ -336,8 +368,7 @@ def _metrics(outcomes, probabilities, sport):
         draw = rng.integers(n, size=n)
         samples[index] = values[draw, 1:].mean(axis=0)
     bounds = np.quantile(samples, [.025, .975], axis=0)
-    ci = [[float(max(0, center - radius)), float(min(1, center + radius))],
-          *bounds.T.tolist()]
+    ci = [_wilson(means[0], n), *bounds.T.tolist()]
     return {"n": n, **dict(zip(names, means.tolist())), "ci95": dict(zip(names, ci))}
 
 
@@ -426,6 +457,71 @@ def _group(games, rates, sport):
     return group
 
 
+def _selected_row(games, scored, excluded, sport):
+    outcomes = np.array([game.outcome for game in games], dtype=int)
+    probabilities = np.array([game.probabilities for game in games]).reshape(-1, len(CLASSES[sport]))
+    return {"scored": scored, "excluded_by_league": excluded,
+            "coverage": len(games) / scored if games else None,
+            **_metrics(outcomes, probabilities, sport)}
+
+
+def _selected_cohort(games, sport):
+    threshold = SELECTION_POLICY["min_favourite_probability"][sport]
+    excluded_leagues = SELECTION_POLICY["excluded_leagues"][sport]
+    selected, removed, scored = defaultdict(list), Counter(), Counter()
+    for game in games:
+        scored[game.league] += 1
+        # The tolerance keeps an away favourite computed as 1 - p_home on the boundary.
+        if max(game.probabilities) < threshold - 1e-9:
+            continue
+        if game.league in excluded_leagues:
+            removed[game.league] += 1
+        else:
+            selected[game.league].append(game)
+    total = [game for league in sorted(selected) for game in selected[league]]
+    leagues = {}
+    for league in sorted(scored):
+        row = _selected_row(selected[league], scored[league], removed[league], sport)
+        row["share_of_selected"] = row["n"] / len(total) if row["n"] else None
+        row["excluded_reason"] = excluded_leagues.get(league)
+        leagues[league] = row
+    return {"total": _selected_row(total, len(games), sum(removed.values()), sport), "leagues": leagues}
+
+
+def _selected_forecasts(games, sport):
+    registered = timestamp(SELECTION_POLICY["registered_at_utc"])
+    return {
+        "registered_at_utc": SELECTION_POLICY["registered_at_utc"],
+        "min_favourite_probability": SELECTION_POLICY["min_favourite_probability"][sport],
+        "excluded_leagues": dict(SELECTION_POLICY["excluded_leagues"][sport]),
+        "cohorts": {
+            "prospective": _selected_cohort([g for g in games if g.frozen_at >= registered], sport),
+            "retrospective": _selected_cohort([g for g in games if g.frozen_at < registered], sport),
+        },
+    }
+
+
+def _double_chance_row(games):
+    hits = base = 0
+    for game in games:
+        chances = _double_chance(dict(zip(CLASSES["football"], game.probabilities)))
+        pick = max(chances.items(), key=lambda pair: pair[1])[0]
+        missed = {"1X": "away", "X2": "home", "12": "draw"}[pick]
+        hits += CLASSES["football"][game.outcome] != missed
+        base += CLASSES["football"][game.outcome] != "away"
+    n = len(games)
+    return {"n": n, "hit_rate": hits / n if n else None, "ci95": _wilson(hits / n, n) if n else None,
+            "home_or_draw_rate": base / n if n else None}
+
+
+def _double_chance_summary(games):
+    return {
+        "total": _double_chance_row(games),
+        "leagues": {league: _double_chance_row([g for g in games if g.league == league])
+                    for league in sorted({g.league for g in games})},
+    }
+
+
 def _sport_summary(games, cutoff, sport, availability):
     games = sorted(games, key=lambda game: (game.league, game.event_id))
     rates = expanding_rates(games, len(CLASSES[sport]))
@@ -463,6 +559,9 @@ def build_scorecard(basketball_records, basketball_checks, football_records, foo
     missing_kickoff = {league: counts["no_verified_kickoff"]
                        for league, counts in football_availability.items()
                        if counts["no_verified_kickoff"]}
+    sports["basketball"]["selected_forecasts"] = _selected_forecasts(basketball, "basketball")
+    sports["football"]["selected_forecasts"] = _selected_forecasts(football, "football")
+    sports["football"]["double_chance"] = _double_chance_summary(football)
     sports["football"]["publisher_finals_excluded_no_verified_kickoff"] = sum(missing_kickoff.values())
     sports["football"]["kickoff_exclusions_by_league"] = dict(sorted(missing_kickoff.items()))
     sports["football"]["final_conflicts"] = conflicts
@@ -479,6 +578,50 @@ def _display(value, percent=False):
     if value is None:
         return "—"
     return f"{value:.1%}" if percent else f"{value:.4f}"
+
+
+def _interval(value, bounds, percent=False):
+    text = _display(value, percent)
+    if bounds is None or value is None:
+        return text
+    return f"{text} [{_display(bounds[0], percent)}, {_display(bounds[1], percent)}]"
+
+
+def _selected_markdown(selected):
+    excluded = ", ".join(selected["excluded_leagues"]) or "none"
+    lines = ["", "### Selected forecasts", "",
+             f"Favourite probability at least {selected['min_favourite_probability']:.0%}, "
+             f"registered {selected['registered_at_utc']}. Excluded leagues: {excluded}."]
+    lines.extend(f"- {league} excluded. {reason}"
+                 for league, reason in selected["excluded_leagues"].items())
+    for name, cohort in selected["cohorts"].items():
+        total = cohort["total"]
+        lines += ["", f"#### {SELECTION_COHORTS[name]}", "",
+                  f"Scored games {total['scored']}. Removed by league exclusion {total['excluded_by_league']}.",
+                  "",
+                  "| League | n | Scored | Removed by exclusion | Coverage | Share of selected "
+                  "| Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for league, row in [("Total", total), *cohort["leagues"].items()]:
+            share = (1.0 if row["n"] else None) if league == "Total" else row["share_of_selected"]
+            label = f"{league} (excluded)" if row.get("excluded_reason") else league
+            metrics = [_interval(row[key], row["ci95"][key], key == "accuracy")
+                       for key in ("accuracy", "log_loss", "brier")]
+            lines.append(f"| {label} | {row['n']} | {row['scored']} | {row['excluded_by_league']} | "
+                         f"{_display(row['coverage'], True)} | {_display(share, True)} | "
+                         f"{' | '.join(metrics)} |")
+    return lines
+
+
+def _double_chance_markdown(chance):
+    lines = ["", "### Football double chance", "",
+             "An easier target (two of three outcomes). Do not compare it with 1X2 accuracy.", "",
+             "| League | n | Double chance hit rate (95% CI) | Always home or draw |",
+             "|---|---:|---:|---:|"]
+    for league, row in [("Total", chance["total"]), *chance["leagues"].items()]:
+        lines.append(f"| {league} | {row['n']} | {_interval(row['hit_rate'], row['ci95'], True)} | "
+                     f"{_display(row['home_or_draw_rate'], True)} |")
+    return lines
 
 
 def markdown(report):
@@ -589,4 +732,7 @@ def markdown(report):
                 row = group["basketball_diagnostics"]["winner_margin"]
                 lines.append(f"| {league} | {row['compared']} | {row['different']} | "
                              f"{row['probability_pick_correct']} | {row['margin_pick_correct']} |")
+        lines += _selected_markdown(summary["selected_forecasts"])
+        if sport == "football":
+            lines += _double_chance_markdown(summary["double_chance"])
     return "\n".join(lines) + "\n"

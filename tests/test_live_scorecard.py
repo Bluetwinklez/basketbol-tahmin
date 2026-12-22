@@ -234,3 +234,70 @@ def test_empty_input(tmp_path):
             "n": 0, "accuracy": None, "log_loss": None, "brier": None,
             "ci95": {"accuracy": None, "log_loss": None, "brier": None},
         }
+
+
+def test_selected_threshold_registration_and_excluded_leagues(tmp_path):
+    def game(event, day, probability, frozen=None, league="NBA"):
+        batch = basketball_game(tmp_path, event, day, probability, (90, 80), league=league)
+        if frozen:
+            path = tmp_path / batch["record"]
+            record = json.loads(path.read_text(encoding="utf-8"))
+            del record["payload_sha256"]
+            record["recorded_at_utc"] = frozen
+            record["forecasts"][0]["fixture"]["start_utc"] = "2026-12-24T12:00:00+00:00"
+            record["payload_sha256"] = hashlib.sha256(canonical(record)).hexdigest()
+            save(path, record)
+            batch["forecast_sha256"] = record["payload_sha256"]
+            batch["checked_at_utc"] = "2026-12-25T00:00:00+00:00"
+            batch["games"][0]["captured_at"] = "2026-12-24T15:00:00+00:00"
+        return batch
+
+    basketball_checks(tmp_path, [
+        game("at", 1, .65), game("away", 2, .35), game("below", 3, .6499),
+        game("euro", 4, .9, league="E"), game("kbl", 5, .9, league="KBL"),
+        game("aba", 6, .9, league="ABA"),
+        game("boundary", 7, .7, frozen="2026-12-23T00:00:00+00:00"),
+        game("just-before", 8, .7, frozen="2026-12-22T23:59:59+00:00"),
+    ])
+    report = run(tmp_path, tmp_path / "out")
+    summary = report["sports"]["basketball"]
+    cohorts = summary["selected_forecasts"]["cohorts"]
+    old, new = cohorts["retrospective"], cohorts["prospective"]
+    assert (old["total"]["n"], old["total"]["scored"], old["total"]["excluded_by_league"]) == (3, 7, 3)
+    assert old["total"]["coverage"] == pytest.approx(3 / 7)
+    assert (new["total"]["n"], new["total"]["scored"], new["total"]["coverage"]) == (1, 1, 1)
+    assert old["leagues"]["E"]["n"] == 0 and old["leagues"]["E"]["excluded_reason"]
+    assert old["leagues"]["E"]["accuracy"] is None
+    assert old["leagues"]["NBA"]["share_of_selected"] == 1
+    assert summary["leagues"]["E"]["model"]["n"] == 1
+    assert "total" not in summary["selected_forecasts"]
+
+
+def test_selected_empty_cohort_shows_dash(tmp_path):
+    basketball_checks(tmp_path, [basketball_game(tmp_path, "a", 1, .8, (90, 80))])
+    report = run(tmp_path, tmp_path / "out")
+    total = report["sports"]["basketball"]["selected_forecasts"]["cohorts"]["prospective"]["total"]
+    assert (total["n"], total["scored"], total["coverage"], total["accuracy"]) == (0, 0, None, None)
+    text = (tmp_path / "out" / "scorecard.md").read_text(encoding="utf-8")
+    assert "| Total | 0 | 0 | 0 | — | — | — | — | — |" in text
+    assert report["sports"]["football"]["double_chance"]["total"] == {
+        "n": 0, "hit_rate": None, "ci95": None, "home_or_draw_rate": None}
+
+
+def test_football_double_chance_ties_and_home_or_draw_base(tmp_path):
+    rows = [
+        # 1X ties with 12, so 1X is taken: the away win is a miss.
+        football_game(tmp_path, "tie", 2, (.4, .3, .3), (0, 1)),
+        # All three tie: 1X is taken and the draw is a hit.
+        football_game(tmp_path, "flat", 3, (1 / 3, 1 / 3, 1 / 3), (1, 1)),
+        # X2 is top: the away win hits while home or draw misses.
+        football_game(tmp_path, "away", 4, (.2, .3, .5), (0, 2)),
+        football_game(tmp_path, "favourite", 5, (.6, .25, .15), (2, 0)),
+    ]
+    football_report(tmp_path, rows)
+    summary = run(tmp_path, tmp_path / "out")["sports"]["football"]
+    total = summary["double_chance"]["total"]
+    assert (total["n"], total["hit_rate"], total["home_or_draw_rate"]) == (4, .75, .5)
+    assert total["ci95"] == pytest.approx([.30064, .95441], abs=1e-4)
+    selected = summary["selected_forecasts"]["cohorts"]["retrospective"]["total"]
+    assert (selected["n"], selected["coverage"]) == (1, .25)
