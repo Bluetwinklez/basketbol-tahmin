@@ -19,6 +19,7 @@ from bbtahmin.target_picks import MARKETS, TOLERANCE, Z95, candidates, hit, wils
 
 BASKETBALL = ("E", "KBL", "JP_B1", "JP_B2", "PBA_GOV", "ABA", "ECW", "FEC", "UKR", "TR_BSL", "ARG_LNB", "NBA")
 FOOTBALL = ("EN1", "EN2", "ES1", "IT1", "DE1", "FR1", "NL1", "PT1", "TR1", "BR1")
+# No 2026-27 model when the rules were chosen. They were added later by the "japan" step.
 NO_CURRENT_MODEL = ("JP_B1", "JP_B2")
 CONFIRM_SEASON = {"BR1": "2025"}
 GRID = [round(.5 + step / 100, 2) for step in range(41)]
@@ -416,14 +417,61 @@ def extend(cache):
             for name, part in rows.items():
                 parts[name].append(part)
     # The added leagues had no rule, so none of their games is in the earlier record.
+    add_to_record(policy, parts)
+    extension = dict(spec="target-picks-extension-v1", minimum_probability=minimum, leagues=leagues)
+    policy["extension"] = dict(file="extension.json", canonical_sha256=hashlib.sha256(canonical(extension)).hexdigest())
+    save("extension.json", extension)
+    save("policy.json", policy)
+
+
+def add_to_record(policy, parts):
+    """Add the picks of newly listed leagues to the record shown with the list."""
     for name, frames in parts.items():
         old, new = policy["record"][name], summary(pd.concat(frames))
         n, hits = old["n"] + new["n"], old["hits"] + new["hits"]
         mean = (old["n"] * old["mean_probability"] + new["n"] * new["mean_probability"]) / n
-        policy["record"][name] = dict(zip(keep, (n, hits, hits / n, wilson(hits / n, n), mean)))
-    extension = dict(spec="target-picks-extension-v1", minimum_probability=minimum, leagues=leagues)
-    policy["extension"] = dict(file="extension.json", canonical_sha256=hashlib.sha256(canonical(extension)).hexdigest())
-    save("extension.json", extension)
+        policy["record"][name] = dict(n=n, hits=hits, hit_rate=hits / n, ci95=wilson(hits / n, n),
+                                      mean_probability=mean)
+
+
+def japan(cache):
+    """Add the Japanese leagues that passed docs/japan-transfer.md on the reorganised 2026-27 season.
+
+    Earlier seasons come from the cached rows, which that study reproduces. Nothing is tuned.
+    """
+    from bbtahmin.prospective import canonical
+    from bbtahmin.target_picks import load_policy
+    policy = load_policy(OUTPUT / "policy.json")
+    if "japan" in policy:
+        raise ValueError("The policy already has the Japanese leagues")
+    transfer = "../japan_transfer/result.json"
+    result = json.loads((OUTPUT / transfer).read_text(encoding="utf-8"))
+    minimum, leagues, parts = policy["minimum_probability"], [], dict(select=[], confirm=[])
+    for league in NO_CURRENT_MODEL:
+        tested = result["leagues"][league]
+        frame, last = read_league(cache, league), confirm_season(league)
+        frame = selected(frame[(frame.market == "winner") & (frame.season <= last)], minimum)
+        rows = dict(select=frame[frame.season < last], confirm=frame[frame.season == last])
+        row = {name: summary(part) for name, part in rows.items()}
+        for count in ("n", "hits"):
+            if row["select"][count] + row["confirm"][count] + tested["season_picks"][count] != \
+                    tested["all_seasons_picks"][count]:
+                raise ValueError(f"{league}: the cached rows are not the ones the transfer run counted")
+        passed = (tested["passed"] and row["confirm"]["n"] >= MIN_CONFIRM and row["confirm"]["hit_rate"] >= TARGET)
+        leagues.append(dict(league=league, passed=passed, **row, transfer=tested["season_picks"]))
+        print(league, passed, {name: (value["n"], value["hits"]) for name, value in row.items()})
+        if passed:
+            confirmed = dict(season=last, **row["confirm"])
+            policy["rules"].append(dict(sport="basketball", league=league, market="winner", threshold=minimum,
+                                        models=models(league), basis="japan-transfer", select=row["select"],
+                                        confirm=confirmed, history=confirmed))
+            for name, part in rows.items():
+                parts[name].append(part)
+    add_to_record(policy, parts)
+    added = dict(spec="target-picks-japan-v1", minimum_probability=minimum, leagues=leagues,
+                 transfer=dict(file=transfer, canonical_sha256=hashlib.sha256(canonical(result)).hexdigest()))
+    policy["japan"] = dict(file="japan.json", canonical_sha256=hashlib.sha256(canonical(added)).hexdigest())
+    save("japan.json", added)
     save("policy.json", policy)
 
 
@@ -434,7 +482,7 @@ def save(name, value):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("collect", "select", "confirm", "floor", "extend"))
+    parser.add_argument("step", choices=("collect", "select", "confirm", "floor", "extend", "japan"))
     parser.add_argument("--league", choices=(*BASKETBALL, *FOOTBALL), nargs="+", default=[*BASKETBALL, *FOOTBALL])
     parser.add_argument("--cache", type=Path, required=True, help="Folder outside the repository")
     parser.add_argument("--registered", help="Policy start (UTC), later than the merge")
@@ -451,6 +499,8 @@ if __name__ == "__main__":
         select(options.cache)
     elif options.step == "extend":
         extend(options.cache)
+    elif options.step == "japan":
+        japan(options.cache)
     else:
         if not options.registered or pd.Timestamp(options.registered) <= pd.Timestamp.now(tz="UTC"):
             parser.error("--registered must be a future UTC time")

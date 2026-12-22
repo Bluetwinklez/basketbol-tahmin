@@ -983,29 +983,113 @@
         ],
         "mean_probability": 0.8021047119629617
       }
+    },
+    {
+      "sport": "basketball",
+      "league": "JP_B1",
+      "market": "winner",
+      "threshold": 0.75,
+      "models": [
+        "asia-separate-prior-policy-v1"
+      ],
+      "basis": "japan-transfer",
+      "select": {
+        "n": 534,
+        "hits": 449,
+        "hit_rate": 0.8408239700374532,
+        "ci95": [
+          0.8073759329292494,
+          0.8694034302647482
+        ],
+        "mean_probability": 0.8365973498282505
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 254,
+        "hits": 204,
+        "hit_rate": 0.8031496062992126,
+        "ci95": [
+          0.7498903181028481,
+          0.8473759272261986
+        ],
+        "mean_probability": 0.8265660029604308
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 254,
+        "hits": 204,
+        "hit_rate": 0.8031496062992126,
+        "ci95": [
+          0.7498903181028481,
+          0.8473759272261986
+        ],
+        "mean_probability": 0.8265660029604308
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "JP_B2",
+      "market": "winner",
+      "threshold": 0.75,
+      "models": [
+        "asia-separate-prior-policy-v1"
+      ],
+      "basis": "japan-transfer",
+      "select": {
+        "n": 267,
+        "hits": 230,
+        "hit_rate": 0.8614232209737828,
+        "ci95": [
+          0.8148313613171193,
+          0.897762644195797
+        ],
+        "mean_probability": 0.8316146156268899
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 119,
+        "hits": 105,
+        "hit_rate": 0.8823529411764706,
+        "ci95": [
+          0.8121796237448505,
+          0.9286126207760194
+        ],
+        "mean_probability": 0.8317760994534397
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 119,
+        "hits": 105,
+        "hit_rate": 0.8823529411764706,
+        "ci95": [
+          0.8121796237448505,
+          0.9286126207760194
+        ],
+        "mean_probability": 0.8317760994534397
+      }
     }
   ],
   "minimum_probability": 0.75,
   "record": {
     "select": {
-      "n": 24776,
-      "hits": 20128,
-      "hit_rate": 0.8123990958992573,
+      "n": 25577,
+      "hits": 20807,
+      "hit_rate": 0.8135043202877585,
       "ci95": [
-        0.8074897009085008,
-        0.8172116324605915
+        0.8086838603073643,
+        0.8182306227762319
       ],
-      "mean_probability": 0.8086470835712491
+      "mean_probability": 0.809470392530083
     },
     "confirm": {
-      "n": 2527,
-      "hits": 2038,
-      "hit_rate": 0.8064899089829838,
+      "n": 2900,
+      "hits": 2347,
+      "hit_rate": 0.8093103448275862,
       "ci95": [
-        0.7906266694991267,
-        0.8214227319366288
+        0.7946069317650288,
+        0.8231953916195882
       ],
-      "mean_probability": 0.8075708466457082
+      "mean_probability": 0.8102278103657288
     },
     "live": {
       "n": 413,
@@ -1021,5 +1105,9 @@
   "extension": {
     "file": "extension.json",
     "canonical_sha256": "ae49f27dc115ee1c9936398b422c9bd67651da5826f2eef7b256a2b7ed4956d8"
+  },
+  "japan": {
+    "file": "japan.json",
+    "canonical_sha256": "5fcca5c4def224ea322e70b14dcde19411c762961425573d44e71901051e1417"
   }
 }

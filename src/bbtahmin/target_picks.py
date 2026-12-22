@@ -84,8 +84,8 @@ def load_policy(path):
                 or any(type(stop[key]) is not int or stop[key] < 1 for key in ("look_every", "min_picks"))
                 or type(stop["upper_bound_below"]) is not float or not 0 < stop["upper_bound_below"] < 1):
             raise ValueError("Invalid target pick stop rule")
-    for name in ("evidence", "extension"):
-        if name not in policy and name == "extension":
+    for name in ("evidence", "extension", "japan"):
+        if name not in policy and name != "evidence":
             continue
         content = json.loads((path.parent / policy[name]["file"]).read_text(encoding="utf-8"))
         # The parsed content is hashed, so line endings of a checkout do not matter.
