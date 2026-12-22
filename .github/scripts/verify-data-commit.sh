@@ -33,7 +33,7 @@ case "$profile" in
   any) allow='' ;;
   *) echo "unknown allowlist: $profile" >&2; exit 2 ;;
 esac
-frozen='^data/(.+/)?forecasts/|^data/target_pick_looks/|^data/[^/]+_ledger/check_[^/]+\.json$|^data/[^/]+/experiments/[^/]+/(protocol\.json|source_snapshot\.json\.gz)$|^data/improvement_shadow/checks/|^data/[^/]+/primary_read\.json$|^docs/kanit/(.+/)?prospective/|^docs/kanit/[^/]+_runtime/(forecasts/|check_[^/]+\.json$)'
+frozen='^data/(.+/)?forecasts/|^data/target_pick_looks/|^data/[^/]+_ledger/check_[^/]+\.json$|^data/[^/]+/experiments/[^/]+/(protocol\.json|source_snapshot\.json\.gz)$|^data/improvement_shadow/checks/|^data/(.+/)?primary_read\.json$|^docs/kanit/(.+/)?prospective/|^docs/kanit/[^/]+_runtime/(forecasts/|check_[^/]+\.json$)'
 # Read as trusted policy by later scheduled runs; only a reviewed pull request may change them.
 curated='^data/refresh/known_missing\.json$|^data/improvement_policy/'
 meta='(^|/)\.(gitattributes|gitmodules|lfsconfig)$'

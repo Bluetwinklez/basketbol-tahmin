@@ -98,6 +98,18 @@ jobs:
         if: always() && steps.football.outcome == 'success'
         continue-on-error: true
         run: python scripts/live_scorecard.py --output "$RUNNER_TEMP/live-scorecard"
+      - name: Count priced games for the model-market blend comparison
+        id: market_comparison
+        if: always() && steps.football.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          comparison_dir="$RUNNER_TEMP/market-comparison"
+          mkdir -p "$comparison_dir"
+          if [ -d data/market_comparison ]; then
+            cp -a data/market_comparison/. "$comparison_dir/"
+          fi
+          python -m scripts.run_market_comparison --output "$comparison_dir"
       - name: Write the target pick list
         id: target_picks
         if: always() && steps.football.outcome == 'success'
@@ -111,6 +123,7 @@ jobs:
           TARGET_PICKS_OUTCOME: ${{ steps.target_picks.outcome }}
           LIGUE1_SHADOW_OUTCOME: ${{ steps.ligue1_shadow.outcome }}
           STACK_SHADOW_OUTCOME: ${{ steps.stack_shadow.outcome }}
+          MARKET_COMPARISON_OUTCOME: ${{ steps.market_comparison.outcome }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -121,6 +134,10 @@ jobs:
           if [ "$STACK_SHADOW_OUTCOME" = success ]; then
             mkdir -p data/football_stack_shadow
             cp -a "$RUNNER_TEMP/football-stack-shadow/." data/football_stack_shadow/
+          fi
+          if [ "$MARKET_COMPARISON_OUTCOME" = success ]; then
+            mkdir -p data/market_comparison
+            cp -a "$RUNNER_TEMP/market-comparison/." data/market_comparison/
           fi
           git add data/ docs/kanit/competitions/ docs/kanit/asia_data/
           if [ "$SCORECARD_OUTCOME" = success ]; then
@@ -162,10 +179,11 @@ jobs:
             data/improvement_shadow/experiments/
             data/ligue1_davidson_shadow/
             data/football_stack_shadow/
+            data/market_comparison/
             docs/kanit/asia_data/
             docs/kanit/competitions/*_collection.json
       - name: Surface incomplete source refresh
-        if: always() && (steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.ligue1_shadow.outcome == 'failure' || steps.football.outcome == 'failure' || steps.stack_shadow.outcome == 'failure' || steps.scorecard.outcome == 'failure' || steps.target_picks.outcome == 'failure' || steps.stop_rule.outcome == 'failure')
+        if: always() && (steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.ligue1_shadow.outcome == 'failure' || steps.football.outcome == 'failure' || steps.stack_shadow.outcome == 'failure' || steps.market_comparison.outcome == 'failure' || steps.scorecard.outcome == 'failure' || steps.target_picks.outcome == 'failure' || steps.stop_rule.outcome == 'failure')
         shell: bash
         env:
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}
@@ -176,6 +194,7 @@ jobs:
           LIGUE1_SHADOW_OUTCOME: ${{ steps.ligue1_shadow.outcome }}
           FOOTBALL_OUTCOME: ${{ steps.football.outcome }}
           STACK_SHADOW_OUTCOME: ${{ steps.stack_shadow.outcome }}
+          MARKET_COMPARISON_OUTCOME: ${{ steps.market_comparison.outcome }}
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
           TARGET_PICKS_OUTCOME: ${{ steps.target_picks.outcome }}
           STOP_RULE_OUTCOME: ${{ steps.stop_rule.outcome }}
@@ -196,6 +215,7 @@ jobs:
             printf '| Ligue 1 Davidson–Elo shadow | %s |\n' "$LIGUE1_SHADOW_OUTCOME"
             printf '| Football forecasts | %s |\n' "$FOOTBALL_OUTCOME"
             printf '| Football rating stack shadow | %s |\n' "$STACK_SHADOW_OUTCOME"
+            printf '| Model-market blend comparison | %s |\n' "$MARKET_COMPARISON_OUTCOME"
             printf '| Live forecast scorecard | %s |\n' "$SCORECARD_OUTCOME"
             printf '| Target pick list | %s |\n' "$TARGET_PICKS_OUTCOME"
             printf '| Target pick stop rule | %s |\n' "$STOP_RULE_OUTCOME"

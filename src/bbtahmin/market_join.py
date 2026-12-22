@@ -4,8 +4,9 @@ A quote is used when the league matches, both teams resolve to exactly one ident
 the two start times agree within START_TOLERANCE and the snapshot was captured strictly
 before both start times. The latest such quote with a complete price is chosen. It is the
 last archived pre-tipoff price, which can be many hours old, and not a closing price.
-Anything ambiguous or unresolved gets no market and is counted. Nothing here writes to
-forecasts or snapshots.
+Anything ambiguous or unresolved gets no market and is counted, per league and reason, so that
+a game missing from the bulletin is told apart from one that is listed but not matched. Nothing
+here writes to forecasts or snapshots.
 """
 import re
 from collections import Counter, defaultdict
@@ -23,6 +24,12 @@ from .veri.iddaa import FOOTBALL_LEAGUES, LEAGUES, key
 # In the archive to 22 December 2026 the start times of matched games were equal except for one
 # 5-minute and one 65-minute difference. The tolerance admits small corrections, not rescheduling.
 START_TOLERANCE = pd.Timedelta(minutes=15)
+# The same two teams listed this close, but outside the tolerance: reported, never matched.
+START_REPORT_WINDOW = pd.Timedelta(hours=36)
+# Statuses of a game the bulletin lists (unresolved_team: possibly lists). The others are absent.
+IN_BULLETIN = frozenset(('matched', 'no_pre_tipoff_capture', 'no_price', 'incomplete_price', 'ambiguous_event',
+                         'unresolved_team', 'start_time_differs'))
+RECENT_DAYS = 14
 PRICES = {'basketball': ('moneyline', ('home_odds', 'away_odds')),
           'football': ('three_way', ('home_odds', 'draw_odds', 'away_odds'))}
 
@@ -162,6 +169,8 @@ class MarketBook:
         self.events = defaultdict(list)
         self.counts = defaultdict(Counter)
         self.ages = []
+        self.log = []
+        self.first_capture = None
         self.unresolved = defaultdict(set)
         self.skipped_snapshots = 0
         for snapshot in snapshots:
@@ -202,6 +211,8 @@ class MarketBook:
 
     def _rows(self, snapshot):
         captured = timestamp(snapshot['captured_at_utc'])
+        if self.first_capture is None or captured < self.first_capture:
+            self.first_capture = captured
         field, sides = PRICES[self.sport]
         leagues = FOOTBALL_LEAGUES if self.sport == 'football' else LEAGUES
         for event in snapshot['events']:
@@ -230,7 +241,9 @@ class MarketBook:
             for row in partial:
                 self.unresolved[fixture['league']].update(
                     name for name, team in zip(row['names'], row['teams']) if team is None)
-            return None, 'unresolved_team' if partial else 'no_bulletin_event'
+            if partial:
+                return None, 'unresolved_team'
+            return None, self._absence(fixture['league'], wanted, start)
         before = [row for row in same if row['captured'] < min(start, row['start'])]
         if not before:
             return None, 'no_pre_tipoff_capture'
@@ -244,13 +257,45 @@ class MarketBook:
         row = latest[0]
         return Quote(row['prices'], captured, (start - captured).total_seconds() / 60, row['event_id']), 'matched'
 
+    def _absence(self, league, wanted, start):
+        """Why no listed event is this fixture, using only captures before its start."""
+        rows = [row for row in self.events.get(league, ()) if row['captured'] < start]
+        if any(row['teams'] == wanted and abs(row['start'] - start) <= START_REPORT_WINDOW
+               and row['captured'] < row['start'] for row in rows):
+            return 'start_time_differs'
+        if self.first_capture is None or start <= self.first_capture:
+            return 'no_capture_before_start'
+        return 'no_bulletin_event' if rows else 'league_not_in_bulletin'
+
     def quote(self, fixture, start):
         """Return the latest eligible Quote for a frozen fixture, or None, and count the outcome."""
         found, status = self._find(fixture, start)
         self.counts[fixture['league']][status] += 1
+        self.log.append((fixture['league'], start, status))
         if found:
             self.ages.append(found.age_minutes)
         return found
+
+    def coverage(self):
+        """Per league: requested games, those the bulletin lists, matches and reasons.
+
+        The recent figures cover starts within RECENT_DAYS of the latest requested start, so that
+        a new break is not hidden by the older totals.
+        """
+        since = max((start for _, start, _ in self.log), default=None)
+        since = since and since - pd.Timedelta(days=RECENT_DAYS)
+
+        def row(statuses):
+            return dict(games=len(statuses), in_bulletin=sum(status in IN_BULLETIN for status in statuses),
+                        matched=statuses.count('matched'))
+
+        result = {}
+        for league, counts in sorted(self.counts.items()):
+            games = [(start, status) for name, start, status in self.log if name == league]
+            result[league] = dict(row([status for _, status in games]),
+                                  recent=row([status for start, status in games if start > since]),
+                                  reasons={k: v for k, v in sorted(counts.items()) if k != 'matched'})
+        return result
 
     def summary(self):
         total = Counter()
@@ -261,6 +306,7 @@ class MarketBook:
             by_league={league: dict(sorted(counts.items())) for league, counts in sorted(self.counts.items())},
             quote_age_minutes=(dict(median=float(np.median(self.ages)), maximum=float(max(self.ages)))
                                if self.ages else None),
+            coverage=self.coverage(),
             unresolved_names={league: sorted(names) for league, names in sorted(self.unresolved.items())},
             skipped_snapshots=self.skipped_snapshots,
         )
