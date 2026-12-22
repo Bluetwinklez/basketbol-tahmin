@@ -82,6 +82,11 @@ def load_policy(path):
     return policy
 
 
+def required(policy, rule):
+    """The rule's threshold, never below the policy's minimum for any single pick."""
+    return max(rule["threshold"], policy.get("minimum_probability", 0.))
+
+
 def choose_pick(policy, sport, fixture, prediction):
     """The single best rule this frozen forecast meets, or None."""
     if sport == "basketball" and (not prediction.get("selection_eligible") or unsupported_euro_neutral(fixture)):
@@ -94,7 +99,7 @@ def choose_pick(policy, sport, fixture, prediction):
         if prediction.get("model", "").split("/")[0] not in rule["models"]:
             continue  # The record belongs to another model.
         pick, probability = options[rule["market"]]
-        if probability >= rule["threshold"] - TOLERANCE:
+        if probability >= required(policy, rule) - TOLERANCE:
             met.append(dict(rule=rule, market=rule["market"], pick=pick, probability=probability))
     # Rules are compared by their record on the unseen season, never by today's probability.
     return max(met, key=lambda row: (row["rule"]["confirm"]["ci95"][0], row["market"]), default=None)
@@ -155,13 +160,14 @@ def build_list(policy, basketball_records, basketball_report, football_records, 
                        start_istanbul=start.tz_convert("Europe/Istanbul").isoformat(),
                        home=fixture.get("home_name") or fixture["home"], away=fixture.get("away_name") or fixture["away"],
                        market=chosen["market"], pick=chosen["pick"], model_probability=chosen["probability"],
-                       threshold=rule["threshold"], history=rule["confirm"], history_select=rule["select"],
+                       threshold=required(policy, rule), history=rule.get("history", rule["confirm"]),
                        forecast_recorded_at_utc=recorded.isoformat(), forecast_sha256=checksum)
             (picks if key in confirmed else withheld).append(row)
     for rows in (picks, withheld):
         rows.sort(key=lambda row: (row["start_utc"], row["league"], row["event_id"]))
     return dict(spec="target-picks-v1", generated_at_utc=now.isoformat(), registered_at_utc=registered.isoformat(),
-                in_force=now >= registered, upcoming_forecasts=upcoming, picks=picks, withheld=withheld, note=NOTE)
+                in_force=now >= registered, minimum_probability=policy.get("minimum_probability"),
+                record=policy.get("record"), upcoming_forecasts=upcoming, picks=picks, withheld=withheld, note=NOTE)
 
 
 def _pick_text(row):
@@ -184,6 +190,11 @@ def list_markdown(report):
              f"{report['upcoming_forecasts']} upcoming frozen forecasts checked, {len(report['picks'])} picks.", ""]
     if not report["in_force"]:
         lines += [f"The policy takes effect at {report['registered_at_utc']}. Earlier games are not listed.", ""]
+    if report["record"]:
+        past = report["record"]
+        lines += [f"Only picks with a model probability of at least {report['minimum_probability']:.0%} are listed. "
+                  f"With the same rules, {_rate(past['confirm'])} of {past['confirm']['n']} picks hit in the last "
+                  f"completed season and {_rate(past['select'])} of {past['select']['n']} in earlier seasons.", ""]
     if report["picks"]:
         lines += ["| Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, "
                   "last completed season (95% CI) | Games |", "|---|---|---|---|---:|---:|---:|"]
@@ -225,8 +236,8 @@ def score_list(policy, games):
 
     def row(n, good):
         return dict(n=n, hits=good, hit_rate=good / n if n else None, ci95=wilson(good / n, n) if n else None)
-    rules = [dict(sport=r["sport"], league=r["league"], market=r["market"], threshold=r["threshold"],
-                  history=r["confirm"], **row(counts[key], hits[key]))
+    rules = [dict(sport=r["sport"], league=r["league"], market=r["market"], threshold=required(policy, r),
+                  history=r.get("history", r["confirm"]), **row(counts[key], hits[key]))
              for r in policy["rules"] for key in [(r["sport"], r["league"], r["market"])]]
     return dict(registered_at_utc=registered.isoformat(), scored_games=seen,
                 total=row(sum(counts.values()), sum(hits.values())), rules=rules)

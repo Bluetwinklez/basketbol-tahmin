@@ -4,6 +4,24 @@
 
 Published picks should hit about 70–80%. The accuracy over all games cannot get there: football 1X2 favourites win about half the time. The list therefore chooses which game and which market to publish. It changes no model, no probability and no frozen forecast.
 
+## Published rule in short
+
+A pick is listed only when a rule below allows it **and** the model gives it at least 75%.
+
+| Minimum per pick | Earlier seasons | 2025-26 | Live ledger (retrospective) |
+|---|---|---|---|
+| None (first version, never in force) | 75.5% (44,321) | 76.4% (4,289) | 75.3% (498) |
+| 70% | 77.8% (36,771) | 78.2% (3,583) | 78.5% (433) |
+| **75% (published)** | **81.2%** (23,476) | **81.0%** [79.3%, 82.6%] (2,241) | **80.8%** [76.0%, 84.8%] (307) |
+| 80% | 87.4% (10,184) | 88.4% (932) | 89.2% (111) |
+
+- The minimum was added after the first results were seen, because low-threshold rules let through 50–70% picks. The 2025-26 table by probability suggested it, so the earlier seasons are the better check. The value 75% was picked from this table; only games from registration on are clean evidence.
+- All columns use the rules that passed, so they share the selection described under "Results".
+- At 75%, basketball hits 83.7% (516) and football 80.2% (1,725) in 2025-26. Almost every football pick is double chance. Always taking "12" on those football games hits 75.4%.
+- The model is unchanged and all-game accuracy does not move. The list is shorter, and some days may have no picks.
+
+Numbers: [floor.json](kanit/target_picks/floor.json).
+
 ## Protocol
 
 Written and committed before any result below was computed. The rule is not revised afterwards.

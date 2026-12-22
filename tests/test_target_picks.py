@@ -74,6 +74,16 @@ def test_one_market_per_game_uses_highest_confirmed_lower_bound():
     assert [(p["market"], p["pick"]) for p in result["picks"]] == [("double_chance", "1X")]
 
 
+def test_minimum_probability_overrides_a_lower_rule_threshold():
+    value = dict(policy(rule("double_chance", .5)), minimum_probability=.75)
+    records = [football("below", probabilities=(.4, .26, .34)), football("at", probabilities=(.45, .25, .30))]
+    result = build_list(value, [], None, records, report(records), NOW)
+    assert [(p["event_id"], p["pick"], p["threshold"]) for p in result["picks"]] == [("at", "12", .75)]
+    games = [("football", pd.Timestamp(NOW), r["fixture"], r["prediction"], 1, 0) for r in records]
+    section = score_list(value, games)
+    assert section["total"]["n"] == 1 and section["rules"][0]["threshold"] == .75
+
+
 def test_no_pick_day_says_so():
     result = picks([rule("1x2", .8)], [football("1")])
     assert result["picks"] == [] and result["upcoming_forecasts"] == 1
@@ -160,6 +170,9 @@ def test_published_policy_matches_its_evidence_and_every_rule_passed(tmp_path):
         pair = passed[item["league"], item["market"]]
         assert pair["threshold"] == item["threshold"] and item["confirm"]["hit_rate"] >= .7
         assert item["select"]["ci95"][0] >= .7 and item["select"]["n"] >= 100
+    floor = json.loads((root / "floor.json").read_text(encoding="utf-8"))
+    assert published["minimum_probability"] == floor["chosen"] == .75
+    assert published["record"]["confirm"]["n"] == floor["minimums"]["0.75"]["confirm"]["n"]
     (tmp_path / "evidence.json").write_text("{}", encoding="utf-8")
     (tmp_path / "policy.json").write_text(json.dumps(published), encoding="utf-8")
     with pytest.raises(ValueError):

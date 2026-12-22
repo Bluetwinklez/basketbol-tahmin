@@ -331,6 +331,49 @@ def confirm(cache, registered):
             print(group, name, row and {key: row[key] for key in ("n", "hits", "hit_rate", "ci95")})
 
 
+def floor(cache, registered, minimum):
+    """Require a minimum probability for every published pick.
+
+    Added after the first results were seen. The rules, their order and the evidence stay as
+    they are; the seasons before the last completed one are the check that did not suggest it.
+    """
+    from bbtahmin.target_picks import load_policy
+    policy = load_policy(OUTPUT / "policy.json")
+    frames, live = read(cache), live_rows()
+    live = live[live.gate]
+    order = {(rule["league"], rule["market"]): rule["confirm"]["ci95"][0] for rule in policy["rules"]}
+
+    def picks(limit):
+        parts = dict(select=[], confirm=[], live=[])
+        for rule in policy["rules"]:
+            league, threshold = rule["league"], max(limit, rule["threshold"])
+            frame = frames[league][frames[league].market == rule["market"]]
+            last = confirm_season(league)
+            parts["select"].append(selected(frame[frame.season < last], threshold))
+            parts["confirm"].append(selected(frame[frame.season == last], threshold))
+            ledger = live[(live.league == league) & (live.market == rule["market"]) & live.model.isin(rule["models"])]
+            parts["live"].append(selected(ledger, threshold))
+        return {name: one_per_game(pd.concat(rows), order) for name, rows in parts.items()}
+
+    def report(part):
+        return dict(**summary(part), by_sport={sport: summary(rows) for sport, rows in part.groupby("sport")},
+                    by_league={league: summary(rows) for league, rows in part.groupby("league")})
+    limits = {f"{limit:.2f}": {name: report(part) for name, part in picks(limit).items()}
+              for limit in (.50, .70, .75, .80)}
+    save("floor.json", dict(spec="target-picks-floor-v1", chosen=minimum, minimums=limits))
+    listed = picks(minimum)["confirm"]
+    for rule in policy["rules"]:
+        rule["history"] = dict(season=confirm_season(rule["league"]), **summary(
+            listed[(listed.league == rule["league"]) & (listed.market == rule["market"])]))
+    keep = ("n", "hits", "hit_rate", "ci95", "mean_probability")
+    policy.update(registered_at_utc=registered, minimum_probability=minimum,
+                  record={name: {key: limits[f"{minimum:.2f}"][name][key] for key in keep}
+                          for name in ("select", "confirm", "live")})
+    save("policy.json", policy)
+    for limit, row in limits.items():
+        print(limit, {name: (part["n"], round(part["hit_rate"], 3)) for name, part in row.items()})
+
+
 def save(name, value):
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / name).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
@@ -338,10 +381,12 @@ def save(name, value):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("collect", "select", "confirm"))
+    parser.add_argument("step", choices=("collect", "select", "confirm", "floor"))
     parser.add_argument("--league", choices=(*BASKETBALL, *FOOTBALL), nargs="+", default=[*BASKETBALL, *FOOTBALL])
     parser.add_argument("--cache", type=Path, required=True, help="Folder outside the repository")
     parser.add_argument("--registered", help="Policy start (UTC), later than the merge")
+    parser.add_argument("--minimum", type=float, choices=(.70, .75, .80), default=.75,
+                        help="Lowest model probability of any published pick")
     options = parser.parse_args()
     options.cache.mkdir(parents=True, exist_ok=True)
     if options.step == "collect":
@@ -354,4 +399,7 @@ if __name__ == "__main__":
     else:
         if not options.registered or pd.Timestamp(options.registered) <= pd.Timestamp.now(tz="UTC"):
             parser.error("--registered must be a future UTC time")
-        confirm(options.cache, options.registered)
+        if options.step == "confirm":
+            confirm(options.cache, options.registered)
+        else:
+            floor(options.cache, options.registered, options.minimum)
