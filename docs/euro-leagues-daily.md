@@ -28,3 +28,25 @@ A season the model cannot predict contributes no picks. It is not filled by lowe
 ## Before a league can be listed
 
 Passing the bar is not enough. Daily use also needs a source that may be collected, a daily collector with start times, a neutral venue gate, and the existing data gate. A change to a file in `PREDICTION_MODULES` starts a new experiment epoch and needs its own decision.
+
+## Result: EuroCup (22 December 2026)
+
+**Passes both counts. It is not in the daily list.** The conditions in the section above are not met.
+
+One run of `backtest.run(['U'], ..., first_test=2009)` on the stored archive (last game 21 October 2026), with the model `en_iyi_model` chooses for each season from earlier seasons.
+
+| Seasons | Picks of at least 75% | 95% Wilson interval | Bar |
+|---|---:|---:|---|
+| All completed, 2009-10 to 2025-26 | 626/785 (79.7%) | 76.8–82.4% | at least 100 picks, lower bound at least 70%: met |
+| 2025-26 and 2026-27 | 50/64 (78.1%) | 66.6–86.5% | at least 20 picks, at least 70%: met |
+
+2026-27 alone has 4/6. The mean stated probability of the completed-season picks is 82.1%, so they won slightly less often than stated.
+
+Limits:
+
+- The archive marks no game as neutral, so neutral finals cannot be identified. Leaving out the last eight games of every season gives 599/751 (79.8%) and 48/61.
+- Results after 21 October 2026 were not read.
+- The picks had no data gate.
+- Picks of at least 80% had been counted from the stored calibration bins after this protocol was fixed and before this run.
+
+EuroLeague Women cannot be tested: the model needs 100 games in the season before a test season, and 2024-25 has 92. The Champions League has no stored archive.
