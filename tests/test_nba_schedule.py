@@ -123,6 +123,8 @@ def test_refresh_fetches_dated_boards_and_keeps_snapshot_on_failure(tmp_path, mo
         return json.dumps(payload).encode()
 
     monkeypatch.setattr(nba_schedule.CachedHTTP, 'get', get)
+    # The model overlay has its own tests in test_nba_runtime_history.py.
+    monkeypatch.setattr(daily, 'refresh_nba_history', lambda results, complete: {})
     assert daily.refresh(['NBA'])['NBA']['status'] == 'refreshed'
     assert calls == [f'{nba_schedule.ESPN}?dates={day}' for day in (
         '20261117', '20261118', '20261119', '20261120', '20261121',

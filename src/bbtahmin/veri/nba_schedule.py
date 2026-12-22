@@ -14,6 +14,9 @@ from .nba_kutu import ESPN_KOD
 ARCHIVE_CODES = frozenset('''ATL BOS BRK CHI CHO CLE DAL DEN DET GSW HOU IND LAC LAL MEM
                             MIA MIL MIN NOP NYK OKC ORL PHI PHO POR SAC SAS TOR UTA WAS'''.split())
 ESPN_CODES = {**ESPN_KOD, **CODES}
+WINDOW_DAYS = 7
+# Dated boards per run when older results are missing; at the shared pace about two minutes.
+BACKFILL_CAP = 20
 
 
 def _status(status):
@@ -23,6 +26,12 @@ def _status(status):
     if state == 'post' and name in (None, 'STATUS_FINAL') and status.get('completed') is True:
         return 'final'
     return 'other'
+
+
+def _counts(event, game):
+    """Preseason (season type 1) and All-Star games are not league results."""
+    return (event.get('season', {}).get('type') != 1
+            and game.get('type', {}).get('abbreviation') != 'ALLSTAR')
 
 
 def _future_cup_placeholder(event, game, home, away, tricodes, status, captured):
@@ -63,6 +72,8 @@ def parse_espn(payload, captured_at, source_url):
         if len(competitions) != 1:
             raise ValueError(f'Ambiguous ESPN NBA competition for {event_id}')
         game = competitions[0]
+        if not _counts(event, game):
+            continue
         competitors = game.get('competitors', [])
         sides = {team['homeAway']: team for team in competitors}
         if len(competitors) != 2 or set(sides) != {'home', 'away'}:
@@ -99,6 +110,11 @@ def parse_espn(payload, captured_at, source_url):
             row['neutral_site'] = True
         if status == 'final':
             row.update(home_score=int(home['score']), away_score=int(away['score']))
+            if 'type' in event.get('season', {}):
+                row['season_type'] = event['season']['type']
+            period = game.get('status', event.get('status', {})).get('period')
+            if type(period) is int and period >= 4:
+                row['overtime'] = period > 4
             results.append(row)
         else:
             fixtures.append(row)
@@ -107,17 +123,50 @@ def parse_espn(payload, captured_at, source_url):
     return fixtures, results
 
 
-def collect():
-    """Fetch seven dated boards through today for finals and seven ahead for fixtures."""
+def _finished(payload):
+    """Every league game on the board is final, postponed or canceled."""
+    for event in payload['events']:
+        game = event['competitions'][0]
+        status = game.get('status', event.get('status', {})).get('type', {})
+        if (_counts(event, game) and _status(status) != 'final'
+                and status.get('name') not in ('STATUS_POSTPONED', 'STATUS_CANCELED')):
+            return False
+    return True
+
+
+def backfill(days):
+    """Read past boards one at a time: (finals, finished dates, error). Keep what arrived first."""
+    http, results, complete = CachedHTTP(), [], set()
+    for day in days:
+        url = f"{ESPN}?dates={day.replace('-', '')}"
+        try:
+            payload = json.loads(http.get(url, nba=True, refresh=True))
+            _, finals = parse_espn(payload, pd.Timestamp.now(tz='UTC'), url)
+        except Exception as exc:
+            return results, complete, f'{day}: {type(exc).__name__}: {exc}'
+        results.extend(finals)
+        if _finished(payload):
+            complete.add(day)
+    return results, complete, None
+
+
+def collect(complete=None):
+    """Fetch seven dated boards through today for finals and seven ahead for fixtures.
+
+    Past dates whose games are all finished are added to complete when a set is given.
+    """
     today = pd.Timestamp.now(tz='America/New_York').date()
     http = CachedHTTP()
     fixtures, results = {}, {}
-    for offset in range(-6, 8):
+    for offset in range(1 - WINDOW_DAYS, 8):
         day = today + timedelta(days=offset)
         url = f'{ESPN}?dates={day:%Y%m%d}'
         raw = http.get(url, nba=True, refresh=True)
         captured = pd.Timestamp.now(tz='UTC')
-        scheduled, finals = parse_espn(json.loads(raw), captured, url)
+        payload = json.loads(raw)
+        scheduled, finals = parse_espn(payload, captured, url)
+        if complete is not None and offset < 0 and _finished(payload):
+            complete.add(f'{day:%Y-%m-%d}')
         for fixture in scheduled if offset >= -1 else ():
             if timestamp(fixture['start_utc']) > captured:
                 fixtures[fixture['event_id']] = fixture
