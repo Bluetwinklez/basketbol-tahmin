@@ -1,0 +1,329 @@
+{
+  "cohort_complete": true,
+  "espn_observed_utc": "2026-12-19T19:49:58Z",
+  "espn_sha256": "1afa2996a021ae7b70e621085b65ccbcd0c246e901e4fd8558f902b9f9e47c7e",
+  "espn_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261219&limit=50",
+  "metrics": {
+    "age_only": {
+      "accuracy": 0.6666666666666666,
+      "brier": 0.5455566764717175,
+      "correct": 4,
+      "log_loss": 0.9321281371826955,
+      "n": 6
+    },
+    "early": {
+      "accuracy": 0.6666666666666666,
+      "brier": 0.5454411008113728,
+      "correct": 4,
+      "log_loss": 0.9318837390594387,
+      "n": 6
+    },
+    "refreshed": {
+      "accuracy": 0.6666666666666666,
+      "brier": 0.5398519782457958,
+      "correct": 4,
+      "log_loss": 0.9238857479605308,
+      "n": 6
+    }
+  },
+  "official": [
+    {
+      "displayed_status": "SAT 19 DEC FT",
+      "displayed_teams": [
+        "Burnley",
+        "Stoke City"
+      ],
+      "efl_id": "g2647504",
+      "goals": [
+        3,
+        3
+      ],
+      "kickoff": "2026-12-19T15:00Z",
+      "kickoff_source": "pinned EFL referee appointments and ESPN schedule",
+      "observed_at": "2026-12-19T19:51:47Z",
+      "provider_event_id": "401880086",
+      "status": "regulation_final",
+      "team_ids": [
+        "379",
+        "336"
+      ],
+      "url": "https://www.efl.com/match-centre/g2647504"
+    },
+    {
+      "displayed_status": "SAT 19 DEC FT",
+      "displayed_teams": [
+        "Derby County",
+        "Lincoln City"
+      ],
+      "efl_id": "g2647505",
+      "goals": [
+        1,
+        1
+      ],
+      "kickoff": "2026-12-19T15:00Z",
+      "kickoff_source": "pinned EFL referee appointments and ESPN schedule",
+      "observed_at": "2026-12-19T19:51:47Z",
+      "provider_event_id": "401880085",
+      "status": "regulation_final",
+      "team_ids": [
+        "374",
+        "314"
+      ],
+      "url": "https://www.efl.com/match-centre/g2647505"
+    },
+    {
+      "displayed_status": "SAT 19 DEC FT",
+      "displayed_teams": [
+        "Middlesbrough",
+        "Portsmouth"
+      ],
+      "efl_id": "g2647506",
+      "goals": [
+        1,
+        0
+      ],
+      "kickoff": "2026-12-19T15:00Z",
+      "kickoff_source": "pinned EFL referee appointments and ESPN schedule",
+      "observed_at": "2026-12-19T19:51:47Z",
+      "provider_event_id": "401880084",
+      "status": "regulation_final",
+      "team_ids": [
+        "369",
+        "385"
+      ],
+      "url": "https://www.efl.com/match-centre/g2647506"
+    },
+    {
+      "displayed_status": "SAT 19 DEC FT",
+      "displayed_teams": [
+        "Norwich City",
+        "Wolverhampton Wanderers"
+      ],
+      "efl_id": "g2647508",
+      "goals": [
+        3,
+        1
+      ],
+      "kickoff": "2026-12-19T15:00Z",
+      "kickoff_source": "pinned EFL referee appointments and ESPN schedule",
+      "observed_at": "2026-12-19T19:51:47Z",
+      "provider_event_id": "401880082",
+      "status": "regulation_final",
+      "team_ids": [
+        "381",
+        "380"
+      ],
+      "url": "https://www.efl.com/match-centre/g2647508"
+    },
+    {
+      "displayed_status": "SAT 19 DEC FT",
+      "displayed_teams": [
+        "Southampton",
+        "Blackburn Rovers"
+      ],
+      "efl_id": "g2647509",
+      "goals": [
+        3,
+        2
+      ],
+      "kickoff": "2026-12-19T15:00Z",
+      "kickoff_source": "pinned EFL referee appointments and ESPN schedule",
+      "observed_at": "2026-12-19T19:51:47Z",
+      "provider_event_id": "401880081",
+      "status": "regulation_final",
+      "team_ids": [
+        "376",
+        "365"
+      ],
+      "url": "https://www.efl.com/match-centre/g2647509"
+    },
+    {
+      "displayed_status": "SAT 19 DEC FT",
+      "displayed_teams": [
+        "Wrexham",
+        "Queens Park Rangers"
+      ],
+      "efl_id": "g2647513",
+      "goals": [
+        2,
+        1
+      ],
+      "kickoff": "2026-12-19T15:00Z",
+      "kickoff_source": "pinned EFL referee appointments and ESPN schedule",
+      "observed_at": "2026-12-19T19:51:47Z",
+      "provider_event_id": "401880077",
+      "status": "regulation_final",
+      "team_ids": [
+        "352",
+        "334"
+      ],
+      "url": "https://www.efl.com/match-centre/g2647513"
+    }
+  ],
+  "public_verified": "2026-12-19T13:45:47+00:00",
+  "receipt_head": "09b065db6e5b606613ab1537778d8d911c9064cd",
+  "receipt_sha256": "9d8889d4d6e61f4aaa2d28b12c6f1441f449e9ea85f7be30478b4ff653dff6eb",
+  "research_only": true,
+  "same_admissible_ids_as_pinned_preflight": true,
+  "scheduled": 6,
+  "source_clocks_note": "Kickoffs are scheduled, not inferred full-time clocks.",
+  "verified": [
+    {
+      "actual": "home",
+      "goals": [
+        3,
+        1
+      ],
+      "official": "https://www.efl.com/match-centre/g2647508",
+      "provider_event_id": "401880082",
+      "scores": {
+        "age_only": [
+          1,
+          0.5883439892782717,
+          0.9728018268406267
+        ],
+        "early": [
+          1,
+          0.5898898441562581,
+          0.9748375249072223
+        ],
+        "refreshed": [
+          1,
+          0.5731542855754634,
+          0.953107048659887
+        ]
+      }
+    },
+    {
+      "actual": "home",
+      "goals": [
+        2,
+        1
+      ],
+      "official": "https://www.efl.com/match-centre/g2647513",
+      "provider_event_id": "401880077",
+      "scores": {
+        "age_only": [
+          1,
+          0.447888658381363,
+          0.7904044478387469
+        ],
+        "early": [
+          1,
+          0.44762029933410274,
+          0.7900521534855066
+        ],
+        "refreshed": [
+          1,
+          0.4426498714390562,
+          0.7832437458126761
+        ]
+      }
+    },
+    {
+      "actual": "home",
+      "goals": [
+        1,
+        0
+      ],
+      "official": "https://www.efl.com/match-centre/g2647506",
+      "provider_event_id": "401880084",
+      "scores": {
+        "age_only": [
+          1,
+          0.30608592389115086,
+          0.5995523675792802
+        ],
+        "early": [
+          1,
+          0.3054559457893205,
+          0.59868041310554
+        ],
+        "refreshed": [
+          1,
+          0.2875327740197228,
+          0.5740781545415414
+        ]
+      }
+    },
+    {
+      "actual": "draw",
+      "goals": [
+        3,
+        3
+      ],
+      "official": "https://www.efl.com/match-centre/g2647504",
+      "provider_event_id": "401880086",
+      "scores": {
+        "age_only": [
+          0,
+          0.8205245696824383,
+          1.3397729423450186
+        ],
+        "early": [
+          0,
+          0.8203931634503739,
+          1.33962425671156
+        ],
+        "refreshed": [
+          0,
+          0.8104568245402706,
+          1.3268678023246439
+        ]
+      }
+    },
+    {
+      "actual": "draw",
+      "goals": [
+        1,
+        1
+      ],
+      "official": "https://www.efl.com/match-centre/g2647505",
+      "provider_event_id": "401880085",
+      "scores": {
+        "age_only": [
+          0,
+          0.8680425666101738,
+          1.3772850916108152
+        ],
+        "early": [
+          0,
+          0.8685655734256036,
+          1.3775931460875552
+        ],
+        "refreshed": [
+          0,
+          0.8702912162329386,
+          1.3754117779838801
+        ]
+      }
+    },
+    {
+      "actual": "home",
+      "goals": [
+        3,
+        2
+      ],
+      "official": "https://www.efl.com/match-centre/g2647509",
+      "provider_event_id": "401880081",
+      "scores": {
+        "age_only": [
+          1,
+          0.24245435098690712,
+          0.5129521468816854
+        ],
+        "early": [
+          1,
+          0.24072177871257797,
+          0.5105149400592482
+        ],
+        "refreshed": [
+          1,
+          0.25502689766732295,
+          0.5306059584405566
+        ]
+      }
+    }
+  ],
+  "withheld": {}
+}
