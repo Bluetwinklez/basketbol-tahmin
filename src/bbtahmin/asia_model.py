@@ -19,6 +19,20 @@ SPEC='asia-separate-prior-policy-v1'
 # Older Japanese seasons are retained for measured expansion research. Keep the
 # established training cohort until the broader-history challenger is validated.
 DEFAULT_HISTORY_START={'JP_B1':'2021-22','JP_B2':'2021-22'}
+# B.PREMIER and B.ONE replaced B1 and B2 in 2026-27. Only the season tested in docs/japan-transfer.md is served.
+JAPAN_SEASON='2026-27'
+# competition_code, source division, source event of the tested rows
+JAPAN_IDENTITY={'JP_B1':('JP_PREMIER',1,2),'JP_B2':('JP_ONE',2,7)}
+
+
+def unvalidated(code,g,season):
+    """Why a season of a reorganised Japanese league may not be forecast, or None."""
+    if code not in JAPAN_IDENTITY or season<JAPAN_SEASON:return None
+    if season!=JAPAN_SEASON:return f'B.PREMIER/B.ONE forecasts are validated for {JAPAN_SEASON} only, not {season}'
+    columns=['competition_code','source_division','source_event'];rows=g[g.sezon==season]
+    if set(columns)<=set(g.columns) and set(rows[columns].itertuples(index=False,name=None))=={JAPAN_IDENTITY[code]}:
+        return None
+    return f'The {season} archive rows are not the validated B.PREMIER/B.ONE competition'
 
 
 def load(code,expanded_history=False):
@@ -94,9 +108,9 @@ def walk_forward(code,g=None):
     if set(g.lig)!={code}:raise ValueError('League mixing forbidden')
     x=build_features(g);records=[];folds=[];skipped=[]
     for season in sorted(g.sezon.unique())[2:]:
-        if code in ('JP_B1','JP_B2') and season >= '2026-27':
-            skipped.append(dict(season=season,reason='B.PREMIER/B.ONE reorganisation requires separate validated competition model'))
-            continue
+        reason=unvalidated(code,g,season)
+        if reason:
+            skipped.append(dict(season=season,reason=reason));continue
         try:probs,scores,errors,info=fit_fold(g,x,season)
         except ValueError as e:
             skipped.append(dict(season=season,reason=str(e)));continue
@@ -125,9 +139,7 @@ def predict(code,home,away,when):
     date=pd.Timestamp(when)
     if date.tzinfo is None:raise ValueError('Timezone-aware fixture required')
     date=date.tz_convert('UTC')
-    if code in ('JP_B1','JP_B2') and date >= pd.Timestamp('2026-07-01',tz='UTC'):
-        raise ValueError('B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated')
-    cutoff=date.floor('D');g=load(code);g=g[g.tarih_utc<cutoff]
+    cutoff=date.floor('D');archive=load(code);g=archive[archive.tarih_utc<cutoff]
     catalog=json.loads(Path(f'data/asia/{code}_teams.json').read_text(encoding='utf8'))
     if home==away or home not in catalog or away not in catalog:raise ValueError('Unknown or identical Asian team identity')
     year=date.year if date.month>=7 else date.year-1;season=f'{year}-{str(year+1)[-2:]}'
@@ -138,6 +150,8 @@ def predict(code,home,away,when):
                  if not fixtures.empty else fixtures)
         if len(matches)!=1:raise ValueError('PBA predictions require an exact observed conference fixture; calendar July is not a season boundary')
         season=matches.iloc[0].sezon
+    reason=unvalidated(code,archive,season)
+    if reason:raise ValueError(reason)
     query=dict(mac_id=code+'_QUERY',lig=code,sezon=season,tarih_utc=date,ev=home,dep=away,ev_skor=np.nan,dep_skor=np.nan,
         tarafsiz_saha=code.startswith('PBA_'))
     all_g=pd.concat([g,pd.DataFrame([query])],ignore_index=True);x=build_features(all_g)

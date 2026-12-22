@@ -1,7 +1,7 @@
 """Test the Japan model on the reorganised 2026-27 leagues, as fixed in docs/japan-transfer.md.
 
 `check` compares the 2025-26 fold with cached target-pick rows. It computes nothing for 2026-27.
-`run` scores 2026-27 once. asia_model.py is used as it is; its 2026-27 guard is not changed.
+`run` scored 2026-27 once, while asia_model.py still refused those dates. The guard was replaced afterwards.
 """
 import argparse
 import hashlib

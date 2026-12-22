@@ -204,8 +204,75 @@ def test_pba_refresh_skips_archived_games_and_keeps_stored_boxes(tmp_path,monkey
     with pytest.raises(ValueError,match='disagrees'):source.collect()
 
 
-@pytest.mark.parametrize('code',['JP_B1','JP_B2'])
-def test_reorganised_japan_cannot_silently_use_legacy_model(code):
-    from bbtahmin.asia_model import predict
-    with pytest.raises(ValueError,match='separate 2026-27 competitions'):
-        predict(code,'JP_a','JP_b','2026-10-25T10:00Z')
+def japan_archive(code,identity):
+    """Three synthetic seasons; identity is stored on the 2026-27 rows."""
+    rng=np.random.default_rng(3);rows=[]
+    for season,start,days in (('2024-25','2024-10-01',60),('2025-26','2025-10-01',45),('2026-27','2026-10-01',20)):
+        for day in range(days):
+            order=rng.permutation(6)
+            for i in range(3):
+                home,away=(f'JP_{order[2*i+k]}' for k in (0,1));margin=int(rng.integers(1,20))*(1 if rng.random()<.6 else -1)
+                current=season=='2026-27'
+                rows.append(dict(mac_id=f'{code}_{len(rows):05d}',lig=code,sezon=season,
+                    tarih_utc=pd.Timestamp(start,tz='UTC')+pd.Timedelta(days=2*day,hours=5+i),ev=home,dep=away,
+                    ev_skor=80+max(margin,0),dep_skor=80-min(margin,0),tarafsiz_saha=False,
+                    competition_code=identity[0] if current else code,source_division=identity[1],source_event=identity[2]))
+    return pd.DataFrame(rows)
+
+
+def write_japan(tmp_path,monkeypatch,code,games):
+    monkeypatch.chdir(tmp_path);(tmp_path/'data/asia').mkdir(parents=True,exist_ok=True)
+    games.to_parquet(tmp_path/f'data/asia/{code}.parquet')
+    (tmp_path/f'data/asia/{code}_teams.json').write_text(json.dumps({f'JP_{i}':{} for i in range(6)}))
+
+
+@pytest.mark.parametrize('code,identity',[('JP_B1',('JP_PREMIER',1,2)),('JP_B2',('JP_ONE',2,7))])
+def test_reorganised_japan_is_served_for_the_validated_competition_only(tmp_path,monkeypatch,code,identity):
+    from bbtahmin.asia_model import predict,walk_forward
+    games=japan_archive(code,identity);write_japan(tmp_path,monkeypatch,code,games)
+    result=predict(code,'JP_0','JP_1','2026-12-25T10:00Z')
+    assert 0<result['ev_kazanir']<1 and result['selection']['season']=='2026-27'
+    assert '2026-27' in set(walk_forward(code)[0].sezon)
+    with pytest.raises(ValueError,match='2026-27 only, not 2027-28'):
+        predict(code,'JP_0','JP_1','2027-10-02T10:00Z')
+
+
+@pytest.mark.parametrize('change',[dict(competition_code='JP_B1'),dict(competition_code='JP_ONE'),
+                                   dict(source_event=7),dict(source_division=2),dict(competition_code=None)])
+def test_reorganised_japan_refuses_other_competition_rows(tmp_path,monkeypatch,change):
+    from bbtahmin.asia_model import predict,walk_forward
+    games=japan_archive('JP_B1',('JP_PREMIER',1,2))
+    # One foreign row in the season is enough.
+    games.loc[games.index[-1],list(change)]=list(change.values())
+    write_japan(tmp_path,monkeypatch,'JP_B1',games)
+    with pytest.raises(ValueError,match='not the validated'):
+        predict('JP_B1','JP_0','JP_1','2026-12-25T10:00Z')
+    out,_,skipped=walk_forward('JP_B1')
+    assert [s['season'] for s in skipped]==['2026-27'] and (out.empty or '2026-27' not in set(out.sezon))
+    games=games.drop(columns='competition_code');write_japan(tmp_path,monkeypatch,'JP_B1',games)
+    with pytest.raises(ValueError,match='not the validated'):
+        predict('JP_B1','JP_0','JP_1','2026-12-25T10:00Z')
+
+
+def test_daily_run_freezes_a_reorganised_japanese_fixture(tmp_path,monkeypatch):
+    import shutil
+    from pathlib import Path
+    from bbtahmin import daily
+    from bbtahmin.prospective import prediction_source_paths
+    repository=Path(__file__).resolve().parents[1]
+    games=japan_archive('JP_B1',('JP_PREMIER',1,2))
+    write_japan(tmp_path,monkeypatch,'JP_B1',games)
+    fixture=dict(games.iloc[-1][['lig','sezon','competition_code','source_division','source_event']],
+        mac_id='JP_B1_99999',tarih_utc=pd.Timestamp('2026-11-11T10:05Z'),ev='JP_0',dep='JP_1',status='scheduled',
+        captured_at_utc='2026-11-10T06:00:00+00:00',source_url='https://www.bleague.jp/game_detail/?ScheduleKey=99999')
+    pd.DataFrame([fixture]).to_parquet(tmp_path/'data/asia/JP_B1_fixtures.parquet')
+    # A frozen record hashes the source tree of the working directory.
+    for source in (*repository.glob('src/bbtahmin/**/*.py'),*repository.glob('scripts/*.py'),*prediction_source_paths(repository)):
+        target=tmp_path/source.relative_to(repository);target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(source,target)
+    report=daily.run(['JP_B1'],now='2026-11-10T12:00Z')
+    assert not report['skipped']
+    entry,=report['upcoming']
+    assert entry['record_status']=='new_immutable'
+    assert entry['prediction']['model'].startswith('asia-separate-prior-policy-v1/')
+    assert entry['prediction']['selection_eligible'] is True
