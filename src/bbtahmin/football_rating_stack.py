@@ -27,16 +27,20 @@ CANDIDATES = {
 PI_LEARN, PI_CROSS, PI_BASE, PI_SCALE = .035, .7, 10., 3.  # Constantinou and Fenton (2013)
 ELO_K, ELO_GOALS, ELO_SCALE = 10., 1., 400.  # goal-based Elo of Hvattum and Arntzen (2010)
 REST_CAP = 14
-# The archive files July 2020 games of these leagues under July 2019, so later results are visible
+# The archive filed July 2020 games of these leagues under July 2019, so later results were visible
 # to the base model during that season. The misfiled rows and the season's base forecasts are dropped.
+# The dates are now corrected on load. The EN2 and TR1 games stay out, because the registered
+# coefficients were fitted without them; EN1 always had a correctly dated copy.
 MISDATED = ("EN1", "EN2", "TR1")
 COEFFICIENTS = Path(__file__).resolve().parents[2] / "docs/kanit/football_rating_stack/coefficients-v1.json"
 
 
 def without_misdated(games):
-    """Drop only the July 2020 games that the archive files under July 2019. No other row is touched."""
-    misdated = games.league.isin(MISDATED) & (games.season == "2019-20") & (games.date < "2019-08-01")
-    return games[~misdated]
+    """Drop only the July 2020 games that the archive filed under July 2019. No other row is touched."""
+    season = games.season == "2019-20"
+    misdated = games.league.isin(MISDATED) & season & (games.date < "2019-08-01")
+    redated = games.league.isin(("EN2", "TR1")) & season & (games.date >= "2020-07-01")
+    return games[~(misdated | redated)]
 
 
 class PiRatings:

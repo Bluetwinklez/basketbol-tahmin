@@ -182,6 +182,13 @@ def test_only_the_misdated_july_rows_are_dropped():
     assert list(live.without_misdated(games).index) == [2, 3, 4, 5]
 
 
+def test_redated_july_2020_games_stay_out_of_the_registered_ratings():
+    keys = [("EN2", "2019-20", "2020-07-05"), ("TR1", "2019-20", "2020-07-26"), ("EN1", "2019-20", "2020-07-05"),
+            ("EN2", "2019-20", "2020-06-30"), ("EN2", "2020-21", "2020-07-05"), ("AT1", "2019-20", "2020-07-05")]
+    games = pd.DataFrame(keys, columns=["league", "season", "date"])
+    assert list(live.without_misdated(games).index) == [2, 3, 4, 5]
+
+
 def test_saved_coefficients_belong_to_the_committed_selection(tmp_path):
     values = live.load_coefficients()
     selection = stack.json.loads((stack.OUTPUT / "selection.json").read_text(encoding="utf-8"))
