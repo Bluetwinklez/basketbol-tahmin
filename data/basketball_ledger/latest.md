@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-22T21:11:07.470996+00:00
+Checked: 2026-12-22T22:17:33.662132+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -116,7 +116,7 @@ Checked: 2026-12-22T21:11:07.470996+00:00
 | 29 Dec 05:00 | NBA | Phoenix Suns – Golden State Warriors | 112.6–109.0 | 59.6% | not selected |
 | 29 Dec 06:30 | NBA | Denver Nuggets – Minnesota Timberwolves | 114.7–111.2 | 59.5% | not selected |
 
-Settled: 687; pending: 245; winner accuracy: 67.8%.
+Settled: 688; pending: 244; winner accuracy: 67.7%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -772,7 +772,7 @@ Settled: 687; pending: 245; winner accuracy: 67.8%.
 | E2026_146 | final | 72–84 | True | 6.05 | 12.11 | 6.89 | True / True |
 | E2026_191 | pending | — | — | — | — | — | — |
 | KBL_S49G01N107 | final | 92–99 | False | 19.08 | 38.15 | 8.88 | False / True |
-| E2026_185 | pending | — | — | — | — | — | — |
+| E2026_185 | final | 113–105 | False | 19.16 | 38.32 | 11.69 | False / True |
 | KBL_S49G01N120 | pending | — | — | — | — | — | — |
 | KBL_S49G01N74 | final | 77–82 | True | 2.22 | 3.12 | 4.43 | True / True |
 | 401910091 | pending | — | — | — | — | — | — |

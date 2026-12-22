@@ -1,10 +1,12 @@
 # Target picks
 
-Generated 23 Dec 2026 00:12 (Istanbul). 157 upcoming frozen forecasts checked, 34 picks.
+Generated 23 Dec 2026 01:18 (Istanbul). 157 upcoming frozen forecasts checked, 34 picks.
 
 The policy takes effect at 2026-12-24T00:00:00+00:00. Earlier games are not listed.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.6% [79.1%, 82.1%] of 2527 picks hit in the last completed season and 81.2% [80.7%, 81.7%] of 24776 in earlier seasons.
+
+Stop rule: at every 200 settled listed picks, a rule with at least 30 of them and a 95% upper bound below 75% is suspended until a new registration. No rule is suspended.
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
