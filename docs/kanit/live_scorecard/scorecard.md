@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-12-22T22:18:16.343968+00:00**.
+Data cutoff (UTC) **2026-12-22T22:40:33.742723+00:00**.
 
 ## Definitions
 
@@ -13,6 +13,7 @@ Data cutoff (UTC) **2026-12-22T22:18:16.343968+00:00**.
 - **Always home**. Assigns probability 1 to home and 0 to every other class.
 - **Expanding rate**. Per-league class counts from eligible ledger finals known strictly before each forecast was frozen. Add one prior count per class, giving a uniform forecast at cold start. Basketball uses the earliest saved final capture time. Football uses the earliest matching independent observation of each scored final. Scored football games without a matching observation time are excluded from the historical counts.
 - **Market**. Complete decimal odds greater than 1 stored in the frozen prediction come first (decimal_odds by class, or oran_ev and oran_dep for basketball). Otherwise use the archived Iddaa bulletin: the latest snapshot captured strictly before tipoff, matched by league, both teams and a start time within 15 minutes. This is the last archived price, often hours old and later than the forecast freeze. It is not a closing price. Unmatched or ambiguous games have no market and are counted. Basketball snapshots from 23 October 2026 until the late December parser repair hold no prices. The bulletin lists some heavy favourites at 1.00 instead of a real price. Those games have no market, so the market rows under-represent lopsided games. Normalize reciprocals to sum to one. The market row and its companion rows cover the same odds-available games.
+- **Bulletin coverage**. Per league, over scored games. In bulletin means an archived snapshot lists the fixture, or may list it under an unresolved team name, or lists the same two teams up to 36 hours away from the frozen start. Absent games are split into no capture before the start, league never listed before the start, and game not listed. Recent covers starts within 14 days of the latest counted start. Games with stored forecast odds are not counted here.
 - **Fixed blend**. Fixed in advance: 10% model and 90% market, never tuned on these games. Basketball blends log-odds with odds.market_blend. Football applies the same weight as a normalized weighted geometric mean over home, draw and away. The weight was measured on NBA closing odds only.
 - **Calibration**. Group by highest forecast probability in left-closed 10 percentage-point bins, with 100% included in the last bin. Observed frequency is the fraction whose top pick occurred. Bins begin at 50% for basketball and 30% for football to cover all 1X2 favourites.
 - **Selected forecasts**. Games whose highest forecast probability is at least 65% (basketball) or 60% (football 1X2), a policy registered 2026-12-23T00:00:00+00:00. ABA, E (EuroLeague) and KBL basketball games are left out of this tier only. Games frozen at or after registration are the only prospective evidence. Earlier games are retrospective, with thresholds and exclusions chosen after those results were seen. The two are never pooled. Coverage is selected games over all scored games of the same cohort; league share is the league's part of the selected games.
@@ -20,17 +21,31 @@ Data cutoff (UTC) **2026-12-22T22:18:16.343968+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-12-22T22:17:37.725514+00:00**.
+Ledger cutoff (UTC) **2026-12-22T22:39:15.683245+00:00**.
 Class order is home, away.
-Ledger availability: pending: 212, scored: 729.
-Archived odds join for scored games: incomplete price: 1, matched: 12, no bulletin event: 158, no price: 558.
+Ledger availability: pending: 258, scored: 731.
+Archived odds join for scored games: incomplete price: 3, matched: 12, no bulletin event: 157, no price: 558, start time differs: 1.
 Joined quote age before tipoff: median 2.4 h, maximum 58.6 h.
+
+### Bulletin coverage of scored games
+
+| League | Scored | In bulletin | Matched | Recent: scored / in bulletin / matched | Reasons not matched |
+|---|---:|---:|---:|---:|---|
+| ABA | 66 | 66 | 1 | 15 / 15 / 0 | no price: 65 |
+| ARG_LNB | 79 | 78 | 2 | 24 / 24 / 0 | no bulletin event: 1, no price: 76 |
+| E | 117 | 117 | 6 | 35 / 35 / 5 | no price: 111 |
+| ECW | 98 | 95 | 0 | 0 / 0 / 0 | no bulletin event: 3, no price: 94, start time differs: 1 |
+| FEC | 153 | 55 | 3 | 53 / 35 / 3 | incomplete price: 3, no bulletin event: 98, no price: 49 |
+| KBL | 72 | 67 | 0 | 22 / 17 / 0 | no bulletin event: 5, no price: 67 |
+| NBA | 93 | 83 | 0 | 93 / 83 / 0 | no bulletin event: 10, no price: 83 |
+| TR_BSL | 16 | 7 | 0 | 16 / 7 / 0 | no bulletin event: 9, no price: 7 |
+| UKR | 37 | 6 | 0 | 10 / 3 / 0 | no bulletin event: 31, no price: 6 |
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---|---:|---:|---:|---:|
-| Total | Model | 729 | 66.9% [63.4%, 70.3%] | 0.5888 [0.5612, 0.6167] | 0.2036 [0.1916, 0.2158] |
-| Total | Always home | 729 | 57.3% [53.7%, 60.9%] | 14.7346 [13.5028, 15.9665] | 0.4266 [0.3909, 0.4623] |
-| Total | Expanding league rate | 729 | 54.0% [50.4%, 57.6%] | 0.6974 [0.6853, 0.7096] | 0.2518 [0.2460, 0.2575] |
+| Total | Model | 731 | 66.9% [63.4%, 70.2%] | 0.5891 [0.5607, 0.6172] | 0.2037 [0.1910, 0.2157] |
+| Total | Always home | 731 | 57.3% [53.7%, 60.9%] | 14.7416 [13.5131, 15.9700] | 0.4268 [0.3912, 0.4624] |
+| Total | Expanding league rate | 731 | 54.0% [50.4%, 57.6%] | 0.6975 [0.6855, 0.7105] | 0.2518 [0.2461, 0.2579] |
 | Total | Market | 12 | 75.0% [46.8%, 91.1%] | 0.5238 [0.3842, 0.6832] | 0.1705 [0.1041, 0.2468] |
 | Total | Model on market games | 12 | 66.7% [39.1%, 86.2%] | 0.6171 [0.4297, 0.8395] | 0.2123 [0.1262, 0.3123] |
 | Total | Fixed 10/90 model-market blend (set in advance) | 12 | 75.0% [46.8%, 91.1%] | 0.5306 [0.3898, 0.6907] | 0.1737 [0.1061, 0.2508] |
@@ -56,12 +71,20 @@ Joined quote age before tipoff: median 2.4 h, maximum 58.6 h.
 | ECW | Always home | 98 | 54.1% [44.2%, 63.6%] | 15.8596 [12.6877, 19.0316] | 0.4592 [0.3673, 0.5510] |
 | ECW | Expanding league rate | 98 | 33.7% [25.1%, 43.5%] | 0.7506 [0.7200, 0.7799] | 0.2782 [0.2631, 0.2925] |
 | ECW | Market (no market data) | 0 | — | — | — |
-| FEC | Model | 151 | 72.2% [64.6%, 78.7%] | 0.5627 [0.4998, 0.6309] | 0.1894 [0.1632, 0.2171] |
-| FEC | Always home | 151 | 61.6% [53.6%, 69.0%] | 13.2665 [10.7505, 15.7826] | 0.3841 [0.3113, 0.4570] |
-| FEC | Expanding league rate | 151 | 60.9% [53.0%, 68.3%] | 0.6893 [0.6485, 0.7298] | 0.2465 [0.2277, 0.2650] |
+| FEC | Model | 153 | 71.9% [64.3%, 78.4%] | 0.5642 [0.5036, 0.6298] | 0.1903 [0.1645, 0.2168] |
+| FEC | Always home | 153 | 61.4% [53.5%, 68.8%] | 13.3189 [10.6100, 15.8021] | 0.3856 [0.3072, 0.4575] |
+| FEC | Expanding league rate | 153 | 60.8% [52.9%, 68.2%] | 0.6897 [0.6486, 0.7305] | 0.2467 [0.2275, 0.2653] |
 | FEC | Market | 3 | 66.7% [20.8%, 93.9%] | 0.5225 [0.2869, 0.9770] | 0.1732 [0.0622, 0.3888] |
 | FEC | Model on market games | 3 | 33.3% [6.1%, 79.2%] | 0.7001 [0.4157, 0.9881] | 0.2538 [0.1157, 0.3940] |
 | FEC | Fixed 10/90 model-market blend (set in advance) | 3 | 66.7% [20.8%, 93.9%] | 0.5360 [0.2981, 0.9781] | 0.1785 [0.0664, 0.3894] |
+| JP_B1 | Model | 0 | — | — | — |
+| JP_B1 | Always home | 0 | — | — | — |
+| JP_B1 | Expanding league rate | 0 | — | — | — |
+| JP_B1 | Market (no market data) | 0 | — | — | — |
+| JP_B2 | Model | 0 | — | — | — |
+| JP_B2 | Always home | 0 | — | — | — |
+| JP_B2 | Expanding league rate | 0 | — | — | — |
+| JP_B2 | Market (no market data) | 0 | — | — | — |
 | KBL | Model | 72 | 54.2% [42.7%, 65.2%] | 0.6922 [0.6366, 0.7527] | 0.2492 [0.2224, 0.2775] |
 | KBL | Always home | 72 | 55.6% [44.1%, 66.5%] | 15.3506 [11.0332, 19.1882] | 0.4444 [0.3194, 0.5556] |
 | KBL | Expanding league rate | 72 | 56.9% [45.4%, 67.7%] | 0.6929 [0.6608, 0.7252] | 0.2498 [0.2340, 0.2658] |
@@ -89,8 +112,8 @@ Joined quote age before tipoff: median 2.4 h, maximum 58.6 h.
 |---|---|---:|---:|---:|
 | Total | 50%–60% | 241 | 55.0% | 54.4% |
 | Total | 60%–70% | 216 | 64.8% | 61.6% |
-| Total | 70%–80% | 151 | 75.1% | 74.8% |
-| Total | 80%–90% | 84 | 84.8% | 89.3% |
+| Total | 70%–80% | 152 | 75.0% | 74.3% |
+| Total | 80%–90% | 85 | 84.8% | 89.4% |
 | Total | 90%–100% | 37 | 94.4% | 97.3% |
 | ABA | 50%–60% | 12 | 55.4% | 50.0% |
 | ABA | 60%–70% | 19 | 64.4% | 42.1% |
@@ -114,9 +137,19 @@ Joined quote age before tipoff: median 2.4 h, maximum 58.6 h.
 | ECW | 90%–100% | 21 | 95.1% | 100.0% |
 | FEC | 50%–60% | 43 | 54.8% | 60.5% |
 | FEC | 60%–70% | 48 | 65.1% | 66.7% |
-| FEC | 70%–80% | 30 | 75.4% | 80.0% |
-| FEC | 80%–90% | 21 | 84.1% | 90.5% |
+| FEC | 70%–80% | 31 | 75.2% | 77.4% |
+| FEC | 80%–90% | 22 | 84.3% | 90.9% |
 | FEC | 90%–100% | 9 | 93.9% | 88.9% |
+| JP_B1 | 50%–60% | 0 | — | — |
+| JP_B1 | 60%–70% | 0 | — | — |
+| JP_B1 | 70%–80% | 0 | — | — |
+| JP_B1 | 80%–90% | 0 | — | — |
+| JP_B1 | 90%–100% | 0 | — | — |
+| JP_B2 | 50%–60% | 0 | — | — |
+| JP_B2 | 60%–70% | 0 | — | — |
+| JP_B2 | 70%–80% | 0 | — | — |
+| JP_B2 | 80%–90% | 0 | — | — |
+| JP_B2 | 90%–100% | 0 | — | — |
 | KBL | 50%–60% | 43 | 55.3% | 46.5% |
 | KBL | 60%–70% | 19 | 64.3% | 73.7% |
 | KBL | 70%–80% | 9 | 72.3% | 44.4% |
@@ -147,12 +180,12 @@ Joined quote age before tipoff: median 2.4 h, maximum 58.6 h.
 
 | League | Measure | n | Value |
 |---|---|---:|---:|
-| Total | Margin MAE | 729 | 10.6334 |
-| Total | Total MAE | 729 | 13.8237 |
-| Total | 80% margin interval coverage | 729 | 82.6% |
-| Total | 80% total interval coverage | 729 | 78.9% |
-| Total | 80% margin interval mean width | 729 | 35.9811 |
-| Total | 80% total interval mean width | 729 | 43.4162 |
+| Total | Margin MAE | 731 | 10.6338 |
+| Total | Total MAE | 731 | 13.7997 |
+| Total | 80% margin interval coverage | 731 | 82.6% |
+| Total | 80% total interval coverage | 731 | 78.9% |
+| Total | 80% margin interval mean width | 731 | 35.9986 |
+| Total | 80% total interval mean width | 731 | 43.4049 |
 | ABA | Margin MAE | 66 | 8.5371 |
 | ABA | Total MAE | 66 | 13.1016 |
 | ABA | 80% margin interval coverage | 66 | 78.8% |
@@ -177,12 +210,24 @@ Joined quote age before tipoff: median 2.4 h, maximum 58.6 h.
 | ECW | 80% total interval coverage | 98 | 84.7% |
 | ECW | 80% margin interval mean width | 98 | 45.1193 |
 | ECW | 80% total interval mean width | 98 | 44.1885 |
-| FEC | Margin MAE | 151 | 11.2905 |
-| FEC | Total MAE | 151 | 12.8534 |
-| FEC | 80% margin interval coverage | 151 | 88.1% |
-| FEC | 80% total interval coverage | 151 | 77.5% |
-| FEC | 80% margin interval mean width | 151 | 42.3996 |
-| FEC | 80% total interval mean width | 151 | 39.3057 |
+| FEC | Margin MAE | 153 | 11.2839 |
+| FEC | Total MAE | 153 | 12.7516 |
+| FEC | 80% margin interval coverage | 153 | 88.2% |
+| FEC | 80% total interval coverage | 153 | 77.8% |
+| FEC | 80% margin interval mean width | 153 | 42.3996 |
+| FEC | 80% total interval mean width | 153 | 39.3057 |
+| JP_B1 | Margin MAE | 0 | — |
+| JP_B1 | Total MAE | 0 | — |
+| JP_B1 | 80% margin interval coverage | 0 | — |
+| JP_B1 | 80% total interval coverage | 0 | — |
+| JP_B1 | 80% margin interval mean width | 0 | — |
+| JP_B1 | 80% total interval mean width | 0 | — |
+| JP_B2 | Margin MAE | 0 | — |
+| JP_B2 | Total MAE | 0 | — |
+| JP_B2 | 80% margin interval coverage | 0 | — |
+| JP_B2 | 80% total interval coverage | 0 | — |
+| JP_B2 | 80% margin interval mean width | 0 | — |
+| JP_B2 | 80% total interval mean width | 0 | — |
 | KBL | Margin MAE | 72 | 8.6538 |
 | KBL | Total MAE | 72 | 13.3542 |
 | KBL | 80% margin interval coverage | 72 | 83.3% |
@@ -218,12 +263,14 @@ Joined quote age before tipoff: median 2.4 h, maximum 58.6 h.
 
 | League | Compared | Disagreements | Probability pick correct | Margin pick correct |
 |---|---:|---:|---:|---:|
-| Total | 729 | 21 | 10 | 11 |
+| Total | 731 | 21 | 10 | 11 |
 | ABA | 66 | 0 | 0 | 0 |
 | ARG_LNB | 79 | 5 | 4 | 1 |
 | E | 117 | 0 | 0 | 0 |
 | ECW | 98 | 0 | 0 | 0 |
-| FEC | 151 | 0 | 0 | 0 |
+| FEC | 153 | 0 | 0 | 0 |
+| JP_B1 | 0 | 0 | 0 | 0 |
+| JP_B2 | 0 | 0 | 0 | 0 |
 | KBL | 72 | 12 | 5 | 7 |
 | NBA | 93 | 0 | 0 | 0 |
 | PBA_GOV | 0 | 0 | 0 | 0 |
@@ -247,24 +294,24 @@ Scored games 0. Removed by league exclusion 0.
 
 #### Retrospective, thresholds chosen after these results were seen
 
-Scored games 729. Removed by league exclusion 131.
+Scored games 731. Removed by league exclusion 131.
 
 | League | n | Scored | Removed by exclusion | Coverage | Share of selected | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Total | 242 | 729 | 131 | 33.2% | 100.0% | 81.4% [76.0%, 85.8%] | 0.4572 [0.3980, 0.5210] | 0.1453 [0.1201, 0.1719] |
+| Total | 244 | 731 | 131 | 33.4% | 100.0% | 81.1% [75.8%, 85.6%] | 0.4589 [0.3992, 0.5197] | 0.1462 [0.1209, 0.1715] |
 | ABA (excluded) | 0 | 66 | 42 | — | — | — | — | — |
-| ARG_LNB | 36 | 79 | 0 | 45.6% | 14.9% | 69.4% [53.1%, 82.0%] | 0.5721 [0.4359, 0.7219] | 0.1953 [0.1331, 0.2644] |
+| ARG_LNB | 36 | 79 | 0 | 45.6% | 14.8% | 69.4% [53.1%, 82.0%] | 0.5721 [0.4359, 0.7219] | 0.1953 [0.1331, 0.2644] |
 | E (excluded) | 0 | 117 | 72 | — | — | — | — | — |
-| ECW | 67 | 98 | 0 | 68.4% | 27.7% | 88.1% [78.2%, 93.8%] | 0.3467 [0.2386, 0.4816] | 0.1046 [0.0607, 0.1587] |
-| FEC | 86 | 151 | 0 | 57.0% | 35.5% | 81.4% [71.9%, 88.2%] | 0.4783 [0.3804, 0.5961] | 0.1507 [0.1110, 0.1961] |
+| ECW | 67 | 98 | 0 | 68.4% | 27.5% | 88.1% [78.2%, 93.8%] | 0.3467 [0.2386, 0.4816] | 0.1046 [0.0607, 0.1587] |
+| FEC | 88 | 153 | 0 | 57.5% | 36.1% | 80.7% [71.2%, 87.6%] | 0.4827 [0.3838, 0.5986] | 0.1530 [0.1119, 0.1988] |
 | KBL (excluded) | 0 | 72 | 17 | — | — | — | — | — |
 | NBA | 26 | 93 | 0 | 28.0% | 10.7% | 69.2% [50.0%, 83.5%] | 0.6251 [0.4702, 0.8021] | 0.2158 [0.1450, 0.2962] |
 | TR_BSL | 6 | 16 | 0 | 37.5% | 2.5% | 100.0% [61.0%, 100.0%] | 0.3140 [0.2589, 0.3648] | 0.0741 [0.0530, 0.0936] |
-| UKR | 21 | 37 | 0 | 56.8% | 8.7% | 90.5% [71.1%, 97.3%] | 0.3591 [0.2560, 0.4858] | 0.1006 [0.0553, 0.1589] |
+| UKR | 21 | 37 | 0 | 56.8% | 8.6% | 90.5% [71.1%, 97.3%] | 0.3591 [0.2560, 0.4858] | 0.1006 [0.0553, 0.1589] |
 
 ## Football
 
-Ledger cutoff (UTC) **2026-12-22T22:18:16.343968+00:00**.
+Ledger cutoff (UTC) **2026-12-22T22:40:33.742723+00:00**.
 Class order is home, draw, away.
 Excluded 128 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 7, FR1 11, IT1 27, NL1 15, PT1 13, TR1 5).
@@ -272,7 +319,21 @@ Source errors in the football daily report: 8.
 - Excluded FR1 `FR1_f23f9ab69c3d540ea9e3dbe6`: provider teams, source or kickoff disagree with frozen fixture.
 - Excluded EN1 `EN1_e0b9b93d53ab08bc0a483f15`: provider teams, source or kickoff disagree with frozen fixture.
 Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff: 128, pending: 61, scored: 507.
-Archived odds join for scored games: no bulletin event: 507.
+Archived odds join for scored games: no capture before start: 507.
+
+### Bulletin coverage of scored games
+
+| League | Scored | In bulletin | Matched | Recent: scored / in bulletin / matched | Reasons not matched |
+|---|---:|---:|---:|---:|---|
+| DE1 | 48 | 0 | 0 | 18 / 0 / 0 | no capture before start: 48 |
+| EN1 | 67 | 0 | 0 | 19 / 0 / 0 | no capture before start: 67 |
+| EN2 | 112 | 0 | 0 | 36 / 0 / 0 | no capture before start: 112 |
+| ES1 | 57 | 0 | 0 | 18 / 0 / 0 | no capture before start: 57 |
+| FR1 | 42 | 0 | 0 | 9 / 0 / 0 | no capture before start: 42 |
+| IT1 | 61 | 0 | 0 | 20 / 0 / 0 | no capture before start: 61 |
+| NL1 | 52 | 0 | 0 | 15 / 0 / 0 | no capture before start: 52 |
+| PT1 | 38 | 0 | 0 | 16 / 0 / 0 | no capture before start: 38 |
+| TR1 | 30 | 0 | 0 | 12 / 0 / 0 | no capture before start: 30 |
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
 |---|---|---:|---:|---:|---:|
@@ -592,3 +653,5 @@ Stop rule: at every 200 settled listed picks, a rule with at least 30 of them an
 | ECW | Winner | 75% | 0 | — |  | 78.5% [68.2%, 86.1%] |
 | FEC | Winner | 75% | 0 | — |  | 77.0% [67.1%, 84.6%] |
 | ARG_LNB | Winner | 75% | 0 | — |  | 76.9% [61.7%, 87.4%] |
+| JP_B1 | Winner | 75% | 0 | — |  | 80.3% [75.0%, 84.7%] |
+| JP_B2 | Winner | 75% | 0 | — |  | 88.2% [81.2%, 92.9%] |

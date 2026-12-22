@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-22T22:17:33.662132+00:00
+Checked: 2026-12-22T22:39:01.623077+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -27,6 +27,54 @@ Checked: 2026-12-22T22:17:33.662132+00:00
 | 27 Dec 10:30 | KBL | 창원 LG 세이커스 – 고양 소노 스카이거너스 | 80.5–78.0 | 62.8% | not selected |
 | 28 Dec 13:00 | KBL | 원주 DB 프로미 – 수원 KT 소닉붐 | 83.0–80.1 | 62.1% | not selected |
 | 29 Dec 13:00 | KBL | 안양 정관장 레드부스터스 – 창원 LG 세이커스 | 81.0–78.9 | 60.1% | not selected |
+| 25 Dec 13:05 | JP_B1 | 北海道 – 群馬 | 82.7–91.5 | 25.9% | passed |
+| 25 Dec 13:05 | JP_B1 | 宇都宮 – 神戸 | 80.3–73.2 | 74.2% | passed |
+| 26 Dec 07:05 | JP_B1 | 信州 – 長崎 | 74.4–84.9 | 23.3% | passed |
+| 26 Dec 07:10 | JP_B1 | 島根 – 佐賀 | 85.5–76.0 | 77.0% | passed |
+| 26 Dec 08:05 | JP_B1 | A千葉 – A東京 | 70.8–88.6 | 10.9% | passed |
+| 26 Dec 08:05 | JP_B1 | 秋田 – 富山 | 81.8–86.9 | 34.2% | passed |
+| 26 Dec 08:05 | JP_B1 | 名古屋D – 大阪 | 88.4–70.7 | 92.1% | passed |
+| 26 Dec 08:05 | JP_B1 | 滋賀 – 広島 | 80.8–89.1 | 29.7% | passed |
+| 26 Dec 09:05 | JP_B1 | 横浜BC – 仙台 | 72.3–88.6 | 12.4% | passed |
+| 26 Dec 10:05 | JP_B1 | 京都 – 琉球 | 78.7–79.7 | 46.7% | not selected |
+| 26 Dec 11:05 | JP_B1 | 東京SR – 茨城 | 86.5–79.0 | 74.9% | passed |
+| 26 Dec 11:05 | JP_B1 | 川崎 – 千葉J | 83.3–86.1 | 43.0% | not selected |
+| 26 Dec 11:05 | JP_B1 | 三河 – 三遠 | 82.0–82.5 | 49.8% | not selected |
+| 27 Dec 07:35 | JP_B1 | 島根 – 佐賀 | 85.3–75.9 | 76.9% | passed |
+| 27 Dec 08:05 | JP_B1 | 北海道 – 群馬 | 82.7–91.5 | 25.9% | passed |
+| 27 Dec 08:05 | JP_B1 | 秋田 – 富山 | 82.1–87.0 | 34.3% | passed |
+| 27 Dec 08:05 | JP_B1 | A千葉 – A東京 | 70.8–88.6 | 10.9% | passed |
+| 27 Dec 08:05 | JP_B1 | 東京SR – 茨城 | 86.5–79.0 | 74.9% | passed |
+| 27 Dec 08:05 | JP_B1 | 名古屋D – 大阪 | 88.7–70.8 | 92.2% | passed |
+| 27 Dec 08:05 | JP_B1 | 滋賀 – 広島 | 80.8–89.1 | 29.7% | passed |
+| 27 Dec 09:05 | JP_B1 | 宇都宮 – 神戸 | 80.3–73.2 | 74.2% | passed |
+| 27 Dec 09:05 | JP_B1 | 川崎 – 千葉J | 83.6–86.2 | 43.0% | not selected |
+| 27 Dec 09:05 | JP_B1 | 横浜BC – 仙台 | 72.0–88.5 | 12.4% | passed |
+| 27 Dec 09:05 | JP_B1 | 信州 – 長崎 | 74.7–85.0 | 23.4% | passed |
+| 27 Dec 09:05 | JP_B1 | 三河 – 三遠 | 81.7–82.5 | 49.7% | not selected |
+| 27 Dec 09:05 | JP_B1 | 京都 – 琉球 | 78.7–79.7 | 46.7% | not selected |
+| 25 Dec 13:05 | JP_B2 | 福岡 – 鹿児島 | 85.9–82.3 | 66.0% | passed |
+| 26 Dec 07:05 | JP_B2 | 東京Z – 東京U | 70.4–80.0 | 25.2% | passed |
+| 26 Dec 07:05 | JP_B2 | 新潟 – 八王子 | 80.5–71.8 | 76.4% | passed |
+| 26 Dec 08:05 | JP_B2 | 香川 – 愛媛 | 76.0–77.1 | 42.4% | not selected |
+| 26 Dec 08:05 | JP_B2 | 福岡 – 鹿児島 | 86.3–82.9 | 64.3% | not selected |
+| 26 Dec 08:05 | JP_B2 | 熊本 – 埼玉 | 84.1–83.1 | 52.4% | not selected |
+| 26 Dec 09:05 | JP_B2 | 青森 – 岐阜 | 79.8–80.8 | 45.6% | not selected |
+| 26 Dec 09:05 | JP_B2 | 岩手 – 奈良 | 81.7–74.3 | 73.5% | passed |
+| 26 Dec 09:05 | JP_B2 | 福島 – 越谷 | 80.8–92.8 | 19.0% | passed |
+| 26 Dec 09:05 | JP_B2 | 立川 – 静岡 | 79.7–81.2 | 47.6% | not selected |
+| 26 Dec 09:05 | JP_B2 | 金沢 – 横浜EX | 77.8–84.2 | 31.3% | passed |
+| 26 Dec 09:05 | JP_B2 | 徳島 – 岡山 | 75.7–81.0 | 33.6% | passed |
+| 27 Dec 07:05 | JP_B2 | 新潟 – 八王子 | 80.5–71.8 | 76.4% | passed |
+| 27 Dec 07:05 | JP_B2 | 熊本 – 埼玉 | 84.1–83.1 | 52.4% | not selected |
+| 27 Dec 07:35 | JP_B2 | 福島 – 越谷 | 80.8–92.8 | 19.0% | passed |
+| 27 Dec 08:05 | JP_B2 | 岩手 – 奈良 | 81.7–74.3 | 73.5% | passed |
+| 27 Dec 08:05 | JP_B2 | 立川 – 静岡 | 79.7–81.2 | 47.6% | not selected |
+| 27 Dec 08:05 | JP_B2 | 金沢 – 横浜EX | 77.8–84.2 | 31.3% | passed |
+| 27 Dec 08:05 | JP_B2 | 徳島 – 岡山 | 75.7–81.0 | 33.6% | passed |
+| 27 Dec 08:05 | JP_B2 | 香川 – 愛媛 | 76.0–77.1 | 42.4% | not selected |
+| 27 Dec 09:05 | JP_B2 | 青森 – 岐阜 | 79.8–80.8 | 45.6% | not selected |
+| 27 Dec 09:05 | JP_B2 | 東京Z – 東京U | 70.8–80.6 | 23.8% | passed |
 | 25 Dec 14:00 | PBA_GOV | TNT Tropang 5G – NLEX Road Warriors | 108.1–98.8 | 57.7% | not selected |
 | 25 Dec 18:30 | ABA | Dubai Basketball – Bosna BH Telecom | 93.2–78.4 | 88.4% | passed |
 | 26 Dec 18:00 | ABA | U-BT Cluj-Napoca – Partizan Mozzart Bet | 80.1–90.6 | 20.1% | passed |
@@ -116,7 +164,7 @@ Checked: 2026-12-22T22:17:33.662132+00:00
 | 29 Dec 05:00 | NBA | Phoenix Suns – Golden State Warriors | 112.6–109.0 | 59.6% | not selected |
 | 29 Dec 06:30 | NBA | Denver Nuggets – Minnesota Timberwolves | 114.7–111.2 | 59.5% | not selected |
 
-Settled: 688; pending: 244; winner accuracy: 67.7%.
+Settled: 690; pending: 290; winner accuracy: 67.7%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -144,6 +192,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | 401909101 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518156 | pending | — | — | — | — | — | — |
 | 401910122 | final | 118–124 | True | 8.79 | 17.57 | 4.49 | True / True |
+| JP_B2_507503 | pending | — | — | — | — | — | — |
 | ECW_F135329 | final | 75–84 | True | 4.77 | 9.53 | 4.55 | True / True |
 | 401910149 | final | 105–102 | True | 8.77 | 17.54 | 1.11 | True / True |
 | FEC_F135745 | final | 85–64 | True | 8.34 | 16.67 | 11.20 | True / True |
@@ -170,6 +219,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | FEC_F135693 | pending | — | — | — | — | — | — |
 | ARG_LNB_801571d85305d2b334fce72e | pending | — | — | — | — | — | — |
 | ABA_2026_94 | final | 91–85 | True | 4.70 | 9.39 | 6.98 | True / True |
+| JP_B1_506714 | pending | — | — | — | — | — | — |
 | KBL_S49G01N102 | final | 67–70 | True | 10.22 | 20.44 | 1.37 | True / True |
 | E2026_162 | final | 94–77 | True | 5.52 | 5.25 | 11.05 | True / True |
 | KBL_S49G01N91 | final | 86–81 | False | 3.79 | 7.59 | 3.36 | True / True |
@@ -190,6 +240,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | KBL_S49G01N61 | final | 74–84 | False | 8.23 | 12.16 | 16.46 | True / False |
 | 401937109 | pending | — | — | — | — | — | — |
 | ABA_2026_96 | final | 71–102 | True | 10.07 | 14.54 | 20.13 | True / False |
+| JP_B1_506722 | pending | — | — | — | — | — | — |
 | KBL_S49G01N52 | final | 105–102 | False | 17.73 | 35.45 | 4.63 | False / True |
 | ABA_2026_83 | final | 77–61 | True | 14.68 | 29.37 | 7.80 | False / True |
 | KBL_S49G01N56 | final | 86–85 | True | 1.56 | 3.12 | 3.03 | True / True |
@@ -217,6 +268,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | ECW_F135346 | final | 94–68 | True | 12.91 | 9.38 | 25.83 | True / False |
 | ECW_F135305 | final | 74–77 | True | 7.13 | 14.26 | 2.35 | True / True |
 | ECW_F135325 | final | 75–78 | True | 10.04 | 1.61 | 20.08 | True / True |
+| JP_B1_506705 | pending | — | — | — | — | — | — |
 | ARG_LNB_415d59c597dcc9c7adacd838 | final | 78–71 | True | 4.64 | 9.29 | 1.66 | True / True |
 | UKR_2026_N34_UKR_2228_UKR_21058 | final | 98–60 | True | 9.33 | 2.17 | 18.67 | True / False |
 | ARG_LNB_0358b1467edd70a3b9c177e8 | final | 82–83 | False | 3.92 | 7.84 | 2.36 | True / True |
@@ -224,6 +276,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | 401910143 | final | 112–123 | False | 7.93 | 5.95 | 15.87 | True / True |
 | E2026_193 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518163 | pending | — | — | — | — | — | — |
+| JP_B1_506720 | pending | — | — | — | — | — | — |
 | FEC_F135898 | final | 101–55 | True | 9.05 | 12.93 | 18.09 | True / True |
 | UKR_2026_N77_UKR_4656005_UKR_4704541 | final | 83–51 | True | 11.41 | 22.81 | 11.58 | False / True |
 | FEC_F135692 | pending | — | — | — | — | — | — |
@@ -233,6 +286,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | 401910161 | final | 136–103 | True | 12.75 | 17.21 | 25.50 | True / False |
 | ECW_F135306 | final | 89–48 | True | 15.05 | 4.97 | 30.10 | True / False |
 | E2026_182 | final | 101–90 | True | 12.57 | 25.14 | 7.08 | False / True |
+| JP_B1_506711 | pending | — | — | — | — | — | — |
 | FEC_F135744 | final | 89–95 | False | 5.76 | 11.50 | 11.51 | True / True |
 | 401910205 | pending | — | — | — | — | — | — |
 | E2026_168 | final | 78–72 | False | 11.01 | 22.02 | 9.02 | True / True |
@@ -246,7 +300,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | ECW_F135356 | final | 53–65 | True | 16.00 | 32.01 | 4.37 | False / True |
 | TR_BSL_B20261025_TR_BSL_20_TR_BSL_81 | pending | — | — | — | — | — | — |
 | E2026_172 | final | 85–101 | True | 4.46 | 6.19 | 8.93 | True / True |
-| FEC_F135722 | pending | — | — | — | — | — | — |
+| FEC_F135722 | final | 85–78 | False | 7.93 | 4.13 | 15.86 | True / True |
 | FEC_F135773 | final | 100–64 | True | 6.98 | 2.98 | 13.96 | True / True |
 | ECW_F135330 | final | 52–61 | False | 17.82 | 35.64 | 9.72 | False / True |
 | ABA_2026_60 | final | 82–84 | False | 1.75 | 0.96 | 3.50 | True / True |
@@ -256,12 +310,15 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | 401910090 | pending | — | — | — | — | — | — |
 | ABA_2026_91 | final | 78–77 | False | 8.34 | 16.68 | 2.66 | True / True |
 | TR_BSL_BID2026_1518214 | pending | — | — | — | — | — | — |
+| JP_B2_507507 | pending | — | — | — | — | — | — |
+| JP_B1_506719 | pending | — | — | — | — | — | — |
 | 401910206 | pending | — | — | — | — | — | — |
 | KBL_S49G01N75 | final | 94–88 | True | 11.18 | 22.37 | 3.94 | False / True |
 | E2026_166 | final | 99–100 | False | 7.76 | 15.52 | 15.40 | True / False |
 | E2026_80 | final | 74–91 | True | 8.31 | 4.94 | 16.62 | True / False |
 | 401910190 | pending | — | — | — | — | — | — |
 | E2026_134 | final | 79–87 | False | 9.58 | 19.16 | 12.44 | True / True |
+| JP_B1_506718 | pending | — | — | — | — | — | — |
 | 401909100 | pending | — | — | — | — | — | — |
 | FEC_F135798 | final | 113–79 | True | 14.70 | 27.30 | 29.40 | False / False |
 | FEC_F135770 | final | 92–90 | False | 8.89 | 17.78 | 11.07 | True / True |
@@ -277,10 +334,13 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | E2026_159 | final | 83–76 | True | 2.48 | 4.96 | 3.26 | True / True |
 | ARG_LNB_499c8a4a74739166ccd3a80e | final | 88–68 | True | 6.18 | 4.75 | 12.36 | True / True |
 | 401910159 | final | 107–96 | True | 7.78 | 15.56 | 5.92 | True / True |
+| JP_B1_506703 | pending | — | — | — | — | — | — |
+| JP_B1_506716 | pending | — | — | — | — | — | — |
 | E2026_119 | final | 84–79 | False | 5.49 | 6.56 | 10.98 | True / True |
 | ARG_LNB_e4d625d3b8a56fbef7f5a21f | final | 72–81 | False | 7.71 | 3.13 | 15.43 | True / True |
 | FEC_F135735 | final | 69–71 | True | 12.18 | 24.35 | 2.40 | False / True |
 | ECW_F135292 | final | 58–77 | True | 7.16 | 14.32 | 0.63 | True / True |
+| JP_B1_506707 | pending | — | — | — | — | — | — |
 | 401910094 | pending | — | — | — | — | — | — |
 | 401910141 | final | 113–119 | True | 5.46 | 10.92 | 3.09 | True / True |
 | ECW_F135264 | final | 60–70 | True | 5.69 | 11.39 | 7.46 | True / True |
@@ -311,6 +371,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | ABA_2026_90 | final | 73–67 | True | 13.62 | 27.23 | 1.29 | False / True |
 | ARG_LNB_e2fdf789d1e137efe2ed29bc | pending | — | — | — | — | — | — |
 | E2026_115 | final | 91–77 | False | 9.54 | 1.05 | 19.09 | True / False |
+| JP_B2_507509 | pending | — | — | — | — | — | — |
 | E2026_84 | final | 97–83 | True | 5.54 | 4.05 | 11.07 | True / True |
 | ECW_F135310 | final | 102–58 | True | 7.21 | 11.81 | 14.43 | True / True |
 | ECW_F135394 | final | 74–81 | True | 2.56 | 5.12 | 3.31 | True / True |
@@ -326,6 +387,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | FEC_F135688 | final | 112–48 | True | 20.03 | 6.42 | 40.07 | True / False |
 | ABA_2026_123 | pending | — | — | — | — | — | — |
 | ABA_2026_109 | pending | — | — | — | — | — | — |
+| JP_B2_507505 | pending | — | — | — | — | — | — |
 | FEC_F135892 | final | 96–55 | True | 10.73 | 21.46 | 18.34 | False / True |
 | FEC_F135890 | final | 83–85 | True | 1.78 | 1.67 | 3.56 | True / True |
 | FEC_F135709 | final | 84–92 | True | 5.42 | 10.85 | 0.41 | True / True |
@@ -420,15 +482,18 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | ABA_2026_130 | pending | — | — | — | — | — | — |
 | FEC_F135711 | final | 71–70 | True | 8.69 | 17.39 | 4.43 | True / True |
 | E2026_163 | final | 96–83 | True | 2.32 | 0.91 | 4.63 | True / True |
+| JP_B1_506706 | pending | — | — | — | — | — | — |
 | KBL_S49G01N43 | final | 96–89 | True | 8.65 | 17.31 | 4.36 | True / True |
 | E2026_144 | final | 95–85 | True | 6.72 | 13.45 | 1.86 | True / True |
 | FEC_F135801 | final | 78–76 | True | 4.70 | 5.95 | 9.40 | True / True |
 | ARG_LNB_7c6ee42f9608d090468ff69e | pending | — | — | — | — | — | — |
+| JP_B1_506702 | pending | — | — | — | — | — | — |
 | E2026_121 | final | 72–87 | False | 8.65 | 11.43 | 17.29 | True / False |
 | FEC_F135674 | final | 88–82 | False | 4.79 | 4.74 | 9.58 | True / True |
 | KBL_S49G01N109 | final | 82–76 | True | 2.35 | 4.70 | 4.36 | True / True |
 | FEC_F135842 | pending | — | — | — | — | — | — |
 | E2026_106 | final | 105–84 | True | 7.06 | 7.52 | 14.12 | True / True |
+| JP_B2_507508 | pending | — | — | — | — | — | — |
 | 401910177 | pending | — | — | — | — | — | — |
 | KBL_S49G01N123 | pending | — | — | — | — | — | — |
 | ABA_2026_65 | final | 73–67 | True | 13.05 | 26.10 | 5.45 | False / True |
@@ -471,6 +536,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | ABA_2026_80 | final | 79–87 | False | 4.59 | 2.17 | 9.18 | True / True |
 | TR_BSL_BID2026_1518174 | pending | — | — | — | — | — | — |
 | E2026_176 | final | 72–77 | False | 9.53 | 19.05 | 8.59 | True / True |
+| JP_B1_506721 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518216 | pending | — | — | — | — | — | — |
 | FEC_F135796 | final | 89–66 | True | 5.91 | 11.82 | 8.43 | True / True |
 | FEC_F135780 | final | 96–67 | True | 10.68 | 4.46 | 21.35 | True / False |
@@ -491,6 +557,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | E2026_93 | final | 90–93 | False | 4.36 | 6.68 | 8.71 | True / True |
 | FEC_F135733 | final | 69–67 | False | 12.96 | 25.93 | 10.26 | False / True |
 | TR_BSL_BID2026_1518206 | final | 78–67 | True | 9.53 | 19.05 | 7.15 | True / True |
+| JP_B1_506710 | pending | — | — | — | — | — | — |
 | UKR_2026_N29_UKR_4704541_UKR_4656005 | final | 64–75 | True | 6.99 | 13.98 | 6.87 | True / True |
 | UKR_2026_N73_UKR_2233_UKR_21058 | final | 73–56 | True | 17.50 | 34.99 | 0.85 | False / True |
 | ARG_LNB_fd8be0313b750577ad6d2d36 | final | 74–87 | False | 7.23 | 3.09 | 14.47 | True / True |
@@ -519,6 +586,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | KBL_S49G01N112 | pending | — | — | — | — | — | — |
 | FEC_F135734 | final | 103–86 | True | 10.98 | 21.95 | 12.01 | False / True |
 | FEC_F135736 | final | 105–96 | True | 17.62 | 35.23 | 5.99 | False / True |
+| JP_B1_506717 | pending | — | — | — | — | — | — |
 | 401910109 | pending | — | — | — | — | — | — |
 | FEC_F135686 | final | 70–73 | False | 11.02 | 22.04 | 11.09 | False / True |
 | E2026_167 | final | 77–84 | False | 4.99 | 9.98 | 7.33 | True / True |
@@ -546,6 +614,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | FEC_F135783 | pending | — | — | — | — | — | — |
 | 401910145 | final | 108–119 | False | 7.81 | 9.70 | 15.62 | True / True |
 | E2026_107 | final | 101–72 | True | 9.46 | 3.65 | 18.91 | True / False |
+| JP_B1_506699 | pending | — | — | — | — | — | — |
 | ABA_2026_85 | final | 69–71 | False | 12.97 | 25.95 | 4.71 | False / True |
 | E2026_194 | pending | — | — | — | — | — | — |
 | ECW_F135275 | final | 74–63 | True | 8.74 | 7.85 | 17.49 | True / True |
@@ -561,9 +630,12 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | 401910114 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518189 | pending | — | — | — | — | — | — |
 | ABA_2026_99 | final | 101–100 | True | 15.24 | 30.47 | 3.77 | False / True |
+| JP_B2_507512 | pending | — | — | — | — | — | — |
 | 401910175 | pending | — | — | — | — | — | — |
+| JP_B2_507511 | pending | — | — | — | — | — | — |
 | KBL_S49G01N69 | final | 80–87 | True | 5.55 | 11.11 | 6.63 | True / True |
 | FEC_F135677 | final | 96–59 | True | 9.85 | 10.16 | 19.69 | True / True |
+| JP_B1_506700 | pending | — | — | — | — | — | — |
 | ARG_LNB_fe0b88541acedfb9c2c6e856 | pending | — | — | — | — | — | — |
 | FEC_F135795 | final | 101–100 | False | 15.06 | 30.12 | 4.06 | False / True |
 | FEC_F135839 | final | 109–105 | True | 22.08 | 44.16 | 2.80 | False / True |
@@ -601,6 +673,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | 401910208 | pending | — | — | — | — | — | — |
 | ECW_F135341 | final | 66–85 | True | 6.44 | 5.28 | 12.88 | True / True |
 | E2026_178 | final | 97–106 | False | 13.56 | 27.12 | 15.99 | False / False |
+| JP_B1_506708 | pending | — | — | — | — | — | — |
 | E2026_81 | final | 103–73 | True | 10.83 | 3.09 | 21.65 | True / False |
 | 401910137 | final | 97–101 | True | 9.03 | 18.05 | 1.40 | True / True |
 | ECW_F135361 | final | 74–60 | True | 5.42 | 10.84 | 8.52 | True / True |
@@ -632,6 +705,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | TR_BSL_BID2026_1518199 | final | 88–81 | True | 2.55 | 0.24 | 5.09 | True / True |
 | FEC_F135872 | pending | — | — | — | — | — | — |
 | FEC_F135855 | final | 94–86 | False | 6.56 | 8.98 | 13.12 | True / True |
+| JP_B2_507522 | pending | — | — | — | — | — | — |
 | E2026_111 | final | 80–75 | True | 8.85 | 17.71 | 2.93 | True / True |
 | ARG_LNB_f6200694d43c12798e6c98ca | final | 122–89 | True | 24.04 | 48.08 | 27.05 | False / False |
 | FEC_F135893 | final | 66–71 | False | 12.14 | 24.27 | 24.00 | False / False |
@@ -669,6 +743,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | KBL_S49G01N105 | final | 85–83 | True | 5.38 | 10.75 | 1.17 | True / True |
 | UKR_2026_N79_UKR_4657261_UKR_21058 | pending | — | — | — | — | — | — |
 | FEC_F135827 | final | 68–74 | False | 12.31 | 24.62 | 17.31 | False / True |
+| JP_B1_506713 | pending | — | — | — | — | — | — |
 | ABA_2026_87 | final | 85–93 | False | 5.98 | 4.22 | 11.97 | True / True |
 | ABA_2026_77 | final | 93–75 | True | 2.05 | 2.09 | 4.10 | True / True |
 | ABA_2026_92 | final | 85–68 | True | 7.32 | 14.64 | 0.40 | True / True |
@@ -683,7 +758,10 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | UKR_2026_N80_UKR_4656005_UKR_4704541 | pending | — | — | — | — | — | — |
 | ABA_2026_103 | pending | — | — | — | — | — | — |
 | FEC_F135857 | final | 76–80 | False | 7.17 | 8.57 | 14.33 | True / True |
+| JP_B2_507502 | pending | — | — | — | — | — | — |
+| JP_B1_506712 | pending | — | — | — | — | — | — |
 | 401910176 | pending | — | — | — | — | — | — |
+| JP_B1_506704 | pending | — | — | — | — | — | — |
 | ABA_2026_64 | final | 93–102 | False | 12.58 | 25.15 | 19.52 | False / False |
 | UKR_2026_N54_UKR_4680419_UKR_334833 | pending | — | — | — | — | — | — |
 | KBL_S49G01N103 | final | 71–79 | False | 5.57 | 11.13 | 9.98 | True / True |
@@ -714,6 +792,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | TR_BSL_BID2026_1518175 | pending | — | — | — | — | — | — |
 | ECW_F135405 | final | 88–79 | False | 7.98 | 13.84 | 15.97 | True / True |
 | FEC_F135864 | final | 77–69 | True | 12.26 | 24.53 | 6.19 | False / True |
+| JP_B2_507520 | pending | — | — | — | — | — | — |
 | ABA_2026_76 | final | 81–74 | False | 7.80 | 3.47 | 15.61 | True / False |
 | FEC_F135888 | final | 65–97 | True | 12.95 | 9.55 | 25.90 | True / False |
 | TR_BSL_BID2026_1518207 | final | 100–79 | True | 8.64 | 11.30 | 17.27 | True / False |
@@ -734,12 +813,14 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | ABA_2026_98 | final | 97–80 | True | 7.52 | 15.03 | 7.27 | True / True |
 | E2026_136 | final | 91–95 | False | 4.60 | 9.20 | 4.07 | True / True |
 | ABA_2026_102 | final | 78–89 | True | 2.66 | 5.32 | 2.41 | True / True |
+| JP_B1_506709 | pending | — | — | — | — | — | — |
 | KBL_S49G01N66 | final | 94–83 | True | 3.51 | 6.29 | 7.01 | True / True |
 | ARG_LNB_a9b4af9b2996c63bc6b36dac | final | 76–77 | True | 4.27 | 8.54 | 1.94 | True / True |
 | ARG_LNB_22313fed11c910d85ee93a52 | final | 42–75 | False | 23.26 | 46.51 | 38.43 | False / False |
 | FEC_F135856 | final | 97–96 | True | 11.61 | 23.23 | 5.84 | False / True |
 | 401910142 | final | 116–131 | False | 13.45 | 26.91 | 16.56 | False / True |
 | ECW_F135402 | final | 55–92 | True | 6.83 | 0.83 | 13.67 | True / True |
+| JP_B1_506715 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518212 | pending | — | — | — | — | — | — |
 | ABA_2026_112 | final | 75–70 | False | 11.32 | 22.65 | 9.82 | True / True |
 | KBL_S49G01N60 | final | 85–91 | True | 7.67 | 15.34 | 2.64 | True / True |
@@ -793,6 +874,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | E2026_91 | final | 112–115 | False | 27.31 | 54.61 | 8.57 | False / True |
 | ABA_2026_114 | final | 72–88 | False | 9.21 | 13.15 | 18.42 | True / False |
 | E2026_190 | pending | — | — | — | — | — | — |
+| JP_B2_507514 | pending | — | — | — | — | — | — |
 | 401910173 | pending | — | — | — | — | — | — |
 | 401910140 | final | 104–131 | True | 10.46 | 12.00 | 20.91 | True / False |
 | FEC_F135753 | final | 85–86 | False | 13.80 | 10.26 | 27.61 | True / False |
@@ -817,6 +899,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | 401910119 | final | 108–120 | False | 8.74 | 9.33 | 17.48 | True / True |
 | FEC_F135885 | final | 88–91 | False | 4.17 | 7.16 | 8.33 | True / True |
 | FEC_F135834 | final | 83–81 | True | 2.98 | 2.88 | 5.96 | True / True |
+| JP_B2_507518 | pending | — | — | — | — | — | — |
 | ARG_LNB_2fd54e6bc8281197ec73d99a | final | 80–85 | False | 4.44 | 8.56 | 8.88 | True / True |
 | TR_BSL_BID2026_1518191 | pending | — | — | — | — | — | — |
 | 401910153 | final | 119–107 | True | 3.16 | 6.33 | 4.98 | True / True |
@@ -866,12 +949,14 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | ARG_LNB_4c69f86a9670f93503eb6898 | final | 95–94 | True | 14.64 | 29.27 | 2.63 | False / True |
 | 401910183 | pending | — | — | — | — | — | — |
 | FEC_F135853 | final | 78–83 | False | 6.56 | 6.70 | 13.11 | True / True |
+| JP_B2_507519 | pending | — | — | — | — | — | — |
 | UKR_2026_N81_UKR_4680419_UKR_2226 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518204 | final | 92–98 | True | 12.72 | 25.43 | 1.19 | False / True |
 | FEC_F135809 | final | 84–86 | False | 3.60 | 6.79 | 7.20 | True / True |
 | E2026_122 | final | 74–80 | True | 12.13 | 24.27 | 3.45 | False / True |
 | E2026_129 | final | 91–87 | True | 6.07 | 12.15 | 3.73 | True / True |
 | 401910148 | final | 106–114 | False | 5.60 | 3.42 | 11.19 | True / True |
+| JP_B1_506698 | pending | — | — | — | — | — | — |
 | ECW_F135350 | final | 86–80 | False | 13.40 | 15.24 | 26.81 | True / False |
 | FEC_F135781 | pending | — | — | — | — | — | — |
 | 401910131 | final | 111–108 | True | 3.90 | 7.80 | 3.19 | True / True |
@@ -893,6 +978,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | ECW_F135380 | final | 77–72 | True | 3.57 | 0.33 | 7.14 | True / True |
 | ARG_LNB_5d8d8b5a81d51065b6dfd1fe | final | 93–57 | True | 16.16 | 10.31 | 32.33 | True / False |
 | FEC_F135682 | final | 104–62 | True | 10.42 | 5.23 | 20.85 | True / True |
+| JP_B2_507501 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518159 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518193 | pending | — | — | — | — | — | — |
 | FEC_F135831 | final | 101–75 | True | 9.40 | 15.24 | 18.80 | True / True |
@@ -919,9 +1005,11 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | ABA_2026_78 | final | 85–77 | True | 5.29 | 10.57 | 0.50 | True / True |
 | ARG_LNB_5b25a6f726a746d798a25045 | final | 86–82 | True | 3.08 | 6.15 | 1.01 | True / True |
 | 401938680 | pending | — | — | — | — | — | — |
+| JP_B2_507516 | pending | — | — | — | — | — | — |
 | ABA_2026_122 | pending | — | — | — | — | — | — |
 | FEC_F135835 | final | 104–105 | True | 21.76 | 43.51 | 8.27 | False / True |
 | FEC_F135883 | final | 83–99 | True | 10.22 | 20.44 | 2.26 | False / True |
+| JP_B2_507521 | pending | — | — | — | — | — | — |
 | 401910157 | final | 101–116 | True | 6.87 | 7.24 | 13.75 | True / True |
 | ECW_F135270 | final | 53–85 | True | 4.02 | 3.09 | 8.05 | True / True |
 | FEC_F135867 | final | 79–66 | True | 8.42 | 16.84 | 10.98 | True / True |
@@ -931,7 +1019,9 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | 401910116 | pending | — | — | — | — | — | — |
 | ABA_2026_118 | final | 79–87 | False | 6.68 | 1.63 | 13.36 | True / True |
 | ARG_LNB_1b80043e39533ec926bc9906 | final | 83–66 | True | 6.31 | 8.92 | 12.63 | True / True |
+| JP_B2_507513 | pending | — | — | — | — | — | — |
 | FEC_F135797 | final | 81–64 | True | 9.65 | 19.30 | 15.36 | True / True |
+| JP_B2_507510 | pending | — | — | — | — | — | — |
 | E2026_103 | final | 80–73 | False | 14.56 | 29.13 | 10.11 | False / True |
 | UKR_2026_N71_UKR_2228_UKR_2233 | final | 87–77 | True | 5.05 | 10.11 | 0.45 | True / True |
 | ABA_2026_116 | final | 79–94 | True | 0.82 | 1.64 | 0.57 | True / True |
@@ -948,6 +1038,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | KBL_S49G01N76 | final | 86–82 | True | 2.57 | 5.15 | 1.58 | True / True |
 | E2026_110 | final | 74–76 | False | 10.17 | 20.33 | 7.45 | True / True |
 | ABA_2026_74 | final | 79–100 | False | 11.55 | 19.21 | 23.11 | True / False |
+| JP_B2_507506 | pending | — | — | — | — | — | — |
 | E2026_183 | final | 85–93 | True | 0.83 | 0.52 | 1.66 | True / True |
 | FEC_F135685 | final | 75–91 | True | 3.90 | 0.42 | 7.80 | True / True |
 | FEC_F135775 | final | 85–79 | True | 4.58 | 0.63 | 9.16 | True / True |
@@ -963,13 +1054,14 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | KBL_S49G01N99 | final | 83–69 | True | 6.90 | 4.54 | 13.79 | True / True |
 | ARG_LNB_2bc6c20f33b962fd2ac804df | final | 76–85 | False | 5.04 | 0.05 | 10.07 | True / True |
 | FEC_F135817 | final | 83–97 | False | 10.30 | 13.75 | 20.60 | True / True |
-| FEC_F135811 | pending | — | — | — | — | — | — |
+| FEC_F135811 | final | 72–97 | True | 3.00 | 6.00 | 5.70 | True / True |
 | ARG_LNB_46e9cec1fbabd3d2216ba58c | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518218 | pending | — | — | — | — | — | — |
 | FEC_F135678 | final | 112–92 | True | 18.66 | 37.31 | 12.02 | False / True |
 | KBL_S49G01N96 | final | 69–64 | False | 9.99 | 19.99 | 3.99 | True / True |
 | FEC_F135794 | final | 91–62 | False | 18.18 | 10.59 | 36.36 | True / False |
 | ECW_F135358 | final | 49–79 | True | 13.91 | 16.36 | 27.83 | True / False |
+| JP_B2_507517 | pending | — | — | — | — | — | — |
 | E2026_100 | final | 57–62 | False | 26.82 | 53.63 | 12.77 | False / True |
 | FEC_F135869 | final | 87–78 | True | 0.86 | 0.04 | 1.73 | True / True |
 | E2026_187 | pending | — | — | — | — | — | — |
@@ -978,6 +1070,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | KBL_S49G01N116 | pending | — | — | — | — | — | — |
 | E2026_157 | final | 104–117 | False | 22.25 | 44.50 | 20.74 | False / False |
 | E2026_169 | final | 89–76 | True | 5.74 | 2.45 | 11.49 | True / True |
+| JP_B2_507504 | pending | — | — | — | — | — | — |
 | FEC_F135742 | final | 79–78 | True | 6.88 | 4.09 | 13.77 | True / True |
 | ECW_F135296 | final | 73–62 | True | 7.85 | 8.26 | 15.69 | True / True |
 | ARG_LNB_71dce49dc9c0bad69da97053 | pending | — | — | — | — | — | — |
@@ -1034,6 +1127,7 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | TR_BSL_B20261025_TR_BSL_11_TR_BSL_4 | pending | — | — | — | — | — | — |
 | ECW_F135366 | final | 55–70 | True | 10.25 | 20.49 | 10.89 | True / True |
 | ARG_LNB_5d519df30f91073904f7b1db | final | 72–78 | True | 4.10 | 8.20 | 2.44 | True / True |
+| JP_B1_506697 | pending | — | — | — | — | — | — |
 | ARG_LNB_8732af8af7a33993d2cc47c6 | final | 75–72 | True | 5.93 | 11.86 | 1.73 | True / True |
 | KBL_S49G01N58 | final | 92–81 | True | 5.10 | 10.18 | 10.21 | True / True |
 | 401910168 | final | 88–126 | False | 19.10 | 12.07 | 38.21 | True / False |
@@ -1048,61 +1142,15 @@ Settled: 688; pending: 244; winner accuracy: 67.7%.
 | FEC_F135703 | final | 76–78 | False | 5.96 | 7.00 | 11.92 | True / True |
 | FEC_F135710 | final | 103–66 | True | 14.58 | 4.47 | 29.17 | True / False |
 | TR_BSL_BID2026_1518164 | pending | — | — | — | — | — | — |
+| JP_B2_507515 | pending | — | — | — | — | — | — |
 | UKR_2026_N15_UKR_4638193_UKR_2226 | final | 65–81 | False | 9.53 | 10.34 | 19.06 | True / False |
 | 401910200 | pending | — | — | — | — | — | — |
+| JP_B1_506701 | pending | — | — | — | — | — | — |
 | E2026_68 | final | 105–85 | True | 8.46 | 16.91 | 11.67 | True / True |
 | E2026_70 | final | 61–64 | False | 23.71 | 47.42 | 12.06 | False / True |
 
 ## Unresolved inputs
 
-- JP_B1_506697: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506698: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506704: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506709: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506699: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506700: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506706: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506707: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506703: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506708: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506701: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506702: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506705: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506722: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506710: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506711: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506713: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506714: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506719: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506720: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506712: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506715: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506716: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506717: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506718: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B1_506721: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507519: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507507: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507511: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507517: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507520: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507521: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507501: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507503: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507505: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507509: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507513: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507515: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507512: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507522: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507506: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507504: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507510: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507514: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507516: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507518: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507502: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
-- JP_B2_507508: B.PREMIER/B.ONE are separate 2026-27 competitions; legacy B1/B2 model transfer is not validated
 - FEC_F135873: Fixture changed; original forecast retained, manual review required
 - FEC_F135901: Fixture changed; original forecast retained, manual review required
 - FEC_F135691: Fixture changed; original forecast retained, manual review required
