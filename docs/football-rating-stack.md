@@ -78,4 +78,22 @@ Nearly half of the gain is recalibration of the current model. Pi-ratings give m
 - TR1 has 75 games, all from the first part of the season. Rest days ignore cups and European games.
 - Archive results have day precision and no verified publication time.
 
-Evidence: [selection.json](kanit/football_rating_stack/selection.json), [evidence.json](kanit/football_rating_stack/evidence.json). Nothing is wired into live forecasts.
+Evidence: [selection.json](kanit/football_rating_stack/selection.json), [evidence.json](kanit/football_rating_stack/evidence.json). Published forecasts do not use the stack.
+
+## Prospective shadow run
+
+Registered on 2026-12-22, before any pair was written. Code: `scripts/run_football_stack_shadow.py` and `src/bbtahmin/football_rating_stack.py`.
+
+- **Start.** 2026-12-24T00:00:00Z. No pair is written earlier.
+- **Decision.** One primary read, all ten leagues together, at 500 settled pairs. It uses the first 500 by kickoff at the first run that has them, and is saved once in `primary_read.json`. Promote only if the 95% interval of the log loss gain excludes zero and correct 1X2 picks do not fall. Every other number, earlier or later, is descriptive. Nothing is promoted automatically.
+- **Coefficients.** `pi_elo_context` with penalty 100, fitted once on 36,539 games through 2025-26 (2025 for BR1) and never refitted. File: [coefficients-v1.json](kanit/football_rating_stack/coefficients-v1.json), sha256 `5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77`. Another version needs a new ledger and a new registration.
+- **Pairs.** Each day, every frozen football forecast of these leagues whose game has not started gets one record in `data/football_stack_shadow/forecasts/`: the base probabilities copied from the frozen forecast, the stack probabilities, their inputs, hashes and the write time. The first record wins. A date-only fixture needs a later UTC day. Fixtures under review, and forecasts by another base model, are skipped with a reason.
+- **Information.** Ratings use finals dated before the training cutoff of the frozen base forecast, so the stack never knows a result that the base could not know. League games dated between that cutoff and the match count for rest and stage by date only. The misdated July 2019 rows are left out here too.
+- **Results.** The finals accepted by the live scorecard from the football ledger. Disputed, reviewed and date-only games stay unsettled.
+
+Forecasts are frozen up to seven days ahead, so ratings are older here than in the study, where they ran to the day before the match. The gain may be smaller for that reason. The report is `data/football_stack_shadow/latest.md` after the first run.
+
+```sh
+python scripts/evaluate_football_rating_stack.py fit --cache CACHE   # done once
+python -m scripts.run_football_stack_shadow --output FOLDER
+```

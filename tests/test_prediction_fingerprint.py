@@ -39,6 +39,7 @@ NON_PREDICTION = {
     'football/storage.py': 'Collector-side archive validation and writes.',
     'football/turkey_second.py': 'Historical football archive import.',
     'football_calibration_report.py': 'Post-hoc calibration reporting on the settled football ledger.',
+    'football_rating_stack.py': 'Shadow-run ratings and stack; never supplies a published probability.',
     'forecast_exchange.py': 'Offline validation and comparison of finished forecast deliveries.',
     'four_factors.py': 'Historical feature ablation outside the pregame forecast paths.',
     'live.py': 'Separate in-game prediction models.',
