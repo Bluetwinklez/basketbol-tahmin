@@ -169,6 +169,133 @@ def select(cache):
             shown["n"], round(shown["hit_rate"], 3), [round(v, 3) for v in shown["ci95"]]))
 
 
+def one_per_game(picks, order):
+    """Keep one market per game, the pair with the highest value in order."""
+    if picks.empty:
+        return picks
+    rank = [order[pair] for pair in zip(picks.league, picks.market)]
+    picks = picks.assign(rank=rank).sort_values(["rank", "market"], ascending=False)
+    return picks.drop_duplicates(["league", "event_id"])
+
+
+def pooled(picks, order):
+    chosen = one_per_game(picks, order)
+    return dict(**summary(chosen),
+                by_sport={sport: summary(part) for sport, part in chosen.groupby("sport")},
+                by_league={league: summary(part) for league, part in chosen.groupby("league")},
+                without_one_per_game=summary(picks))
+
+
+def live_rows():
+    """Every scored ledger game as pick rows. Retrospective: these results were already public."""
+    from bbtahmin.live_scorecard import _basketball_games, _football_games
+    from scripts.live_scorecard import load_inputs
+    basketball, checks, football, report, evidence, _ = load_inputs(ROOT)
+    games = [("basketball", game) for game in _basketball_games(basketball, checks)[0]]
+    games += [("football", game) for game in _football_games(football, report, evidence)[0]]
+    rows = []
+    for sport, game in games:
+        home, away = game.final_score
+        for market, (pick, probability) in candidates(sport, game.prediction).items():
+            rows.append(dict(sport=sport, league=game.league, event_id=game.event_id, market=market, pick=pick,
+                             probability=probability, hit=hit(market, pick, home, away), home_or_draw=home >= away,
+                             gate=sport == "football" or bool(game.prediction.get("selection_eligible")),
+                             model=game.prediction["model"].split("/")[0]))
+    return pd.DataFrame(rows)
+
+
+def models(league):
+    from bbtahmin import asia_model, competition_model, regional_model
+    from bbtahmin.tahmin import MODELLER
+    if league in FOOTBALL:
+        return ["football-opponent-v1"]
+    if league in ("E", "NBA"):
+        return list(MODELLER)
+    return [next(module.SPEC for module in (asia_model, competition_model, regional_model) if league in module.CODES)]
+
+
+def confirm(cache, registered):
+    selection = json.loads((OUTPUT / "selection.json").read_text(encoding="utf-8"))
+    frames, live = read(cache), live_rows()
+    pairs, seen, seen_live = [], [], []
+    for pair in selection["pairs"]:
+        if pair["threshold"] is None:
+            continue
+        league, market = pair["league"], pair["market"]
+        season = frames[league][frames[league].season == confirm_season(league)]
+        picks = selected(season[season.market == market], pair["threshold"])
+        result = summary(picks, market)
+        days = (pd.to_datetime(season.date.max()) - pd.to_datetime(season.date.min())).days + 1
+        games = season.event_id.nunique()
+        result.update(season=confirm_season(league), games=games, coverage=len(picks) / games,
+                      picks_per_week=len(picks) / (days / 7), picks=picks.pick.value_counts().to_dict())
+        if result["n"] < MIN_CONFIRM:
+            status = "unconfirmed"
+        elif result["hit_rate"] < TARGET:
+            status = "failed"
+        elif market == "double_chance" and result["hit_rate"] < result["home_or_draw_rate"]:
+            status = "failed"
+        else:
+            status = "passed"
+        ledger = live[(live.league == league) & (live.market == market) & live.model.isin(models(league))]
+        ledger = selected(ledger, pair["threshold"])
+        pairs.append(dict(pair, confirm=result, status=status, models=models(league),
+                          production_model_covers_2026_27=league not in NO_CURRENT_MODEL,
+                          live=dict(gated=summary(ledger[ledger.gate], market), all=summary(ledger, market))))
+        seen.append(picks)
+        seen_live.append(ledger)
+
+    def pool(chosen, frames, order):
+        parts = [frame for pair, frame in zip(pairs, frames) if chosen(pair)]
+        ranks = {(pair["league"], pair["market"]): order(pair) for pair in pairs}
+        return pooled(pd.concat(parts), ranks) if parts else None
+
+    def select_bound(pair):
+        return pair["select"]["ci95"][0]
+
+    def confirm_bound(pair):
+        return pair["confirm"]["ci95"][0] if pair["confirm"]["n"] else 0.
+
+    def current(pair):
+        return pair["production_model_covers_2026_27"]
+
+    def published(pair):
+        return current(pair) and pair["status"] == "passed"
+
+    gated = [frame[frame.gate] for frame in seen_live]
+    evidence = dict(
+        spec="target-picks-evidence-v1", protocol="docs/target-picks.md",
+        games_by_season=selection["games_by_season"], pairs=pairs,
+        not_selected=[pair for pair in selection["pairs"] if pair["threshold"] is None],
+        pooled_confirm=dict(
+            headline=pool(current, seen, select_bound),
+            headline_with_japan=pool(lambda pair: True, seen, select_bound),
+            after_dropping_failures_not_clean=pool(published, seen, confirm_bound)),
+        pooled_live=dict(all_selected_rules=pool(current, gated, select_bound),
+                         published_rules=pool(published, gated, confirm_bound),
+                         published_rules_without_data_gate=pool(published, seen_live, confirm_bound)),
+    )
+    save("evidence.json", evidence)
+    from bbtahmin.prospective import canonical
+    import hashlib
+    evidence = json.loads((OUTPUT / "evidence.json").read_text(encoding="utf-8"))
+    keep = ("n", "hits", "hit_rate", "ci95", "mean_probability")
+    save("policy.json", dict(
+        spec="target-picks-policy-v1", registered_at_utc=registered, target_hit_rate=TARGET,
+        evidence=dict(file="evidence.json", canonical_sha256=hashlib.sha256(canonical(evidence)).hexdigest()),
+        rules=[dict({key: pair[key] for key in ("sport", "league", "market", "threshold", "models")},
+                    select={key: pair["select"][key] for key in keep},
+                    confirm={key: pair["confirm"][key] for key in ("season", *keep)})
+               for pair in evidence["pairs"] if published(pair)]))
+    for pair in evidence["pairs"]:
+        print(pair["league"], pair["market"], pair["threshold"], pair["status"],
+              *[(row["n"], row["hit_rate"] and round(row["hit_rate"], 3), row["mean_probability"] and round(row["mean_probability"], 3))
+                for row in (pair["select"], pair["confirm"], pair["live"]["gated"], pair["live"]["all"])])
+    for group in ("pooled_confirm", "pooled_live"):
+        for name, row in evidence[group].items():
+            print(group, name, row and {key: row[key] for key in ("n", "hits", "hit_rate", "ci95")})
+
+
 def save(name, value):
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / name).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
@@ -176,9 +303,10 @@ def save(name, value):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("collect", "select"))
+    parser.add_argument("step", choices=("collect", "select", "confirm"))
     parser.add_argument("--league", choices=(*BASKETBALL, *FOOTBALL), nargs="+", default=[*BASKETBALL, *FOOTBALL])
     parser.add_argument("--cache", type=Path, required=True, help="Folder outside the repository")
+    parser.add_argument("--registered", help="Policy start (UTC), later than the merge")
     options = parser.parse_args()
     options.cache.mkdir(parents=True, exist_ok=True)
     if options.step == "collect":
@@ -186,5 +314,9 @@ if __name__ == "__main__":
         with threadpool_limits(limits=1):
             for code in options.league:
                 collect(code, options.cache)
-    else:
+    elif options.step == "select":
         select(options.cache)
+    else:
+        if not options.registered or pd.Timestamp(options.registered) <= pd.Timestamp.now(tz="UTC"):
+            parser.error("--registered must be a future UTC time")
+        confirm(options.cache, options.registered)

@@ -81,11 +81,17 @@ jobs:
         if: always() && steps.football.outcome == 'success'
         continue-on-error: true
         run: python scripts/live_scorecard.py --output "$RUNNER_TEMP/live-scorecard"
+      - name: Write the target pick list
+        id: target_picks
+        if: always() && steps.football.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/target_picks.py --output "$RUNNER_TEMP/target-picks"
       - name: Preserve data and earliest forecasts even on partial failure
         id: persist
         if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && steps.shadow.outcome == 'success' && steps.football.outcome == 'success'
         env:
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
+          TARGET_PICKS_OUTCOME: ${{ steps.target_picks.outcome }}
           LIGUE1_SHADOW_OUTCOME: ${{ steps.ligue1_shadow.outcome }}
         run: |
           git config user.name 'github-actions[bot]'
@@ -97,6 +103,10 @@ jobs:
           git add data/ docs/kanit/competitions/ docs/kanit/asia_data/
           if [ "$SCORECARD_OUTCOME" = success ]; then
             cp "$RUNNER_TEMP/live-scorecard/scorecard.json" "$RUNNER_TEMP/live-scorecard/scorecard.md" docs/kanit/live_scorecard/
+            git add docs/kanit/live_scorecard/
+          fi
+          if [ "$TARGET_PICKS_OUTCOME" = success ]; then
+            cp "$RUNNER_TEMP/target-picks/target_picks.json" "$RUNNER_TEMP/target-picks/target_picks.md" docs/kanit/live_scorecard/
             git add docs/kanit/live_scorecard/
           fi
           if git diff --cached --quiet; then exit 0; fi
@@ -132,7 +142,7 @@ jobs:
             docs/kanit/asia_data/
             docs/kanit/competitions/*_collection.json
       - name: Surface incomplete source refresh
-        if: always() && (steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.ligue1_shadow.outcome == 'failure' || steps.football.outcome == 'failure' || steps.scorecard.outcome == 'failure')
+        if: always() && (steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.ligue1_shadow.outcome == 'failure' || steps.football.outcome == 'failure' || steps.scorecard.outcome == 'failure' || steps.target_picks.outcome == 'failure')
         shell: bash
         env:
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}
@@ -143,6 +153,7 @@ jobs:
           LIGUE1_SHADOW_OUTCOME: ${{ steps.ligue1_shadow.outcome }}
           FOOTBALL_OUTCOME: ${{ steps.football.outcome }}
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
+          TARGET_PICKS_OUTCOME: ${{ steps.target_picks.outcome }}
         run: |
           {
             echo '### Sports refresh incomplete'
@@ -160,6 +171,7 @@ jobs:
             printf '| Ligue 1 Davidson–Elo shadow | %s |\n' "$LIGUE1_SHADOW_OUTCOME"
             printf '| Football forecasts | %s |\n' "$FOOTBALL_OUTCOME"
             printf '| Live forecast scorecard | %s |\n' "$SCORECARD_OUTCOME"
+            printf '| Target pick list | %s |\n' "$TARGET_PICKS_OUTCOME"
             echo
             echo 'Inspect the failed stage logs and the `sports-refresh-evidence` artifact before retrying. Historical archives do not establish current fixture coverage.'
           } >> "$GITHUB_STEP_SUMMARY"
