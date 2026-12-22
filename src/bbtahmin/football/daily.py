@@ -151,11 +151,18 @@ def run(days=7, output='rapor/football', root=ROOT, now=None, model_variant=None
         if review and not hold and fixture.get('verified_start_utc') and pd.Timestamp(fixture['verified_start_utc'])==pd.Timestamp(review['observed_start_utc']) and fixture['date']==review['observed_start_utc'][:10]:
             review=None  # This new immutable record already used the checked time.
         if g and g['status']=='final' and g['date']<today and not review:
-            if any(g[k]!=fixture[k] for k in ('home','away','date','league')): raise ValueError('Result identity mismatch')
-            result=score(record['prediction'],int(g['home_goals']),int(g['away_goals']))
-            result.update(verification='community_source_final_not_official',source_url=g['source_url'])
-            settled.append(result)
-        else: pending+=1
+            stale_date=g['date']!=fixture['date'] and g['date']==fixture.get('source_original_date')
+            if any(g[k]!=fixture[k] for k in ('home','away','league')) or (g['date']!=fixture['date'] and not stale_date):
+                raise ValueError('Result identity mismatch')
+            if stale_date:
+                # One moved match must not stop the ledger; it is not scored until the archive date is corrected.
+                skipped.append(dict(record=str(path),event_id=fixture['event_id'],
+                                    reason='Archive final still has the pre-correction date; verified date correction required'))
+            else:
+                result=score(record['prediction'],int(g['home_goals']),int(g['away_goals']))
+                result.update(verification='community_source_final_not_official',source_url=g['source_url'])
+                settled.append(result)
+        if result is None: pending+=1
         forecasts.append(dict(fixture=fixture,prediction=record['prediction'],recorded_at_utc=record['recorded_at_utc'],
                               status='fixture_review_required' if review else 'publisher_final' if result else 'pending',result=result,
                               fixture_review=review))
