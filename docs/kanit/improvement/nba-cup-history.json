@@ -1,0 +1,83 @@
+{
+  "archived_classification": {
+    "NBA_202312090LAL": "normal",
+    "NBA_202412170OKC": "normal",
+    "NBA_202512160NYK": "normal"
+  },
+  "brier": "binary mean squared error",
+  "combined": {
+    "full": {
+      "accuracy": 0.667479674796748,
+      "brier": 0.20951931693288992,
+      "log_loss": 0.6058398394714328
+    },
+    "games": 3690,
+    "largest_change_pp": 3.2828112286113873,
+    "winner_flips": 6,
+    "without": {
+      "accuracy": 0.667479674796748,
+      "brier": 0.20945900203532067,
+      "log_loss": 0.6056786714330844
+    }
+  },
+  "input_sha256": {
+    "maclar.parquet": "b47d00dbc49469d0511f23e1f2282a123e40302cca080aa3e6dcd85e619262b4",
+    "nba_mac_baglami.parquet": "0583b22db2a7b0a2638090c59133d15e7acc78ecec9714fd85b5e35d35aea148"
+  },
+  "model": "Fixed chronological MOV Elo; intervention is championship updates only",
+  "parameters": {
+    "advantage": 50,
+    "alpha": 0.2,
+    "k": 20,
+    "mov": true,
+    "shrink": 0.25
+  },
+  "seasons": {
+    "2023-24": {
+      "full": {
+        "accuracy": 0.651219512195122,
+        "brier": 0.21225062714478113,
+        "log_loss": 0.6108290881623952
+      },
+      "games": 1230,
+      "largest_change_pp": 1.5884906434965318,
+      "winner_flips": 2,
+      "without": {
+        "accuracy": 0.651219512195122,
+        "brier": 0.21221166595208585,
+        "log_loss": 0.6107595514295322
+      }
+    },
+    "2024-25": {
+      "full": {
+        "accuracy": 0.6609756097560976,
+        "brier": 0.21098163823611338,
+        "log_loss": 0.6088776286882909
+      },
+      "games": 1230,
+      "largest_change_pp": 3.2828112286113873,
+      "winner_flips": 3,
+      "without": {
+        "accuracy": 0.6601626016260163,
+        "brier": 0.2109075714603677,
+        "log_loss": 0.6086199708300374
+      }
+    },
+    "2025-26": {
+      "full": {
+        "accuracy": 0.6902439024390243,
+        "brier": 0.2053256854177753,
+        "log_loss": 0.5978128015636122
+      },
+      "games": 1230,
+      "largest_change_pp": 1.8880000134249286,
+      "winner_flips": 1,
+      "without": {
+        "accuracy": 0.6910569105691057,
+        "brier": 0.20525776869350845,
+        "log_loss": 0.5976564920396839
+      }
+    }
+  },
+  "spec": "nba-cup-archive-sensitivity-v1"
+}
