@@ -407,3 +407,29 @@ def test_published_japan_rules_need_the_minimum_and_the_data_gate(league):
     assert (chosen["pick"], chosen["market"]) == ("away", "winner")
     assert choose_pick(published, "basketball", dict(league=league), dict(prediction, ev_kazanir=.74)) is None
     assert choose_pick(published, "basketball", dict(league=league), dict(prediction, selection_eligible=False)) is None
+
+
+def japan_report(home, away, league="JP_B1"):
+    row = dict(league=league, home=home, away=away, start_utc="2026-12-25T10:05:00+00:00", market="winner",
+               pick="home", model_probability=.8, threshold=.7, history=dict(n=0), event_id="1")
+    return dict(generated_at_utc=NOW, upcoming_forecasts=1, picks=[row], withheld=[], record=None,
+                stop_rule=None, suspended=[], in_force=True, registered_at_utc=REGISTERED, note="Note.")
+
+
+def test_japanese_club_is_shown_in_english_and_unknown_name_falls_back():
+    text = list_markdown(japan_report("北海道", "群馬"))
+    assert "| Levanga Hokkaido – Gunma Crane Thunders |" in text
+    assert "Winner: Levanga Hokkaido" in text
+    assert "北海道" not in text and "群馬" not in text
+    text = list_markdown(japan_report("未知クラブ", "群馬"))
+    assert "未知クラブ – Gunma Crane Thunders" in text
+    text = list_markdown(japan_report("Home", "Away", league="EN1"))
+    assert "| Home – Away |" in text
+
+
+def test_display_names_leave_report_unchanged():
+    result = japan_report("北海道", "群馬")
+    before = json.dumps(result, ensure_ascii=False, sort_keys=True)
+    list_markdown(result)
+    assert json.dumps(result, ensure_ascii=False, sort_keys=True) == before
+    assert result["picks"][0]["home"] == "北海道"
