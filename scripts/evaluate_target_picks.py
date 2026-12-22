@@ -4,6 +4,7 @@ Steps, in order: collect one league at a time, select thresholds on earlier seas
 then confirm once on the last completed season and report the live ledger separately.
 """
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -103,8 +104,12 @@ def collect(league, cache):
     print(league, frame.drop_duplicates("event_id").groupby("season").size().to_dict())
 
 
+def read_league(cache, league):
+    return pd.read_csv(cache / f"{league}.csv", dtype={"season": str, "event_id": str})
+
+
 def read(cache):
-    return {league: pd.read_csv(cache / f"{league}.csv", dtype={"season": str, "event_id": str})
+    return {league: read_league(cache, league)
             for league in (*BASKETBALL, *FOOTBALL)}
 
 
@@ -374,6 +379,54 @@ def floor(cache, registered, minimum):
         print(limit, {name: (part["n"], round(part["hit_rate"], 3)) for name, part in row.items()})
 
 
+def extend(cache):
+    """Add basketball leagues whose picks of at least the minimum probability pass on their own.
+
+    The criterion is in docs/target-picks.md under "Added leagues". It was fixed after the first
+    results were seen and uses live results, so only games from registration on are clean evidence.
+    """
+    from bbtahmin.prospective import canonical
+    from bbtahmin.target_picks import load_policy
+    policy, live = load_policy(OUTPUT / "policy.json"), live_rows()
+    if "extension" in policy:
+        raise ValueError("The policy is already extended")
+    minimum, listed = policy["minimum_probability"], {rule["league"] for rule in policy["rules"]}
+    live, leagues, keep = live[live.gate], [], ("n", "hits", "hit_rate", "ci95", "mean_probability")
+    parts = dict(select=[], confirm=[], live=[])
+    for league in BASKETBALL:
+        if league in listed or league in NO_CURRENT_MODEL:
+            continue
+        frame, last = read_league(cache, league), confirm_season(league)
+        frame = selected(frame[frame.market == "winner"], minimum)
+        ledger = selected(live[(live.league == league) & (live.market == "winner") & live.model.isin(models(league))],
+                          minimum)
+        rows = dict(select=frame[frame.season < last], confirm=frame[frame.season == last], live=ledger)
+        together = summary(pd.concat([frame, ledger]))
+        row = {name: summary(part) for name, part in rows.items()}
+        passed = (together["n"] >= MIN_SELECT and together["ci95"][0] >= TARGET
+                  and row["confirm"]["n"] >= MIN_CONFIRM and row["confirm"]["hit_rate"] >= TARGET
+                  and (row["live"]["n"] < MIN_CONFIRM or row["live"]["hit_rate"] >= TARGET))
+        leagues.append(dict(league=league, passed=passed, together=together, **row))
+        print(league, passed, {k: (v["n"], v["hits"]) for k, v in dict(row, together=together).items()})
+        if passed:
+            confirmed = dict(season=last, **row["confirm"])
+            policy["rules"].append(dict(sport="basketball", league=league, market="winner", threshold=minimum,
+                                        models=models(league), basis="extension", select=row["select"],
+                                        confirm=confirmed, history=confirmed))
+            for name, part in rows.items():
+                parts[name].append(part)
+    # The added leagues had no rule, so none of their games is in the earlier record.
+    for name, frames in parts.items():
+        old, new = policy["record"][name], summary(pd.concat(frames))
+        n, hits = old["n"] + new["n"], old["hits"] + new["hits"]
+        mean = (old["n"] * old["mean_probability"] + new["n"] * new["mean_probability"]) / n
+        policy["record"][name] = dict(zip(keep, (n, hits, hits / n, wilson(hits / n, n), mean)))
+    extension = dict(spec="target-picks-extension-v1", minimum_probability=minimum, leagues=leagues)
+    policy["extension"] = dict(file="extension.json", canonical_sha256=hashlib.sha256(canonical(extension)).hexdigest())
+    save("extension.json", extension)
+    save("policy.json", policy)
+
+
 def save(name, value):
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / name).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
@@ -381,7 +434,7 @@ def save(name, value):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("collect", "select", "confirm", "floor"))
+    parser.add_argument("step", choices=("collect", "select", "confirm", "floor", "extend"))
     parser.add_argument("--league", choices=(*BASKETBALL, *FOOTBALL), nargs="+", default=[*BASKETBALL, *FOOTBALL])
     parser.add_argument("--cache", type=Path, required=True, help="Folder outside the repository")
     parser.add_argument("--registered", help="Policy start (UTC), later than the merge")
@@ -396,6 +449,8 @@ if __name__ == "__main__":
                 collect(code, options.cache)
     elif options.step == "select":
         select(options.cache)
+    elif options.step == "extend":
+        extend(options.cache)
     else:
         if not options.registered or pd.Timestamp(options.registered) <= pd.Timestamp.now(tz="UTC"):
             parser.error("--registered must be a future UTC time")

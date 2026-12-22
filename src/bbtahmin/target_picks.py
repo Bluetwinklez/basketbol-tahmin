@@ -75,10 +75,13 @@ def load_policy(path):
     if policy.get("spec") != SPEC:
         raise ValueError("Unexpected target pick policy schema")
     timestamp(policy["registered_at_utc"])
-    evidence = json.loads((path.parent / policy["evidence"]["file"]).read_text(encoding="utf-8"))
-    # The parsed content is hashed, so line endings of a checkout do not matter.
-    if hashlib.sha256(canonical(evidence)).hexdigest() != policy["evidence"]["canonical_sha256"]:
-        raise ValueError("Target pick policy does not match its evidence file")
+    for name in ("evidence", "extension"):
+        if name not in policy and name == "extension":
+            continue
+        content = json.loads((path.parent / policy[name]["file"]).read_text(encoding="utf-8"))
+        # The parsed content is hashed, so line endings of a checkout do not matter.
+        if hashlib.sha256(canonical(content)).hexdigest() != policy[name]["canonical_sha256"]:
+            raise ValueError(f"Target pick policy does not match its {name} file")
     return policy
 
 
