@@ -69,7 +69,9 @@ FRESH changes 243 picks. It gives 37 more picks of at least 75%, at nearly the s
 - Only games of the same league count. EuroLeague teams also play domestic games that neither arm sees.
 - Injuries and line-ups are in neither arm. A later forecast could use them, but this study does not measure that.
 
-## Design for a day-before ledger (not built)
+## Design for a day-before ledger
+
+Built later for NBA only, with stricter pairing rules: [nba-day-before.md](nba-day-before.md).
 
 - **Record.** The scheduled run at 06:30 UTC already refreshes the sources. A new step after it calls the unchanged `tahmin_et` for each confirmed fixture that starts within the next 24 hours and stores it with the existing `prospective.freeze`. A missed run leaves a gap that is never filled later.
 - **Separate folder.** `data/basketball_day_before/forecasts/`, one file per game, never overwritten. The commit guard already treats `data/**/forecasts/` as frozen. `daily.py`, the scorecard and the pick list do not read this folder, so first forecasts, cohorts and the pick registration stay as they are.

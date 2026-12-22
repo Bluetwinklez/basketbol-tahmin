@@ -36,6 +36,9 @@ def repo(tmp_path):
     write(tmp_path, 'data/football_stack_shadow/primary_read.json', '{}\n')
     write(tmp_path, 'data/football_stack_shadow/latest.json', '{}\n')
     write(tmp_path, 'data/market_comparison/basketball/primary_read.json', '{}\n')
+    write(tmp_path, 'data/nba_day_before/forecasts/a.json', '{"p": 0.5}\n')
+    write(tmp_path, 'data/nba_day_before/primary_read.json', '{}\n')
+    write(tmp_path, 'data/nba_day_before/latest.json', '{}\n')
     write(tmp_path, 'data/schedules/NBA.json', '{}\n')
     write(tmp_path, 'data/target_pick_looks/a.json', '{}\n')
     git(tmp_path, 'add', '-A')
@@ -57,6 +60,8 @@ def test_new_forecasts_and_ordinary_data_updates_pass(repo):
     write(repo, 'data/football_stack_shadow/forecasts/b.json')
     write(repo, 'data/football_stack_shadow/latest.json', '{"new": 1}\n')
     write(repo, 'data/football_stack_shadow/latest.md')
+    write(repo, 'data/nba_day_before/forecasts/b.json')
+    write(repo, 'data/nba_day_before/latest.json', '{"new": 1}\n')
     write(repo, 'data/schedules/NBA.json', '{"new": 1}\n')
     result = change(repo)
     assert result.returncode == 0, result.stdout
@@ -71,6 +76,8 @@ def test_new_forecasts_and_ordinary_data_updates_pass(repo):
     'data/target_pick_looks/a.json',
     'data/football_stack_shadow/primary_read.json',
     'data/market_comparison/basketball/primary_read.json',
+    'data/nba_day_before/forecasts/a.json',
+    'data/nba_day_before/primary_read.json',
 ])
 def test_frozen_records_cannot_be_edited_or_deleted(repo, rel):
     write(repo, rel, '{"p": 0.99}\n')
