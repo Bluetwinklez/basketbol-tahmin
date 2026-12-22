@@ -1,10 +1,10 @@
 # Target picks
 
-Generated 22 Dec 2026 23:35 (Istanbul). 158 upcoming frozen forecasts checked, 31 picks.
+Generated 23 Dec 2026 00:12 (Istanbul). 157 upcoming frozen forecasts checked, 34 picks.
 
 The policy takes effect at 2026-12-24T00:00:00+00:00. Earlier games are not listed.
 
-Only picks with a model probability of at least 75% are listed. With the same rules, 81.0% [79.3%, 82.6%] of 2241 picks hit in the last completed season and 81.2% [80.6%, 81.7%] of 23476 in earlier seasons.
+Only picks with a model probability of at least 75% are listed. With the same rules, 80.6% [79.1%, 82.1%] of 2527 picks hit in the last completed season and 81.2% [80.7%, 81.7%] of 24776 in earlier seasons.
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
@@ -30,6 +30,9 @@ Only picks with a model probability of at least 75% are listed. With the same ru
 | Sun 27 Dec 22:00 | EN1 | Crystal Palace FC – Arsenal FC | Double chance: X2 | 80.7% | 78.2% [72.7%, 82.9%] | 248 |
 | Mon 28 Dec 21:00 | PT1 | CS Marítimo – Sporting Clube de Braga | Double chance: X2 | 78.4% | 88.2% [82.6%, 92.2%] | 178 |
 | Mon 28 Dec 23:45 | PT1 | FC Porto – CD Nacional | Double chance: 1X | 88.9% | 88.2% [82.6%, 92.2%] | 178 |
+| Tue 29 Dec 02:05 | ARG_LNB | FERRO – SAN LORENZO | Winner: FERRO | 77.8% | 76.9% [61.7%, 87.4%] | 39 |
+| Tue 29 Dec 03:00 | ARG_LNB | RACING (CH) – ARGENTINO (J) | Winner: RACING (CH) | 78.3% | 76.9% [61.7%, 87.4%] | 39 |
+| Tue 29 Dec 22:00 | E | Hapoel IBI Tel Aviv – Maccabi Rapyd Tel Aviv | Winner: Hapoel IBI Tel Aviv | 80.4% | 79.0% [68.9%, 86.5%] | 81 |
 | Tue 29 Dec 22:45 | EN2 | Middlesbrough FC – Bolton Wanderers FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
 | Tue 29 Dec 22:45 | EN2 | Swansea City AFC – Queens Park Rangers FC | Double chance: 12 | 75.2% | 78.5% [71.9%, 83.8%] | 181 |
 | Tue 29 Dec 22:45 | EN2 | Norwich City FC – Charlton Athletic FC | Double chance: 1X | 80.9% | 78.5% [71.9%, 83.8%] | 181 |

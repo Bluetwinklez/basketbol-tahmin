@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-22T20:34:35.655790+00:00
+Checked: 2026-12-22T21:11:07.470996+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -116,7 +116,7 @@ Checked: 2026-12-22T20:34:35.655790+00:00
 | 29 Dec 05:00 | NBA | Phoenix Suns – Golden State Warriors | 112.6–109.0 | 59.6% | not selected |
 | 29 Dec 06:30 | NBA | Denver Nuggets – Minnesota Timberwolves | 114.7–111.2 | 59.5% | not selected |
 
-Settled: 684; pending: 248; winner accuracy: 67.7%.
+Settled: 687; pending: 245; winner accuracy: 67.8%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -232,7 +232,7 @@ Settled: 684; pending: 248; winner accuracy: 67.7%.
 | UKR_2026_N36_UKR_2233_UKR_4704541 | final | 94–78 | True | 8.67 | 17.34 | 5.76 | True / True |
 | 401910161 | final | 136–103 | True | 12.75 | 17.21 | 25.50 | True / False |
 | ECW_F135306 | final | 89–48 | True | 15.05 | 4.97 | 30.10 | True / False |
-| E2026_182 | pending | — | — | — | — | — | — |
+| E2026_182 | final | 101–90 | True | 12.57 | 25.14 | 7.08 | False / True |
 | FEC_F135744 | final | 89–95 | False | 5.76 | 11.50 | 11.51 | True / True |
 | 401910205 | pending | — | — | — | — | — | — |
 | E2026_168 | final | 78–72 | False | 11.01 | 22.02 | 9.02 | True / True |
@@ -948,7 +948,7 @@ Settled: 684; pending: 248; winner accuracy: 67.7%.
 | KBL_S49G01N76 | final | 86–82 | True | 2.57 | 5.15 | 1.58 | True / True |
 | E2026_110 | final | 74–76 | False | 10.17 | 20.33 | 7.45 | True / True |
 | ABA_2026_74 | final | 79–100 | False | 11.55 | 19.21 | 23.11 | True / False |
-| E2026_183 | pending | — | — | — | — | — | — |
+| E2026_183 | final | 85–93 | True | 0.83 | 0.52 | 1.66 | True / True |
 | FEC_F135685 | final | 75–91 | True | 3.90 | 0.42 | 7.80 | True / True |
 | FEC_F135775 | final | 85–79 | True | 4.58 | 0.63 | 9.16 | True / True |
 | TR_BSL_BID2026_1518178 | pending | — | — | — | — | — | — |
@@ -1013,7 +1013,7 @@ Settled: 684; pending: 248; winner accuracy: 67.7%.
 | KBL_S49G01N110 | final | 86–90 | True | 6.25 | 12.50 | 2.35 | True / True |
 | 401910185 | pending | — | — | — | — | — | — |
 | 401910129 | final | 118–121 | False | 9.45 | 18.91 | 4.56 | True / True |
-| E2026_184 | pending | — | — | — | — | — | — |
+| E2026_184 | final | 71–94 | True | 6.78 | 6.38 | 13.56 | True / True |
 | ECW_F135294 | final | 100–67 | True | 7.59 | 15.18 | 13.54 | True / True |
 | E2026_164 | final | 75–65 | True | 14.72 | 29.45 | 1.63 | False / True |
 | ABA_2026_107 | final | 86–72 | True | 6.05 | 12.10 | 5.59 | True / True |
