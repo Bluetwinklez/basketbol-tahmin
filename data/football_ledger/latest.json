@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-22T14:35:42.558833+00:00",
-  "collection_checked_at_utc": "2026-12-22T14:28:55.033435+00:00",
+  "checked_at_utc": "2026-12-22T16:43:29.159841+00:00",
+  "collection_checked_at_utc": "2026-12-22T16:35:45.985144+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -73601,6 +73601,103 @@
     },
     {
       "fixture": {
+        "event_id": "PT1_19b66040aa3d6f52f6c66e1b",
+        "league": "PT1",
+        "season": "2026-27",
+        "date": "2026-12-28",
+        "home": "fc porto",
+        "away": "cd nacional",
+        "home_name": "FC Porto",
+        "away_name": "CD Nacional",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2026-27/pt.1.json",
+        "captured_at_utc": "2026-12-22T14:28:55.033435+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-27",
+        "verified_start_utc": "2026-12-28T20:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401885352",
+          "league": "PT1",
+          "season_year": 2026,
+          "start_utc": "2026-12-28T20:45:00+00:00",
+          "captured_at": "2026-12-22T14:35:02.315562+00:00",
+          "home_name": "FC Porto",
+          "away_name": "C.D. Nacional",
+          "provider_home_id": "437",
+          "provider_away_id": "3472",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401885352",
+          "status": "scheduled",
+          "event_id": "PT1_19b66040aa3d6f52f6c66e1b",
+          "home": "fc porto",
+          "away": "cd nacional"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "PT1",
+        "home": "fc porto",
+        "away": "cd nacional",
+        "expected_home_goals": 2.185687906597567,
+        "expected_away_goals": 0.7297457139221163,
+        "probabilities": {
+          "home": 0.7075640243435569,
+          "draw": 0.18181356962636064,
+          "away": 0.11062240603008236
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          2,
+          0
+        ],
+        "over": {
+          "1.5": 0.787859722849934,
+          "2.5": 0.5575991472161163,
+          "3.5": 0.33382933932176695
+        },
+        "both_teams_score": 0.45974859764283743,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-22",
+        "training_games": 924,
+        "prior_team_games": {
+          "fc porto": 103,
+          "cd nacional": 83
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-22T14:35:44.295854+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "PT1_2637187af9fdc48d2c65af5c",
         "league": "PT1",
         "season": "2026-27",
@@ -85944,13 +86041,9 @@
     {
       "event_id": "EN1_f1ba78d70c13a4ce4a861191",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "record": "data/football_ledger/forecasts/PT1_19b66040aa3d6f52f6c66e1b.json",
-      "reason": "Forecast was recorded after requested clock"
     }
   ],
-  "pending": 71,
+  "pending": 72,
   "requested_model_variant": "opponent",
   "publisher_performance": {
     "games": 637,
