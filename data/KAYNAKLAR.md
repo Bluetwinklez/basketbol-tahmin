@@ -5,6 +5,7 @@ Bu klasördeki parquet dosyaları, kaynaklardan derlenmiş işlenmiş maç ve oy
 | Dosya | İçerik |
 |---|---|
 | `maclar.parquet` | Maç sonuçları: EuroLeague, EuroCup, NBA, NBL. `kaynak` sütunu her satırın geldiği adresi gösterir. |
+| `recent/E.parquet`, `recent/NBA.parquet` | Süren sezonun arşivde olmayan sonuçları (EuroLeague API, ESPN); canlı model arşivle birlikte okur |
 | `kutu.parquet`, `kutu_nba.parquet` | Takım kutu skor toplamları |
 | `oyuncular.parquet`, `oyuncular_nba.parquet` | Maç başına oyuncu süreleri |
 | `nba_oyuncu_mac.parquet` | NBA oyuncu maç kayıtları: dakika, artı/eksi (nba_api) |
