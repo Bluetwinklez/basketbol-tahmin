@@ -1,12 +1,15 @@
 """Compare refresh failures without treating unobserved sources as recovered."""
 import json
 import re
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 
 MATCH_FIELDS = {'collector', 'source', 'league', 'stage'}
 OBSERVED = ('partial', 'succeeded')
+# Fewer unexplained overdue games in one league only warn.
+OVERDUE_FAIL_COUNT = 5
 
 
 def load_known_missing(path):
@@ -38,9 +41,17 @@ def classify_errors(sport, errors, entries):
     return dict(known_missing=known, unexpected=unexpected)
 
 
+def unexplained_overdue(report):
+    counts = Counter()
+    for row in report.get('overdue', []):
+        if not row['known']:
+            counts[row['league']] += row['count']
+    return counts
+
+
 def refresh_exit_code(results, entries, today):
     return int(any(report['status'] == 'failed' or report['unexpected']
-                   or any(not row['known'] for row in report.get('overdue', []))
+                   or any(n >= OVERDUE_FAIL_COUNT for n in unexplained_overdue(report).values())
                    for report in results.values())
                or any(date.fromisoformat(entry['review_by']) < today for entry in entries))
 

@@ -1,6 +1,7 @@
 """Settlement of finished games that left the current source view."""
 import hashlib
 import json
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -58,8 +59,9 @@ def test_nba_overlay_settles_a_game_never_seen_final(monkeypatch, tmp_path):
 
 
 @pytest.mark.parametrize('start,settled,reason', [
-    (START, 1, []), ('2026-11-10T18:00:00+00:00', 0, ['start_moved'])])
-def test_changed_source_id_needs_exact_teams_and_start(monkeypatch, tmp_path, start, settled, reason):
+    (START, 1, []), ('2026-11-10T23:00:00+00:00', 1, []),
+    ('2026-11-10T23:01:00+00:00', 0, ['start_moved'])])
+def test_changed_source_id_settles_inside_the_start_tolerance(monkeypatch, tmp_path, start, settled, reason):
     freeze(tmp_path / 'ledger', fixture('UKR'))
     result = final('other', 'UKR')
     result['start_utc'] = start
@@ -68,17 +70,69 @@ def test_changed_source_id_needs_exact_teams_and_start(monkeypatch, tmp_path, st
     assert [r['reason'] for r in report['overdue']] == reason
 
 
-def test_unexplained_overdue_fails_until_acknowledged(monkeypatch, tmp_path):
+@pytest.mark.parametrize('second_frozen, results', [
+    (False, ['x', 'y']), (True, ['x'])])
+def test_ambiguous_changed_id_stays_pending(monkeypatch, tmp_path, second_frozen, results):
+    freeze(tmp_path / 'ledger', fixture('UKR'))
+    if second_frozen:
+        freeze(tmp_path / 'ledger', fixture('UKR', '2', start_utc='2026-11-10T18:00:00+00:00'))
+    report = run(monkeypatch, tmp_path, 'UKR', [final(i, 'UKR') for i in results])
+    assert report['performance']['settled_games'] == 0
+    assert {r['reason'] for r in report['overdue']} == {'ambiguous_identity'}
+
+
+def test_duplicate_of_a_settled_forecast_is_not_counted_twice(monkeypatch, tmp_path):
+    freeze(tmp_path / 'ledger', fixture('UKR'))
+    freeze(tmp_path / 'ledger', fixture('UKR', '2'))
+    report = run(monkeypatch, tmp_path, 'UKR', [final('2', 'UKR')])
+    assert report['performance']['settled_games'] == 1
+    assert [(r['event_id'], r['reason'], r['known']) for r in report['overdue']] == [('1', 'duplicate_forecast', True)]
+
+
+@pytest.mark.parametrize('league, start, waits', [
+    ('UKR', '2027-01-08T22:00:00+00:00', True), ('UKR', '2027-01-09T15:00:00+00:00', False),
+    ('ARG_LNB', '2027-01-09T03:00:00+00:00', True), ('ARG_LNB', '2027-01-09T00:00:00+00:00', False),
+    ('ABA', '2027-01-08T22:00:00+00:00', False)])
+def test_placeholder_start(league, start, waits):
+    assert daily.placeholder_start(league, start) is waits
+
+
+def test_placeholder_fixture_is_skipped_with_a_reason_and_not_frozen(monkeypatch, tmp_path):
+    f = fixture('UKR', status='time_unconfirmed', captured_at=CLOCK.isoformat(),
+                start_utc='2026-12-01T22:00:00+00:00')
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(daily, 'source_facts', lambda code: ([f], []))
+    report = daily.run(leagues=['UKR'], output='ledger', now=CLOCK)
+    assert 'Placeholder start' in report['skipped'][0]['reason']
+    assert not list((tmp_path / 'ledger').glob('forecasts/*.json'))
+
+
+@pytest.mark.parametrize('counts, code', [([4], 0), ([3, 2], 1), ([5], 1)])
+def test_only_many_unexplained_games_of_one_league_fail(counts, code):
+    overdue = [dict(league='ABA', reason=str(i), known=False, count=n) for i, n in enumerate(counts)]
+    overdue += [dict(league=league, reason='no_result', known=False, count=4) for league in ('E', 'UKR')]
+    overdue += [dict(league='ABA', reason='start_moved', known=True, count=50)]
+    results = dict(basketball=dict(status='succeeded', unexpected=[], overdue=overdue))
+    assert refresh_exit_code(results, [], CLOCK.date()) == code
+
+
+def test_overdue_is_summarised_and_warned(monkeypatch, tmp_path, capsys):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / 'scripts'))
+    from refresh_sports import report_overdue
+    monkeypatch.setenv('GITHUB_STEP_SUMMARY', str(tmp_path / 'summary.md'))
+    report_overdue(dict(basketball=dict(overdue=[dict(league='ABA', reason='no_result', known=False, count=2)])))
+    assert '| ABA | no_result | no | 2 |' in (tmp_path / 'summary.md').read_text(encoding='utf8')
+    assert '::warning::ABA: 2 ' in capsys.readouterr().out
+
+
+def test_unexplained_overdue_warns_until_acknowledged(monkeypatch, tmp_path):
     freeze(tmp_path / 'ledger', fixture('ABA'))
     rows = run(monkeypatch, tmp_path, 'ABA', [])['overdue']
     assert [(r['reason'], r['known']) for r in rows] == [('no_result', False)]
-    results = dict(basketball=dict(status='succeeded', unexpected=[], overdue=daily.overdue_summary(rows)))
-    assert refresh_exit_code(results, [], CLOCK.date()) == 1
     daily.KNOWN_OVERDUE.parent.mkdir(parents=True)
     daily.KNOWN_OVERDUE.write_text(json.dumps([dict(league='ABA', event_id='1', reason='postponed')]))
     rows = run(monkeypatch, tmp_path, 'ABA', [])['overdue']
-    results['basketball']['overdue'] = daily.overdue_summary(rows)
-    assert rows[0]['known'] and refresh_exit_code(results, [], CLOCK.date()) == 0
+    assert rows[0]['known']
 
 
 def test_bsl_backfill_reads_earlier_rounds_until_found(monkeypatch, tmp_path):

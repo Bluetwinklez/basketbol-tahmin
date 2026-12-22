@@ -25,8 +25,13 @@ NBA_HISTORY_LAG_DAYS = 3
 OVERDUE_DAYS = 3
 # Source result IDs can change between collections (row numbers, rotating URL tokens).
 UNSTABLE_ID_LEAGUES = ('UKR', 'ARG_LNB')
+# settle() accepts the same event this far from its frozen start.
+START_TOLERANCE = pd.Timedelta(hours=6)
+# These sources write 00:00 local until the tipoff is published. No timestamped
+# final in either archive starts before 11:00 local.
+PLACEHOLDER_ZONES = {'UKR': 'Europe/Kyiv', 'ARG_LNB': 'America/Argentina/Buenos_Aires'}
 # No later refresh can settle these under the settlement rules.
-UNRECOVERABLE = ('start_moved', 'no_exact_time')
+UNRECOVERABLE = ('start_moved', 'no_exact_time', 'duplicate_forecast')
 KNOWN_OVERDUE = Path('data/refresh/known_overdue.json')
 EURO_URL = 'https://api-live.euroleague.net/v2/competitions/E/seasons/{season}/games'
 
@@ -173,6 +178,8 @@ def source_facts(code):
                       status='final' if final else row['status'])
         if final:
             result.update(home_score=int(row['ev_skor']), away_score=int(row['dep_skor']))
+        elif result['status'] == 'scheduled' and placeholder_start(code, result['start_utc']):
+            result['status'] = 'time_unconfirmed'
         return result
     # PBA's current publisher has day-only historical clocks. Never settle an
     # exact-time prospective fixture using a guessed midnight result timestamp.
@@ -207,6 +214,20 @@ def stored_nba_results():
             for r in pd.read_parquet(path).to_dict('records')]
 
 
+def placeholder_start(league, start):
+    zone = PLACEHOLDER_ZONES.get(league)
+    if zone is None:
+        return False
+    local = timestamp(start).tz_convert(zone)
+    return (local.hour, local.minute) == (0, 0)
+
+
+def same_game(a, b):
+    """Ordered teams in one league, with starts inside the settlement tolerance."""
+    return (all(a[k] == b[k] for k in ('league', 'home', 'away'))
+            and abs(timestamp(a['start_utc']) - timestamp(b['start_utc'])) <= START_TOLERANCE)
+
+
 def older_results(known, results):
     """Stored finals for frozen fixtures whose ID is missing from the current results."""
     found = {r['event_id'] for r in results}
@@ -219,9 +240,9 @@ def older_results(known, results):
     for f in missing:
         if f['league'] not in UNSTABLE_ID_LEAGUES:
             continue
-        same = [r for r in results if all(r[k] == f[k] for k in ('league', 'home', 'away'))
-                and timestamp(r['start_utc']) == timestamp(f['start_utc'])]
-        if len(same) == 1:
+        same = [r for r in results if same_game(r, f)]
+        # One result and one frozen fixture, or the link is ambiguous.
+        if len(same) == 1 and sum(same_game(other, same[0]) for other in frozen) == 1:
             extra.append(dict(same[0], event_id=f['event_id']))
     return extra
 
@@ -245,11 +266,12 @@ def overdue_reason(fixture, results):
     start = timestamp(fixture['start_utc'])
     pair = [r for r in results if all(r[k] == fixture[k] for k in ('league', 'home', 'away'))]
     if any(r['event_id'] == fixture['event_id'] for r in pair):
-        moved = any(abs(timestamp(r['start_utc']) - start) > pd.Timedelta(hours=6)
+        moved = any(abs(timestamp(r['start_utc']) - start) > START_TOLERANCE
                     for r in pair if r['event_id'] == fixture['event_id'])
         return 'start_moved' if moved else 'settlement_rejected'
-    if any(timestamp(r['start_utc']) != start and abs(timestamp(r['start_utc']) - start) <= pd.Timedelta(days=5)
-           for r in pair):
+    if fixture['league'] in UNSTABLE_ID_LEAGUES and any(same_game(r, fixture) for r in pair):
+        return 'ambiguous_identity'
+    if any(START_TOLERANCE < abs(timestamp(r['start_utc']) - start) <= pd.Timedelta(days=5) for r in pair):
         return 'start_moved'
     # The PBA publisher gives past games a date only, never a tipoff time.
     path = Path('data/asia/PBA_GOV.parquet')
@@ -274,6 +296,10 @@ def overdue_games(known, settled, results, clock, leagues):
                 clock - timestamp(f['start_utc']) <= pd.Timedelta(days=OVERDUE_DAYS)):
             continue
         reason = overdue_reason(f, results)
+        # The same game, frozen again under a later source ID, already counts.
+        if reason == 'ambiguous_identity' and any(
+                other != key and other in settled and same_game(known[other][2]['fixture'], f) for other in known):
+            reason = 'duplicate_forecast'
         rows.append(dict(league=f['league'], event_id=f['event_id'], start_utc=f['start_utc'], reason=reason,
                          known=reason in UNRECOVERABLE or key in acknowledged))
     return rows
@@ -373,6 +399,8 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
                     captured = timestamp(f['captured_at'])
                     if not captured <= clock or clock - captured > pd.Timedelta(hours=24):
                         raise ValueError('Fixture capture is stale or in the future; refresh first')
+                    if f['status'] == 'time_unconfirmed':
+                        raise ValueError('Placeholder start (00:00 local); forecast waits for a published tipoff')
                     if f['status'] != 'scheduled':
                         raise ValueError('Fixture is not confirmed scheduled')
                     with threadpool_limits(limits=1):
