@@ -109,6 +109,7 @@ Figures are taken from each PR body. "not stated" means the PR body does not giv
 | Team residuals against prior evidence | Football | 482 | 243 → 241 | Brier 0.609787 → 0.611295 (worse); log loss 1.018270 → 1.020188 (worse) | Not promoted | [PR 234](https://github.com/Bluetwinklez/basketbol-tahmin/pull/234) |
 | Calibration by favourite side and gap | Football | 505 | 257 → 257 (no top picks changed) | Brier 0.607453 → 0.608540 (worse); log loss 1.014929 → 1.016553 (worse) | Reject | [PR 245](https://github.com/Bluetwinklez/basketbol-tahmin/pull/245) |
 | Three-match squad core vs latest starting XI | Football | 18 clubs; 198 player slots | not a 1X2 result; lineup slots hit: last XI 155, frequency 147 | not stated | Reject as a replacement | [PR 190](https://github.com/Bluetwinklez/basketbol-tahmin/pull/190) |
+| Capped home/away margin ratings, rest and recalibration stacked on the model | Basketball (9 leagues) | 4,216 | 2,869 → 2,854 | Brier 0.41287 → 0.41146 (better); log loss 0.59897 → 0.59751 (better) | Do not promote; correct picks fall and the log loss interval includes zero | [PR 264](https://github.com/Bluetwinklez/basketbol-tahmin/pull/264) |
 
 Do not repeat these without new pregame information.
 
