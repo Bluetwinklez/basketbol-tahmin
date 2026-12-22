@@ -1,0 +1,818 @@
+{
+  "evidence_kind": "prospective_schedule_only_not_forecasts",
+  "capture_completed_utc": "2026-12-11T01:53:00+00:00",
+  "target_days_et": [
+    "2026-12-14",
+    "2026-12-22"
+  ],
+  "short_rest_hours": [
+    6,
+    30
+  ],
+  "daily": {
+    "2026-12-10": {
+      "matches": 13,
+      "nba_sha256": "f14f762c60c3e70ec6e49c58a32f0c6081897d1a92b13b558cc94a34e1ccd184",
+      "espn_sha256": "3dd2ff1e2017bc13aab2d13203417840f52816efcb5aef223bb454d62ab1e185"
+    },
+    "2026-12-11": {
+      "matches": 1,
+      "nba_sha256": "44b44cd5dfa9136e6c19f35cb1ca0dfa6c012ef2b81e53d0761afed9e23a3a17",
+      "espn_sha256": "5f640b58eb12358ad49ae1292564ec32ff66f6b2a16d83faf2dea667284a3c20"
+    },
+    "2026-12-12": {
+      "matches": 8,
+      "nba_sha256": "70be1917087e048e83d569b51cd83f39520f204383164ea3989d68763014016f",
+      "espn_sha256": "342caa3e01da2879784791fafb1d8906759ef4164edfb2505d3ae68c231981f3"
+    },
+    "2026-12-13": {
+      "matches": 6,
+      "nba_sha256": "2f1bf6b6c84bca6bb384a1d84a8969f8ea6d82e9f40e27f06a5e46c62710c1cd",
+      "espn_sha256": "ca372a73e97ea072f44316d747dc77f13a9db90650cfcd9d7b4d34c2d9959fb3"
+    },
+    "2026-12-14": {
+      "matches": 11,
+      "nba_sha256": "9f7f5a13880116c67be8f7572e1959df77acb1451fab96ee7f5b0412ca711ba4",
+      "espn_sha256": "9fb3002bd5dee9a7743a27b8fa225a75d3e50c99b17de35fda385591dc573c16"
+    },
+    "2026-12-15": {
+      "matches": 2,
+      "nba_sha256": "df6247bc76272e477fd0f575bb86dc7509e3c0b0bd4cb5ad38e0124918f37e15",
+      "espn_sha256": "dbc861f3f653825e2af5846caf52bda93ab9ecacad00d8b5fbb6ea38ab0a2227"
+    },
+    "2026-12-16": {
+      "matches": 13,
+      "nba_sha256": "a5e205b1550b08b39fc28f557ba3e61ef69861c75b4e86b70853a59800e6912a",
+      "espn_sha256": "3f0001af1e1b3769608498e5f78b94f965be8449d0b40eb1bd48a7a976c7fe18"
+    },
+    "2026-12-17": {
+      "matches": 3,
+      "nba_sha256": "3683137ac6e23c636fbca2c70197609a8f6309f9c89b218e484a38301b16e349",
+      "espn_sha256": "f97acde2d68ee9e131457452c68686b211cd8e4f4bbc82a2c12a3a33fbe1aa24"
+    },
+    "2026-12-18": {
+      "matches": 12,
+      "nba_sha256": "193152803956fc6b174e324667de106df249fc69d66a43ee78760531e9c6094c",
+      "espn_sha256": "c2ed1a1c66bb633d205e98a94d5d75bccc63fcc1d2268085480a614211895049"
+    },
+    "2026-12-19": {
+      "matches": 4,
+      "nba_sha256": "d76f8903b74872ec28d4c1e9ebceb066daee79816007b7d41424ffd6680691a8",
+      "espn_sha256": "38cc22fe65a9c8723022f93d87c2e179afdfa0f5654dd40dd14d4a9e5d74677b"
+    },
+    "2026-12-20": {
+      "matches": 10,
+      "nba_sha256": "4691b1b4b98742f6b938708fca5d4f68fe7c0b08bd08b33ff575b4cb17a35df6",
+      "espn_sha256": "20b87f774db81f9451df65722f879f3f4373d070e7044f20b924cbef75b29baa"
+    },
+    "2026-12-21": {
+      "matches": 10,
+      "nba_sha256": "4d7d95ed8002ee16c0ad1728826cc1818568e74a636cbd3610a53153c99f87af",
+      "espn_sha256": "0fc48626eb74a3fbbfa88cd5830fb96a6b88833d1c7b7bb7baae0f5d6859d9f8"
+    },
+    "2026-12-22": {
+      "matches": 3,
+      "nba_sha256": "314eb1a89bf1f050ef21059c26147fd790e8a1f3150f1d904cccbf8fd51f2926",
+      "espn_sha256": "ddef7dc355b2e9f7b37fd78583bbe8b537f7c2b521669461094836db69c6a9d0"
+    }
+  },
+  "targets": 68,
+  "unknown_prior": [],
+  "candidates": [
+    {
+      "event": {
+        "nba_id": "0022600355",
+        "espn_id": "401910104",
+        "home": "CHO",
+        "away": "TOR",
+        "tip": "2026-12-15T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 48.0,
+      "away_hours": 27.5,
+      "home_prior": {
+        "nba_id": "0022600342",
+        "espn_id": "401910091",
+        "home": "WAS",
+        "away": "CHO",
+        "tip": "2026-12-13T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600350",
+        "espn_id": "401910099",
+        "home": "OKC",
+        "away": "TOR",
+        "tip": "2026-12-13T20:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600358",
+        "espn_id": "401910107",
+        "home": "BOS",
+        "away": "WAS",
+        "tip": "2026-12-15T00:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 28.5,
+      "away_hours": 48.5,
+      "home_prior": {
+        "nba_id": "0022600349",
+        "espn_id": "401910098",
+        "home": "BRK",
+        "away": "BOS",
+        "tip": "2026-12-13T20:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600342",
+        "espn_id": "401910091",
+        "home": "WAS",
+        "away": "CHO",
+        "tip": "2026-12-13T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600359",
+        "espn_id": "401910108",
+        "home": "CHI",
+        "away": "MIA",
+        "tip": "2026-12-15T01:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 26.0,
+      "away_hours": 47.5,
+      "home_prior": {
+        "nba_id": "0022600352",
+        "espn_id": "401910101",
+        "home": "CHI",
+        "away": "HOU",
+        "tip": "2026-12-13T23:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600345",
+        "espn_id": "401910094",
+        "home": "MIA",
+        "away": "NYK",
+        "tip": "2026-12-13T01:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600362",
+        "espn_id": "401910111",
+        "home": "HOU",
+        "away": "NYK",
+        "tip": "2026-12-15T01:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 26.5,
+      "away_hours": 48.0,
+      "home_prior": {
+        "nba_id": "0022600352",
+        "espn_id": "401910101",
+        "home": "CHI",
+        "away": "HOU",
+        "tip": "2026-12-13T23:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600345",
+        "espn_id": "401910094",
+        "home": "MIA",
+        "away": "NYK",
+        "tip": "2026-12-13T01:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600365",
+        "espn_id": "401910114",
+        "home": "LAL",
+        "away": "NOP",
+        "tip": "2026-12-15T03:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 96.0,
+      "away_hours": 25.0,
+      "home_prior": {
+        "nba_id": "0022601224",
+        "espn_id": "401937115",
+        "home": "LAL",
+        "away": "UTA",
+        "tip": "2026-12-11T03:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600354",
+        "espn_id": "401910103",
+        "home": "SAC",
+        "away": "NOP",
+        "tip": "2026-12-14T02:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600372",
+        "espn_id": "401910121",
+        "home": "ORL",
+        "away": "CLE",
+        "tip": "2026-12-17T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 48.0,
+      "away_hours": 23.0,
+      "home_prior": {
+        "nba_id": "0022600357",
+        "espn_id": "401910106",
+        "home": "ORL",
+        "away": "PHI",
+        "tip": "2026-12-15T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600366",
+        "espn_id": "401910115",
+        "home": "CLE",
+        "away": "SAS",
+        "tip": "2026-12-16T01:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600374",
+        "espn_id": "401910123",
+        "home": "TOR",
+        "away": "SAS",
+        "tip": "2026-12-17T00:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 48.5,
+      "away_hours": 23.5,
+      "home_prior": {
+        "nba_id": "0022600355",
+        "espn_id": "401910104",
+        "home": "CHO",
+        "away": "TOR",
+        "tip": "2026-12-15T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600366",
+        "espn_id": "401910115",
+        "home": "CLE",
+        "away": "SAS",
+        "tip": "2026-12-16T01:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600381",
+        "espn_id": "401910130",
+        "home": "IND",
+        "away": "POR",
+        "tip": "2026-12-18T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 24.0,
+      "away_hours": 44.0,
+      "home_prior": {
+        "nba_id": "0022600371",
+        "espn_id": "401910120",
+        "home": "IND",
+        "away": "GSW",
+        "tip": "2026-12-17T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600367",
+        "espn_id": "401910116",
+        "home": "POR",
+        "away": "DEN",
+        "tip": "2026-12-16T04:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600382",
+        "espn_id": "401910131",
+        "home": "PHI",
+        "away": "DAL",
+        "tip": "2026-12-18T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 72.0,
+      "away_hours": 23.5,
+      "home_prior": {
+        "nba_id": "0022600357",
+        "espn_id": "401910106",
+        "home": "ORL",
+        "away": "PHI",
+        "tip": "2026-12-15T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600373",
+        "espn_id": "401910122",
+        "home": "BRK",
+        "away": "DAL",
+        "tip": "2026-12-17T00:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600396",
+        "espn_id": "401910145",
+        "home": "CHO",
+        "away": "POR",
+        "tip": "2026-12-19T23:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 23.0,
+      "away_hours": 47.0,
+      "home_prior": {
+        "nba_id": "0022600384",
+        "espn_id": "401910133",
+        "home": "CHO",
+        "away": "OKC",
+        "tip": "2026-12-19T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600381",
+        "espn_id": "401910130",
+        "home": "IND",
+        "away": "POR",
+        "tip": "2026-12-18T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600397",
+        "espn_id": "401910146",
+        "home": "ATL",
+        "away": "ORL",
+        "tip": "2026-12-20T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 46.0,
+      "away_hours": 23.5,
+      "home_prior": {
+        "nba_id": "0022600383",
+        "espn_id": "401910132",
+        "home": "DEN",
+        "away": "ATL",
+        "tip": "2026-12-18T02:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600388",
+        "espn_id": "401910137",
+        "home": "BRK",
+        "away": "ORL",
+        "tip": "2026-12-19T00:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600398",
+        "espn_id": "401910147",
+        "home": "DAL",
+        "away": "CHI",
+        "tip": "2026-12-20T01:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 49.0,
+      "away_hours": 24.0,
+      "home_prior": {
+        "nba_id": "0022600382",
+        "espn_id": "401910131",
+        "home": "PHI",
+        "away": "DAL",
+        "tip": "2026-12-18T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600395",
+        "espn_id": "401910144",
+        "home": "SAS",
+        "away": "CHI",
+        "tip": "2026-12-19T01:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600399",
+        "espn_id": "401910148",
+        "home": "DEN",
+        "away": "LAL",
+        "tip": "2026-12-20T02:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 48.0,
+      "away_hours": 25.0,
+      "home_prior": {
+        "nba_id": "0022600383",
+        "espn_id": "401910132",
+        "home": "DEN",
+        "away": "ATL",
+        "tip": "2026-12-18T02:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600393",
+        "espn_id": "401910142",
+        "home": "MIN",
+        "away": "LAL",
+        "tip": "2026-12-19T01:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600405",
+        "espn_id": "401910154",
+        "home": "ATL",
+        "away": "OKC",
+        "tip": "2026-12-21T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 24.0,
+      "away_hours": 48.0,
+      "home_prior": {
+        "nba_id": "0022600397",
+        "espn_id": "401910146",
+        "home": "ATL",
+        "away": "ORL",
+        "tip": "2026-12-20T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600384",
+        "espn_id": "401910133",
+        "home": "CHO",
+        "away": "OKC",
+        "tip": "2026-12-19T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600411",
+        "espn_id": "401910160",
+        "home": "CLE",
+        "away": "NYK",
+        "tip": "2026-12-22T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 25.0,
+      "away_hours": 72.0,
+      "home_prior": {
+        "nba_id": "0022600403",
+        "espn_id": "401910152",
+        "home": "CLE",
+        "away": "UTA",
+        "tip": "2026-12-20T23:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600386",
+        "espn_id": "401910135",
+        "home": "WAS",
+        "away": "NYK",
+        "tip": "2026-12-19T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600412",
+        "espn_id": "401910161",
+        "home": "ORL",
+        "away": "SAC",
+        "tip": "2026-12-22T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 48.0,
+      "away_hours": 25.0,
+      "home_prior": {
+        "nba_id": "0022600397",
+        "espn_id": "401910146",
+        "home": "ATL",
+        "away": "ORL",
+        "tip": "2026-12-20T00:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600404",
+        "espn_id": "401910153",
+        "home": "MIA",
+        "away": "SAC",
+        "tip": "2026-12-20T23:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600413",
+        "espn_id": "401910162",
+        "home": "BRK",
+        "away": "POR",
+        "tip": "2026-12-22T00:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 28.5,
+      "away_hours": 49.5,
+      "home_prior": {
+        "nba_id": "0022600400",
+        "espn_id": "401910149",
+        "home": "BRK",
+        "away": "WAS",
+        "tip": "2026-12-20T20:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600396",
+        "espn_id": "401910145",
+        "home": "CHO",
+        "away": "POR",
+        "tip": "2026-12-19T23:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600414",
+        "espn_id": "401910163",
+        "home": "MIA",
+        "away": "CHI",
+        "tip": "2026-12-22T00:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 25.5,
+      "away_hours": 47.5,
+      "home_prior": {
+        "nba_id": "0022600404",
+        "espn_id": "401910153",
+        "home": "MIA",
+        "away": "SAC",
+        "tip": "2026-12-20T23:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600398",
+        "espn_id": "401910147",
+        "home": "DAL",
+        "away": "CHI",
+        "tip": "2026-12-20T01:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600415",
+        "espn_id": "401910164",
+        "home": "MIN",
+        "away": "PHO",
+        "tip": "2026-12-22T01:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 72.0,
+      "away_hours": 28.0,
+      "home_prior": {
+        "nba_id": "0022600393",
+        "espn_id": "401910142",
+        "home": "MIN",
+        "away": "LAL",
+        "tip": "2026-12-19T01:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600402",
+        "espn_id": "401910151",
+        "home": "MEM",
+        "away": "PHO",
+        "tip": "2026-12-20T21:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600418",
+        "espn_id": "401910167",
+        "home": "LAL",
+        "away": "IND",
+        "tip": "2026-12-22T03:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "away",
+      "home_hours": 49.0,
+      "away_hours": 24.0,
+      "home_prior": {
+        "nba_id": "0022600399",
+        "espn_id": "401910148",
+        "home": "DEN",
+        "away": "LAL",
+        "tip": "2026-12-20T02:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600409",
+        "espn_id": "401910158",
+        "home": "LAC",
+        "away": "IND",
+        "tip": "2026-12-21T03:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    },
+    {
+      "event": {
+        "nba_id": "0022600419",
+        "espn_id": "401910168",
+        "home": "LAC",
+        "away": "DEN",
+        "tip": "2026-12-22T03:30:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "short_rest_side": "home",
+      "home_hours": 24.5,
+      "away_hours": 49.5,
+      "home_prior": {
+        "nba_id": "0022600409",
+        "espn_id": "401910158",
+        "home": "LAC",
+        "away": "IND",
+        "tip": "2026-12-21T03:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      },
+      "away_prior": {
+        "nba_id": "0022600399",
+        "espn_id": "401910148",
+        "home": "DEN",
+        "away": "LAL",
+        "tip": "2026-12-20T02:00:00+00:00",
+        "regular": true,
+        "neutral": false,
+        "scheduled": true
+      }
+    }
+  ]
+}
