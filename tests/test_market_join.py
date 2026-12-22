@@ -48,14 +48,14 @@ def test_capture_at_or_after_either_start_is_never_used():
     assert status(snapshot('2026-12-01T18:55Z', early))[1] == 'no_pre_tipoff_capture'
 
 
-@pytest.mark.parametrize('start,expected', [('19:15', 'matched'), ('18:45', 'matched'), ('19:16', 'no_bulletin_event')])
+@pytest.mark.parametrize('start,expected', [('19:15', 'matched'), ('18:45', 'matched'), ('19:16', 'start_time_differs')])
 def test_start_tolerance(start, expected):
     row = event(start=f'2026-12-01T{start}:00+00:00')
     assert status(snapshot('2026-12-01T10:00Z', row))[1] == expected
 
 
 def test_league_and_home_away_order_must_match():
-    assert status(snapshot('2026-12-01T10:00Z', event(league='Eurocup')))[1] == 'no_bulletin_event'
+    assert status(snapshot('2026-12-01T10:00Z', event(league='Eurocup')))[1] == 'league_not_in_bulletin'
     assert status(snapshot('2026-12-01T10:00Z', event('Baskonia', 'Kızıl Yıldız')))[1] == 'no_bulletin_event'
 
 
@@ -124,3 +124,22 @@ def test_scorecard_joins_archived_odds_but_frozen_odds_win(tmp_path):
     assert 'set in advance' in (tmp_path / 'out/scorecard.md').read_text(encoding='utf-8')
     assert json.loads((tmp_path / 'out/scorecard.json').read_text(encoding='utf-8')) == report
     assert frozen == {path: path.read_bytes() for path in tmp_path.rglob('forecasts/*.json')}
+
+
+def test_absent_games_are_told_apart_from_listed_ones():
+    later = event(start='2026-12-01T21:00:00+00:00')
+    quote, reason, _ = status(snapshot('2026-12-01T10:00Z', later))
+    assert quote is None and reason == 'start_time_differs'
+    other = event('Baskonia', 'Kızıl Yıldız')
+    assert status(snapshot('2026-12-01T20:00Z', other))[1] == 'no_capture_before_start'
+    assert status()[1] == 'no_capture_before_start'
+
+
+def test_coverage_counts_listed_games_and_recent_starts_per_league():
+    book = MarketBook('basketball', [snapshot('2026-11-01T10:00Z', event(start='2026-11-01T19:00:00+00:00')),
+                                     snapshot('2026-12-01T10:00Z', event(odds=None))], (FIXTURE,))
+    book.quote(FIXTURE, pd.Timestamp('2026-11-01T19:00Z'))
+    book.quote(FIXTURE, START)
+    assert book.coverage() == {'E': dict(games=2, in_bulletin=2, matched=1,
+                                         recent=dict(games=1, in_bulletin=1, matched=0),
+                                         reasons=dict(no_price=1))}
