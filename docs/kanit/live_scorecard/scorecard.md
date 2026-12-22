@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-12-22T16:43:29.159841+00:00**.
+Data cutoff (UTC) **2026-12-22T18:18:56.082812+00:00**.
 
 ## Definitions
 
@@ -20,9 +20,9 @@ Data cutoff (UTC) **2026-12-22T16:43:29.159841+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-12-22T16:41:36.272141+00:00**.
+Ledger cutoff (UTC) **2026-12-22T18:18:02.754453+00:00**.
 Class order is home, away.
-Ledger availability: pending: 216, scored: 719.
+Ledger availability: pending: 217, scored: 719.
 Archived odds join for scored games: matched: 4, no bulletin event: 157, no price: 558.
 Joined quote age before tipoff: median 18.2 h, maximum 58.6 h.
 
@@ -262,14 +262,14 @@ Scored games 719. Removed by league exclusion 128.
 
 ## Football
 
-Ledger cutoff (UTC) **2026-12-22T16:43:29.159841+00:00**.
+Ledger cutoff (UTC) **2026-12-22T18:18:56.082812+00:00**.
 Class order is home, draw, away.
 Excluded 128 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 7, FR1 11, IT1 27, NL1 15, PT1 13, TR1 5).
 Source errors in the football daily report: 8.
 - Excluded FR1 `FR1_f23f9ab69c3d540ea9e3dbe6`: provider teams, source or kickoff disagree with frozen fixture.
 - Excluded EN1 `EN1_e0b9b93d53ab08bc0a483f15`: provider teams, source or kickoff disagree with frozen fixture.
-Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff: 128, pending: 45, scored: 507.
+Ledger availability: final conflict: 2, fixture review: 27, no verified kickoff: 128, pending: 46, scored: 507.
 Archived odds join for scored games: no bulletin event: 507.
 
 | League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |
@@ -554,3 +554,31 @@ An easier target (two of three outcomes). Do not compare it with 1X2 accuracy.
 | NL1 | 52 | 75.0% [61.8%, 84.8%] | 61.5% |
 | PT1 | 38 | 78.9% [63.7%, 88.9%] | 73.7% |
 | TR1 | 30 | 83.3% [66.4%, 92.7%] | 70.0% |
+
+## Target picks
+
+Games that started at or after 2026-12-24T00:00:00+00:00, scored with the rules fixed before then. Earlier results are never added. Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.
+
+| League | Market | Threshold | n | Hit rate (95% CI) | Rule's hit rate, last completed season |
+|---|---|---:|---:|---:|---:|
+| Total | All | | 0 | — | |
+| ABA | Winner | 75% | 0 | — | 84.8% [77.0%, 90.3%] |
+| UKR | Winner | 75% | 0 | — | 84.2% [69.6%, 92.6%] |
+| TR_BSL | Winner | 75% | 0 | — | 84.8% [77.0%, 90.3%] |
+| NBA | Winner | 75% | 0 | — | 82.7% [77.5%, 86.8%] |
+| EN1 | Double chance | 75% | 0 | — | 78.2% [72.7%, 82.9%] |
+| EN2 | Double chance | 75% | 0 | — | 78.5% [71.9%, 83.8%] |
+| ES1 | 1X2 | 75% | 0 | — | 100.0% [67.6%, 100.0%] |
+| ES1 | Over/under 2.5 goals | 75% | 0 | — | — |
+| IT1 | 1X2 | 75% | 0 | — | — |
+| IT1 | Double chance | 75% | 0 | — | 81.7% [75.5%, 86.6%] |
+| DE1 | 1X2 | 75% | 0 | — | — |
+| DE1 | Double chance | 75% | 0 | — | 76.7% [70.9%, 81.6%] |
+| FR1 | 1X2 | 75% | 0 | — | — |
+| FR1 | Double chance | 75% | 0 | — | 81.5% [75.8%, 86.1%] |
+| NL1 | 1X2 | 75% | 0 | — | — |
+| NL1 | Double chance | 75% | 0 | — | 76.6% [70.9%, 81.5%] |
+| NL1 | Over/under 2.5 goals | 75% | 0 | — | — |
+| PT1 | Double chance | 75% | 0 | — | 88.2% [82.6%, 92.2%] |
+| TR1 | Double chance | 75% | 0 | — | 69.8% [56.5%, 80.5%] |
+| BR1 | Double chance | 75% | 0 | — | 85.1% [79.1%, 89.7%] |

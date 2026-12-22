@@ -1,0 +1,36 @@
+# Target picks
+
+Generated 22 Dec 2026 21:19 (Istanbul). 143 upcoming frozen forecasts checked, 22 picks.
+
+The policy takes effect at 2026-12-24T00:00:00+00:00. Earlier games are not listed.
+
+Only picks with a model probability of at least 75% are listed. With the same rules, 81.0% [79.3%, 82.6%] of 2241 picks hit in the last completed season and 81.2% [80.6%, 81.7%] of 23476 in earlier seasons.
+
+| Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
+|---|---|---|---|---:|---:|---:|
+| Fri 25 Dec 18:30 | ABA | Dubai Basketball – Bosna BH Telecom | Winner: Dubai Basketball | 88.4% | 84.8% [77.0%, 90.3%] | 112 |
+| Fri 25 Dec 19:00 | TR_BSL | Bahçeşehir Koleji – Trabzonspor | Winner: Bahçeşehir Koleji | 76.7% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 26 Dec 13:00 | TR_BSL | Yukatel Denizli Basket – Fenerbahçe Tarfin | Winner: Fenerbahçe Tarfin | 77.4% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 26 Dec 15:30 | EN2 | Bolton Wanderers FC – Burnley FC | Double chance: 12 | 77.9% | 78.5% [71.9%, 83.8%] | 181 |
+| Sat 26 Dec 18:00 | ABA | U-BT Cluj-Napoca – Partizan Mozzart Bet | Winner: Partizan Mozzart Bet | 79.9% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 26 Dec 18:00 | EN1 | Ipswich Town FC – Brentford FC | Double chance: 12 | 78.2% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 26 Dec 18:00 | EN2 | West Ham United FC – Norwich City FC | Double chance: 12 | 78.0% | 78.5% [71.9%, 83.8%] | 181 |
+| Sat 26 Dec 18:00 | EN2 | Cardiff City FC – Millwall FC | Double chance: 12 | 76.8% | 78.5% [71.9%, 83.8%] | 181 |
+| Sat 26 Dec 18:00 | EN2 | Wolverhampton Wanderers FC – Swansea City AFC | Double chance: 1X | 77.7% | 78.5% [71.9%, 83.8%] | 181 |
+| Sat 26 Dec 18:00 | EN2 | Portsmouth FC – Watford FC | Double chance: 1X | 77.5% | 78.5% [71.9%, 83.8%] | 181 |
+| Sat 26 Dec 18:00 | EN2 | Queens Park Rangers FC – Bristol City FC | Double chance: 1X | 77.8% | 78.5% [71.9%, 83.8%] | 181 |
+| Sat 26 Dec 18:00 | TR_BSL | Beşiktaş Fuzul – Biotekno Körfez Basket | Winner: Beşiktaş Fuzul | 76.2% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 26 Dec 20:30 | ABA | Budućnost VOLI – FMP MrBit | Winner: Budućnost VOLI | 89.1% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 26 Dec 23:00 | EN1 | Newcastle United FC – Manchester City FC | Double chance: 12 | 76.0% | 78.2% [72.7%, 82.9%] | 248 |
+| Sun 27 Dec 17:00 | EN1 | Coventry City FC – Chelsea FC | Double chance: 12 | 78.5% | 78.2% [72.7%, 82.9%] | 248 |
+| Sun 27 Dec 18:30 | PT1 | CD Santa Clara – CF Estrela da Amadora | Double chance: 1X | 75.7% | 88.2% [82.6%, 92.2%] | 178 |
+| Sun 27 Dec 19:30 | EN1 | Manchester United FC – Nottingham Forest FC | Double chance: 12 | 75.5% | 78.2% [72.7%, 82.9%] | 248 |
+| Sun 27 Dec 20:00 | ABA | Spartak Office Shoes – Mega Superbet | Winner: Spartak Office Shoes | 82.8% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 27 Dec 21:00 | ABA | Cedevita Olimpija – HKK Široki TT Kabeli | Winner: Cedevita Olimpija | 80.5% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 27 Dec 22:00 | EN1 | Crystal Palace FC – Arsenal FC | Double chance: X2 | 80.7% | 78.2% [72.7%, 82.9%] | 248 |
+| Mon 28 Dec 21:00 | PT1 | CS Marítimo – Sporting Clube de Braga | Double chance: X2 | 78.4% | 88.2% [82.6%, 92.2%] | 178 |
+| Mon 28 Dec 23:45 | PT1 | FC Porto – CD Nacional | Double chance: 1X | 88.9% | 88.2% [82.6%, 92.2%] | 178 |
+
+The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
+
+Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.

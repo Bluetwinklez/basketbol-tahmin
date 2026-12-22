@@ -1,10 +1,9 @@
 # Daily basketball research
 
-Checked: 2026-12-22T16:41:30.761340+00:00
+Checked: 2026-12-22T18:17:56.181279+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
-| 22 Dec 20:00 | E | Besiktas Fuzul Istanbul – Fenerbahce Tarfin Istanbul | 79.3–84.6 | 32.4% | passed |
 | 22 Dec 21:45 | E | Hapoel IBI Tel Aviv – Partizan Mozzart Bet Belgrade | 84.9–81.0 | 63.2% | not selected |
 | 22 Dec 22:00 | E | LDLC ASVEL Villeurbanne – FC Barcelona | 85.6–91.9 | 29.3% | passed |
 | 22 Dec 22:00 | E | FC Bayern Munich – Olympiacos Piraeus | 81.0–90.4 | 20.8% | passed |
@@ -14,6 +13,7 @@ Checked: 2026-12-22T16:41:30.761340+00:00
 | 23 Dec 22:00 | E | Crvena Zvezda Meridianbet Belgrade – Kosner Baskonia Vitoria-Gasteiz | 93.9–83.8 | 80.8% | passed |
 | 23 Dec 22:05 | E | Maccabi Rapyd Tel Aviv – Anadolu Efes Istanbul | 84.6–87.5 | 40.1% | not selected |
 | 23 Dec 22:30 | E | Armani Olimpia Milan – Paris Basketball | 86.6–85.0 | 55.2% | not selected |
+| 29 Dec 20:45 | E | Fenerbahce Tarfin Istanbul – Panathinaikos AKTOR Athens | 83.0–79.8 | 60.8% | not selected |
 | 23 Dec 13:00 | KBL | 고양 소노 스카이거너스 – 대구 한국가스공사 페가수스 | 79.7–79.7 | 58.0% | not selected |
 | 24 Dec 13:00 | KBL | 부산 KCC 이지스 – 원주 DB 프로미 | 81.1–81.9 | 52.8% | not selected |
 | 24 Dec 13:00 | KBL | 수원 KT 소닉붐 – 안양 정관장 레드부스터스 | 79.5–79.5 | 42.7% | not selected |
@@ -37,12 +37,6 @@ Checked: 2026-12-22T16:41:30.761340+00:00
 | 27 Dec 21:00 | ABA | Cedevita Olimpija – HKK Široki TT Kabeli | 89.2–79.1 | 80.5% | passed |
 | 27 Dec 22:00 | ABA | Borac Mozzart – Igokea m:tel | 82.2–86.8 | 38.7% | not selected |
 | 28 Dec 20:00 | ABA | SC Derby – Zadar | 78.7–79.3 | 48.6% | not selected |
-| 22 Dec 20:00 | FEC | Dinamo Bucharest Sports Club – Grono Sportowa Spolka Akcyjna W Restrukturyzacji | 78.2–83.6 | 37.2% | not selected |
-| 22 Dec 20:00 | FEC | NHSZ-Szolnoki Olajbanyasz – Coretec Oostende | 82.3–82.2 | 50.2% | not selected |
-| 22 Dec 20:00 | FEC | Keravnos BC – SASP SLUC Nancy Basket | 76.1–82.9 | 34.0% | passed |
-| 22 Dec 20:00 | FEC | Tartu Ülikool Maks & Moorits – Sport und Event Würzburg Baskets GmbH | 78.6–88.0 | 28.4% | passed |
-| 22 Dec 21:00 | FEC | Patrioti Levice – Club Basquet Girona | 75.0–83.9 | 29.6% | passed |
-| 22 Dec 21:00 | FEC | BC MZT Skopje Aerodrom AD Skopje – Dziki Warszawa | 71.9–91.1 | 12.2% | passed |
 | 23 Dec 19:00 | FEC | BC Vienna – Nitra Blue Wings | 85.0–79.4 | 63.2% | not selected |
 | 23 Dec 20:00 | FEC | Petrolina AEK Larnaca – Gymnastikos Syllogos Agias Iraklis KAE | 79.5–82.2 | 43.6% | not selected |
 | 23 Dec 20:00 | FEC | CSM CSU Oradea – Athilitikos Omilos Mykonoy KAE | 90.7–77.6 | 78.5% | passed |
@@ -121,7 +115,7 @@ Checked: 2026-12-22T16:41:30.761340+00:00
 | 29 Dec 05:00 | NBA | Phoenix Suns – Golden State Warriors | 112.6–109.0 | 59.6% | not selected |
 | 29 Dec 06:30 | NBA | Denver Nuggets – Minnesota Timberwolves | 114.7–111.2 | 59.5% | not selected |
 
-Settled: 678; pending: 248; winner accuracy: 67.8%.
+Settled: 678; pending: 249; winner accuracy: 67.8%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -227,6 +221,7 @@ Settled: 678; pending: 248; winner accuracy: 67.8%.
 | ARG_LNB_0358b1467edd70a3b9c177e8 | final | 82–83 | False | 3.92 | 7.84 | 2.36 | True / True |
 | E2026_77 | final | 118–88 | True | 17.24 | 34.48 | 23.17 | False / False |
 | 401910143 | final | 112–123 | False | 7.93 | 5.95 | 15.87 | True / True |
+| E2026_193 | pending | — | — | — | — | — | — |
 | TR_BSL_BID2026_1518163 | pending | — | — | — | — | — | — |
 | FEC_F135898 | final | 101–55 | True | 9.05 | 12.93 | 18.09 | True / True |
 | UKR_2026_N77_UKR_4656005_UKR_4704541 | final | 83–51 | True | 11.41 | 22.81 | 11.58 | False / True |

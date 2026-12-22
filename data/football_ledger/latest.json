@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-22T16:43:29.159841+00:00",
-  "collection_checked_at_utc": "2026-12-22T16:35:45.985144+00:00",
+  "checked_at_utc": "2026-12-22T18:18:56.082812+00:00",
+  "collection_checked_at_utc": "2026-12-22T18:12:01.484400+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -25386,6 +25386,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN2_4e872004a5fd78131db0aeec",
+        "league": "EN2",
+        "season": "2026-27",
+        "date": "2026-12-29",
+        "home": "wrexham afc",
+        "away": "blackburn rovers fc",
+        "home_name": "Wrexham AFC",
+        "away_name": "Blackburn Rovers FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.2.json",
+        "captured_at_utc": "2026-12-22T18:12:01.484400+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2026-12-29",
+        "verified_start_utc": "2026-12-29T18:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401879666",
+          "league": "EN2",
+          "season_year": 2026,
+          "start_utc": "2026-12-29T18:00:00+00:00",
+          "captured_at": "2026-12-22T16:41:38.508137+00:00",
+          "home_name": "Wrexham",
+          "away_name": "Blackburn Rovers",
+          "provider_home_id": "352",
+          "provider_away_id": "365",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401879666",
+          "status": "scheduled",
+          "event_id": "EN2_4e872004a5fd78131db0aeec",
+          "home": "wrexham afc",
+          "away": "blackburn rovers fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN2",
+        "home": "wrexham afc",
+        "away": "blackburn rovers fc",
+        "expected_home_goals": 1.4990907773316775,
+        "expected_away_goals": 0.9911451086304972,
+        "probabilities": {
+          "home": 0.4898528972481971,
+          "draw": 0.2600960543558504,
+          "away": 0.2500510483959525
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          0
+        ],
+        "over": {
+          "1.5": 0.7106929108859601,
+          "2.5": 0.4536798019632615,
+          "3.5": 0.24033871296259185
+        },
+        "both_teams_score": 0.48840584530645526,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-22",
+        "training_games": 1669,
+        "prior_team_games": {
+          "wrexham afc": 68,
+          "blackburn rovers fc": 138
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-22T18:12:06.642930+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -85987,10 +86084,6 @@
       "reason": "Fresh independent future scheduled fixture required"
     },
     {
-      "event_id": "EN2_4e872004a5fd78131db0aeec",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
       "event_id": "EN2_59602083293351597d7fdd17",
       "reason": "Fresh independent future scheduled fixture required"
     },
@@ -86043,7 +86136,7 @@
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     }
   ],
-  "pending": 72,
+  "pending": 73,
   "requested_model_variant": "opponent",
   "publisher_performance": {
     "games": 637,
