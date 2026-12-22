@@ -88,6 +88,7 @@ def test_symlinks_executables_and_attributes_are_refused(repo):
 
 def test_observation_profile_is_narrower(repo):
     write(repo, 'data/observations/o.json')
+    write(repo, 'data/observations/football_odds/iddaa_1.json')
     assert change(repo, 'observations').returncode == 0
     write(repo, 'data/schedules/NBA.json', '{"x": 2}\n')
     assert 'outside the data allowlist' in change(repo, 'observations').stdout

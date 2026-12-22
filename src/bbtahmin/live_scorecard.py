@@ -10,6 +10,7 @@ from .experiment_metrics import losses, validate
 from .football.daily import digest as football_digest
 from .football.exports import _double_chance
 from .football.fixture_confirmation import settlement_finals
+from .market_join import MarketBook, fixed_blend
 from .prospective import verify
 from .quality import timestamp
 
@@ -69,9 +70,21 @@ DEFINITIONS = {
         "observation time are excluded from the historical counts."
     ),
     "market": (
-        "Use only complete decimal odds greater than 1 from the frozen prediction. Read decimal_odds "
-        "by class, or oran_ev and oran_dep for basketball. Normalize reciprocals to sum to one. "
-        "The market row and its companion model row cover the same odds-available games."
+        "Complete decimal odds greater than 1 stored in the frozen prediction come first (decimal_odds "
+        "by class, or oran_ev and oran_dep for basketball). Otherwise use the archived Iddaa bulletin: "
+        "the latest snapshot captured strictly before tipoff, matched by league, both teams and a start "
+        "time within 15 minutes. This is the last archived price, often hours old and later than the "
+        "forecast freeze. It is not a closing price. Unmatched or ambiguous games have no market and are "
+        "counted. Basketball snapshots from 23 October 2026 until the late December parser repair "
+        "hold no prices. The bulletin lists some heavy favourites at 1.00 instead of a real "
+        "price. Those games have no market, so the market rows under-represent lopsided games. "
+        "Normalize reciprocals to sum to one. The market row and its companion rows cover the same "
+        "odds-available games."
+    ),
+    "fixed_blend": (
+        "Fixed in advance: 10% model and 90% market, never tuned on these games. Basketball blends "
+        "log-odds with odds.market_blend. Football applies the same weight as a normalized weighted "
+        "geometric mean over home, draw and away. The weight was measured on NBA closing odds only."
     ),
     "calibration": (
         "Group by highest forecast probability in left-closed 10 percentage-point bins, with 100% "
@@ -152,7 +165,7 @@ def _basketball_score_details(prediction, home, away):
     return details
 
 
-def _game(sport, frozen, start, known, final):
+def _game(sport, frozen, start, known, final, book=None):
     frozen_at, _, item = frozen
     fixture, prediction = item["fixture"], item["prediction"]
     if frozen_at >= start or (known is not None and start >= known):
@@ -171,11 +184,14 @@ def _game(sport, frozen, start, known, final):
         probabilities = tuple(prediction["probabilities"][label] for label in CLASSES[sport])
     label = "home" if home > away else "away" if home < away else "draw"
     outcome = CLASSES[sport].index(label)
-    return Game(*_key(fixture), frozen_at, known, outcome, probabilities,
-                _market(prediction, CLASSES[sport]), score_details)
+    market = _market(prediction, CLASSES[sport])
+    if market is None and book is not None:
+        quote = book.quote(fixture, start)
+        market = quote.probabilities() if quote else None
+    return Game(*_key(fixture), frozen_at, known, outcome, probabilities, market, score_details)
 
 
-def _basketball_games(records, checks):
+def _basketball_games(records, checks, book=None):
     forecasts = {}
     frozen_ids = set()
     for record in records:
@@ -223,7 +239,7 @@ def _basketball_games(records, checks):
         known_at, result = final
         if any(fixture[side] != result[side] for side in ("home", "away")):
             raise ValueError(f"Result identity mismatch for {_key(fixture)}")
-        games.append(_game("basketball", frozen, timestamp(fixture["start_utc"]), known_at, result))
+        games.append(_game("basketball", frozen, timestamp(fixture["start_utc"]), known_at, result, book))
         availability[fixture["league"]]["scored"] += 1
     return games, max(cutoffs, default=None), availability
 
@@ -264,7 +280,7 @@ def _football_observation(fixture, result, start, providers, reported_providers,
     return timestamp(fact["captured_at"]), None
 
 
-def _football_games(records, report, evidence):
+def _football_games(records, report, evidence, book=None):
     forecasts = {}
     for record in records:
         payload = dict(record)
@@ -320,7 +336,7 @@ def _football_games(records, report, evidence):
             counts["final_conflict"] += 1
             conflicts.append(dict(league=fixture["league"], event_id=fixture["event_id"], reason=conflict))
             continue
-        games.append(_game("football", frozen, start, known_at, row["result"]))
+        games.append(_game("football", frozen, start, known_at, row["result"], book))
         counts["scored"] += 1
         if known_at is None:
             counts["scored_without_observation"] += 1
@@ -434,6 +450,9 @@ def _group(games, rates, sport):
             model if games and len(market_indices) == len(games)
             else _metrics(outcomes[market_indices], probabilities[market_indices], sport)
         ),
+        "fixed_blend_same_games": _metrics(outcomes[market_indices], np.array(
+            [fixed_blend(games[i].probabilities, games[i].market) for i in market_indices]
+        ).reshape(-1, len(classes)), sport),
     }
     picks = probabilities.argmax(axis=1)
     group["calibration"] = _calibration(probabilities.max(axis=1), picks == outcomes,
@@ -544,18 +563,30 @@ def _sport_summary(games, cutoff, sport, availability):
 
 
 def build_scorecard(basketball_records, basketball_checks, football_records, football_report,
-                    football_evidence=None):
-    """Combine parsed ledger snapshots into a JSON-serializable evaluation."""
+                    football_evidence=None, odds_snapshots=None):
+    """Combine parsed ledger snapshots into a JSON-serializable evaluation.
+
+    odds_snapshots maps a sport to its archived bulletin snapshots.
+    """
+    odds_snapshots = odds_snapshots or {}
+    books = {
+        "basketball": MarketBook("basketball", odds_snapshots.get("basketball", ()),
+                                 [item["fixture"] for record in basketball_records for item in record["forecasts"]]),
+        "football": MarketBook("football", odds_snapshots.get("football", ()),
+                               [record["fixture"] for record in football_records]),
+    }
     basketball, basketball_cutoff, basketball_availability = _basketball_games(
-        basketball_records, basketball_checks)
+        basketball_records, basketball_checks, books["basketball"])
     football, football_cutoff, football_availability, conflicts = _football_games(
-        football_records, football_report, football_evidence)
+        football_records, football_report, football_evidence, books["football"])
     cutoff = max((value for value in (basketball_cutoff, football_cutoff) if value is not None),
                  default=None)
     sports = {
         "basketball": _sport_summary(basketball, basketball_cutoff, "basketball", basketball_availability),
         "football": _sport_summary(football, football_cutoff, "football", football_availability),
     }
+    for sport, book in books.items():
+        sports[sport]["market_join"] = book.summary()
     missing_kickoff = {league: counts["no_verified_kickoff"]
                        for league, counts in football_availability.items()
                        if counts["no_verified_kickoff"]}
@@ -649,6 +680,13 @@ def markdown(report):
         counts = summary["availability"]["total"]
         availability = ", ".join(f"{key.replace('_', ' ')}: {value}" for key, value in sorted(counts.items()))
         lines.append(f"Ledger availability: {availability or 'no rows'}.")
+        joined = summary["market_join"]
+        statuses = ", ".join(f"{key.replace('_', ' ')}: {value}" for key, value in joined["total"].items())
+        lines.append(f"Archived odds join for scored games: {statuses or 'no rows'}.")
+        if joined["quote_age_minutes"]:
+            age = joined["quote_age_minutes"]
+            lines.append(f"Joined quote age before tipoff: median {age['median'] / 60:.1f} h, "
+                         f"maximum {age['maximum'] / 60:.1f} h.")
         lines += ["", "| League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |",
                   "|---|---|---:|---:|---:|---:|"]
 
@@ -670,6 +708,8 @@ def markdown(report):
             if market["status"] == "available":
                 lines.append(metric_row(league, MODEL_NAMES["market"], market["metrics"]))
                 lines.append(metric_row(league, "Model on market games", market["model_same_games"]))
+                lines.append(metric_row(league, "Fixed 10/90 model-market blend (set in advance)",
+                                        market["fixed_blend_same_games"]))
             else:
                 lines.append(f"| {league} | Market (no market data) | 0 | — | — | — |")
         lines += ["", "### Model calibration", "",

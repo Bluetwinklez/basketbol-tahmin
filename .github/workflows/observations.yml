@@ -2,7 +2,7 @@ name: Archive pregame observations
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 20,23 * * *'
+    - cron: '15 8,15,20,23 * * *'
 permissions:
   contents: read
 concurrency:

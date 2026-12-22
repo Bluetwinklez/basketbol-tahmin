@@ -77,6 +77,15 @@ function buildGroupRows(leagueLabel, group) {
         market.model_same_games,
       ),
     );
+    if (market.fixed_blend_same_games) {
+      rows.push(
+        buildMetricRow(
+          leagueLabel,
+          "Fixed 10/90 model-market blend",
+          market.fixed_blend_same_games,
+        ),
+      );
+    }
   } else {
     const tr = node("tr", "perf-row-muted");
     tr.append(

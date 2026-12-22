@@ -10,6 +10,15 @@ def _read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _snapshots(folder):
+    # Unreadable files become None, which the join counts as skipped.
+    for path in sorted(folder.glob("iddaa_*.json")):
+        try:
+            yield _read(path)
+        except ValueError:
+            yield None
+
+
 def run(root, output):
     from bbtahmin.football.fixture_confirmation import read_settlement_evidence, SETTLEMENT_FILE
     from bbtahmin.live_scorecard import build_scorecard, markdown
@@ -32,6 +41,8 @@ def run(root, output):
         [_read(path) for path in sorted((football / "forecasts").glob("*.json"))],
         _read(football_report) if football_report.exists() else None,
         read_settlement_evidence(root / "data/football_fixture_checks" / SETTLEMENT_FILE),
+        {"basketball": _snapshots(root / "data/observations/odds"),
+         "football": _snapshots(root / "data/observations/football_odds")},
     )
     encoded = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     rendered = markdown(report)
