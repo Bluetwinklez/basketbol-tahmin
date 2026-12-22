@@ -1,0 +1,71 @@
+{
+ "spec": "basketball-rating-stack-selection-v1",
+ "candidate": "margin_home_context",
+ "games": 26571,
+ "tuning_games": 17090,
+ "lock_games": 4132,
+ "base": {
+  "tuning_log_loss": 0.6088154161982607,
+  "lock_log_loss": 0.5850278861215132,
+  "lock_correct": 2831
+ },
+ "tuning_log_loss": {
+  "recalibration": {
+   "1": 0.609829163343253,
+   "10": 0.6097624831915062,
+   "100": 0.6094267255107655,
+   "1000": 0.6089542249861837
+  },
+  "margin": {
+   "1": 0.6076191490967842,
+   "10": 0.6076050389620189,
+   "100": 0.6076994986803324,
+   "1000": 0.6083653134218077
+  },
+  "margin_home": {
+   "1": 0.607726226693462,
+   "10": 0.6077031867855123,
+   "100": 0.6077512490910969,
+   "1000": 0.6082795181085143
+  },
+  "margin_home_context": {
+   "1": 0.607186572218551,
+   "10": 0.6071411886172029,
+   "100": 0.6072640824131142,
+   "1000": 0.6081328325800367
+  }
+ },
+ "lock_2024_25": {
+  "recalibration": {
+   "strength": 1000.0,
+   "log_loss": 0.5851045423332877,
+   "correct": 2837
+  },
+  "margin": {
+   "strength": 10.0,
+   "log_loss": 0.585020562759749,
+   "correct": 2833
+  },
+  "margin_home": {
+   "strength": 10.0,
+   "log_loss": 0.5849901158655397,
+   "correct": 2833
+  },
+  "margin_home_context": {
+   "strength": 10.0,
+   "log_loss": 0.5845125162028938,
+   "correct": 2828
+  }
+ },
+ "cache_sha256": {
+  "E": "213fb704e187f4a21b3c559ce00555a4c12fe0fd3b12828a34a22f892d1c62df",
+  "NBA": "97786ded3be712419c3006933d8d35b9b0a374f33460d6d1c2276efd44ef0deb",
+  "KBL": "4cf609d73f619b8f41c15ea1ed8054823e19b8f948aa67855b97e558ea87f49f",
+  "TR_BSL": "590f9df958cc4ccc51a71abc7e4299a4d39f5f02763d504c8f77ec196ea34317",
+  "ABA": "1675688368a0de5a64a5a65701c71013eb1fa17aabc87af3076ce9230c6dc8f2",
+  "UKR": "49568b90847a25e2c8f4286b9513ca7cd9aaa0d64a03c43661a342f9e25a98a9",
+  "JP_B1": "13b1081ec64cb48c7734773ad7cf1dfe9cb8f4fe2a90cc99bd97cd868c744ab8",
+  "JP_B2": "9c38df4a8dba17334f9adc39febc89f410618bb7afdae3a53bf97ba76c78f5ba",
+  "ARG_LNB": "df339189944c4165b094a704c0562c3c96dfe4320046f9657c7653b6ecebf799"
+ }
+}
