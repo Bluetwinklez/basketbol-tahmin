@@ -23,3 +23,49 @@ python scripts/evaluate_basketball_rating_stack.py select --cache CACHE
 git commit docs/kanit/basketball_rating_stack/selection.json
 python scripts/evaluate_basketball_rating_stack.py confirm --cache CACHE
 ```
+
+## Result
+
+**The bar was missed on both conditions.** `margin_home_context` with penalty 10 was selected. On 4,216 games of 2025-26 it gets 15 fewer picks right, and the interval of its small log loss gain includes zero. The stack is not promoted.
+
+| Pooled 2025-26 | Base | Stack | Stack minus base (95% interval) |
+|---|---:|---:|---:|
+| Correct picks | 2,869 (68.1%) | 2,854 (67.7%) | −0.36 pp [−1.04, +0.32] |
+| Log loss | 0.59897 | 0.59751 | −0.0015 [−0.0041, +0.0013] |
+| Brier | 0.41287 | 0.41146 | −0.0014 [−0.0037, +0.0010] |
+| Picks of at least 75% | 838 of 1,016 (82.5%) | 957 of 1,174 (81.5%) | not paired |
+
+| League | Games | Correct | Brier | Log loss | Log loss change (95% interval) | At least 75%: base | At least 75%: stack |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E | 399 | 247 → 247 | 0.4456 → 0.4447 | 0.6345 → 0.6336 | −0.0009 [−0.0051, +0.0033] | 64 of 81 (79.0%) | 75 of 96 (78.1%) |
+| NBA | 1,316 | 900 → 885 | 0.4132 → 0.4129 | 0.6012 → 0.6003 | −0.0009 [−0.0057, +0.0038] | 210 of 254 (82.7%) | 259 of 318 (81.4%) |
+| KBL | 270 | 167 → 174 | 0.4725 → 0.4744 | 0.6665 → 0.6695 | +0.0030 [−0.0072, +0.0137] | 3 of 7 (42.9%) | 8 of 16 (50.0%) |
+| TR_BSL | 261 | 194 → 190 | 0.3675 → 0.3678 | 0.5508 → 0.5512 | +0.0003 [−0.0069, +0.0077] | 95 of 112 (84.8%) | 89 of 107 (83.2%) |
+| ABA | 248 | 183 → 184 | 0.3469 → 0.3474 | 0.5164 → 0.5183 | +0.0019 [−0.0045, +0.0082] | 95 of 112 (84.8%) | 91 of 106 (85.8%) |
+| UKR | 127 | 86 → 89 | 0.3798 → 0.3753 | 0.5574 → 0.5512 | −0.0062 [−0.0161, +0.0039] | 32 of 38 (84.2%) | 33 of 38 (86.8%) |
+| JP_B1 | 780 | 531 → 532 | 0.4107 → 0.4089 | 0.5969 → 0.5948 | −0.0022 [−0.0056, +0.0012] | 204 of 254 (80.3%) | 215 of 267 (80.5%) |
+| JP_B2 | 420 | 302 → 305 | 0.3849 → 0.3766 | 0.5662 → 0.5571 | −0.0091 [−0.0177, +0.0001] | 105 of 119 (88.2%) | 120 of 138 (87.0%) |
+| ARG_LNB | 395 | 259 → 248 | 0.4538 → 0.4528 | 0.6454 → 0.6463 | +0.0009 [−0.0125, +0.0140] | 30 of 39 (76.9%) | 67 of 88 (76.1%) |
+
+No league has a log loss interval that excludes zero, and none has a correct-pick interval that excludes zero.
+
+**Descriptive only.** Change against the base on the same games.
+
+| Arm | Correct | Log loss change (95% interval) | Correct without NBA | Log loss change without NBA |
+|---|---:|---:|---:|---:|
+| Selected, `margin_home_context` | −15 | −0.0015 [−0.0041, +0.0013] | 0 (1,969 of 2,900) | −0.0017 [−0.0049, +0.0014] |
+| `recalibration` | 0 | −0.0002 [−0.0004, +0.0001] | −1 | −0.0002 [−0.0006, +0.0002] |
+| `margin` | −10 | −0.0017 [−0.0039, +0.0007] | −3 | −0.0012 [−0.0041, +0.0018] |
+| `margin_home` | −11 | −0.0015 [−0.0037, +0.0008] | −4 | −0.0011 [−0.0041, +0.0018] |
+
+Recalibration does almost nothing. In football it gave nearly half of the gain, so the basketball base has no comparable pooled calibration error to remove. The ratings add little to a model that already contains two margin ratings.
+
+## Limits
+
+- Earlier model work already looked at 2025-26. The season is unseen by this stack, not by the project.
+- The gain was already small before confirmation: in 2024-25 the selected stack had log loss 0.58451 against 0.58503 for the base, with 2,828 correct picks against 2,831.
+- NBA is 31% of the confirmation games and most of the training games. JP_B1 and JP_B2 have two earlier seasons and ARG_LNB has one.
+- Rest and load count games of the same league only. NBA and EuroLeague games at neutral venues have no base forecast and are left out, but they do teach the ratings.
+- Archive results have day precision and no verified publication time.
+
+Evidence: [selection.json](kanit/basketball_rating_stack/selection.json), [evidence.json](kanit/basketball_rating_stack/evidence.json).
