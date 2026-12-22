@@ -72,6 +72,18 @@ jobs:
         if: always() && steps.collect.outcome != 'skipped'
         continue-on-error: true
         run: python -m bbtahmin futbol daily --output data/football_ledger
+      - name: Freeze and settle the football rating stack shadow run
+        id: stack_shadow
+        if: always() && steps.football.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          shadow_dir="$RUNNER_TEMP/football-stack-shadow"
+          mkdir -p "$shadow_dir"
+          if [ -d data/football_stack_shadow ]; then
+            cp -a data/football_stack_shadow/. "$shadow_dir/"
+          fi
+          python -m scripts.run_football_stack_shadow --output "$shadow_dir"
       - name: Verify original forecasts
         id: originals
         if: always() && steps.collect.outcome != 'skipped'
@@ -93,12 +105,17 @@ jobs:
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
           TARGET_PICKS_OUTCOME: ${{ steps.target_picks.outcome }}
           LIGUE1_SHADOW_OUTCOME: ${{ steps.ligue1_shadow.outcome }}
+          STACK_SHADOW_OUTCOME: ${{ steps.stack_shadow.outcome }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if [ "$LIGUE1_SHADOW_OUTCOME" = success ]; then
             mkdir -p data/ligue1_davidson_shadow
             cp -a "$RUNNER_TEMP/ligue1-davidson-shadow/." data/ligue1_davidson_shadow/
+          fi
+          if [ "$STACK_SHADOW_OUTCOME" = success ]; then
+            mkdir -p data/football_stack_shadow
+            cp -a "$RUNNER_TEMP/football-stack-shadow/." data/football_stack_shadow/
           fi
           git add data/ docs/kanit/competitions/ docs/kanit/asia_data/
           if [ "$SCORECARD_OUTCOME" = success ]; then
@@ -139,10 +156,11 @@ jobs:
             data/football/licensed_source_refresh.json
             data/improvement_shadow/experiments/
             data/ligue1_davidson_shadow/
+            data/football_stack_shadow/
             docs/kanit/asia_data/
             docs/kanit/competitions/*_collection.json
       - name: Surface incomplete source refresh
-        if: always() && (steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.ligue1_shadow.outcome == 'failure' || steps.football.outcome == 'failure' || steps.scorecard.outcome == 'failure' || steps.target_picks.outcome == 'failure')
+        if: always() && (steps.collect.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.licensed_sources.outcome == 'failure' || steps.licensed.outcome == 'failure' || steps.shadow.outcome == 'failure' || steps.ligue1_shadow.outcome == 'failure' || steps.football.outcome == 'failure' || steps.stack_shadow.outcome == 'failure' || steps.scorecard.outcome == 'failure' || steps.target_picks.outcome == 'failure')
         shell: bash
         env:
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}
@@ -152,6 +170,7 @@ jobs:
           SHADOW_OUTCOME: ${{ steps.shadow.outcome }}
           LIGUE1_SHADOW_OUTCOME: ${{ steps.ligue1_shadow.outcome }}
           FOOTBALL_OUTCOME: ${{ steps.football.outcome }}
+          STACK_SHADOW_OUTCOME: ${{ steps.stack_shadow.outcome }}
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
           TARGET_PICKS_OUTCOME: ${{ steps.target_picks.outcome }}
         run: |
@@ -170,6 +189,7 @@ jobs:
             printf '| Shadow forecasts | %s |\n' "$SHADOW_OUTCOME"
             printf '| Ligue 1 Davidson–Elo shadow | %s |\n' "$LIGUE1_SHADOW_OUTCOME"
             printf '| Football forecasts | %s |\n' "$FOOTBALL_OUTCOME"
+            printf '| Football rating stack shadow | %s |\n' "$STACK_SHADOW_OUTCOME"
             printf '| Live forecast scorecard | %s |\n' "$SCORECARD_OUTCOME"
             printf '| Target pick list | %s |\n' "$TARGET_PICKS_OUTCOME"
             echo

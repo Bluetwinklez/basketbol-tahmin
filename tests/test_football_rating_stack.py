@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from bbtahmin import football_rating_stack as live
 from scripts import evaluate_football_rating_stack as stack
 
 
@@ -24,7 +25,7 @@ def synthetic(signal=.6, n=600, years=range(2012, 2025)):
     for year in years:
         base = rng.dirichlet((8, 5, 6), n)
         pi = rng.normal(size=n)
-        truth = stack.softmax(np.log(base) + signal * pi[:, None] * np.array([1, 0, -1]))
+        truth = live.softmax(np.log(base) + signal * pi[:, None] * np.array([1, 0, -1]))
         y = np.array([rng.choice(3, p=p) for p in truth])
         parts.append(pd.DataFrame(dict(
             league=np.where(np.arange(n) % 5 == 0, "BR1", "EN1"), year=year, y=y, base=base.tolist(), pi=pi,
@@ -35,7 +36,7 @@ def synthetic(signal=.6, n=600, years=range(2012, 2025)):
 
 
 def test_pi_rating_first_update_matches_the_published_form():
-    pi = stack.PiRatings()
+    pi = live.PiRatings()
     pi.learn("a", "b", 3, 1)
     step = .035 * 3 * np.log10(3)
     assert pi.rating["a"] == pytest.approx([step, .7 * step])
@@ -44,7 +45,7 @@ def test_pi_rating_first_update_matches_the_published_form():
 
 
 def test_goal_elo_moves_more_after_a_bigger_win():
-    elo = stack.GoalElo()
+    elo = live.GoalElo()
     elo.learn("a", "b", 3, 0)
     assert elo.rating["a"] == pytest.approx(10 * 4 * .5) and elo.rating["b"] == -elo.rating["a"]
 
@@ -74,7 +75,7 @@ def test_monthly_ratings_stay_fixed_inside_a_month():
 
 def test_rest_and_stage_start_at_the_season_opening():
     rows = stack.rating_features(league())
-    assert set(rows.rest_home[:4]) == {stack.REST_CAP} and set(rows.stage[:4]) == {0}
+    assert set(rows.rest_home[:4]) == {live.REST_CAP} and set(rows.stage[:4]) == {0}
     assert rows.rest_home.iloc[-1] == 4
 
 
@@ -132,3 +133,71 @@ def test_decision_needs_both_conditions():
 def test_uncommitted_selection_is_refused(tmp_path):
     (tmp_path / "selection.json").write_text("{}")
     assert not stack.committed(tmp_path / "selection.json")
+
+
+def test_moved_code_gives_the_numbers_of_the_committed_study():
+    """Expected values were computed with the study script as it was when evidence.json was written."""
+    for monthly, pi, elo in ((False, 7.0029385414805425, -3.554143899719193), (True, 3.536113774091524, -5.328830668590682)):
+        rows = stack.rating_features(league(), monthly)
+        assert [rows.pi.sum(), rows.elo.sum()] == pytest.approx([pi, elo], rel=1e-9)
+        assert [rows.rest_home.sum(), rows.rest_away.sum(), rows.stage.sum()] == pytest.approx([1000, 1000, 162])
+    data = synthetic()
+    p = stack.Stack(data, ("log_home", "pi"), 10.).predict(data)
+    assert p[:2] == pytest.approx(np.array([[.4462786075310662, .25697273623663086, .29674865623230284],
+                                            [.06093151431840069, .13890596709201009, .8001625185895893]]), abs=1e-6)
+    result = stack.compare(data, np.array(data.base.tolist()), p)
+    assert result["arms"]["stack"]["correct"] == 4328 and result["arms"]["base"]["double_chance_correct"] == 6136
+    change = result["stack_minus_base"]["log_loss"]
+    assert [change["delta"], *change["ci95"]] == pytest.approx(
+        [-.0939569088375978, -.10297122433593713, -.08478351576317504], abs=1e-6)
+
+
+def test_fixture_features_equal_the_study_features_on_the_match_date():
+    games = league().assign(status="final")
+    study = stack.rating_features(games).set_index("event_id")
+    for day in games.date.unique()[[0, 1, 30, 59]]:
+        fixtures = games[games.date == day].to_dict("records")
+        rows = live.fixture_features(games, fixtures, day).set_index("event_id")
+        pd.testing.assert_frame_equal(rows, study.loc[rows.index], check_dtype=False)
+
+
+def test_scores_from_the_cutoff_on_never_reach_a_fixture():
+    games = league().assign(status="final")
+    days = games.date.unique()
+    fixtures = games[games.date == days[33]].to_dict("records")
+    changed = games.copy()
+    changed.loc[changed.date >= days[30], ["home_goals", "away_goals"]] = [9, 0]
+    unplayed = games.copy()
+    unplayed.loc[unplayed.date >= days[30], ["status", "home_goals", "away_goals"]] = ["scheduled", None, None]
+    rows = live.fixture_features(games, fixtures, days[30])
+    for other in (changed, unplayed):
+        pd.testing.assert_frame_equal(rows, live.fixture_features(other, fixtures, days[30]))
+    assert set(rows.rest_home) == {4}  # The known calendar still counts for rest.
+
+
+def test_only_the_misdated_july_rows_are_dropped():
+    keys = [("EN1", "2019-20", "2019-07-31"), ("TR1", "2019-20", "2019-07-05"), ("EN1", "2019-20", "2019-08-01"),
+            ("ES1", "2019-20", "2019-07-20"), ("EN2", "2018-19", "2019-07-20"), ("EN2", "2026-27", "2026-07-31")]
+    games = pd.DataFrame(keys, columns=["league", "season", "date"])
+    assert list(live.without_misdated(games).index) == [2, 3, 4, 5]
+
+
+def test_saved_coefficients_belong_to_the_committed_selection(tmp_path):
+    values = live.load_coefficients()
+    selection = stack.json.loads((stack.OUTPUT / "selection.json").read_text(encoding="utf-8"))
+    assert values["candidate"] == selection["candidate"]
+    assert values["strength"] == selection["lock_2024_25"][values["candidate"]]["strength"]
+    assert tuple(values["columns"]) == live.CANDIDATES[values["candidate"]]
+    assert values["training"]["cache_sha256"] == selection["cache_sha256"]
+    assert values["training"]["last_date"] < "2026-07-01"
+    values["weights"][0][0] += .1
+    (tmp_path / "changed.json").write_text(stack.json.dumps(values))
+    with pytest.raises(ValueError):
+        live.load_coefficients(tmp_path / "changed.json")
+
+
+def test_loaded_coefficients_predict_like_the_fitted_stack():
+    data = synthetic(years=(2020,))
+    fitted = stack.Stack(data, ("log_home", "pi"), 10.)
+    loaded = live.Stack.load(stack.json.loads(stack.json.dumps(fitted.coefficients())))
+    assert np.array_equal(loaded.predict(data), fitted.predict(data))

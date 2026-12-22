@@ -32,6 +32,9 @@ def repo(tmp_path):
     write(tmp_path, 'data/improvement_shadow/experiments/abc/forecasts/f.json', '{"p": 0.4}\n')
     write(tmp_path, 'data/improvement_shadow/experiments/abc/protocol.json', '{}\n')
     write(tmp_path, 'data/basketball_ledger/check_1.json', '{}\n')
+    write(tmp_path, 'data/football_stack_shadow/forecasts/a.json', '{"p": 0.5}\n')
+    write(tmp_path, 'data/football_stack_shadow/primary_read.json', '{}\n')
+    write(tmp_path, 'data/football_stack_shadow/latest.json', '{}\n')
     write(tmp_path, 'data/schedules/NBA.json', '{}\n')
     git(tmp_path, 'add', '-A')
     git(tmp_path, 'commit', '-qm', 'base')
@@ -49,6 +52,9 @@ def test_new_forecasts_and_ordinary_data_updates_pass(repo):
     write(repo, 'data/football_ledger/forecasts/b.json')
     write(repo, 'data/improvement_shadow/experiments/abc/forecasts/g.json')
     write(repo, 'data/basketball_ledger/check_2.json')
+    write(repo, 'data/football_stack_shadow/forecasts/b.json')
+    write(repo, 'data/football_stack_shadow/latest.json', '{"new": 1}\n')
+    write(repo, 'data/football_stack_shadow/latest.md')
     write(repo, 'data/schedules/NBA.json', '{"new": 1}\n')
     result = change(repo)
     assert result.returncode == 0, result.stdout
@@ -59,6 +65,8 @@ def test_new_forecasts_and_ordinary_data_updates_pass(repo):
     'data/improvement_shadow/experiments/abc/forecasts/f.json',
     'data/improvement_shadow/experiments/abc/protocol.json',
     'data/basketball_ledger/check_1.json',
+    'data/football_stack_shadow/forecasts/a.json',
+    'data/football_stack_shadow/primary_read.json',
 ])
 def test_frozen_records_cannot_be_edited_or_deleted(repo, rel):
     write(repo, rel, '{"p": 0.99}\n')
