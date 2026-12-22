@@ -47,7 +47,7 @@ python scripts/evaluate_basketball_rating_stack.py confirm --cache CACHE
 | JP_B2 | 420 | 302 → 305 | 0.3849 → 0.3766 | 0.5662 → 0.5571 | −0.0091 [−0.0177, +0.0001] | 105 of 119 (88.2%) | 120 of 138 (87.0%) |
 | ARG_LNB | 395 | 259 → 248 | 0.4538 → 0.4528 | 0.6454 → 0.6463 | +0.0009 [−0.0125, +0.0140] | 30 of 39 (76.9%) | 67 of 88 (76.1%) |
 
-No league has a log loss interval that excludes zero, and none has a correct-pick interval that excludes zero.
+No league has a log loss or correct-pick interval that excludes zero. The JP_B2 Brier interval just does ([−0.01599, −0.00003]), one of many comparisons here.
 
 **Descriptive only.** Change against the base on the same games.
 
@@ -64,8 +64,8 @@ Recalibration does almost nothing. In football it gave nearly half of the gain, 
 
 - Earlier model work already looked at 2025-26. The season is unseen by this stack, not by the project.
 - The gain was already small before confirmation: in 2024-25 the selected stack had log loss 0.58451 against 0.58503 for the base, with 2,828 correct picks against 2,831.
-- NBA is 31% of the confirmation games and most of the training games. JP_B1 and JP_B2 have two earlier seasons and ARG_LNB has one.
+- NBA is 31% of the confirmation games and 43% of the 26,571 training games. JP_B1 and JP_B2 have two earlier seasons and ARG_LNB has one.
 - Rest and load count games of the same league only. NBA and EuroLeague games at neutral venues have no base forecast and are left out, but they do teach the ratings.
-- Archive results have day precision and no verified publication time.
+- Archive results have no verified publication time.
 
 Evidence: [selection.json](kanit/basketball_rating_stack/selection.json), [evidence.json](kanit/basketball_rating_stack/evidence.json).
