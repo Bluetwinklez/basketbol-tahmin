@@ -561,7 +561,7 @@ def _sport_summary(games, cutoff, sport, availability):
 
 
 def build_scorecard(basketball_records, basketball_checks, football_records, football_report,
-                    football_evidence=None, odds_snapshots=None, target_policy=None):
+                    football_evidence=None, odds_snapshots=None, target_policy=None, target_looks=()):
     """Combine parsed ledger snapshots into a JSON-serializable evaluation.
 
     odds_snapshots maps a sport to its archived bulletin snapshots. target_policy is the
@@ -603,10 +603,20 @@ def build_scorecard(basketball_records, basketball_checks, football_records, foo
         "sports": sports,
     }
     if target_policy is not None:
-        report["target_picks"] = score_list(target_policy, [
-            (sport, game.start, game.fixture, game.prediction, *game.final_score)
-            for sport, games in (("basketball", basketball), ("football", football)) for game in games])
+        report["target_picks"] = score_list(target_policy, _target_games(basketball, football), target_looks)
     return report
+
+
+def _target_games(basketball, football):
+    return [(sport, game.start, game.fixture, game.prediction, *game.final_score, game.frozen_at)
+            for sport, games in (("basketball", basketball), ("football", football)) for game in games]
+
+
+def settled_games(basketball_records, basketball_checks, football_records, football_report,
+                  football_evidence=None):
+    """The scored games in the shape the pick list's stop rule reads."""
+    return _target_games(_basketball_games(basketball_records, basketball_checks)[0],
+                         _football_games(football_records, football_report, football_evidence)[0])
 
 
 def _display(value, percent=False):

@@ -2,6 +2,11 @@
   "spec": "target-picks-policy-v1",
   "registered_at_utc": "2026-12-24T00:00:00+00:00",
   "target_hit_rate": 0.7,
+  "stop_rule": {
+    "look_every": 200,
+    "min_picks": 30,
+    "upper_bound_below": 0.75
+  },
   "evidence": {
     "file": "evidence.json",
     "canonical_sha256": "14948c07b24f6e840e507264bed6dde71d48b7ab95a89dbf98bb9e9610b77375"
