@@ -60,6 +60,20 @@ def test_successful_pba_retry_resets_the_streak(tmp_path):
     assert decision(tmp_path, retry + timedelta(days=2)) is None
 
 
+def test_failures_before_a_reader_repair_do_not_count(tmp_path):
+    seed(tmp_path)
+    repaired = LAST_FAILURE + timedelta(hours=1)
+
+    def after_repair(now):
+        return auto_disabled(saved_reports(tmp_path), 'basketball', PBA, now, threshold=3, retry_days=7,
+                             repaired_at=repaired)
+    assert decision(tmp_path, repaired) is not None
+    assert after_repair(repaired) is None
+    for hours in (1, 2, 3):
+        save(tmp_path, repaired + timedelta(hours=hours), FAILED)
+    assert after_repair(repaired + timedelta(hours=4))['failure_count'] == 3
+
+
 def test_refresh_skips_pba_collector_and_preserves_unobserved_failure(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     directory = tmp_path / 'data' / 'refresh'
@@ -68,6 +82,7 @@ def test_refresh_skips_pba_collector_and_preserves_unobserved_failure(tmp_path, 
     last_failure = datetime.now(timezone.utc) - timedelta(days=1)
     seed(directory, last_failure)
     calls = []
+    monkeypatch.setattr(refresh_sports, 'PBA_REPAIRED_AT', None)
     monkeypatch.setattr(daily, 'refresh', lambda leagues, *, hours: calls.append(leagues) or {})
     monkeypatch.setattr(daily, 'source_facts', lambda code: ([], []))
     assert refresh_sports.refresh(SimpleNamespace(sport='basketball', backfill=False)) == 0
