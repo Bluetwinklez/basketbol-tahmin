@@ -60,13 +60,14 @@ Notes:
 
 ## `PBA_GOV` auto-disable rule
 
-During basketball refreshes, `scripts/refresh_sports.py` checks `auto_disabled(saved_reports(directory), sport, 'PBA_GOV', pd.Timestamp.now(tz='UTC'), threshold=3, retry_days=7)`:
+During basketball refreshes, `scripts/refresh_sports.py` checks `auto_disabled(saved_reports(directory), sport, 'PBA_GOV', pd.Timestamp.now(tz='UTC'), threshold=3, retry_days=7, repaired_at=PBA_REPAIRED_AT)`:
 
 - `saved_reports(directory)` reads `data/refresh/*.json` files whose stem matches `YYYYMMDDTHHMMSSZ` in reverse chronological order (newest first), using the filename timestamp as UTC observation time.
 - Reports where `basketball.status` is not in `OBSERVED` (`"partial"`, `"succeeded"`) or where `PBA_GOV` is already listed in `skipped_auto_disabled` are skipped during scanning so skips do not disturb the retry clock.
 - Scanning stops (`break`) at the first observed report that has no error for `PBA_GOV`.
 - If the most recent failure (`last_failure`) is at least `7` days old (`now - last_failure >= timedelta(days=7)`), `auto_disabled` returns `None` and `PBA_GOV` is retried.
 - Otherwise, once `PBA_GOV` has at least `3` consecutive observed failures (`threshold=3`), `auto_disabled` returns `{"league": "PBA_GOV", "failure_count": <n>, "last_failure": "<YYYY-MM-DD>"}`.
+- Scanning also stops at reports older than `PBA_REPAIRED_AT` (22 December 2026), when the reader was replaced for the publisher's new site. Earlier failures do not keep the new reader disabled.
 - When auto-disabled, `PBA_GOV` is passed in `skip_sources` to `basketball_run(...)` and recorded under `skipped_auto_disabled`.
 - In `transitions()` (`src/bbtahmin/refresh_health.py`), a previously failing league that is in `skipped_auto_disabled` is placed in `unresolved_unobserved` rather than `no_longer_reported`, so an auto-disabled source is not mistaken for a recovered source.
 

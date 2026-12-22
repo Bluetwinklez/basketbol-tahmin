@@ -14,6 +14,10 @@ from bbtahmin.refresh_health import (auto_disabled, classify_errors, load_known_
                                     refresh_exit_code, saved_reports)
 
 
+# The PBA reader was replaced in pull request 258. Earlier failures say nothing about the new one.
+PBA_REPAIRED_AT=pd.Timestamp('2026-12-22T20:14:00Z')
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--sport',choices=['football','basketball','all'],default='all')
@@ -52,7 +56,7 @@ def refresh(args):
 
             else:
                 skip=auto_disabled(saved_reports(directory),sport,'PBA_GOV',pd.Timestamp.now(tz='UTC'),
-                                   threshold=3,retry_days=7)
+                                   threshold=3,retry_days=7,repaired_at=PBA_REPAIRED_AT)
                 if skip:
                     skipped.append(skip)
                 backfill_errors=[]

@@ -50,10 +50,15 @@ def saved_reports(directory):
             yield observed_at, json.loads(path.read_text(encoding='utf8'))
 
 
-def auto_disabled(reports, sport, league, now, *, threshold, retry_days):
-    """Use consecutive observed attempts, newest first. Skips leave the retry clock alone."""
+def auto_disabled(reports, sport, league, now, *, threshold, retry_days, repaired_at=None):
+    """Use consecutive observed attempts, newest first. Skips leave the retry clock alone.
+
+    Attempts before repaired_at used a reader that has since been replaced, so they do not count.
+    """
     failures, last_failure = 0, None
     for observed_at, report in reports:
+        if repaired_at is not None and observed_at < repaired_at:
+            break
         source = report.get(sport, {})
         if source.get('status') not in OBSERVED or any(
                 skip['league'] == league for skip in source.get('skipped_auto_disabled', [])):
