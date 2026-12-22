@@ -72,7 +72,7 @@ def run(root, captures):
     for name, endpoint in SOURCES.items():
         raw = (captures / f"{name}.json").read_bytes()
         source = json.loads(raw)
-        at = datetime.fromisoformat((captures / f"{name}.utc").read_text().strip())
+        at = datetime.fromisoformat((captures / f"{name}.utc").read_text(encoding="utf8").strip())
         if source.get("isSuccess") is not True or at.utcoffset() != timedelta(0):
             raise ValueError("Unsuccessful body or non-UTC capture")
         source_data[name], observations[name] = source["data"], at
