@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-12-22T20:21:35.147077+00:00**.
+Data cutoff (UTC) **2026-12-22T20:35:38.139188+00:00**.
 
 ## Definitions
 
@@ -20,9 +20,9 @@ Data cutoff (UTC) **2026-12-22T20:21:35.147077+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-12-22T20:20:47.600113+00:00**.
+Ledger cutoff (UTC) **2026-12-22T20:34:41.833582+00:00**.
 Class order is home, away.
-Ledger availability: pending: 215, scored: 725.
+Ledger availability: pending: 216, scored: 725.
 Archived odds join for scored games: incomplete price: 1, matched: 8, no bulletin event: 158, no price: 558.
 Joined quote age before tipoff: median 6.1 h, maximum 58.6 h.
 
@@ -264,7 +264,7 @@ Scored games 725. Removed by league exclusion 129.
 
 ## Football
 
-Ledger cutoff (UTC) **2026-12-22T20:21:35.147077+00:00**.
+Ledger cutoff (UTC) **2026-12-22T20:35:38.139188+00:00**.
 Class order is home, draw, away.
 Excluded 128 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 7, FR1 11, IT1 27, NL1 15, PT1 13, TR1 5).

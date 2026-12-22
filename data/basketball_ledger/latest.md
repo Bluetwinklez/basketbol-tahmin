@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-22T20:20:37.794470+00:00
+Checked: 2026-12-22T20:34:35.655790+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Checked: 2026-12-22T20:20:37.794470+00:00
 | 27 Dec 10:30 | KBL | 창원 LG 세이커스 – 고양 소노 스카이거너스 | 80.5–78.0 | 62.8% | not selected |
 | 28 Dec 13:00 | KBL | 원주 DB 프로미 – 수원 KT 소닉붐 | 83.0–80.1 | 62.1% | not selected |
 | 29 Dec 13:00 | KBL | 안양 정관장 레드부스터스 – 창원 LG 세이커스 | 81.0–78.9 | 60.1% | not selected |
+| 25 Dec 14:00 | PBA_GOV | TNT Tropang 5G – NLEX Road Warriors | 108.1–98.8 | 57.7% | not selected |
 | 25 Dec 18:30 | ABA | Dubai Basketball – Bosna BH Telecom | 93.2–78.4 | 88.4% | passed |
 | 26 Dec 18:00 | ABA | U-BT Cluj-Napoca – Partizan Mozzart Bet | 80.1–90.6 | 20.1% | passed |
 | 26 Dec 20:30 | ABA | Budućnost VOLI – FMP MrBit | 89.4–73.7 | 89.1% | passed |
@@ -115,7 +116,7 @@ Checked: 2026-12-22T20:20:37.794470+00:00
 | 29 Dec 05:00 | NBA | Phoenix Suns – Golden State Warriors | 112.6–109.0 | 59.6% | not selected |
 | 29 Dec 06:30 | NBA | Denver Nuggets – Minnesota Timberwolves | 114.7–111.2 | 59.5% | not selected |
 
-Settled: 684; pending: 247; winner accuracy: 67.7%.
+Settled: 684; pending: 248; winner accuracy: 67.7%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -625,6 +626,7 @@ Settled: 684; pending: 247; winner accuracy: 67.7%.
 | KBL_S49G01N122 | pending | — | — | — | — | — | — |
 | ECW_F135293 | final | 70–100 | True | 12.98 | 25.95 | 12.04 | False / True |
 | ABA_2026_101 | pending | — | — | — | — | — | — |
+| PBA_SM_506165b3ffb9ede21f52 | pending | — | — | — | — | — | — |
 | FEC_F135675 | final | 80–103 | True | 9.12 | 15.86 | 18.25 | True / True |
 | ECW_F135272 | final | 78–84 | False | 7.56 | 15.12 | 9.56 | True / True |
 | TR_BSL_BID2026_1518199 | final | 88–81 | True | 2.55 | 0.24 | 5.09 | True / True |

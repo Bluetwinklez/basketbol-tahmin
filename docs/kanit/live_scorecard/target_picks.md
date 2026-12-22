@@ -1,6 +1,6 @@
 # Target picks
 
-Generated 22 Dec 2026 23:21 (Istanbul). 157 upcoming frozen forecasts checked, 31 picks.
+Generated 22 Dec 2026 23:35 (Istanbul). 158 upcoming frozen forecasts checked, 31 picks.
 
 The policy takes effect at 2026-12-24T00:00:00+00:00. Earlier games are not listed.
 
