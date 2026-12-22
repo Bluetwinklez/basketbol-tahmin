@@ -12,7 +12,7 @@ Only the specific case of two present, empty score fields is quarantined. The re
 
 Collection continues through the advertised pages, validates healthy finals and saves each healthy division through the existing identity/conflict-checked archive writer. Duplicate pagination checks include quarantined IDs. After processing both requested divisions, the collector raises an explicit partial-refresh error if any blank finals remain. Therefore the scheduler retains healthy updates while surfacing failure; its existing failed-source gate prevents new predictions from that partially refreshed source. Existing frozen forecasts are untouched.
 
-No official result is inferred from odds or community data. Legacy storage IDs JP_B1/JP_B2 retain the explicit 2026 competition identities JP_PREMIER/JP_ONE, and unvalidated model transfer remains blocked.
+No official result is inferred from odds or community data. Legacy storage IDs JP_B1/JP_B2 retain the explicit 2026 competition identities JP_PREMIER/JP_ONE, and unvalidated model transfer remained blocked. The transfer was [tested for 2026-27](japan-transfer.md) on 22 December 2026.
 
 ## Validation
 

@@ -1,6 +1,6 @@
 # Japan model in the reorganised 2026-27 leagues
 
-Fixed on 22 December 2026, before `scripts/evaluate_japan_transfer.py run` was run. `asia_model.predict` refuses JP_B1 and JP_B2 from 1 July 2026; this study asks whether the model still works there. It changes no model and no guard.
+Fixed on 22 December 2026, before `scripts/evaluate_japan_transfer.py run` was run. When this was fixed, `asia_model.predict` refused JP_B1 and JP_B2 from 1 July 2026; this study asks whether the model still works there. The study itself changed no model and no guard.
 
 ## Seen before this protocol
 
@@ -43,3 +43,58 @@ Condition 2 rests mostly on earlier seasons, so it says little about the new lea
 Reported without any rule: accuracy and Brier over all games, calibration of the home probability in 10-point bins, results with and without a club that was not in the league in 2025-26, and results by month.
 
 The run happens once. A failed league keeps its guard.
+
+## Result
+
+Run once on 22 December 2026. Both leagues passed all three conditions. Numbers: [result.json](kanit/japan_transfer/result.json). Intervals are 95%.
+
+**This is not an untouched test.** 224 of the 2026-27 games (116 B.PREMIER, 108 B.ONE) had already been scored in October, and the decision rests on that same 2026-27 season.
+
+| Picks of at least 75% | B.PREMIER (JP_B1) | B.ONE (JP_B2) |
+|---|---|---|
+| 2026-27 | 87.5% [79.0%, 92.9%] (77/88) | 83.2% [76.2%, 88.5%] (119/143) |
+| All walk-forward seasons, 2026-27 included | 83.3% [80.7%, 85.7%] (730/876) | 85.8% [82.6%, 88.5%] (454/529) |
+
+| All 2026-27 games: accuracy / log loss / Brier (games) | B.PREMIER | B.ONE |
+|---|---|---|
+| Model | 70.0% / 0.5740 / 0.1952 (317) | 69.8% / 0.5833 / 0.1989 (341) |
+| Expanding home-win rate | 53.3% / 0.6912 / 0.2490 (317) | 53.7% / 0.6909 / 0.2489 (341) |
+| Log loss, model minus baseline | -0.1173 [-0.1512, -0.0802] | -0.1076 [-0.1518, -0.0608] |
+
+| Games with a club new to the league | League | Accuracy / log loss / Brier (games) | Picks |
+|---|---|---|---|
+| With | B.PREMIER | 72.9% / 0.5248 / 0.1746 (48) | 100.0% [79.6%, 100.0%] (15/15) |
+| Without | B.PREMIER | 69.5% / 0.5827 / 0.1988 (269) | 84.9% [75.0%, 91.4%] (62/73) |
+| With | B.ONE | 70.6% / 0.5825 / 0.1987 (262) | 84.2% [76.4%, 89.8%] (96/114) |
+| Without | B.ONE | 67.1% / 0.5858 / 0.1995 (79) | 79.3% [61.6%, 90.2%] (23/29) |
+
+| Month | B.PREMIER: accuracy / log loss / Brier (games) | Picks | B.ONE: accuracy / log loss / Brier (games) | Picks |
+|---|---|---|---|---|
+| 2026-09 | 50.0% / 0.7343 / 0.2641 (26) | 4/7 | 58.3% / 0.7293 / 0.2641 (24) | 6/9 |
+| 2026-10 | 68.5% / 0.5905 / 0.2016 (127) | 25/29 | 68.3% / 0.6050 / 0.2083 (120) | 35/42 |
+| 2026-11 | 72.2% / 0.5227 / 0.1741 (79) | 23/23 | 74.3% / 0.5238 / 0.1737 (113) | 44/49 |
+| 2026-12 | 76.5% / 0.5479 / 0.1840 (85) | 25/29 | 69.0% / 0.5907 / 0.2008 (84) | 34/43 |
+
+| Home win probability | B.PREMIER: games, mean probability, home wins | B.ONE: games, mean probability, home wins |
+|---|---|---|
+| 0%–10% | — | 10, 7.2%, 10.0% |
+| 10%–20% | 16, 16.9%, 0.0% | 34, 15.7%, 17.6% |
+| 20%–30% | 29, 26.1%, 31.0% | 48, 25.0%, 31.2% |
+| 30%–40% | 41, 34.8%, 29.3% | 33, 34.9%, 39.4% |
+| 40%–50% | 55, 45.1%, 41.8% | 38, 44.6%, 50.0% |
+| 50%–60% | 56, 54.2%, 53.6% | 36, 55.9%, 58.3% |
+| 60%–70% | 44, 65.1%, 72.7% | 43, 65.3%, 72.1% |
+| 70%–80% | 36, 75.4%, 75.0% | 44, 74.8%, 72.7% |
+| 80%–90% | 35, 84.2%, 91.4% | 41, 84.8%, 78.0% |
+| 90%–100% | 5, 90.9%, 80.0% | 14, 92.1%, 92.9% |
+
+September is weak in both leagues (about 25 games each, log loss above 0.69). Most B.ONE games involve a new club, so its result without them rests on 79 games.
+
+## Serving after the result
+
+- `asia_model.predict` and `walk_forward` accept 2026-27 only when every archive row of that season is the tested competition: JP_PREMIER (division 1, event 2) for JP_B1, JP_ONE (division 2, event 7) for JP_B2. Other rows, and 2027-28 and later, are refused. A new season needs a new test.
+- The daily run then freezes forecasts for confirmed upcoming fixtures like any other league.
+- The data gate is unchanged. The rule that blocks a club without an earlier season (`prior_season_missing`) exists only for Argentina, so it does not apply here. A new club is blocked only while it has fewer than five games or its last result is stale. The test above included the new clubs.
+- On 22 December, all 48 fixtures of the next seven days passed the gate (26 B.PREMIER, 22 B.ONE); 15 of them (10 and 5) reached 75%.
+- **New paired experiment epoch.** `asia_model.py` is a prediction module ([experiment-identity.md](experiment-identity.md)), so merging this change starts a new epoch. Settled pairs of the earlier epoch are kept and not pooled with new ones.
+- The [pick list](target-picks.md) has a winner rule for both leagues.
