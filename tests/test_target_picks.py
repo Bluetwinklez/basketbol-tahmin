@@ -136,8 +136,50 @@ def test_score_counts_only_games_from_registration():
     section = score_list(policy(rule("1x2")), games)
     assert section["scored_games"] == 2
     assert (section["total"]["n"], section["total"]["hits"]) == (2, 1)
+    assert section["total"]["mean_probability"] == pytest.approx(.7)
+    assert section["total"]["gap"] == pytest.approx(.2)
     empty = score_list(policy(rule("1x2")), games[:1])["total"]
-    assert empty == dict(n=0, hits=0, hit_rate=None, ci95=None)
+    assert empty == dict(n=0, hits=0, hit_rate=None, ci95=None, mean_probability=None, gap=None)
+
+
+def test_score_reports_mean_probability_and_calibration_gap():
+    def settled(event, probabilities, over, home, away):
+        record = football(event, probabilities=probabilities, over=over)
+        return "football", pd.Timestamp(NOW), record["fixture"], record["prediction"], home, away, record["recorded_at_utc"]
+
+    configured = policy(rule("1x2", .7), rule("over_under_2.5", .7, low=.71), rule("both_teams_score", .7))
+    games = [
+        settled("1", (.8, .1, .1), .5, 1, 0),
+        settled("2", (.5, .25, .25), .75, 2, 1),
+        settled("3", (.9, .05, .05), .5, 0, 1),
+    ]
+    section = score_list(configured, games)
+    assert section["total"]["mean_probability"] == pytest.approx(2.45 / 3)
+    assert section["total"]["gap"] == pytest.approx(.15)
+    by_market = {row["market"]: row for row in section["rules"]}
+    assert by_market["1x2"]["mean_probability"] == pytest.approx(.85)
+    assert by_market["1x2"]["gap"] == pytest.approx(.35)
+    assert by_market["over_under_2.5"]["mean_probability"] == pytest.approx(.75)
+    assert by_market["over_under_2.5"]["gap"] == pytest.approx(-.25)
+    assert (by_market["both_teams_score"]["mean_probability"], by_market["both_teams_score"]["gap"]) == (None, None)
+    text = "\n".join(score_markdown(section))
+    assert "| Mean probability | Gap |" in text
+    assert "descriptive only and no rule uses it." in text
+    assert "| Total | All | | 3 | 66.7% [20.8%, 93.9%] | 81.7% | +15.0 pp | | |" in text
+    assert "| EN1 | 1X2 | 70% | 2 | 50.0% [9.5%, 90.5%] | 85.0% | +35.0 pp |  | 80.0% [72.0%, 87.0%] |" in text
+    assert "| EN1 | Over/under 2.5 goals | 70% | 1 | 100.0% [20.7%, 100.0%] | 75.0% | -25.0 pp |  | 80.0% [71.0%, 87.0%] |" in text
+    assert "| EN1 | Both teams to score | 70% | 0 | — | — | — |  | 80.0% [72.0%, 87.0%] |" in text
+    empty = score_list(configured, [])
+    empty_text = "\n".join(score_markdown(empty))
+    assert "| Total | All | | 0 | — | — | — | | |" in empty_text
+    assert "| EN1 | 1X2 | 70% | 0 | — | — | — |  | 80.0% [72.0%, 87.0%] |" in empty_text
+    # Zero gap must not print a negative sign from floating-point rounding.
+    exact = score_list(policy(rule("1x2", .7)),
+                       [settled(str(i), (.7, .2, .1), .5, 1 if i < 7 else 0, 0 if i < 7 else 1) for i in range(10)])
+    assert exact["total"]["gap"] == pytest.approx(0.)
+    exact_text = "\n".join(score_markdown(exact))
+    assert "| 70.0% | +0.0 pp |" in exact_text
+    assert "-0.0 pp" not in exact_text
 
 
 def test_market_outcomes():
@@ -261,7 +303,9 @@ def test_looks_happen_only_at_multiples_and_use_the_first_picks_in_order():
     games = [game(str(i), 1, 0) for i in range(5, 9)] + [game(str(i)) for i in range(1, 5)]
     first, second = due_looks(value, games, [], LOOKED)
     assert (first["settled_picks"], first["rules"][0]["n"], first["rules"][0]["hits"]) == (4, 4, 0)
+    assert set(first["rules"][0]) == {"sport", "league", "market", "n", "hits", "hit_rate", "ci95"}
     assert [row["market"] for row in first["suspended"]] == ["1x2"]
+    assert set(first["suspended"][0]) == {"sport", "league", "market", "n", "hits", "hit_rate", "ci95"}
     # A suspension is not lifted or repeated, however well the rule does afterwards.
     assert second["rules"][0]["hits"] == 4 and second["suspended"] == []
     assert list(suspensions([first, second])) == [("football", "EN1", "1x2")]
