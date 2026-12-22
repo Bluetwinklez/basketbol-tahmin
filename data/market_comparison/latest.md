@@ -1,6 +1,6 @@
 # Fixed model-market blend comparison
 
-Checked 2026-12-22 22:40 UTC. Games starting from 2026-12-24. Blend: 10% model, 90% de-margined bulletin price. Each price was captured before the start, often after the forecast was recorded.
+Checked 2026-12-22 23:11 UTC. Games starting from 2026-12-24. Blend: 10% model, 90% de-margined bulletin price. Each price was captured before the start, often after the forecast was recorded.
 
 ## Basketball
 
