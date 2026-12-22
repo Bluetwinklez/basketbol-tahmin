@@ -71,6 +71,7 @@ def refresh(args):
                 report=basketball_run(leagues=list(LEAGUES),output='data/basketball_ledger',update=True,hours=168,
                                       skip_sources={item['league'] for item in skipped})
                 errors=backfill_errors+[dict(league=c,**s) for c,s in report['sources'].items() if s['status']=='failed']
+                errors+=[dict(league=w['league'],error=w['reason'],stage='model_history') for w in report.get('warnings',[])]
             results[sport]=dict(status='partial' if errors else 'succeeded',errors=errors)
         except Exception as exc:
             results[sport]=dict(status='failed',error=f'{type(exc).__name__}: {exc}')

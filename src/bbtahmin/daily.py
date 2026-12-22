@@ -19,6 +19,8 @@ from .prospective import NEUTRAL_EURO_REASON, freeze, settle, unsupported_euro_n
 from .quality import timestamp
 
 LEAGUES = ('E', 'KBL', 'JP_B1', 'JP_B2', 'PBA_GOV', 'ABA', 'ECW', 'FEC', 'UKR', 'TR_BSL', 'ARG_LNB', 'NBA')
+# Administrative limit: the model may trail the newest scheduled final by this many days.
+NBA_HISTORY_LAG_DAYS = 3
 EURO_URL = 'https://api-live.euroleague.net/v2/competitions/E/seasons/{season}/games'
 
 
@@ -36,6 +38,7 @@ def refresh(leagues, *, hours=168):
         if not codes:
             continue
         print(f'Refreshing {source} schedules/results...', file=sys.stderr, flush=True)
+        extra = {}
         try:
             # Collectors' progress belongs on stderr/inside the report, not JSON stdout.
             with contextlib.redirect_stdout(io.StringIO()) as log:
@@ -53,7 +56,8 @@ def refresh(leagues, *, hours=168):
                     target.write_text(json.dumps(dict(fixtures=fixtures, results=results), indent=2),encoding='utf8')
                 elif source == 'NBA':
                     from .veri.nba_schedule import collect
-                    fixtures, results = collect()
+                    complete = set()
+                    fixtures, results = collect(complete)
                     target = Path('data/schedules/NBA.json')
                     target.parent.mkdir(parents=True, exist_ok=True)
                     staged = None
@@ -66,6 +70,8 @@ def refresh(leagues, *, hours=168):
                     finally:
                         if staged is not None:
                             staged.unlink(missing_ok=True)
+                    # The snapshot above settles forecasts even when the model history fails.
+                    extra['history'] = refresh_nba_history(results, complete)
                 elif source == 'KBL':
                     from .veri.korea import collect_live
                     collect_live(hours=hours)
@@ -89,13 +95,49 @@ def refresh(leagues, *, hours=168):
                     from .veri.pba_current import collect
                     collect()
             for code in codes:
-                outcomes[code] = dict(status='refreshed', log=log.getvalue())
+                outcomes[code] = dict(status='refreshed', log=log.getvalue(), **extra)
             print(f'{source}: refreshed.', file=sys.stderr, flush=True)
         except Exception as exc:
             for code in codes:
                 outcomes[code] = dict(status='failed', error=f'{type(exc).__name__}: {exc}')
             print(f'{source}: refresh failed ({type(exc).__name__}). See report.', file=sys.stderr, flush=True)
     return outcomes
+
+
+def refresh_nba_history(results, complete):
+    """Give the model this week's finals, then read a bounded number of missing older boards."""
+    from .runtime_history import refresh_nba
+    from .veri.nba_schedule import BACKFILL_CAP, WINDOW_DAYS, backfill
+    window = pd.Timestamp.now(tz='America/New_York').date() - pd.Timedelta(days=WINDOW_DAYS - 1)
+    report = refresh_nba(results, complete, window)
+    days = report['missing_dates'][:BACKFILL_CAP]
+    if days:
+        older, done, error = backfill(days)
+        report = refresh_nba(older, done, window)
+        if error:
+            raise ValueError(f'NBA result backfill stopped, later boards retained: {error}')
+    return dict(games=report['games'], newest_result_utc=report['newest_result_utc'],
+                boards_backfilled=len(days), missing_dates=report['missing_dates'])
+
+
+def nba_history_warnings(results, refreshed=None):
+    """Compare what the model can load with the finals on the schedule, whatever the refresh said."""
+    warnings = []
+    missing = (refreshed or {}).get('history', {}).get('missing_dates')
+    if missing:
+        warnings.append(f'{len(missing)} NBA dates are still missing from the model history '
+                        f'({missing[-1]} to {missing[0]}); the next refresh continues')
+    if results:
+        from .runtime_history import load
+        try:
+            games = load()
+            known = games.loc[games.lig == 'NBA', 'tarih_utc'].max()
+        except Exception as exc:
+            return warnings + [f'NBA model history could not be checked: {type(exc).__name__}: {exc}']
+        final = max(timestamp(r['start_utc']) for r in results)
+        if pd.isna(known) or final - known > pd.Timedelta(days=NBA_HISTORY_LAG_DAYS):
+            warnings.append(f'NBA model history is stale: newest result {known}, newest scheduled final {final}')
+    return warnings
 
 
 def source_facts(code):
@@ -199,6 +241,9 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
         try:
             fixtures, results = source_facts(code)
             all_results.extend(results)
+            if code == 'NBA':
+                for reason in nba_history_warnings(results, refreshed.get(code)):
+                    report.setdefault('warnings', []).append(dict(league=code, reason=reason))
         except Exception as exc:
             report['skipped'].append(dict(league=code, reason=str(exc)))
             continue
@@ -320,6 +365,8 @@ def markdown(report):
         lines.append(f"| {when} | {f['league']} | {cell(f['home_name'])} – {cell(f['away_name'])} | "
                      f"{p['ev_skor']:.1f}–{p['dep_skor']:.1f} | {p['ev_kazanir']:.1%} | "
                      f"{'passed' if entry['selected'] else 'not selected'} |")
+    if report.get('warnings'):
+        lines += [''] + [f"Warning ({w['league']}): {cell(w['reason'])}" for w in report['warnings']]
     perf = report['performance']
     rate = f"{perf['winner_accuracy']:.1%}" if perf['winner_accuracy'] is not None else 'not available'
     lines += ['', f"Settled: {perf['settled_games']}; pending: {perf['pending_games']}; winner accuracy: {rate}.", '',
