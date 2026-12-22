@@ -13,6 +13,7 @@ from .football.fixture_confirmation import settlement_finals
 from .market_join import MarketBook, fixed_blend
 from .prospective import verify
 from .quality import timestamp
+from .target_picks import score_list, score_markdown, wilson as _wilson
 
 
 CLASSES = {"basketball": ("home", "away"), "football": ("home", "draw", "away")}
@@ -117,6 +118,10 @@ class Game:
     probabilities: tuple[float, ...]
     market: tuple[float, ...] | None
     score_details: dict | None = None
+    start: pd.Timestamp | None = None
+    fixture: dict | None = None
+    prediction: dict | None = None
+    final_score: tuple[int, int] | None = None
 
 
 def _key(fixture):
@@ -188,7 +193,8 @@ def _game(sport, frozen, start, known, final, book=None):
     if market is None and book is not None:
         quote = book.quote(fixture, start)
         market = quote.probabilities() if quote else None
-    return Game(*_key(fixture), frozen_at, known, outcome, probabilities, market, score_details)
+    return Game(*_key(fixture), frozen_at, known, outcome, probabilities, market, score_details,
+                start, fixture, prediction, (home, away))
 
 
 def _basketball_games(records, checks, book=None):
@@ -358,14 +364,6 @@ def expanding_rates(games, class_count):
         league_counts = counts[game.league]
         rates[index] = league_counts / league_counts.sum()
     return rates
-
-
-def _wilson(accuracy, n):
-    z = 1.959963984540054
-    denominator = 1 + z**2 / n
-    center = (accuracy + z**2 / (2 * n)) / denominator
-    radius = z * np.sqrt(accuracy * (1 - accuracy) / n + z**2 / (4 * n**2)) / denominator
-    return [float(max(0, center - radius)), float(min(1, center + radius))]
 
 
 def _metrics(outcomes, probabilities, sport):
@@ -563,10 +561,11 @@ def _sport_summary(games, cutoff, sport, availability):
 
 
 def build_scorecard(basketball_records, basketball_checks, football_records, football_report,
-                    football_evidence=None, odds_snapshots=None):
+                    football_evidence=None, odds_snapshots=None, target_policy=None):
     """Combine parsed ledger snapshots into a JSON-serializable evaluation.
 
-    odds_snapshots maps a sport to its archived bulletin snapshots.
+    odds_snapshots maps a sport to its archived bulletin snapshots. target_policy is the
+    published pick-list policy; without one the report has no target_picks section.
     """
     odds_snapshots = odds_snapshots or {}
     books = {
@@ -597,12 +596,17 @@ def build_scorecard(basketball_records, basketball_checks, football_records, foo
     sports["football"]["kickoff_exclusions_by_league"] = dict(sorted(missing_kickoff.items()))
     sports["football"]["final_conflicts"] = conflicts
     sports["football"]["source_errors"] = football_report.get("source_errors", []) if football_report else []
-    return {
+    report = {
         "spec": "live-scorecard-v1",
         "data_cutoff_utc": cutoff.isoformat() if cutoff is not None else None,
         "definitions": dict(DEFINITIONS),
         "sports": sports,
     }
+    if target_policy is not None:
+        report["target_picks"] = score_list(target_policy, [
+            (sport, game.start, game.fixture, game.prediction, *game.final_score)
+            for sport, games in (("basketball", basketball), ("football", football)) for game in games])
+    return report
 
 
 def _display(value, percent=False):
@@ -775,4 +779,6 @@ def markdown(report):
         lines += _selected_markdown(summary["selected_forecasts"])
         if sport == "football":
             lines += _double_chance_markdown(summary["double_chance"])
+    if "target_picks" in report:
+        lines += score_markdown(report["target_picks"])
     return "\n".join(lines) + "\n"

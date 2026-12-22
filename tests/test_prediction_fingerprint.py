@@ -55,6 +55,7 @@ NON_PREDICTION = {
     'refresh_health.py': 'Collector health reporting and retry scheduling.',
     'report.py': 'Historical report generation.',
     'shadow.py': 'Paired forecast ledger, integrity and settlement reporting.',
+    'target_picks.py': 'Pick-list policy applied to frozen forecasts; no model logic.',
     'travel.py': 'Standalone travel observations outside forecast paths.',
     'veri/__init__.py': 'Package marker.',
     'veri/aba.py': 'ABA ingestion.',

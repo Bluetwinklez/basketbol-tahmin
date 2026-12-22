@@ -1,0 +1,850 @@
+{
+  "spec": "target-picks-policy-v1",
+  "registered_at_utc": "2026-12-24T00:00:00+00:00",
+  "target_hit_rate": 0.7,
+  "evidence": {
+    "file": "evidence.json",
+    "canonical_sha256": "14948c07b24f6e840e507264bed6dde71d48b7ab95a89dbf98bb9e9610b77375"
+  },
+  "rules": [
+    {
+      "sport": "basketball",
+      "league": "ABA",
+      "market": "winner",
+      "threshold": 0.5,
+      "models": [
+        "regional-prior-policy-v1"
+      ],
+      "select": {
+        "n": 2375,
+        "hits": 1743,
+        "hit_rate": 0.7338947368421053,
+        "ci95": [
+          0.7157544074292819,
+          0.7512796590405266
+        ],
+        "mean_probability": 0.7322557595149397
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 248,
+        "hits": 183,
+        "hit_rate": 0.7379032258064516,
+        "ci95": [
+          0.6798388789208117,
+          0.7887098681860479
+        ],
+        "mean_probability": 0.7292677415762754
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 112,
+        "hits": 95,
+        "hit_rate": 0.8482142857142857,
+        "ci95": [
+          0.7703137583391775,
+          0.9030203035249151
+        ],
+        "mean_probability": 0.8522332877732938
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "UKR",
+      "market": "winner",
+      "threshold": 0.55,
+      "models": [
+        "regional-prior-policy-v1"
+      ],
+      "select": {
+        "n": 855,
+        "hits": 631,
+        "hit_rate": 0.7380116959064328,
+        "ci95": [
+          0.7075199347289851,
+          0.766374281508394
+        ],
+        "mean_probability": 0.7342523322220401
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 108,
+        "hits": 78,
+        "hit_rate": 0.7222222222222222,
+        "ci95": [
+          0.631229216231001,
+          0.7979497349927512
+        ],
+        "mean_probability": 0.7196169292596283
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 38,
+        "hits": 32,
+        "hit_rate": 0.8421052631578947,
+        "ci95": [
+          0.6958318822077686,
+          0.9255613658484106
+        ],
+        "mean_probability": 0.8357451435455602
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "TR_BSL",
+      "market": "winner",
+      "threshold": 0.5,
+      "models": [
+        "regional-prior-policy-v1"
+      ],
+      "select": {
+        "n": 3272,
+        "hits": 2361,
+        "hit_rate": 0.7215770171149144,
+        "ci95": [
+          0.7059659666856719,
+          0.7366683971037165
+        ],
+        "mean_probability": 0.7083953025654859
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 261,
+        "hits": 194,
+        "hit_rate": 0.7432950191570882,
+        "ci95": [
+          0.6870397291901007,
+          0.7924924428705544
+        ],
+        "mean_probability": 0.7205256145285365
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 112,
+        "hits": 95,
+        "hit_rate": 0.8482142857142857,
+        "ci95": [
+          0.7703137583391775,
+          0.9030203035249151
+        ],
+        "mean_probability": 0.8473884190017132
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "NBA",
+      "market": "winner",
+      "threshold": 0.61,
+      "models": [
+        "logistic",
+        "mov_elo",
+        "skor",
+        "topluluk",
+        "hist_gradient_boosting"
+      ],
+      "select": {
+        "n": 6555,
+        "hits": 4695,
+        "hit_rate": 0.7162471395881007,
+        "ci95": [
+          0.7052094652350585,
+          0.7270315056436223
+        ],
+        "mean_probability": 0.7149020583904037
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 760,
+        "hits": 575,
+        "hit_rate": 0.756578947368421,
+        "ci95": [
+          0.7248276809461999,
+          0.7857494754733098
+        ],
+        "mean_probability": 0.7210127863591524
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 254,
+        "hits": 210,
+        "hit_rate": 0.8267716535433071,
+        "ci95": [
+          0.7754546270532428,
+          0.8683518451845609
+        ],
+        "mean_probability": 0.811076981328936
+      }
+    },
+    {
+      "sport": "football",
+      "league": "EN1",
+      "market": "double_chance",
+      "threshold": 0.5,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 5186,
+        "hits": 4061,
+        "hit_rate": 0.7830698033166217,
+        "ci95": [
+          0.7716450766275317,
+          0.7940754802133622
+        ],
+        "mean_probability": 0.7798437970347141
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 362,
+        "hits": 274,
+        "hit_rate": 0.7569060773480663,
+        "ci95": [
+          0.7101706354412225,
+          0.7982463181746391
+        ],
+        "mean_probability": 0.7683448076178466
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 248,
+        "hits": 194,
+        "hit_rate": 0.782258064516129,
+        "ci95": [
+          0.72679927078013,
+          0.8291060223975001
+        ],
+        "mean_probability": 0.7824461947434942
+      }
+    },
+    {
+      "sport": "football",
+      "league": "EN2",
+      "market": "double_chance",
+      "threshold": 0.5,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 6185,
+        "hits": 4565,
+        "hit_rate": 0.7380759902991108,
+        "ci95": [
+          0.7269729943576916,
+          0.7488834352496004
+        ],
+        "mean_probability": 0.7560524284542145
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 521,
+        "hits": 396,
+        "hit_rate": 0.7600767754318618,
+        "ci95": [
+          0.7215895028530475,
+          0.7947569012761735
+        ],
+        "mean_probability": 0.747075872738292
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 181,
+        "hits": 142,
+        "hit_rate": 0.7845303867403315,
+        "ci95": [
+          0.7190513581991826,
+          0.838182936840197
+        ],
+        "mean_probability": 0.779241192607858
+      }
+    },
+    {
+      "sport": "football",
+      "league": "ES1",
+      "market": "1x2",
+      "threshold": 0.58,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 1074,
+        "hits": 791,
+        "hit_rate": 0.7364990689013036,
+        "ci95": [
+          0.7093431552604248,
+          0.7619692031970255
+        ],
+        "mean_probability": 0.6804986310855267
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 72,
+        "hits": 56,
+        "hit_rate": 0.7777777777777778,
+        "ci95": [
+          0.6690904506199482,
+          0.858325564604242
+        ],
+        "mean_probability": 0.6612513737105556
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 8,
+        "hits": 8,
+        "hit_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_probability": 0.7934842975163992
+      }
+    },
+    {
+      "sport": "football",
+      "league": "ES1",
+      "market": "over_under_2.5",
+      "threshold": 0.69,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 347,
+        "hits": 260,
+        "hit_rate": 0.7492795389048992,
+        "ci95": [
+          0.7011146935002011,
+          0.7919855249902705
+        ],
+        "mean_probability": 0.7312400869292633
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 21,
+        "hits": 16,
+        "hit_rate": 0.7619047619047619,
+        "ci95": [
+          0.5490882631704924,
+          0.8937198697736354
+        ],
+        "mean_probability": 0.7169482262501609
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "IT1",
+      "market": "1x2",
+      "threshold": 0.6,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 774,
+        "hits": 571,
+        "hit_rate": 0.7377260981912145,
+        "ci95": [
+          0.7056177343124603,
+          0.7674863871340032
+        ],
+        "mean_probability": 0.6715351432736199
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 53,
+        "hits": 41,
+        "hit_rate": 0.7735849056603774,
+        "ci95": [
+          0.6447372974853895,
+          0.8654536898972573
+        ],
+        "mean_probability": 0.6519261872372232
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "IT1",
+      "market": "double_chance",
+      "threshold": 0.5,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 4103,
+        "hits": 3209,
+        "hit_rate": 0.7821106507433585,
+        "ci95": [
+          0.7692185813295526,
+          0.7944749586360168
+        ],
+        "mean_probability": 0.7770093911040689
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 364,
+        "hits": 280,
+        "hit_rate": 0.7692307692307693,
+        "ci95": [
+          0.7232712874799299,
+          0.809566964707247
+        ],
+        "mean_probability": 0.768777267796575
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 186,
+        "hits": 152,
+        "hit_rate": 0.8172043010752689,
+        "ci95": [
+          0.7554327240559171,
+          0.8661385635491334
+        ],
+        "mean_probability": 0.8092959504000399
+      }
+    },
+    {
+      "sport": "football",
+      "league": "DE1",
+      "market": "1x2",
+      "threshold": 0.63,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 625,
+        "hits": 461,
+        "hit_rate": 0.7376,
+        "ci95": [
+          0.7017328646043861,
+          0.7705642395925649
+        ],
+        "mean_probability": 0.7055448299000775
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 38,
+        "hits": 30,
+        "hit_rate": 0.7894736842105263,
+        "ci95": [
+          0.636542205246726,
+          0.8892520815700411
+        ],
+        "mean_probability": 0.7204484557000322
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "DE1",
+      "market": "double_chance",
+      "threshold": 0.5,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 4150,
+        "hits": 3224,
+        "hit_rate": 0.776867469879518,
+        "ci95": [
+          0.7639475424317554,
+          0.7892753050893482
+        ],
+        "mean_probability": 0.7831963285891517
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 292,
+        "hits": 225,
+        "hit_rate": 0.7705479452054794,
+        "ci95": [
+          0.7189920901641973,
+          0.8150777478829503
+        ],
+        "mean_probability": 0.7821024410897546
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 236,
+        "hits": 181,
+        "hit_rate": 0.7669491525423728,
+        "ci95": [
+          0.7089979285843053,
+          0.8163491094947024
+        ],
+        "mean_probability": 0.7928111683515312
+      }
+    },
+    {
+      "sport": "football",
+      "league": "FR1",
+      "market": "1x2",
+      "threshold": 0.63,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 396,
+        "hits": 297,
+        "hit_rate": 0.75,
+        "ci95": [
+          0.7050873521959292,
+          0.7901089203066468
+        ],
+        "mean_probability": 0.7101481057069783
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 34,
+        "hits": 25,
+        "hit_rate": 0.7352941176470589,
+        "ci95": [
+          0.5688285871705534,
+          0.8539880932278825
+        ],
+        "mean_probability": 0.6840936403614905
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "FR1",
+      "market": "double_chance",
+      "threshold": 0.5,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 3551,
+        "hits": 2746,
+        "hit_rate": 0.7733032948465222,
+        "ci95": [
+          0.7592410777424751,
+          0.7867748339330686
+        ],
+        "mean_probability": 0.7698438972447295
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 290,
+        "hits": 227,
+        "hit_rate": 0.7827586206896552,
+        "ci95": [
+          0.7317679007447759,
+          0.826356200116277
+        ],
+        "mean_probability": 0.7768755306806943
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 216,
+        "hits": 176,
+        "hit_rate": 0.8148148148148148,
+        "ci95": [
+          0.7576717133533122,
+          0.8609559137082583
+        ],
+        "mean_probability": 0.7910362642087878
+      }
+    },
+    {
+      "sport": "football",
+      "league": "NL1",
+      "market": "1x2",
+      "threshold": 0.6,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 508,
+        "hits": 378,
+        "hit_rate": 0.7440944881889764,
+        "ci95": [
+          0.7044144612924708,
+          0.780110572243115
+        ],
+        "mean_probability": 0.7051836611840305
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 67,
+        "hits": 48,
+        "hit_rate": 0.7164179104477612,
+        "ci95": [
+          0.5990676171551951,
+          0.8102971881828981
+        ],
+        "mean_probability": 0.6765291584954277
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "NL1",
+      "market": "double_chance",
+      "threshold": 0.5,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 1746,
+        "hits": 1370,
+        "hit_rate": 0.7846506300114547,
+        "ci95": [
+          0.7647554889786212,
+          0.8032959736206857
+        ],
+        "mean_probability": 0.7961163079605339
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 288,
+        "hits": 221,
+        "hit_rate": 0.7673611111111112,
+        "ci95": [
+          0.7152395464286257,
+          0.8124442193471505
+        ],
+        "mean_probability": 0.7855251632271043
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 244,
+        "hits": 187,
+        "hit_rate": 0.7663934426229508,
+        "ci95": [
+          0.709424833137179,
+          0.8151040355136915
+        ],
+        "mean_probability": 0.7934177565101702
+      }
+    },
+    {
+      "sport": "football",
+      "league": "NL1",
+      "market": "over_under_2.5",
+      "threshold": 0.73,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 153,
+        "hits": 119,
+        "hit_rate": 0.7777777777777778,
+        "ci95": [
+          0.705555767142424,
+          0.8363927752845792
+        ],
+        "mean_probability": 0.7708196404705727
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 21,
+        "hits": 17,
+        "hit_rate": 0.8095238095238095,
+        "ci95": [
+          0.5999943530979508,
+          0.9233243494723822
+        ],
+        "mean_probability": 0.7775524541441596
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "PT1",
+      "market": "double_chance",
+      "threshold": 0.5,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 1825,
+        "hits": 1438,
+        "hit_rate": 0.787945205479452,
+        "ci95": [
+          0.7685965502251558,
+          0.8060842100621378
+        ],
+        "mean_probability": 0.7751627986065784
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 285,
+        "hits": 228,
+        "hit_rate": 0.8,
+        "ci95": [
+          0.7497084578283153,
+          0.8423118175787299
+        ],
+        "mean_probability": 0.7906051491292481
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 178,
+        "hits": 157,
+        "hit_rate": 0.8820224719101124,
+        "ci95": [
+          0.8263768535009196,
+          0.9215273971689105
+        ],
+        "mean_probability": 0.8278205925981892
+      }
+    },
+    {
+      "sport": "football",
+      "league": "TR1",
+      "market": "double_chance",
+      "threshold": 0.5,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 1475,
+        "hits": 1119,
+        "hit_rate": 0.7586440677966102,
+        "ci95": [
+          0.7361528866140985,
+          0.779791534235758
+        ],
+        "mean_probability": 0.7717644510493201
+      },
+      "confirm": {
+        "season": "2025-26",
+        "n": 75,
+        "hits": 53,
+        "hit_rate": 0.7066666666666667,
+        "ci95": [
+          0.5955955483261394,
+          0.7975985967809675
+        ],
+        "mean_probability": 0.7747796701105216
+      },
+      "history": {
+        "season": "2025-26",
+        "n": 53,
+        "hits": 37,
+        "hit_rate": 0.6981132075471698,
+        "ci95": [
+          0.5646316733114988,
+          0.8048169727242108
+        ],
+        "mean_probability": 0.7901826734958185
+      }
+    },
+    {
+      "sport": "football",
+      "league": "BR1",
+      "market": "double_chance",
+      "threshold": 0.5,
+      "models": [
+        "football-opponent-v1"
+      ],
+      "select": {
+        "n": 1823,
+        "hits": 1417,
+        "hit_rate": 0.7772901810202962,
+        "ci95": [
+          0.757619044854342,
+          0.7957951527042381
+        ],
+        "mean_probability": 0.7677960511125083
+      },
+      "confirm": {
+        "season": "2025",
+        "n": 349,
+        "hits": 277,
+        "hit_rate": 0.7936962750716332,
+        "ci95": [
+          0.7481558199650179,
+          0.832841664528935
+        ],
+        "mean_probability": 0.7674071647050661
+      },
+      "history": {
+        "season": "2025",
+        "n": 175,
+        "hits": 149,
+        "hit_rate": 0.8514285714285714,
+        "ci95": [
+          0.7912101009644952,
+          0.8965498894263202
+        ],
+        "mean_probability": 0.8082358389028088
+      }
+    }
+  ],
+  "minimum_probability": 0.75,
+  "record": {
+    "select": {
+      "n": 23476,
+      "hits": 19052,
+      "hit_rate": 0.8115522235474527,
+      "ci95": [
+        0.8064988701038494,
+        0.8165036329434905
+      ],
+      "mean_probability": 0.8075245756019891
+    },
+    "confirm": {
+      "n": 2241,
+      "hits": 1815,
+      "hit_rate": 0.8099062918340026,
+      "ci95": [
+        0.7931358872255899,
+        0.8256160493720609
+      ],
+      "mean_probability": 0.8042525450951887
+    },
+    "live": {
+      "n": 307,
+      "hits": 248,
+      "hit_rate": 0.8078175895765473,
+      "ci95": [
+        0.7600468089505464,
+        0.8479801920712923
+      ],
+      "mean_probability": 0.8002518650959612
+    }
+  }
+}
