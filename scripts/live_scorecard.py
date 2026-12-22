@@ -49,12 +49,23 @@ def load_inputs(root):
     )
 
 
-def run(root, output):
-    from bbtahmin.live_scorecard import build_scorecard, markdown
-    from bbtahmin.target_picks import load_policy
+def run(root, output, record_looks=False, now=None):
+    """Write the scorecard. With record_looks, first store any stop-rule look that is due."""
+    import pandas as pd
+    from bbtahmin.live_scorecard import build_scorecard, markdown, settled_games
+    from bbtahmin.target_picks import LOOKS, due_looks, load_policy, read_looks, write_looks
 
-    policy = root / POLICY
-    report = build_scorecard(*load_inputs(root), target_policy=load_policy(policy) if policy.exists() else None)
+    path = root / POLICY
+    policy = load_policy(path) if path.exists() else None
+    inputs = load_inputs(root)
+    looks = read_looks(root / LOOKS, policy) if policy else []
+    if record_looks and policy:
+        # The odds snapshots are read lazily and the looks do not use them.
+        due = due_looks(policy, settled_games(*inputs[:5]), looks,
+                        now if now is not None else pd.Timestamp.now(tz="UTC"))
+        write_looks(root / LOOKS, policy, due)
+        looks += due
+    report = build_scorecard(*inputs, target_policy=policy, target_looks=looks)
     encoded = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     rendered = markdown(report)
     output.mkdir(parents=True, exist_ok=True)
@@ -68,4 +79,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(root / "src"))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=root / "docs/kanit/live_scorecard")
-    run(root, parser.parse_args().output)
+    parser.add_argument("--record-looks", action="store_true",
+                        help="store due pick-list stop-rule looks; run before new forecasts are frozen")
+    options = parser.parse_args()
+    run(root, options.output, record_looks=options.record_looks)

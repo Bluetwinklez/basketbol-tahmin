@@ -47,6 +47,32 @@ Added on 22 December 2026, before the list took effect. This departs from the pr
 
 Numbers: [extension.json](kanit/target_picks/extension.json).
 
+## Stop rule
+
+Added on 22 December 2026, before the list took effect. It is fixed and not tuned. The constants are `stop_rule` in [policy.json](kanit/target_picks/policy.json).
+
+- Settled listed picks from registration on are ordered by start, then event ID.
+- A look happens only when their count reaches 200, 400, 600 and so on. It uses the first 200, 400, ... picks in that order, cumulatively.
+- A rule (sport, league, market) with at least 30 of those picks and a 95% Wilson upper bound below 75% is suspended.
+- A suspension is never lifted automatically. Only a new registration does that.
+- A suspended rule adds no new pick: forecasts recorded at or after the look was recorded are not listed or counted under it. A lower-ranked rule of the same game may still be used. Forecasts recorded earlier stay listed and counted.
+
+**Recorded looks.** A pure recomputation cannot keep an earlier look fixed, because a result can arrive late, or be disputed or corrected, and change which picks are the first 200. So each look is written once to its own file in `data/target_pick_looks/`. A recorded look is never recomputed or overwritten, and the publish gate only allows new files there. A late result still counts in the hit rates and in the next look. Suspensions are read from these files alone.
+
+The daily workflow records due looks (`scripts/live_scorecard.py --record-looks`) before it collects data, from the results already saved. A look therefore appears one run after its picks settle, and every forecast that run freezes comes after it.
+
+**False stops.** `scripts/simulate_target_stop_rule.py` (seed 20261222, 20,000 runs, 400 listed picks, two looks) draws picks with the league shares of the 2025-26 listed picks, one rule per league, and gives every rule the same true hit rate.
+
+| Rule's share of picks | True 80%: suspended | True 65%: suspended |
+|---|---:|---:|
+| 10.1% (NBA) | 0.4% | 31.4% |
+| 8.5% (FR1) | 0.2% | 23.3% |
+| 6.9% (BR1) | 0.2% | 9.6% |
+| 4.4% or less (9 rules) | 0.1% or less | 0.1% or less |
+| Any of the 18 rules | 2.3% | 89.0% (all rules at 65%) |
+
+The rule is cautious: it rarely stops a good rule, and it is slow to stop a bad one. After 400 picks a rule that truly hits 65% is still listed in most runs, and a small league almost never reaches 30 picks. It is no proof that the remaining rules are good. The simulation assumes independent games and constant shares and hit rates.
+
 ## Protocol
 
 Written and committed before any result below was computed. The rule is not revised afterwards.
