@@ -43,6 +43,7 @@ NON_PREDICTION = {
     'forecast_exchange.py': 'Offline validation and comparison of finished forecast deliveries.',
     'four_factors.py': 'Historical feature ablation outside the pregame forecast paths.',
     'live.py': 'Separate in-game prediction models.',
+    'japan_names.py': 'English display names for Japanese clubs.',
     'live_feed.py': 'Live observation ingestion.',
     'live_scorecard.py': 'Post-hoc performance reporting.',
     'market_estimates.py': 'Display estimates derived from a finished forecast.',

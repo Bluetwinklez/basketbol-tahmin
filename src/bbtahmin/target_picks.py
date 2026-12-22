@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 
 from .football.daily import digest as football_digest
 from .football.exports import _double_chance
+from .japan_names import english_name
 from .prospective import canonical, unsupported_euro_neutral, verify
 from .quality import timestamp
 
@@ -197,8 +198,13 @@ def build_list(policy, basketball_records, basketball_report, football_records, 
                 stop_rule=policy.get("stop_rule"), suspended=list(suspended.values()), note=NOTE)
 
 
+def _team(row, name):
+    """Display name only: Japanese clubs get their English name, others keep theirs."""
+    return english_name(name) if row["league"].startswith("JP_") else name
+
+
 def _pick_text(row):
-    side = {"home": row["home"], "away": row["away"], "draw": "Draw", "yes": "Yes", "no": "No",
+    side = {"home": _team(row, row["home"]), "away": _team(row, row["away"]), "draw": "Draw", "yes": "Yes", "no": "No",
             "over": "Over 2.5", "under": "Under 2.5"}.get(row["pick"], row["pick"])
     return f"{MARKET_NAMES[row['market']]}: {side}"
 
@@ -240,7 +246,8 @@ def list_markdown(report):
                   "last completed season (95% CI) | Games |", "|---|---|---|---|---:|---:|---:|"]
         for row in report["picks"]:
             start = timestamp(row["start_utc"]).tz_convert("Europe/Istanbul")
-            lines.append(f"| {start:%a %d %b %H:%M} | {row['league']} | {cell(row['home'])} – {cell(row['away'])} | "
+            lines.append(f"| {start:%a %d %b %H:%M} | {row['league']} | "
+                         f"{cell(_team(row, row['home']))} – {cell(_team(row, row['away']))} | "
                          f"{cell(_pick_text(row))} | {row['model_probability']:.1%} | {_rate(row['history'])} | "
                          f"{row['history']['n']} |")
         lines += ["", "The hit rate is the average over every pick of that rule. A pick with a lower model "
@@ -250,7 +257,8 @@ def list_markdown(report):
     if report["withheld"]:
         lines += ["", f"Withheld: {len(report['withheld'])} qualifying forecasts whose fixture the latest "
                   "schedule check does not confirm."]
-        lines += [f"- {row['league']}: {cell(row['home'])} – {cell(row['away'])}" for row in report["withheld"]]
+        lines += [f"- {row['league']}: {cell(_team(row, row['home']))} – {cell(_team(row, row['away']))}"
+                  for row in report["withheld"]]
     return "\n".join(lines + ["", report["note"], ""])
 
 
