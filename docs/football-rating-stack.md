@@ -97,3 +97,10 @@ Forecasts are frozen up to seven days ahead, so ratings are older here than in t
 python scripts/evaluate_football_rating_stack.py fit --cache CACHE   # done once
 python -m scripts.run_football_stack_shadow --output FOLDER
 ```
+
+## After the primary read
+
+Fixed now, before any pair is written. Neither outcome changes the published list on its own.
+
+- **If it passes.** Pick thresholds must be chosen again under a new registration before the stack feeds the list. The current thresholds were chosen for the base model.
+- **If it fails.** Add one row to [accuracy-review.md](accuracy-review.md) with the primary read result and close the run.

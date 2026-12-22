@@ -248,21 +248,66 @@ def compare(frame, base, stack):
                 stack_minus_base=interval(scores["stack"] - scores["base"], frame.date))
 
 
+def _pick_hit(policy, league, home_goals, away_goals, probabilities):
+    chosen = choose_pick(policy, "football", dict(league=league),
+                         dict(model="football-opponent-v1", probabilities=dict(zip(LABELS, map(float, probabilities)))))
+    if not chosen:
+        return None
+    return chosen["market"], bool(hit(chosen["market"], chosen["pick"], int(home_goals), int(away_goals)))
+
+
+def _count_row(hits):
+    n = len(hits)
+    good = sum(hits)
+    return dict(n=n, hits=good, hit_rate=good / n if n else None, ci95=wilson(good / n, n) if n else None)
+
+
 def picks(frame, p, policy):
     """Published 1X2 and double chance rules (at least 75%) applied to the given probabilities."""
-    found = []
-    for game, row in zip(frame.itertuples(), p):
-        chosen = choose_pick(policy, "football", dict(league=game.league),
-                             dict(model="football-opponent-v1", probabilities=dict(zip(LABELS, map(float, row)))))
-        if chosen:
-            found.append((chosen["market"], bool(hit(chosen["market"], chosen["pick"],
-                                                     int(game.home_goals), int(game.away_goals)))))
+    found = [result for game, row in zip(frame.itertuples(), p)
+             if (result := _pick_hit(policy, game.league, game.home_goals, game.away_goals, row)) is not None]
+    return dict(all=_count_row([h for _, h in found]),
+                **{m: _count_row([h for market, h in found if market == m]) for m in ("1x2", "double_chance")})
 
-    def row(hits):
-        n = len(hits)
-        return dict(n=n, hits=sum(hits), hit_rate=sum(hits) / n if n else None, ci95=wilson(sum(hits) / n, n) if n else None)
-    return dict(all=row([h for _, h in found]), **{m: row([h for market, h in found if market == m])
-                                                  for m in ("1x2", "double_chance")})
+
+def picks_by_league(frame, base, stack, policy):
+    """Per-league counts and hits for picks of at least 75%, plus paired counts when both arms pick."""
+    if len(frame) == 0:
+        return {}
+    by_league = {}
+    for game, bp, sp in zip(frame.itertuples(), base, stack):
+        entry = by_league.setdefault(
+            game.league, dict(base=[], stack=[], both_hit=0, only_base=0, only_stack=0, neither=0))
+        b = _pick_hit(policy, game.league, game.home_goals, game.away_goals, bp)
+        s = _pick_hit(policy, game.league, game.home_goals, game.away_goals, sp)
+        if b is not None:
+            entry["base"].append(b[1])
+        if s is not None:
+            entry["stack"].append(s[1])
+        if b is not None and s is not None:
+            if b[1] and s[1]:
+                entry["both_hit"] += 1
+            elif b[1]:
+                entry["only_base"] += 1
+            elif s[1]:
+                entry["only_stack"] += 1
+            else:
+                entry["neither"] += 1
+    return {
+        league: dict(
+            base=_count_row(by_league[league]["base"]),
+            stack=_count_row(by_league[league]["stack"]),
+            paired=dict(
+                n=(by_league[league]["both_hit"] + by_league[league]["only_base"]
+                   + by_league[league]["only_stack"] + by_league[league]["neither"]),
+                both_hit=by_league[league]["both_hit"],
+                only_base=by_league[league]["only_base"],
+                only_stack=by_league[league]["only_stack"],
+                neither=by_league[league]["neither"],
+            ),
+        )
+        for league in LEAGUES if league in by_league
+    }
 
 
 def decide(pooled):
