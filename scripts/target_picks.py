@@ -12,18 +12,20 @@ def _read(path):
 
 def run(root, output, now=None):
     import pandas as pd
-    from bbtahmin.target_picks import build_list, list_markdown, load_policy
+    from bbtahmin.target_picks import LOOKS, build_list, list_markdown, load_policy, read_looks
 
     basketball, football = root / "data/basketball_ledger", root / "data/football_ledger"
     checks = sorted(basketball.glob("check_*.json"))
     football_report = football / "latest.json"
+    policy = load_policy(root / "docs/kanit/target_picks/policy.json")
     report = build_list(
-        load_policy(root / "docs/kanit/target_picks/policy.json"),
+        policy,
         [_read(path) for path in sorted((basketball / "forecasts").glob("*.json"))],
         _read(checks[-1]) if checks else None,
         [_read(path) for path in sorted((football / "forecasts").glob("*.json"))],
         _read(football_report) if football_report.exists() else None,
         now if now is not None else pd.Timestamp.now(tz="UTC"),
+        read_looks(root / LOOKS, policy),
     )
     output.mkdir(parents=True, exist_ok=True)
     (output / "target_picks.json").write_text(
