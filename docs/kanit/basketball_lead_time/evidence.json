@@ -1,0 +1,888 @@
+{
+ "spec": "basketball-lead-time-v1",
+ "protocol": "docs/basketball-lead-time.md",
+ "reproduction": {
+  "NBA": {
+   "2024-25": {
+    "games": 1315,
+    "neutral_left_out": 6,
+    "model": "skor",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.1102230246251565e-16,
+    "games_in_feature_replay": 60,
+    "largest_feature_gap_to_replay": 0.0
+   },
+   "2025-26": {
+    "games": 1316,
+    "neutral_left_out": 6,
+    "model": "skor",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.1102230246251565e-16,
+    "games_in_feature_replay": 60,
+    "largest_feature_gap_to_replay": 0.0
+   }
+  },
+  "E": {
+   "2024-25": {
+    "games": 326,
+    "neutral_left_out": 4,
+    "model": "skor",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.1102230246251565e-16,
+    "games_in_feature_replay": 330,
+    "largest_feature_gap_to_replay": 0.0
+   },
+   "2025-26": {
+    "games": 399,
+    "neutral_left_out": 3,
+    "model": "skor",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.1102230246251565e-16,
+    "games_in_feature_replay": 402,
+    "largest_feature_gap_to_replay": 0.0
+   }
+  },
+  "ABA": {
+   "2024-25": {
+    "games": 259,
+    "neutral_left_out": 0,
+    "model": "logistic",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.6653345369377348e-16,
+    "games_in_feature_replay": 259,
+    "largest_feature_gap_to_replay": 0.0
+   },
+   "2025-26": {
+    "games": 248,
+    "neutral_left_out": 0,
+    "model": "logistic",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.1102230246251565e-16,
+    "games_in_feature_replay": 248,
+    "largest_feature_gap_to_replay": 0.0
+   }
+  },
+  "TR_BSL": {
+   "2024-25": {
+    "games": 264,
+    "neutral_left_out": 0,
+    "model": "elo",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.1102230246251565e-16,
+    "games_in_feature_replay": 264,
+    "largest_feature_gap_to_replay": 0.0
+   },
+   "2025-26": {
+    "games": 261,
+    "neutral_left_out": 0,
+    "model": "logistic",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.1102230246251565e-16,
+    "games_in_feature_replay": 261,
+    "largest_feature_gap_to_replay": 0.0
+   }
+  },
+  "UKR": {
+   "2024-25": {
+    "games": 132,
+    "neutral_left_out": 0,
+    "model": "logistic",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.1102230246251565e-16,
+    "games_in_feature_replay": 132,
+    "largest_feature_gap_to_replay": 0.0
+   },
+   "2025-26": {
+    "games": 127,
+    "neutral_left_out": 0,
+    "model": "elo",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 1.1102230246251565e-16,
+    "games_in_feature_replay": 127,
+    "largest_feature_gap_to_replay": 0.0
+   }
+  },
+  "ARG_LNB": {
+   "2024-25": {
+    "games": 429,
+    "neutral_left_out": 0,
+    "model": "elo",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 5.551115123125783e-17,
+    "games_in_feature_replay": 429,
+    "largest_feature_gap_to_replay": 0.0
+   },
+   "2025-26": {
+    "games": 395,
+    "neutral_left_out": 0,
+    "model": "elo",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 5.551115123125783e-17,
+    "games_in_feature_replay": 395,
+    "largest_feature_gap_to_replay": 0.0
+   }
+  },
+  "KBL": {
+   "2024-25": {
+    "games": 268,
+    "neutral_left_out": 0,
+    "model": "score",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 5.551115123125783e-17,
+    "games_in_feature_replay": 268,
+    "largest_feature_gap_to_replay": 0.0
+   },
+   "2025-26": {
+    "games": 270,
+    "neutral_left_out": 0,
+    "model": "ensemble",
+    "missing_from_walk_forward": 0,
+    "largest_gap_to_walk_forward": 5.551115123125783e-17,
+    "games_in_feature_replay": 270,
+    "largest_feature_gap_to_replay": 0.0
+   }
+  }
+ },
+ "forecasts_sha256": {
+  "NBA": "3a2a0616a4f29e98fba6c65278db26b4938453d34b709060949a4ec1cc546766",
+  "E": "756e9ae403778b2cfab8d6d5c41ff42f8e7dd071c3278a48baea10da719d5705",
+  "ABA": "3a7403927e775a73118b6c2067c5110abde4fb93a5f2c1f8b797f7408a35ed77",
+  "TR_BSL": "f916fab06de16575fa5b7e5b37defe6d2e305dfb7e55ff5610c201b8cf37c4f0",
+  "UKR": "038a2a36129f88fc7997b4066e52f852f007d93644013bb268f7f919f1c35a54",
+  "ARG_LNB": "0ac947aa7fd480a26a4b5c2e9b864927c7b684e5f37fa563365a590c927af121",
+  "KBL": "b906e25260126ecf82cd1e4408a7903430f560d3b609712daf8754504688c25c"
+ },
+ "pooled": {
+  "games": 6009,
+  "dates": 543,
+  "changed_picks": 243,
+  "mean_absolute_change": 0.018513770482638678,
+  "arms": {
+   "fresh": {
+    "correct": 4055,
+    "log_loss": 0.5988887112390707,
+    "brier": 0.4137677729688763,
+    "picks_at_least_75": {
+     "n": 1286,
+     "hits": 1084,
+     "hit_rate": 0.8429237947122862,
+     "ci95": [
+      0.8220185232364428,
+      0.86178644672197
+     ]
+    }
+   },
+   "stale": {
+    "correct": 4032,
+    "log_loss": 0.6012630098326367,
+    "brier": 0.4159273622530581,
+    "picks_at_least_75": {
+     "n": 1249,
+     "hits": 1051,
+     "hit_rate": 0.8414731785428343,
+     "ci95": [
+      0.8201748608332639,
+      0.8606774481276268
+     ]
+    }
+   }
+  },
+  "fresh_minus_stale": {
+   "correct": {
+    "delta": 0.0038275919454152105,
+    "ci95": [
+     -0.000989800958496309,
+     0.008638161108569131
+    ]
+   },
+   "log_loss": {
+    "delta": -0.00237429859356601,
+    "ci95": [
+     -0.003765944280512363,
+     -0.0009868160994772914
+    ]
+   },
+   "brier": {
+    "delta": -0.002159589284181769,
+    "ci95": [
+     -0.003409665220161829,
+     -0.0008913064016118471
+    ]
+   }
+  }
+ },
+ "decision": {
+  "log_loss_interval_below_zero": true,
+  "no_loss_in_correct_picks": true,
+  "passed": true
+ },
+ "descriptive_only": {
+  "without_nba": {
+   "games": 3378,
+   "dates": 513,
+   "changed_picks": 113,
+   "mean_absolute_change": 0.013445756323498188,
+   "arms": {
+    "fresh": {
+     "correct": 2274,
+     "log_loss": 0.5950019815690096,
+     "brier": 0.41166161770571513,
+     "picks_at_least_75": {
+      "n": 788,
+      "hits": 665,
+      "hit_rate": 0.8439086294416244,
+      "ci95": [
+       0.8169058664573589,
+       0.8675745859897911
+      ]
+     }
+    },
+    "stale": {
+     "correct": 2273,
+     "log_loss": 0.5954876508831707,
+     "brier": 0.41213708776441443,
+     "picks_at_least_75": {
+      "n": 786,
+      "hits": 669,
+      "hit_rate": 0.851145038167939,
+      "ci95": [
+       0.8245551191552021,
+       0.8743193117010697
+      ]
+     }
+    }
+   },
+   "fresh_minus_stale": {
+    "correct": {
+     "delta": 0.0002960331557134399,
+     "ci95": [
+      -0.00574551671305973,
+      0.0064878307556467014
+     ]
+    },
+    "log_loss": {
+     "delta": -0.00048566931416112375,
+     "ci95": [
+      -0.00221278988199923,
+      0.0012217393964008712
+     ]
+    },
+    "brier": {
+     "delta": -0.0004754700586994511,
+     "ci95": [
+      -0.00202318554796983,
+      0.0010308409745327348
+     ]
+    }
+   }
+  },
+  "seasons": {
+   "2024-25": {
+    "games": 2993,
+    "dates": 278,
+    "changed_picks": 128,
+    "mean_absolute_change": 0.01819889096237235,
+    "arms": {
+     "fresh": {
+      "correct": 2019,
+      "log_loss": 0.5936785424261001,
+      "brier": 0.41018796540813063,
+      "picks_at_least_75": {
+       "n": 643,
+       "hits": 555,
+       "hit_rate": 0.8631415241057543,
+       "ci95": [
+        0.834410658147897,
+        0.8875591439291425
+       ]
+      }
+     },
+     "stale": {
+      "correct": 2003,
+      "log_loss": 0.5968155688059306,
+      "brier": 0.41317007330665384,
+      "picks_at_least_75": {
+       "n": 626,
+       "hits": 539,
+       "hit_rate": 0.8610223642172524,
+       "ci95": [
+        0.8317154254386547,
+        0.8859254882705161
+       ]
+      }
+     }
+    },
+    "fresh_minus_stale": {
+     "correct": {
+      "delta": 0.0053458068827263614,
+      "ci95": [
+       -0.0017491557424293928,
+       0.012560901826325431
+      ]
+     },
+     "log_loss": {
+      "delta": -0.0031370263798304243,
+      "ci95": [
+       -0.005064322746632513,
+       -0.0012138436715663555
+      ]
+     },
+     "brier": {
+      "delta": -0.00298210789852322,
+      "ci95": [
+       -0.00474873449561228,
+       -0.0012308532214177854
+      ]
+     }
+    }
+   },
+   "2025-26": {
+    "games": 3016,
+    "dates": 265,
+    "changed_picks": 115,
+    "mean_absolute_change": 0.01882624873335391,
+    "arms": {
+     "fresh": {
+      "correct": 2036,
+      "log_loss": 0.6040591473323137,
+      "brier": 0.41732028093615486,
+      "picks_at_least_75": {
+       "n": 643,
+       "hits": 529,
+       "hit_rate": 0.8227060653188181,
+       "ci95": [
+        0.7912953387194304,
+        0.8502838215845769
+       ]
+      }
+     },
+     "stale": {
+      "correct": 2029,
+      "log_loss": 0.6056765346976669,
+      "brier": 0.4186636241285846,
+      "picks_at_least_75": {
+       "n": 623,
+       "hits": 512,
+       "hit_rate": 0.8218298555377207,
+       "ci95": [
+        0.789837161546415,
+        0.8498780237803818
+       ]
+      }
+     }
+    },
+    "fresh_minus_stale": {
+     "correct": {
+      "delta": 0.0023209549071618036,
+      "ci95": [
+       -0.003899594787493668,
+       0.008786385546954005
+      ]
+     },
+     "log_loss": {
+      "delta": -0.001617387365353347,
+      "ci95": [
+       -0.0036451982326311445,
+       0.0004620630985992159
+      ]
+     },
+     "brier": {
+      "delta": -0.0013433431924297914,
+      "ci95": [
+       -0.003204956490462861,
+       0.0005698439891263136
+      ]
+     }
+    }
+   }
+  },
+  "leagues": {
+   "NBA": {
+    "games": 2631,
+    "dates": 422,
+    "changed_picks": 130,
+    "mean_absolute_change": 0.0250207077040665,
+    "arms": {
+     "fresh": {
+      "correct": 1781,
+      "log_loss": 0.6038789707698448,
+      "brier": 0.4164719130216923,
+      "picks_at_least_75": {
+       "n": 498,
+       "hits": 419,
+       "hit_rate": 0.8413654618473896,
+       "ci95": [
+        0.8066821448026656,
+        0.8708226607966673
+       ]
+      }
+     },
+     "stale": {
+      "correct": 1759,
+      "log_loss": 0.6086781229194083,
+      "brier": 0.420793780809743,
+      "picks_at_least_75": {
+       "n": 463,
+       "hits": 382,
+       "hit_rate": 0.8250539956803455,
+       "ci95": [
+        0.7878123339239448,
+        0.8569461688028001
+       ]
+      }
+     }
+    },
+    "fresh_minus_stale": {
+     "correct": {
+      "delta": 0.008361839604713038,
+      "ci95": [
+       0.0,
+       0.016782305640347262
+      ]
+     },
+     "log_loss": {
+      "delta": -0.004799152149563617,
+      "ci95": [
+       -0.007295791447162415,
+       -0.00242165809380077
+      ]
+     },
+     "brier": {
+      "delta": -0.004321867788050743,
+      "ci95": [
+       -0.0065885375213527745,
+       -0.002181450925373834
+      ]
+     }
+    },
+    "results_dropped_per_team": 2.0980615735461803,
+    "share_with_a_dropped_result": 0.9745343975674648
+   },
+   "E": {
+    "games": 725,
+    "dates": 186,
+    "changed_picks": 24,
+    "mean_absolute_change": 0.01431740519239384,
+    "arms": {
+     "fresh": {
+      "correct": 456,
+      "log_loss": 0.6257779703657881,
+      "brier": 0.43841094249362583,
+      "picks_at_least_75": {
+       "n": 152,
+       "hits": 124,
+       "hit_rate": 0.8157894736842105,
+       "ci95": [
+        0.7466466374702757,
+        0.8693640231489522
+       ]
+      }
+     },
+     "stale": {
+      "correct": 460,
+      "log_loss": 0.6275802177522174,
+      "brier": 0.4401376196525616,
+      "picks_at_least_75": {
+       "n": 149,
+       "hits": 123,
+       "hit_rate": 0.825503355704698,
+       "ci95": [
+        0.7565985890972182,
+        0.8780459683968025
+       ]
+      }
+     }
+    },
+    "fresh_minus_stale": {
+     "correct": {
+      "delta": -0.005517241379310344,
+      "ci95": [
+       -0.017882806404514368,
+       0.006694115170358857
+      ]
+     },
+     "log_loss": {
+      "delta": -0.0018022473864293227,
+      "ci95": [
+       -0.005704184528175386,
+       0.002004409357953813
+      ]
+     },
+     "brier": {
+      "delta": -0.001726677158935712,
+      "ci95": [
+       -0.005275575697017902,
+       0.0017487825368716567
+      ]
+     }
+    },
+    "results_dropped_per_team": 0.4979310344827586,
+    "share_with_a_dropped_result": 0.5448275862068965
+   },
+   "ABA": {
+    "games": 507,
+    "dates": 258,
+    "changed_picks": 4,
+    "mean_absolute_change": 0.006597916235395331,
+    "arms": {
+     "fresh": {
+      "correct": 393,
+      "log_loss": 0.46974843298145874,
+      "brier": 0.3096588529213763,
+      "picks_at_least_75": {
+       "n": 262,
+       "hits": 232,
+       "hit_rate": 0.8854961832061069,
+       "ci95": [
+        0.8412452858271543,
+        0.9186060966325164
+       ]
+      }
+     },
+     "stale": {
+      "correct": 397,
+      "log_loss": 0.467735613252916,
+      "brier": 0.30772844269570904,
+      "picks_at_least_75": {
+       "n": 259,
+       "hits": 229,
+       "hit_rate": 0.8841698841698842,
+       "ci95": [
+        0.8394615896978728,
+        0.9176488026004532
+       ]
+      }
+     }
+    },
+    "fresh_minus_stale": {
+     "correct": {
+      "delta": -0.007889546351084813,
+      "ci95": [
+       -0.01609739079639125,
+       -0.0018832391713747645
+      ]
+     },
+     "log_loss": {
+      "delta": 0.0020128197285427868,
+      "ci95": [
+       -0.0012720243173928358,
+       0.005593850465453013
+      ]
+     },
+     "brier": {
+      "delta": 0.0019304102256672362,
+      "ci95": [
+       -0.000929650375882154,
+       0.005051478862452719
+      ]
+     }
+    },
+    "results_dropped_per_team": 0.20216962524654833,
+    "share_with_a_dropped_result": 0.28402366863905326
+   },
+   "TR_BSL": {
+    "games": 525,
+    "dates": 243,
+    "changed_picks": 8,
+    "mean_absolute_change": 0.006974748106458076,
+    "arms": {
+     "fresh": {
+      "correct": 372,
+      "log_loss": 0.5645858547458801,
+      "brier": 0.3807744587966625,
+      "picks_at_least_75": {
+       "n": 168,
+       "hits": 145,
+       "hit_rate": 0.8630952380952381,
+       "ci95": [
+        0.8029461382737866,
+        0.9070105906626189
+       ]
+      }
+     },
+     "stale": {
+      "correct": 372,
+      "log_loss": 0.5659489105865242,
+      "brier": 0.38159662265125416,
+      "picks_at_least_75": {
+       "n": 166,
+       "hits": 144,
+       "hit_rate": 0.8674698795180723,
+       "ci95": [
+        0.807492557086358,
+        0.9108244006642137
+       ]
+      }
+     }
+    },
+    "fresh_minus_stale": {
+     "correct": {
+      "delta": 0.0,
+      "ci95": [
+       -0.010121970748371944,
+       0.011194029850746268
+      ]
+     },
+     "log_loss": {
+      "delta": -0.0013630558406441686,
+      "ci95": [
+       -0.0051285255217034705,
+       0.002205466913506032
+      ]
+     },
+     "brier": {
+      "delta": -0.0008221638545916936,
+      "ci95": [
+       -0.00411134720025575,
+       0.0024518361432990976
+      ]
+     }
+    },
+    "results_dropped_per_team": 0.20285714285714285,
+    "share_with_a_dropped_result": 0.21904761904761905
+   },
+   "UKR": {
+    "games": 259,
+    "dates": 137,
+    "changed_picks": 9,
+    "mean_absolute_change": 0.013740245834825771,
+    "arms": {
+     "fresh": {
+      "correct": 177,
+      "log_loss": 0.5508834707881566,
+      "brier": 0.3780413251846555,
+      "picks_at_least_75": {
+       "n": 98,
+       "hits": 81,
+       "hit_rate": 0.826530612244898,
+       "ci95": [
+        0.7396490798496071,
+        0.888778681703581
+       ]
+      }
+     },
+     "stale": {
+      "correct": 182,
+      "log_loss": 0.5478734498218177,
+      "brier": 0.3751393250667016,
+      "picks_at_least_75": {
+       "n": 104,
+       "hits": 87,
+       "hit_rate": 0.8365384615384616,
+       "ci95": [
+        0.7537363724335733,
+        0.8953646390465073
+       ]
+      }
+     }
+    },
+    "fresh_minus_stale": {
+     "correct": {
+      "delta": -0.019305019305019305,
+      "ci95": [
+       -0.043137254901960784,
+       0.0034510369370475006
+      ]
+     },
+     "log_loss": {
+      "delta": 0.003010020966338897,
+      "ci95": [
+       -0.00458925035936682,
+       0.010663972010737752
+      ]
+     },
+     "brier": {
+      "delta": 0.002902000117953816,
+      "ci95": [
+       -0.003668685741416272,
+       0.009193173243787855
+      ]
+     }
+    },
+    "results_dropped_per_team": 0.5424710424710425,
+    "share_with_a_dropped_result": 0.5945945945945946
+   },
+   "ARG_LNB": {
+    "games": 824,
+    "dates": 407,
+    "changed_picks": 27,
+    "mean_absolute_change": 0.013707522830050925,
+    "arms": {
+     "fresh": {
+      "correct": 537,
+      "log_loss": 0.6367581290333384,
+      "brier": 0.44604256455570496,
+      "picks_at_least_75": {
+       "n": 96,
+       "hits": 77,
+       "hit_rate": 0.8020833333333334,
+       "ci95": [
+        0.7114483305401257,
+        0.869472668462529
+       ]
+      }
+     },
+     "stale": {
+      "correct": 526,
+      "log_loss": 0.6371790673102787,
+      "brier": 0.4466596385867453,
+      "picks_at_least_75": {
+       "n": 96,
+       "hits": 79,
+       "hit_rate": 0.8229166666666666,
+       "ci95": [
+        0.7345895948319192,
+        0.8863949213433322
+       ]
+      }
+     }
+    },
+    "fresh_minus_stale": {
+     "correct": {
+      "delta": 0.013349514563106795,
+      "ci95": [
+       0.0012033694344163659,
+       0.025611321486075502
+      ]
+     },
+     "log_loss": {
+      "delta": -0.0004209382769404466,
+      "ci95": [
+       -0.0029019583499360793,
+       0.002037794112671815
+      ]
+     },
+     "brier": {
+      "delta": -0.000617074031040317,
+      "ci95": [
+       -0.002946769292091836,
+       0.0016547122578789563
+      ]
+     }
+    },
+    "results_dropped_per_team": 0.8446601941747572,
+    "share_with_a_dropped_result": 0.8592233009708737
+   },
+   "KBL": {
+    "games": 538,
+    "dates": 293,
+    "changed_picks": 41,
+    "mean_absolute_change": 0.02449635190682822,
+    "arms": {
+     "fresh": {
+      "correct": 339,
+      "log_loss": 0.6585318191526544,
+      "brier": 0.46540818882140245,
+      "picks_at_least_75": {
+       "n": 12,
+       "hits": 6,
+       "hit_rate": 0.5,
+       "ci95": [
+        0.2537815976337061,
+        0.7462184023662939
+       ]
+      }
+     },
+     "stale": {
+      "correct": 336,
+      "log_loss": 0.660523639160444,
+      "brier": 0.46753556411468095,
+      "picks_at_least_75": {
+       "n": 12,
+       "hits": 7,
+       "hit_rate": 0.5833333333333334,
+       "ci95": [
+        0.31951131254954973,
+        0.8067396863412435
+       ]
+      }
+     }
+    },
+    "fresh_minus_stale": {
+     "correct": {
+      "delta": 0.0055762081784386614,
+      "ci95": [
+       -0.015095052965723865,
+       0.026022304832713755
+      ]
+     },
+     "log_loss": {
+      "delta": -0.0019918200077897177,
+      "ci95": [
+       -0.007851099761010429,
+       0.004195640257374121
+      ]
+     },
+     "brier": {
+      "delta": -0.0021273752932784787,
+      "ci95": [
+       -0.007649629083610239,
+       0.0036262146810206375
+      ]
+     }
+    },
+    "results_dropped_per_team": 1.3141263940520447,
+    "share_with_a_dropped_result": 0.9330855018587361
+   }
+  },
+  "against_stale_with_known_schedule": {
+   "games": 6009,
+   "dates": 543,
+   "changed_picks": 227,
+   "mean_absolute_change": 0.016027161278236782,
+   "arms": {
+    "fresh": {
+     "correct": 4055,
+     "log_loss": 0.5988887112390707,
+     "brier": 0.4137677729688763,
+     "picks_at_least_75": {
+      "n": 1286,
+      "hits": 1084,
+      "hit_rate": 0.8429237947122862,
+      "ci95": [
+       0.8220185232364428,
+       0.86178644672197
+      ]
+     }
+    },
+    "stale": {
+     "correct": 4034,
+     "log_loss": 0.6004223890651265,
+     "brier": 0.41525852369826793,
+     "picks_at_least_75": {
+      "n": 1269,
+      "hits": 1071,
+      "hit_rate": 0.8439716312056738,
+      "ci95": [
+       0.8229710301462323,
+       0.8628960069071074
+      ]
+     }
+    }
+   },
+   "fresh_minus_stale": {
+    "correct": {
+     "delta": 0.003494757863205192,
+     "ci95": [
+      -0.0016595445666297108,
+      0.008429391583889159
+     ]
+    },
+    "log_loss": {
+     "delta": -0.001533677826055797,
+     "ci95": [
+      -0.002775308275843954,
+      -0.00031153765233085125
+     ]
+    },
+    "brier": {
+     "delta": -0.0014907507293915646,
+     "ci95": [
+      -0.0026290596219600932,
+      -0.0003466252255476725
+     ]
+    }
+   }
+  }
+ }
+}
