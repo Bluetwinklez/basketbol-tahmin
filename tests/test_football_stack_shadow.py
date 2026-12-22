@@ -5,6 +5,8 @@ import pandas as pd
 import pytest
 
 from bbtahmin.football.daily import digest
+from bbtahmin.football_rating_stack import picks, picks_by_league
+from bbtahmin.target_picks import load_policy
 from scripts import run_football_stack_shadow as shadow
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -138,8 +140,58 @@ def test_settlement_and_the_single_primary_read(world, monkeypatch):
     saved = (output / "primary_read.json").read_bytes()
     write(records, {"EN1_g0": (0, 5)})
     assert run(later)["primary_read"] == primary and (output / "primary_read.json").read_bytes() == saved
+    assert "picks_at_least_75_by_league" not in primary and "picks_at_least_75_by_league" not in primary["result"]
+    latest = json.loads((output / "latest.json").read_text(encoding="utf-8"))
+    assert "EN1" in latest["picks_at_least_75_by_league"]
     text = (output / "latest.md").read_text(encoding="utf-8")
     assert "Primary read (3 pairs" in text and "Picks of at least 75%" in text
+    assert "## Picks of at least 75% by league (descriptive)" in text
+
+
+def test_zero_settled_games_report_has_empty_league_picks(world):
+    write, output, run = world
+    write([forecast()])
+    report = run()
+    assert report["settled"]["games"] == 0 and report["picks_at_least_75_by_league"] == {}
+    saved = json.loads((output / "latest.json").read_text(encoding="utf-8"))
+    assert saved["picks_at_least_75_by_league"] == {}
+    text = (output / "latest.md").read_text(encoding="utf-8")
+    assert "by league" not in text
+
+
+def test_picks_by_league_reports_counts_hits_and_paired_outcomes():
+    policy = load_policy(ROOT / "docs/kanit/target_picks/policy.json")
+    assert picks_by_league(pd.DataFrame(), [], [], policy) == {}
+    rows = [
+        ("EN1", 2, 0, [0.6, 0.25, 0.15], [0.6, 0.3, 0.1]),   # both hit (1X, 1X)
+        ("EN1", 2, 0, [0.6, 0.25, 0.15], [0.1, 0.25, 0.65]),  # only base (1X hits, X2 misses)
+        ("EN1", 0, 2, [0.6, 0.25, 0.15], [0.1, 0.25, 0.65]),  # only stack (1X misses, X2 hits)
+        ("EN1", 0, 2, [0.6, 0.25, 0.15], [0.6, 0.3, 0.1]),    # neither (1X, 1X miss)
+        ("EN1", 1, 0, [0.6, 0.25, 0.15], [0.4, 0.3, 0.3]),    # base only (hit)
+        ("EN1", 0, 1, [0.4, 0.3, 0.3], [0.1, 0.2, 0.7]),      # stack only (hit)
+        ("EN2", 1, 1, [0.4, 0.3, 0.3], [0.4, 0.3, 0.3]),      # neither arm lists a pick
+    ]
+    frame = pd.DataFrame(rows, columns=["league", "home_goals", "away_goals", "base", "stack"])
+    base, stack = frame.base.tolist(), frame["stack"].tolist()
+    result = picks_by_league(frame, base, stack, policy)
+    assert list(result) == ["EN1", "EN2"]
+    assert result["EN1"]["base"]["n"] == 5 and result["EN1"]["base"]["hits"] == 3
+    assert result["EN1"]["stack"]["n"] == 5 and result["EN1"]["stack"]["hits"] == 3
+    assert result["EN1"]["paired"] == dict(n=4, both_hit=1, only_base=1, only_stack=1, neither=1)
+    assert result["EN2"]["base"]["n"] == 0 and result["EN2"]["base"]["hits"] == 0
+    assert result["EN2"]["base"]["hit_rate"] is None and result["EN2"]["base"]["ci95"] is None
+    assert result["EN2"]["stack"]["n"] == 0 and result["EN2"]["stack"]["hits"] == 0
+    assert result["EN2"]["paired"] == dict(n=0, both_hit=0, only_base=0, only_stack=0, neither=0)
+    for arm, probs in (("base", base), ("stack", stack)):
+        pooled = picks(frame, probs, policy)["all"]
+        assert sum(entry[arm]["n"] for entry in result.values()) == pooled["n"]
+        assert sum(entry[arm]["hits"] for entry in result.values()) == pooled["hits"]
+    text = shadow.markdown(dict(
+        checked_at_utc=NOW, pairs=7, settled=dict(games=0), unsettled=0,
+        primary_read=None, picks_at_least_75_by_league=result,
+    ))
+    assert "| EN1 | 3 of 5 (60.0%) | 3 of 5 (60.0%) | 1 | 1 | 1 | 1 |" in text
+    assert "| EN2 | none | none | 0 | 0 | 0 | 0 |" in text
 
 
 def test_registration_matches_the_document():
