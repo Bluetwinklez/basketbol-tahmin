@@ -214,6 +214,36 @@ def models(league):
     return [next(module.SPEC for module in (asia_model, competition_model, regional_model) if league in module.CODES)]
 
 
+def against_no_draw(frames):
+    """Added after the results were seen; it reports and never changes a rule.
+
+    Double chance picks against always taking "12" (no draw) on the same games.
+    """
+    from bbtahmin.football.data import load
+    archive = load()
+    archive = archive[(archive.status == "final") & archive.league.isin(FOOTBALL)]
+    decided = dict(zip(archive.event_id, archive.home_goals != archive.away_goals))
+    picks = pd.concat([frames[league][frames[league].market == "double_chance"] for league in FOOTBALL])
+    picks = picks.assign(no_draw=picks.event_id.map(decided).astype(bool),
+                         confirm=picks.season == picks.league.map(confirm_season))
+
+    def row(part):
+        gain = part.hit.astype(float) - part.no_draw.astype(float)
+        error = Z95 * gain.std(ddof=1) / np.sqrt(len(part))
+        return dict(n=len(part), hit_rate=float(part.hit.mean()), no_draw_rate=float(part.no_draw.mean()),
+                    gain=float(gain.mean()), gain_ci95=[float(gain.mean() - error), float(gain.mean() + error)])
+    return {name: dict(total=row(part), leagues={league: row(rows) for league, rows in part.groupby("league")})
+            for name, part in (("select", picks[~picks.confirm]), ("confirm", picks[picks.confirm]))}
+
+
+def by_probability(picks):
+    """Added after the results were seen. Hit rate of the headline picks by model probability."""
+    edges = [.5, .6, .7, .8, .9, 1.01]
+    bands = [(low, high, picks[(picks.probability >= low) & (picks.probability < high)])
+             for low, high in zip(edges, edges[1:])]
+    return [dict(lower=low, upper=min(high, 1.), **summary(part)) for low, high, part in bands]
+
+
 def confirm(cache, registered):
     selection = json.loads((OUTPUT / "selection.json").read_text(encoding="utf-8"))
     frames, live = read(cache), live_rows()
@@ -275,6 +305,11 @@ def confirm(cache, registered):
                          published_rules=pool(published, gated, confirm_bound),
                          published_rules_without_data_gate=pool(published, seen_live, confirm_bound)),
     )
+    headline = pd.concat([picks for pair, picks in zip(pairs, seen) if current(pair)])
+    headline = one_per_game(headline, {(pair["league"], pair["market"]): select_bound(pair) for pair in pairs})
+    evidence["post_hoc_headline_by_probability"] = {
+        sport: by_probability(part) for sport, part in headline.groupby("sport")}
+    evidence["post_hoc_double_chance_against_no_draw"] = against_no_draw(frames)
     save("evidence.json", evidence)
     from bbtahmin.prospective import canonical
     import hashlib

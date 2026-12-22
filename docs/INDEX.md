@@ -12,6 +12,7 @@ Guide to the documents under `docs/` and the `docs/kanit/` evidence directory. F
 - [local-app.md](local-app.md) — Startup, daily usage, security boundaries and testing for the local browser application (`python -m bbtahmin app`).
 - [sports-upgrade.md](sports-upgrade.md) — Cross-sport reliability expansion adding Belgium/Greece/Scotland football archives, explicit football research candidates, Turkish basketball duplicate/identity safeguards, board exports and weekly refresh/Playwright checks.
 - [live-scorecard.md](live-scorecard.md) — Offline prospective scorecard (`scripts/live_scorecard.py`) evaluating frozen basketball and football forecasts against local ledger finals, with metric definitions, baselines, calibration and interpretation limits.
+- [target-picks.md](target-picks.md) — Pick list with per-league probability thresholds chosen on earlier seasons and confirmed once on 2025–26, with failures and limits.
 - [refresh-known-missing.md](refresh-known-missing.md) — Operational rules for `data/refresh/known_missing.json`, error classification, exit codes, and `PBA_GOV` auto-disable/retry behavior in `scripts/refresh_sports.py`.
 - [nba-daily.md](nba-daily.md) — Daily NBA schedule integration via dated ESPN scoreboards, `data/schedules/NBA.json` schema, team code mapping, freshness/final rules, failure handling and offline verification limits.
 - [nba-fresh-history.md](nba-fresh-history.md) — Repair of the live NBA model history, replay of 93 scored forecasts and a freshness check of the other leagues.

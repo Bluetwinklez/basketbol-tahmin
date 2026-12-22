@@ -192,6 +192,8 @@ def list_markdown(report):
             lines.append(f"| {start:%a %d %b %H:%M} | {row['league']} | {cell(row['home'])} – {cell(row['away'])} | "
                          f"{cell(_pick_text(row))} | {row['model_probability']:.1%} | {_rate(row['history'])} | "
                          f"{row['history']['n']} |")
+        lines += ["", "The hit rate is the average over every pick of that rule. A pick with a lower model "
+                  "probability is weaker than that average."]
     else:
         lines.append("No picks. No upcoming forecast meets a published rule.")
     if report["withheld"]:
