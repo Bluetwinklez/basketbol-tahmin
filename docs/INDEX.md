@@ -29,6 +29,7 @@ Guide to the documents under `docs/` and the `docs/kanit/` evidence directory. F
 - [domestic-expansion.md](domestic-expansion.md) — Separate senior men's archives, sources and chronological evaluations for Turkish BSL (2,523 games) and Ukrainian SuperLeague (997 games), noting that Swedish SBL remains disabled.
 - [argentina.md](argentina.md) — Separate senior men's Argentina Liga Nacional (`ARG_LNB`) archive, sources, prior-season model evaluation, promoted-team diagnostics and immutable-ledger checks.
 - Recent basketball replays: [workload decay](kanit/improvement/basketball-rest-decay.md), [home-court advantage](kanit/improvement/basketball-home-advantage.md), [offseason Elo carryover](kanit/improvement/basketball-carryover.md), and [logit blend](kanit/improvement/basketball-logit-blend.md).
+- [basketball-rating-stack.md](basketball-rating-stack.md) — Capped margin ratings, rest and recalibration stacked on the basketball model: fixed protocol and a negative 2025–26 confirmation.
 - [Basketball confidence ranking](kanit/improvement/basketball-consensus-coverage.md) — Same-day comparison of the confidence threshold and cross-model support at equal coverage.
 - [Basketball winner disagreements](kanit/improvement/basketball-winner-disagreement.md) — Score-regression override measured against the prior-season learner and frozen live forecasts.
 - [NBA injury-report replay](nba-injury-replay.md) — Missing-player feature tested on 2026–27 games with reports captured before tipoff; no demonstrated improvement.
