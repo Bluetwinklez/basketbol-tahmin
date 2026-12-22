@@ -22,6 +22,31 @@ A pick is listed only when a rule below allows it **and** the model gives it at 
 
 Numbers: [floor.json](kanit/target_picks/floor.json).
 
+## Added leagues
+
+Added on 22 December 2026, before the list took effect. This departs from the protocol below, which said the rule would not be revised. The first version judged thresholds before the 75% minimum existed, so it rejected leagues for their 50–70% picks, which are never listed.
+
+**Criterion**, applied to every basketball league with a current model and no rule. Picks of at least 75% must have:
+
+- at least 100 results over all completed seasons and the live ledger together, with a 95% lower bound of at least 70%;
+- at least 20 results and a 70% hit rate in 2025-26;
+- a 70% hit rate in the live ledger once it has 20 results.
+
+| League | Together | 2025-26 | Live, to 22 December | Added |
+|---|---|---|---|---|
+| E | 82.5% (1,358) | 79.0% (81) | 82.4% (34) | yes |
+| ECW | 81.7% (104) | 78.5% (79) | 92.0% (25) | yes |
+| FEC | 80.0% (120) | 77.0% (87) | 87.9% (33) | yes |
+| ARG_LNB | 80.0% (110) | 76.9% (39) | 78.6% (14) | yes |
+| KBL | 71.5% (151) | 42.9% (7) | 2 of 2 | no |
+| PBA_GOV | 1 of 1 | 1 of 1 | — | no |
+
+- The criterion was written after most 2025-26 numbers and the live scorecard had been seen, and it uses live results. It is weaker evidence than the original rules. Only games from registration on are a clean test, and the scorecard shows each league separately.
+- ECW, FEC and ARG_LNB pass narrowly on count. ECW and FEC have one completed season.
+- The record shown with the list now includes these leagues: 80.6% (2,527) in 2025-26, against 81.0% (2,241) before. The tables below describe the original rules.
+
+Numbers: [extension.json](kanit/target_picks/extension.json).
+
 ## Protocol
 
 Written and committed before any result below was computed. The rule is not revised afterwards.

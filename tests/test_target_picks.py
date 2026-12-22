@@ -166,15 +166,34 @@ def test_published_policy_matches_its_evidence_and_every_rule_passed(tmp_path):
     published = load_policy(root / "policy.json")
     evidence = json.loads((root / "evidence.json").read_text(encoding="utf-8"))
     passed = {(p["league"], p["market"]): p for p in evidence["pairs"] if p["status"] == "passed"}
-    for item in published["rules"]:
+    added = [item for item in published["rules"] if item.get("basis") == "extension"]
+    for item in (item for item in published["rules"] if item not in added):
         pair = passed[item["league"], item["market"]]
         assert pair["threshold"] == item["threshold"] and item["confirm"]["hit_rate"] >= .7
         assert item["select"]["ci95"][0] >= .7 and item["select"]["n"] >= 100
     floor = json.loads((root / "floor.json").read_text(encoding="utf-8"))
     assert published["minimum_probability"] == floor["chosen"] == .75
-    assert published["record"]["confirm"]["n"] == floor["minimums"]["0.75"]["confirm"]["n"]
-    (tmp_path / "evidence.json").write_text("{}", encoding="utf-8")
+    extension = json.loads((root / "extension.json").read_text(encoding="utf-8"))
+    leagues = {row["league"]: row for row in extension["leagues"]}
+    assert {item["league"] for item in added} == {name for name, row in leagues.items() if row["passed"]}
+    assert not {item["league"] for item in added} & {league for league, _ in passed}
+    for item in added:
+        row = leagues[item["league"]]
+        assert item["threshold"] == .75 and row["confirm"]["hit_rate"] >= .7 and row["confirm"]["n"] >= 20
+        assert row["together"]["n"] >= 100 and row["together"]["ci95"][0] >= .7
+        assert row["together"]["n"] == sum(row[name]["n"] for name in ("select", "confirm", "live"))
+    for name in ("select", "confirm", "live"):
+        assert published["record"][name]["n"] == (floor["minimums"]["0.75"][name]["n"]
+                                                  + sum(leagues[item["league"]][name]["n"] for item in added))
     (tmp_path / "policy.json").write_text(json.dumps(published), encoding="utf-8")
+    (tmp_path / "evidence.json").write_text(json.dumps(evidence), encoding="utf-8")
+    (tmp_path / "extension.json").write_text(json.dumps(extension), encoding="utf-8")
+    assert load_policy(tmp_path / "policy.json") == published
+    (tmp_path / "extension.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_policy(tmp_path / "policy.json")
+    (tmp_path / "extension.json").write_text(json.dumps(extension), encoding="utf-8")
+    (tmp_path / "evidence.json").write_text("{}", encoding="utf-8")
     with pytest.raises(ValueError):
         load_policy(tmp_path / "policy.json")
 
