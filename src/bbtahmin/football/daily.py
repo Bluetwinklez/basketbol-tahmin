@@ -8,6 +8,7 @@ import pandas as pd
 from ..atomic import create_exclusive
 from .data import ROOT, load, write_json
 from .model import GoalModel, metrics, score
+from .input_manifest import save_input_manifest
 from .health import assess as assess_history
 from .health import defer_held_history, held_fixture_reviews
 
@@ -27,7 +28,8 @@ def run(days=7, output='rapor/football', root=ROOT, now=None, model_variant=None
     now=pd.Timestamp(now or pd.Timestamp.now(tz='UTC'))
     if now.tzinfo is None: raise ValueError('Timezone required')
     now=now.tz_convert('UTC'); today=now.strftime('%Y-%m-%d'); end=(now+pd.Timedelta(days=days)).strftime('%Y-%m-%d')
-    frame=load(root)
+    input_files = {}
+    frame=load(root, input_files=input_files)
     frame=frame.astype(object).where(pd.notna(frame),None)
     output=Path(output); ledger=output/'forecasts'; ledger.mkdir(parents=True,exist_ok=True)
     if frame.empty: raise ValueError('Collect football data first')
@@ -80,6 +82,7 @@ def run(days=7, output='rapor/football', root=ROOT, now=None, model_variant=None
     archive_sha=digest(frame.to_json(orient='records'))
     from ..prospective import fingerprint
     code_sha=fingerprint()
+    manifest_sha = None
     window_start=(now-pd.Timedelta(days=2)).strftime('%Y-%m-%d');window_end=(now+pd.Timedelta(days=days+2)).strftime('%Y-%m-%d')
     for g in frame.loc[(frame.status=='scheduled')&(frame.date>=window_start)&(frame.date<=window_end)].sort_values(['date','league','event_id']).to_dict('records'):
         path=ledger/(g['event_id']+'.json')
@@ -112,10 +115,13 @@ def run(days=7, output='rapor/football', root=ROOT, now=None, model_variant=None
             if g['league'] not in models: models[g['league']]=fit(frame,g['league'],today,model_variant)
             prediction=models[g['league']].predict(g['home'],g['away'])
             if prediction.get('issues'): raise ValueError('Insufficient history: '+'; '.join(prediction['issues']))
+            if manifest_sha is None:
+                manifest_sha = save_input_manifest(output, input_files, archive_sha)
             recorded=now if replay_clock else pd.Timestamp.now(tz='UTC')
             if g.get('verified_start_utc') and recorded>=pd.Timestamp(g['verified_start_utc']):raise ValueError('Forecast computation finished after kickoff')
             payload=dict(spec='football-prospective-v1',recorded_at_utc=recorded.isoformat(),fixture=g,prediction=prediction,
                          archive_sha256=archive_sha,source_code_sha256=code_sha,
+                         archive_input_manifest_sha256=manifest_sha,
                          requested_model_variant=model_variant,history_health=health,
                          selection_policy='Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.')
             record=dict(payload,payload_sha256=digest(payload))
