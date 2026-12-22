@@ -5,10 +5,11 @@ forecasts, so it never changes a probability or a forecast record.
 """
 import hashlib
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 
 from .football.daily import digest as football_digest
 from .football.exports import _double_chance
+from .japan_names import english_name
 from .prospective import canonical, unsupported_euro_neutral, verify
 from .quality import timestamp
 
@@ -18,6 +19,9 @@ MARKETS = {"basketball": ("winner",),
 # Keeps an away favourite computed as 1 - p_home on the threshold.
 TOLERANCE = 1e-9
 Z95 = 1.959963984540054
+LOOK_SPEC = "target-picks-look-v1"
+# One write-once file per stop-rule look.
+LOOKS = "data/target_pick_looks"
 
 
 def wilson(rate, n):
@@ -75,8 +79,14 @@ def load_policy(path):
     if policy.get("spec") != SPEC:
         raise ValueError("Unexpected target pick policy schema")
     timestamp(policy["registered_at_utc"])
-    for name in ("evidence", "extension"):
-        if name not in policy and name == "extension":
+    if "stop_rule" in policy:
+        stop = policy["stop_rule"]
+        if (not isinstance(stop, dict) or set(stop) != {"look_every", "min_picks", "upper_bound_below"}
+                or any(type(stop[key]) is not int or stop[key] < 1 for key in ("look_every", "min_picks"))
+                or type(stop["upper_bound_below"]) is not float or not 0 < stop["upper_bound_below"] < 1):
+            raise ValueError("Invalid target pick stop rule")
+    for name in ("evidence", "extension", "japan"):
+        if name not in policy and name != "evidence":
             continue
         content = json.loads((path.parent / policy[name]["file"]).read_text(encoding="utf-8"))
         # The parsed content is hashed, so line endings of a checkout do not matter.
@@ -90,14 +100,27 @@ def required(policy, rule):
     return max(rule["threshold"], policy.get("minimum_probability", 0.))
 
 
-def choose_pick(policy, sport, fixture, prediction):
-    """The single best rule this frozen forecast meets, or None."""
+def suspensions(looks):
+    """Suspended rules by (sport, league, market), from the recorded looks."""
+    return {(row["sport"], row["league"], row["market"]):
+            dict(row, look=look["settled_picks"], effective_at_utc=look["recorded_at_utc"])
+            for look in looks for row in look["suspended"]}
+
+
+def choose_pick(policy, sport, fixture, prediction, recorded=None, suspended=None):
+    """The single best rule this frozen forecast meets, or None.
+
+    suspended maps a rule to its suspension; it blocks forecasts recorded from then on.
+    """
     if sport == "basketball" and (not prediction.get("selection_eligible") or unsupported_euro_neutral(fixture)):
         return None
     options = candidates(sport, prediction)
     met = []
     for rule in policy["rules"]:
         if (rule["sport"], rule["league"]) != (sport, fixture["league"]) or rule["market"] not in options:
+            continue
+        stopped = (suspended or {}).get((sport, fixture["league"], rule["market"]))
+        if stopped and timestamp(recorded) >= timestamp(stopped["effective_at_utc"]):
             continue
         if prediction.get("model", "").split("/")[0] not in rule["models"]:
             continue  # The record belongs to another model.
@@ -140,10 +163,11 @@ def _confirmed(sport, report):
             if row["status"] == "pending" and not row.get("fixture_review")}
 
 
-def build_list(policy, basketball_records, basketball_report, football_records, football_report, now):
+def build_list(policy, basketball_records, basketball_report, football_records, football_report, now, looks=()):
     """Qualifying picks among frozen forecasts whose game has not started, earliest first."""
     now, registered = timestamp(now), timestamp(policy["registered_at_utc"])
     picks, withheld, upcoming = [], [], 0
+    suspended = suspensions(looks)
     for sport, records, report in (("basketball", basketball_records, basketball_report),
                                    ("football", football_records, football_report)):
         confirmed = _confirmed(sport, report)
@@ -155,7 +179,7 @@ def build_list(policy, basketball_records, basketball_report, football_records, 
             if start <= now or recorded > now or recorded >= start:
                 continue
             upcoming += 1
-            chosen = choose_pick(policy, sport, fixture, prediction)
+            chosen = choose_pick(policy, sport, fixture, prediction, recorded, suspended)
             if chosen is None or start < registered:
                 continue
             rule = chosen["rule"]
@@ -170,11 +194,17 @@ def build_list(policy, basketball_records, basketball_report, football_records, 
         rows.sort(key=lambda row: (row["start_utc"], row["league"], row["event_id"]))
     return dict(spec="target-picks-v1", generated_at_utc=now.isoformat(), registered_at_utc=registered.isoformat(),
                 in_force=now >= registered, minimum_probability=policy.get("minimum_probability"),
-                record=policy.get("record"), upcoming_forecasts=upcoming, picks=picks, withheld=withheld, note=NOTE)
+                record=policy.get("record"), upcoming_forecasts=upcoming, picks=picks, withheld=withheld,
+                stop_rule=policy.get("stop_rule"), suspended=list(suspended.values()), note=NOTE)
+
+
+def _team(row, name):
+    """Display name only: Japanese clubs get their English name, others keep theirs."""
+    return english_name(name) if row["league"].startswith("JP_") else name
 
 
 def _pick_text(row):
-    side = {"home": row["home"], "away": row["away"], "draw": "Draw", "yes": "Yes", "no": "No",
+    side = {"home": _team(row, row["home"]), "away": _team(row, row["away"]), "draw": "Draw", "yes": "Yes", "no": "No",
             "over": "Over 2.5", "under": "Under 2.5"}.get(row["pick"], row["pick"])
     return f"{MARKET_NAMES[row['market']]}: {side}"
 
@@ -183,6 +213,17 @@ def _rate(row):
     if not row["n"]:
         return "—"
     return f"{row['hit_rate']:.1%} [{row['ci95'][0]:.1%}, {row['ci95'][1]:.1%}]"
+
+
+def _stop_lines(stop, suspended):
+    if not stop:
+        return []
+    lines = ["", f"Stop rule: at every {stop['look_every']} settled listed picks, a rule with at least "
+             f"{stop['min_picks']} of them and a 95% upper bound below {stop['upper_bound_below']:.0%} is "
+             "suspended until a new registration." + ("" if suspended else " No rule is suspended.")]
+    return lines + [f"- Suspended: {row['league']} {MARKET_NAMES[row['market']]}, {row['hits']} of {row['n']} "
+                    f"hit, {_rate(row)}, at the {row['look']}-pick look; no new picks from "
+                    f"{row['effective_at_utc']}." for row in suspended]
 
 
 def list_markdown(report):
@@ -198,12 +239,15 @@ def list_markdown(report):
         lines += [f"Only picks with a model probability of at least {report['minimum_probability']:.0%} are listed. "
                   f"With the same rules, {_rate(past['confirm'])} of {past['confirm']['n']} picks hit in the last "
                   f"completed season and {_rate(past['select'])} of {past['select']['n']} in earlier seasons.", ""]
+    if report["stop_rule"]:
+        lines += _stop_lines(report["stop_rule"], report["suspended"])[1:] + [""]
     if report["picks"]:
         lines += ["| Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, "
                   "last completed season (95% CI) | Games |", "|---|---|---|---|---:|---:|---:|"]
         for row in report["picks"]:
             start = timestamp(row["start_utc"]).tz_convert("Europe/Istanbul")
-            lines.append(f"| {start:%a %d %b %H:%M} | {row['league']} | {cell(row['home'])} – {cell(row['away'])} | "
+            lines.append(f"| {start:%a %d %b %H:%M} | {row['league']} | "
+                         f"{cell(_team(row, row['home']))} – {cell(_team(row, row['away']))} | "
                          f"{cell(_pick_text(row))} | {row['model_probability']:.1%} | {_rate(row['history'])} | "
                          f"{row['history']['n']} |")
         lines += ["", "The hit rate is the average over every pick of that rule. A pick with a lower model "
@@ -213,47 +257,155 @@ def list_markdown(report):
     if report["withheld"]:
         lines += ["", f"Withheld: {len(report['withheld'])} qualifying forecasts whose fixture the latest "
                   "schedule check does not confirm."]
-        lines += [f"- {row['league']}: {cell(row['home'])} – {cell(row['away'])}" for row in report["withheld"]]
+        lines += [f"- {row['league']}: {cell(_team(row, row['home']))} – {cell(_team(row, row['away']))}"
+                  for row in report["withheld"]]
     return "\n".join(lines + ["", report["note"], ""])
 
 
-def score_list(policy, games):
-    """Hit rate of the policy's picks for scored games that started at or after registration.
+def _row(n, good):
+    return dict(n=n, hits=good, hit_rate=good / n if n else None, ci95=wilson(good / n, n) if n else None)
 
-    games yields (sport, start, fixture, prediction, home score, away score).
+
+def _score_row(n, good, probability_sum):
+    row = _row(n, good)
+    mean = probability_sum / n if n else None
+    return dict(row, mean_probability=mean, gap=mean - row["hit_rate"] if n else None)
+
+
+def _percent(value):
+    return "—" if value is None else f"{value:.1%}"
+
+
+def _gap_text(value):
+    if value is None:
+        return "—"
+    return f"{round(value * 100, 1) + 0.0:+.1f} pp"
+
+
+def _listed(policy, games, suspended):
+    """Settled listed picks in (start, event id) order.
+
+    games yields (sport, start, fixture, prediction, home score, away score, forecast recorded at).
     """
     registered = timestamp(policy["registered_at_utc"])
-    hits = Counter()
-    counts = Counter()
-    seen = 0
-    for sport, start, fixture, prediction, home, away in games:
+    rows = []
+    for sport, start, fixture, prediction, home, away, recorded in games:
         if start < registered:
             continue
-        seen += 1
-        chosen = choose_pick(policy, sport, fixture, prediction)
+        chosen = choose_pick(policy, sport, fixture, prediction, recorded, suspended)
         if chosen is None:
             continue
-        key = sport, fixture["league"], chosen["market"]
-        counts[key] += 1
-        hits[key] += hit(chosen["market"], chosen["pick"], home, away)
+        rows.append(dict(order=(start, str(fixture["event_id"]), sport, fixture["league"]),
+                         key=(sport, fixture["league"], chosen["market"]),
+                         probability=chosen["probability"],
+                         hit=hit(chosen["market"], chosen["pick"], home, away),
+                         always_12=home != away))
+    return sorted(rows, key=lambda row: row["order"])
 
-    def row(n, good):
-        return dict(n=n, hits=good, hit_rate=good / n if n else None, ci95=wilson(good / n, n) if n else None)
-    rules = [dict(sport=r["sport"], league=r["league"], market=r["market"], threshold=required(policy, r),
-                  history=r.get("history", r["confirm"]), **row(counts[key], hits[key]))
-             for r in policy["rules"] for key in [(r["sport"], r["league"], r["market"])]]
-    return dict(registered_at_utc=registered.isoformat(), scored_games=seen,
-                total=row(sum(counts.values()), sum(hits.values())), rules=rules)
+
+def due_looks(policy, games, looks, now):
+    """Looks that are due but not recorded yet, oldest first. Recorded looks are never recomputed."""
+    stop = policy.get("stop_rule")
+    if not stop:
+        return []
+    games, looks, due = list(games), list(looks), []
+    while True:
+        size = (len(looks) + 1) * stop["look_every"]
+        suspended = suspensions(looks)
+        rows = _listed(policy, games, suspended)
+        if len(rows) < size:
+            return due
+        counts = Counter(row["key"] for row in rows[:size])
+        hits = Counter(row["key"] for row in rows[:size] if row["hit"])
+        rules = [dict(sport=key[0], league=key[1], market=key[2], **_row(counts[key], hits[key]))
+                 for key in sorted(counts)]
+        look = dict(spec=LOOK_SPEC, registered_at_utc=timestamp(policy["registered_at_utc"]).isoformat(),
+                    recorded_at_utc=timestamp(now).isoformat(), settled_picks=size, stop_rule=stop, rules=rules,
+                    suspended=[row for row in rules
+                               if (row["sport"], row["league"], row["market"]) not in suspended
+                               and row["n"] >= stop["min_picks"]
+                               and row["ci95"][1] < stop["upper_bound_below"]])
+        looks.append(look)
+        due.append(look)
+
+
+def _look_name(policy, size):
+    return f"{timestamp(policy['registered_at_utc']):%Y%m%dT%H%M%SZ}_{size:06d}.json"
+
+
+def read_looks(folder, policy):
+    """The recorded looks of this registration, checked to be complete."""
+    stop = policy.get("stop_rule")
+    if not stop:
+        return []
+    prefix = _look_name(policy, 0).split("_")[0]
+    looks = []
+    for number, path in enumerate(sorted(folder.glob(f"{prefix}_*.json")), 1):
+        look = json.loads(path.read_text(encoding="utf-8"))
+        size = number * stop["look_every"]
+        if look.get("spec") != LOOK_SPEC or look.get("settled_picks") != size or path.name != _look_name(policy, size):
+            raise ValueError(f"Unexpected target pick look {path.name}")
+        looks.append(look)
+    return looks
+
+
+def write_looks(folder, policy, looks):
+    """Add one new file per look; an existing file is never overwritten."""
+    if looks:
+        folder.mkdir(parents=True, exist_ok=True)
+    for look in looks:
+        with open(folder / _look_name(policy, look["settled_picks"]), "x", encoding="utf-8", newline="\n") as file:
+            file.write(json.dumps(look, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+
+
+def score_list(policy, games, looks=()):
+    """Hit rate of the policy's picks for scored games that started at or after registration.
+
+    games has the same shape as for _listed.
+    """
+    registered = timestamp(policy["registered_at_utc"])
+    games = list(games)
+    suspended = suspensions(looks)
+    rows = _listed(policy, games, suspended)
+    counts = Counter(row["key"] for row in rows)
+    hits = Counter(row["key"] for row in rows if row["hit"])
+    always_12 = Counter(row["key"] for row in rows if row["always_12"])
+    probability_sums = defaultdict(float)
+    for row in rows:
+        probability_sums[row["key"]] += row["probability"]
+    rules = []
+    for rule in policy["rules"]:
+        key = rule["sport"], rule["league"], rule["market"]
+        item = dict(sport=key[0], league=key[1], market=key[2], threshold=required(policy, rule),
+                    history=rule.get("history", rule["confirm"]),
+                    **_score_row(counts[key], hits[key], probability_sums[key]))
+        if key[2] == "double_chance":
+            item["always_12_hit_rate"] = always_12[key] / counts[key] if counts[key] else None
+        rules.append(item)
+    return dict(registered_at_utc=registered.isoformat(),
+                scored_games=sum(game[1] >= registered for game in games),
+                total=_score_row(len(rows), sum(hits.values()), sum(row["probability"] for row in rows)),
+                rules=rules, stop_rule=policy.get("stop_rule"), suspended=list(suspended.values()))
 
 
 def score_markdown(section):
+    total = section["total"]
     lines = ["", "## Target picks", "",
              f"Games that started at or after {section['registered_at_utc']}, scored with the rules fixed "
-             "before then. Earlier results are never added. " + NOTE, "",
-             "| League | Market | Threshold | n | Hit rate (95% CI) | Rule's hit rate, last completed season |",
-             "|---|---|---:|---:|---:|---:|",
-             f"| Total | All | | {section['total']['n']} | {_rate(section['total'])} | |"]
+             "before then. Earlier results are never added. " + NOTE]
+    lines += _stop_lines(section["stop_rule"], section["suspended"])
+    lines += ["", "\"Always 12\" is the hit rate of picking no draw on the same games as a double chance rule. "
+              "It is descriptive only. Gap is mean probability minus hit rate in percentage points; "
+              "it is descriptive only and no rule uses it.", "",
+              "| League | Market | Threshold | n | Hit rate (95% CI) | Mean probability | Gap | "
+              "Always 12, same games | Rule's hit rate, last completed season |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+              f"| Total | All | | {total['n']} | {_rate(total)} | {_percent(total['mean_probability'])} | "
+              f"{_gap_text(total['gap'])} | | |"]
     for row in section["rules"]:
+        base = row.get("always_12_hit_rate")
+        base = "" if row["market"] != "double_chance" else "—" if base is None else f"{base:.1%}"
         lines.append(f"| {row['league']} | {MARKET_NAMES[row['market']]} | {row['threshold']:.0%} | {row['n']} | "
-                     f"{_rate(row)} | {_rate(row['history'])} |")
+                     f"{_rate(row)} | {_percent(row['mean_probability'])} | {_gap_text(row['gap'])} | "
+                     f"{base} | {_rate(row['history'])} |")
     return lines

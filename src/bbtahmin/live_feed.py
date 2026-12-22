@@ -38,6 +38,25 @@ def parse(payload,captured_at):
     return rows
 
 
+def espn_clock_seconds(clock, period):
+    """Parse minute/second and fractional-second broadcaster clocks, without rounding."""
+    if type(period) is not int or period < 1 or not isinstance(clock, str):
+        raise ValueError("Invalid live clock")
+    full = re.fullmatch(r"([0-9]{1,2}):([0-9]{2}(?:\.[0-9]{1,3})?)", clock)
+    fractional = re.fullmatch(r"[0-9]{1,2}\.[0-9]{1,3}", clock)
+    if full:
+        minutes, field = full.groups()
+        seconds = float(field) if "." in field else int(field)
+        total = int(minutes) * 60 + seconds
+    elif fractional:
+        seconds = total = float(clock)
+    else:
+        raise ValueError("Invalid live clock")
+    if seconds >= 60 or total > (720 if period <= 4 else 300):
+        raise ValueError("Clock exceeds period")
+    return total
+
+
 def parse_espn(payload,captured_at):
     captured=timestamp(captured_at)
     if not any(l.get('abbreviation')=='NBA' for l in payload.get('leagues',[])):raise ValueError('Wrong scoreboard league')
@@ -51,9 +70,7 @@ def parse_espn(payload,captured_at):
         sides={t['homeAway']:t for t in game['competitors']}
         if set(sides)!={'home','away'}:raise ValueError('Invalid scoreboard sides')
         h,a=sides['home'],sides['away'];period=status['period'];clock=status['displayClock']
-        if type(period) is not int or period<1 or not re.fullmatch(r'\d{1,2}:\d{2}',clock):raise ValueError('Invalid live clock')
-        mm,ss=map(int,clock.split(':'));seconds=mm*60+ss
-        if ss>=60 or seconds>(720 if period<=4 else 300):raise ValueError('Clock exceeds period')
+        seconds=espn_clock_seconds(clock,period)
         hs,as_=int(h['score']),int(a['score'])
         if min(hs,as_)<0:raise ValueError('Negative score')
         if h['team']['abbreviation']==a['team']['abbreviation']:raise ValueError('Identical live teams')

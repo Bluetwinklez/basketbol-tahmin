@@ -1,0 +1,521 @@
+{
+  "spec": "japan-transfer-v1",
+  "protocol": "docs/japan-transfer.md",
+  "leagues": {
+    "JP_B1": {
+      "dataset_sha256": "76e546551e2a7e39dabf2169db449a9ae23962ca746afdf77c0896dd8a59e04d",
+      "last_game_day": "2026-12-20",
+      "fold": {
+        "season": "2026-27",
+        "previous_season": "2025-26",
+        "training_games": 2761,
+        "calibration_games": 352,
+        "final_training_games": 3541,
+        "calibration_season_gap": 1,
+        "selection_games": 428,
+        "selection_window_start_utc": "2025-12-28T00:00:00+00:00",
+        "selected": "ensemble",
+        "extended_features": false,
+        "selection_log_loss": {
+          "score": 0.5917317159636303,
+          "logistic": 0.5964610726962797,
+          "elo": 0.5932991758041368,
+          "ensemble": 0.5917152571426126
+        },
+        "rule": "Lowest log loss on the second UTC-day half of the preceding season. Score probabilities calibrate on its first half. Fixed learners; test outcomes never select a candidate."
+      },
+      "earlier_seasons": [
+        "2023-24",
+        "2024-25",
+        "2025-26"
+      ],
+      "skipped": [],
+      "passed": true,
+      "conditions": {
+        "season_picks": true,
+        "all_seasons_picks": true,
+        "log_loss_beats_home_rate": true
+      },
+      "season_picks": {
+        "n": 88,
+        "hits": 77,
+        "hit_rate": 0.875,
+        "ci95": [
+          0.7898824415232533,
+          0.9287472584780776
+        ]
+      },
+      "all_seasons_picks": {
+        "n": 876,
+        "hits": 730,
+        "hit_rate": 0.8333333333333334,
+        "ci95": [
+          0.8072098119990697,
+          0.8565461341946584
+        ]
+      },
+      "all_games": {
+        "n": 317,
+        "accuracy": 0.7003154574132492,
+        "log_loss": 0.5739602459040269,
+        "brier": 0.1951567028745328
+      },
+      "home_rate_baseline": {
+        "n": 317,
+        "accuracy": 0.5331230283911672,
+        "log_loss": 0.6912414450141154,
+        "brier": 0.2490475668227944
+      },
+      "model_minus_home_rate": {
+        "n": 317,
+        "day_blocks": 52,
+        "replicates": 10000,
+        "seed": 20261222,
+        "changes": {
+          "accuracy": {
+            "delta": 0.167192429022082,
+            "day_block_95_interval": [
+              0.10818515884305357,
+              0.22910377966976261
+            ]
+          },
+          "log_loss": {
+            "delta": -0.11728119911008854,
+            "day_block_95_interval": [
+              -0.15123726403976406,
+              -0.08023637503434584
+            ]
+          },
+          "brier": {
+            "delta": -0.05389086394826164,
+            "day_block_95_interval": [
+              -0.06891592475423912,
+              -0.03812105514543637
+            ]
+          }
+        },
+        "interpretation": "Candidate minus reference. Higher accuracy / lower losses are better. Exploratory day-block percentile intervals; few blocks and repeated model searches limit inference."
+      },
+      "calibration": [
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 16,
+          "mean_probability": 0.16850323603751372,
+          "home_win_rate": 0.0
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 29,
+          "mean_probability": 0.2607091059302501,
+          "home_win_rate": 0.3103448275862069
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 41,
+          "mean_probability": 0.34802165714054556,
+          "home_win_rate": 0.2926829268292683
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 55,
+          "mean_probability": 0.4512104990940127,
+          "home_win_rate": 0.41818181818181815
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 56,
+          "mean_probability": 0.54166767623407,
+          "home_win_rate": 0.5357142857142857
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 44,
+          "mean_probability": 0.6510858510415499,
+          "home_win_rate": 0.7272727272727273
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 36,
+          "mean_probability": 0.7539642806244609,
+          "home_win_rate": 0.75
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 35,
+          "mean_probability": 0.8422854873479526,
+          "home_win_rate": 0.9142857142857143
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 5,
+          "mean_probability": 0.9086586735425486,
+          "home_win_rate": 0.8
+        }
+      ],
+      "by_new_club": {
+        "with": {
+          "n": 48,
+          "accuracy": 0.7291666666666666,
+          "log_loss": 0.524783892895439,
+          "brier": 0.17459838973329767,
+          "picks": {
+            "n": 15,
+            "hits": 15,
+            "hit_rate": 1.0,
+            "ci95": [
+              0.7961166989641515,
+              1.0
+            ]
+          }
+        },
+        "without": {
+          "n": 269,
+          "accuracy": 0.6951672862453532,
+          "log_loss": 0.5827352085226597,
+          "brier": 0.19882510075847068,
+          "picks": {
+            "n": 73,
+            "hits": 62,
+            "hit_rate": 0.8493150684931506,
+            "ci95": [
+              0.7499809802559176,
+              0.9137232333640508
+            ]
+          }
+        }
+      },
+      "by_month": {
+        "2026-09": {
+          "n": 26,
+          "accuracy": 0.5,
+          "log_loss": 0.7342590389552576,
+          "brier": 0.2640735659178874,
+          "picks": {
+            "n": 7,
+            "hits": 4,
+            "hit_rate": 0.5714285714285714,
+            "ci95": [
+              0.2504583645276572,
+              0.8417801447485302
+            ]
+          }
+        },
+        "2026-10": {
+          "n": 127,
+          "accuracy": 0.6850393700787402,
+          "log_loss": 0.5904763980376615,
+          "brier": 0.20163548332764922,
+          "picks": {
+            "n": 29,
+            "hits": 25,
+            "hit_rate": 0.8620689655172413,
+            "ci95": [
+              0.6944100627964798,
+              0.9450256003588804
+            ]
+          }
+        },
+        "2026-11": {
+          "n": 79,
+          "accuracy": 0.7215189873417721,
+          "log_loss": 0.5226850514055518,
+          "brier": 0.17407401094213654,
+          "picks": {
+            "n": 23,
+            "hits": 23,
+            "hit_rate": 1.0,
+            "ci95": [
+              0.8568833815495731,
+              1.0
+            ]
+          }
+        },
+        "2026-12": {
+          "n": 85,
+          "accuracy": 0.7647058823529411,
+          "log_loss": 0.5479063685519793,
+          "brier": 0.1839906923567246,
+          "picks": {
+            "n": 29,
+            "hits": 25,
+            "hit_rate": 0.8620689655172413,
+            "ci95": [
+              0.6944100627964798,
+              0.9450256003588804
+            ]
+          }
+        }
+      }
+    },
+    "JP_B2": {
+      "dataset_sha256": "efa2bc28fcc57d5244f5a70fd629d63624e6a1cefca8b541844da248d8fea8e2",
+      "last_game_day": "2026-12-20",
+      "fold": {
+        "season": "2026-27",
+        "previous_season": "2025-26",
+        "training_games": 1621,
+        "calibration_games": 202,
+        "final_training_games": 2041,
+        "calibration_season_gap": 1,
+        "selection_games": 218,
+        "selection_window_start_utc": "2026-01-04T00:00:00+00:00",
+        "selected": "logistic",
+        "extended_features": true,
+        "selection_log_loss": {
+          "score": 0.5182868367491817,
+          "logistic": 0.5165921537444216,
+          "elo": 0.5277751301232667,
+          "ensemble": 0.5189259780300888
+        },
+        "rule": "Lowest log loss on the second UTC-day half of the preceding season. Score probabilities calibrate on its first half. Fixed learners; test outcomes never select a candidate."
+      },
+      "earlier_seasons": [
+        "2023-24",
+        "2024-25",
+        "2025-26"
+      ],
+      "skipped": [],
+      "passed": true,
+      "conditions": {
+        "season_picks": true,
+        "all_seasons_picks": true,
+        "log_loss_beats_home_rate": true
+      },
+      "season_picks": {
+        "n": 143,
+        "hits": 119,
+        "hit_rate": 0.8321678321678322,
+        "ci95": [
+          0.7624108098977225,
+          0.8845454432133493
+        ]
+      },
+      "all_seasons_picks": {
+        "n": 529,
+        "hits": 454,
+        "hit_rate": 0.8582230623818525,
+        "ci95": [
+          0.8259103684309215,
+          0.885370620925308
+        ]
+      },
+      "all_games": {
+        "n": 341,
+        "accuracy": 0.6979472140762464,
+        "log_loss": 0.5832929904700411,
+        "brier": 0.19891985781323016
+      },
+      "home_rate_baseline": {
+        "n": 341,
+        "accuracy": 0.5366568914956011,
+        "log_loss": 0.6909338673046571,
+        "brier": 0.24889384754947064
+      },
+      "model_minus_home_rate": {
+        "n": 341,
+        "day_blocks": 51,
+        "replicates": 10000,
+        "seed": 20261222,
+        "changes": {
+          "accuracy": {
+            "delta": 0.16129032258064516,
+            "day_block_95_interval": [
+              0.09634915865384616,
+              0.2246159420289855
+            ]
+          },
+          "log_loss": {
+            "delta": -0.1076408768346159,
+            "day_block_95_interval": [
+              -0.15179656303103659,
+              -0.060765881341222634
+            ]
+          },
+          "brier": {
+            "delta": -0.049973989736240475,
+            "day_block_95_interval": [
+              -0.06880161315187455,
+              -0.03007873215666856
+            ]
+          }
+        },
+        "interpretation": "Candidate minus reference. Higher accuracy / lower losses are better. Exploratory day-block percentile intervals; few blocks and repeated model searches limit inference."
+      },
+      "calibration": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "n": 10,
+          "mean_probability": 0.07215799103764478,
+          "home_win_rate": 0.1
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 34,
+          "mean_probability": 0.15663752656496624,
+          "home_win_rate": 0.17647058823529413
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 48,
+          "mean_probability": 0.25026069264897227,
+          "home_win_rate": 0.3125
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 33,
+          "mean_probability": 0.3494926118378325,
+          "home_win_rate": 0.3939393939393939
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 38,
+          "mean_probability": 0.44648937081258006,
+          "home_win_rate": 0.5
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 36,
+          "mean_probability": 0.5588370879913482,
+          "home_win_rate": 0.5833333333333334
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 43,
+          "mean_probability": 0.653495202891354,
+          "home_win_rate": 0.7209302325581395
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 44,
+          "mean_probability": 0.7482420113800509,
+          "home_win_rate": 0.7272727272727273
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 41,
+          "mean_probability": 0.847682012355444,
+          "home_win_rate": 0.7804878048780488
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 14,
+          "mean_probability": 0.9211522234074624,
+          "home_win_rate": 0.9285714285714286
+        }
+      ],
+      "by_new_club": {
+        "with": {
+          "n": 262,
+          "accuracy": 0.7061068702290076,
+          "log_loss": 0.5825332096036042,
+          "brier": 0.19874009053478592,
+          "picks": {
+            "n": 114,
+            "hits": 96,
+            "hit_rate": 0.8421052631578947,
+            "ci95": [
+              0.7641788779774553,
+              0.8977273881243898
+            ]
+          }
+        },
+        "without": {
+          "n": 79,
+          "accuracy": 0.6708860759493671,
+          "log_loss": 0.585812770052402,
+          "brier": 0.19951604802781736,
+          "picks": {
+            "n": 29,
+            "hits": 23,
+            "hit_rate": 0.7931034482758621,
+            "ci95": [
+              0.6160990959613211,
+              0.9015392980215897
+            ]
+          }
+        }
+      },
+      "by_month": {
+        "2026-09": {
+          "n": 24,
+          "accuracy": 0.5833333333333334,
+          "log_loss": 0.7292688255316451,
+          "brier": 0.26414712399593826,
+          "picks": {
+            "n": 9,
+            "hits": 6,
+            "hit_rate": 0.6666666666666666,
+            "ci95": [
+              0.3542021355803963,
+              0.879416181613089
+            ]
+          }
+        },
+        "2026-10": {
+          "n": 120,
+          "accuracy": 0.6833333333333333,
+          "log_loss": 0.6049863152203964,
+          "brier": 0.20830422639699073,
+          "picks": {
+            "n": 42,
+            "hits": 35,
+            "hit_rate": 0.8333333333333334,
+            "ci95": [
+              0.6939599725535115,
+              0.9168408335360192
+            ]
+          }
+        },
+        "2026-11": {
+          "n": 113,
+          "accuracy": 0.7433628318584071,
+          "log_loss": 0.5237778257556251,
+          "brier": 0.1737262216349276,
+          "picks": {
+            "n": 49,
+            "hits": 44,
+            "hit_rate": 0.8979591836734694,
+            "ci95": [
+              0.7824363845080409,
+              0.9556204532552373
+            ]
+          }
+        },
+        "2026-12": {
+          "n": 84,
+          "accuracy": 0.6904761904761905,
+          "log_loss": 0.5906572119129925,
+          "brier": 0.20076869435741984,
+          "picks": {
+            "n": 43,
+            "hits": 34,
+            "hit_rate": 0.7906976744186046,
+            "ci95": [
+              0.6479435728926356,
+              0.885771657790044
+            ]
+          }
+        }
+      }
+    }
+  }
+}

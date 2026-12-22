@@ -82,6 +82,13 @@ DEFINITIONS = {
         "Normalize reciprocals to sum to one. The market row and its companion rows cover the same "
         "odds-available games."
     ),
+    "bulletin_coverage": (
+        "Per league, over scored games. In bulletin means an archived snapshot lists the fixture, or "
+        "may list it under an unresolved team name, or lists the same two teams up to 36 hours away "
+        "from the frozen start. Absent games are split into no capture before the start, league never "
+        "listed before the start, and game not listed. Recent covers starts within 14 days of the "
+        "latest counted start. Games with stored forecast odds are not counted here."
+    ),
     "fixed_blend": (
         "Fixed in advance: 10% model and 90% market, never tuned on these games. Basketball blends "
         "log-odds with odds.market_blend. Football applies the same weight as a normalized weighted "
@@ -561,7 +568,7 @@ def _sport_summary(games, cutoff, sport, availability):
 
 
 def build_scorecard(basketball_records, basketball_checks, football_records, football_report,
-                    football_evidence=None, odds_snapshots=None, target_policy=None):
+                    football_evidence=None, odds_snapshots=None, target_policy=None, target_looks=()):
     """Combine parsed ledger snapshots into a JSON-serializable evaluation.
 
     odds_snapshots maps a sport to its archived bulletin snapshots. target_policy is the
@@ -603,10 +610,20 @@ def build_scorecard(basketball_records, basketball_checks, football_records, foo
         "sports": sports,
     }
     if target_policy is not None:
-        report["target_picks"] = score_list(target_policy, [
-            (sport, game.start, game.fixture, game.prediction, *game.final_score)
-            for sport, games in (("basketball", basketball), ("football", football)) for game in games])
+        report["target_picks"] = score_list(target_policy, _target_games(basketball, football), target_looks)
     return report
+
+
+def _target_games(basketball, football):
+    return [(sport, game.start, game.fixture, game.prediction, *game.final_score, game.frozen_at)
+            for sport, games in (("basketball", basketball), ("football", football)) for game in games]
+
+
+def settled_games(basketball_records, basketball_checks, football_records, football_report,
+                  football_evidence=None):
+    """The scored games in the shape the pick list's stop rule reads."""
+    return _target_games(_basketball_games(basketball_records, basketball_checks)[0],
+                         _football_games(football_records, football_report, football_evidence)[0])
 
 
 def _display(value, percent=False):
@@ -659,6 +676,20 @@ def _double_chance_markdown(chance):
     return lines
 
 
+def _coverage_markdown(joined):
+    lines = ["", "### Bulletin coverage of scored games", "",
+             "| League | Scored | In bulletin | Matched | Recent: scored / in bulletin / matched | Reasons not matched |",
+             "|---|---:|---:|---:|---:|---|"]
+    for league, row in joined["coverage"].items():
+        reasons = ", ".join(f"{key.replace('_', ' ')}: {value}" for key, value in row["reasons"].items())
+        recent = row["recent"]
+        lines.append(f"| {league} | {row['games']} | {row['in_bulletin']} | {row['matched']} | "
+                     f"{recent['games']} / {recent['in_bulletin']} / {recent['matched']} | {reasons or 'none'} |")
+    for league, names in joined["unresolved_names"].items():
+        lines.append(f"- {league} unresolved bulletin names: {', '.join(names)}.")
+    return lines
+
+
 def markdown(report):
     """Render the same scorecard as readable Markdown tables."""
     lines = ["# Live forecast scorecard", "",
@@ -691,6 +722,7 @@ def markdown(report):
             age = joined["quote_age_minutes"]
             lines.append(f"Joined quote age before tipoff: median {age['median'] / 60:.1f} h, "
                          f"maximum {age['maximum'] / 60:.1f} h.")
+        lines += _coverage_markdown(joined)
         lines += ["", "| League | Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |",
                   "|---|---|---:|---:|---:|---:|"]
 

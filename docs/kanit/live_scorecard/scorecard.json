@@ -1,6 +1,6 @@
 {
   "spec": "live-scorecard-v1",
-  "data_cutoff_utc": "2026-12-22T21:12:08.502683+00:00",
+  "data_cutoff_utc": "2026-12-22T23:11:07.493344+00:00",
   "definitions": {
     "cohort": "One game per league and event ID, using the earliest checksum-verified frozen forecast. A timezone-aware start must be present and strictly later than the freeze. Basketball finals are joined by forecast checksum and fixture identity across saved settlement checks, including checks that reference earlier Argentina and prospective forecast records. Football uses publisher finals from the saved daily report joined to immutable forecasts by fixture identity and freeze time. Community publisher finals lack official verification. Football finals with date-only kickoff evidence, disputed finals and matches flagged for fixture review are excluded.",
     "cutoff": "Latest saved settlement check timestamp used, with each sport's cutoff reported separately. Basketball includes the per-record check timestamps, which can follow the report's start time.",
@@ -11,6 +11,7 @@
     "always_home": "Assigns probability 1 to home and 0 to every other class.",
     "expanding_rate": "Per-league class counts from eligible ledger finals known strictly before each forecast was frozen. Add one prior count per class, giving a uniform forecast at cold start. Basketball uses the earliest saved final capture time. Football uses the earliest matching independent observation of each scored final. Scored football games without a matching observation time are excluded from the historical counts.",
     "market": "Complete decimal odds greater than 1 stored in the frozen prediction come first (decimal_odds by class, or oran_ev and oran_dep for basketball). Otherwise use the archived Iddaa bulletin: the latest snapshot captured strictly before tipoff, matched by league, both teams and a start time within 15 minutes. This is the last archived price, often hours old and later than the forecast freeze. It is not a closing price. Unmatched or ambiguous games have no market and are counted. Basketball snapshots from 23 October 2026 until the late December parser repair hold no prices. The bulletin lists some heavy favourites at 1.00 instead of a real price. Those games have no market, so the market rows under-represent lopsided games. Normalize reciprocals to sum to one. The market row and its companion rows cover the same odds-available games.",
+    "bulletin_coverage": "Per league, over scored games. In bulletin means an archived snapshot lists the fixture, or may list it under an unresolved team name, or lists the same two teams up to 36 hours away from the frozen start. Absent games are split into no capture before the start, league never listed before the start, and game not listed. Recent covers starts within 14 days of the latest counted start. Games with stored forecast odds are not counted here.",
     "fixed_blend": "Fixed in advance: 10% model and 90% market, never tuned on these games. Basketball blends log-odds with odds.market_blend. Football applies the same weight as a normalized weighted geometric mean over home, draw and away. The weight was measured on NBA closing odds only.",
     "calibration": "Group by highest forecast probability in left-closed 10 percentage-point bins, with 100% included in the last bin. Observed frequency is the fraction whose top pick occurred. Bins begin at 50% for basketball and 30% for football to cover all 1X2 favourites.",
     "selected_forecasts": "Games whose highest forecast probability is at least 65% (basketball) or 60% (football 1X2), a policy registered 2026-12-23T00:00:00+00:00. ABA, E (EuroLeague) and KBL basketball games are left out of this tier only. Games frozen at or after registration are the only prospective evidence. Earlier games are retrospective, with thresholds and exclusions chosen after those results were seen. The two are never pooled. Coverage is selected games over all scored games of the same cohort; league share is the league's part of the selected games.",
@@ -18,131 +19,131 @@
   },
   "sports": {
     "basketball": {
-      "cutoff_utc": "2026-12-22T21:11:13.311786+00:00",
+      "cutoff_utc": "2026-12-22T23:10:10.320363+00:00",
       "class_order": [
         "home",
         "away"
       ],
       "total": {
         "model": {
-          "n": 728,
-          "accuracy": 0.6703296703296703,
-          "log_loss": 0.5882853087904379,
-          "brier": 0.2032985754553001,
+          "n": 774,
+          "accuracy": 0.6718346253229974,
+          "log_loss": 0.5893221478884889,
+          "brier": 0.20367869820933276,
           "ci95": {
             "accuracy": [
-              0.6353655109080341,
-              0.7035056981645329
+              0.6379776597427029,
+              0.7039943410854475
             ],
             "log_loss": [
-              0.5608789965211843,
-              0.6166309491632368
+              0.5621109624356131,
+              0.617576017273035
             ],
             "brier": [
-              0.191581860346706,
-              0.21523806303020765
+              0.19168870932566076,
+              0.21563762122555136
             ]
           }
         },
         "always_home": {
-          "n": 728,
-          "accuracy": 0.5728021978021978,
-          "log_loss": 14.754889366507282,
-          "brier": 0.4271978021978022,
+          "n": 774,
+          "accuracy": 0.5749354005167958,
+          "log_loss": 14.681211154942766,
+          "brier": 0.42506459948320413,
           "ci95": {
             "accuracy": [
-              0.5365789744371214,
-              0.6082611391180885
+              0.5398225743230003,
+              0.6093080726546891
             ],
             "log_loss": [
-              13.567618927932212,
-              15.988417094896963
+              13.431746375798694,
+              15.84142844986226
             ],
             "brier": [
-              0.3928228021978022,
-              0.46291208791208793
+              0.3888888888888889,
+              0.458656330749354
             ]
           }
         },
         "expanding_rate": {
-          "n": 728,
-          "accuracy": 0.5398351648351648,
-          "log_loss": 0.6975846094569732,
-          "brier": 0.25183868828940353,
+          "n": 774,
+          "accuracy": 0.5439276485788114,
+          "log_loss": 0.6972486933986803,
+          "brier": 0.2516928556730787,
           "ci95": {
             "accuracy": [
-              0.5035155135001026,
-              0.5757366241055784
+              0.5087082661352377,
+              0.5787131476103046
             ],
             "log_loss": [
-              0.6860239794342983,
-              0.7099025431155919
+              0.6858975829850115,
+              0.7086767324848787
             ],
             "brier": [
-              0.2463363205677747,
-              0.25765235592732466
+              0.24622522027878818,
+              0.25708760638845907
             ]
           }
         },
         "market": {
           "status": "available",
           "metrics": {
-            "n": 11,
-            "accuracy": 0.8181818181818182,
-            "log_loss": 0.47646210088329677,
-            "brier": 0.14787482505480895,
+            "n": 12,
+            "accuracy": 0.75,
+            "log_loss": 0.5237778490971239,
+            "brier": 0.17054874994900404,
             "ci95": {
               "accuracy": [
-                0.523019438039156,
-                0.9486323102539149
+                0.46769466506643426,
+                0.9110583316059453
               ],
               "log_loss": [
-                0.364481651726196,
-                0.6105553822731512
+                0.384206404613514,
+                0.6832013823566031
               ],
               "brier": [
-                0.09490125088075554,
-                0.21216365321359779
+                0.10405067163877835,
+                0.24684491061147643
               ]
             }
           },
           "model_same_games": {
-            "n": 11,
-            "accuracy": 0.7272727272727273,
-            "log_loss": 0.5841065129717855,
-            "brier": 0.19610744742634248,
+            "n": 12,
+            "accuracy": 0.6666666666666666,
+            "log_loss": 0.6171211691624471,
+            "brier": 0.21229587919513893,
             "ci95": {
               "accuracy": [
-                0.43435469882387084,
-                0.902539407099751
+                0.39062208887279953,
+                0.8618799089087867
               ],
               "log_loss": [
-                0.39876701403955445,
-                0.8169219041577562
+                0.42968676607046774,
+                0.8394907305092038
               ],
               "brier": [
-                0.11190778177809192,
-                0.3010295292184372
+                0.12619863666898412,
+                0.3123156948692667
               ]
             }
           },
           "fixed_blend_same_games": {
-            "n": 11,
-            "accuracy": 0.8181818181818182,
-            "log_loss": 0.4845423621696968,
-            "brier": 0.15156699280795757,
+            "n": 12,
+            "accuracy": 0.75,
+            "log_loss": 0.5306429519238683,
+            "brier": 0.17368571905003236,
             "ci95": {
               "accuracy": [
-                0.523019438039156,
-                0.9486323102539149
+                0.46769466506643426,
+                0.9110583316059453
               ],
               "log_loss": [
-                0.36983589693014535,
-                0.6226697696937245
+                0.38979930493940357,
+                0.6907288290035078
               ],
               "brier": [
-                0.09641837092979517,
-                0.21791238972957083
+                0.10613082693015109,
+                0.25079516793479134
               ]
             }
           }
@@ -151,30 +152,30 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "n": 241,
-            "forecast_mean": 0.5503979085747964,
-            "observed_frequency": 0.5435684647302904
+            "n": 258,
+            "forecast_mean": 0.5500821140507389,
+            "observed_frequency": 0.5542635658914729
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "n": 215,
-            "forecast_mean": 0.648405202598356,
-            "observed_frequency": 0.6186046511627907
+            "n": 228,
+            "forecast_mean": 0.6475226332606182,
+            "observed_frequency": 0.6140350877192983
           },
           {
             "lower": 0.7,
             "upper": 0.8,
-            "n": 151,
-            "forecast_mean": 0.7507043975468296,
-            "observed_frequency": 0.7483443708609272
+            "n": 163,
+            "forecast_mean": 0.7502713878752959,
+            "observed_frequency": 0.754601226993865
           },
           {
             "lower": 0.8,
             "upper": 0.9,
-            "n": 84,
-            "forecast_mean": 0.8480151298848639,
-            "observed_frequency": 0.8928571428571429
+            "n": 88,
+            "forecast_mean": 0.847287008402721,
+            "observed_frequency": 0.8863636363636364
           },
           {
             "lower": 0.9,
@@ -186,43 +187,43 @@
         ],
         "basketball_diagnostics": {
           "winner_margin": {
-            "compared": 728,
-            "different": 21,
-            "probability_pick_correct": 10,
-            "margin_pick_correct": 11
+            "compared": 774,
+            "different": 25,
+            "probability_pick_correct": 12,
+            "margin_pick_correct": 13
           },
           "score": {
             "margin_absolute_error": {
-              "n": 728,
-              "mean": 10.631952333267568
+              "n": 774,
+              "mean": 10.533572112306889
             },
             "total_absolute_error": {
-              "n": 728,
-              "mean": 13.790011896098479
+              "n": 774,
+              "mean": 13.701897369861042
             },
             "margin_in_80": {
-              "n": 728,
-              "mean": 0.8255494505494505
+              "n": 774,
+              "mean": 0.8229974160206718
             },
             "total_in_80": {
-              "n": 728,
-              "mean": 0.7898351648351648
+              "n": 774,
+              "mean": 0.7919896640826873
             },
             "margin_width_80": {
-              "n": 728,
-              "mean": 35.98961378762342
+              "n": 774,
+              "mean": 35.70492145420264
             },
             "total_width_80": {
-              "n": 728,
-              "mean": 43.412698366236164
+              "n": 774,
+              "mean": 43.35955343913086
             }
           }
         }
       },
       "availability": {
         "total": {
-          "scored": 728,
-          "pending": 213
+          "scored": 774,
+          "pending": 215
         },
         "by_league": {
           "ABA": {
@@ -234,15 +235,21 @@
             "pending": 31
           },
           "E": {
-            "scored": 116,
-            "pending": 11
+            "scored": 117,
+            "pending": 10
           },
           "ECW": {
             "scored": 98
           },
           "FEC": {
-            "scored": 151,
-            "pending": 18
+            "scored": 153,
+            "pending": 16
+          },
+          "JP_B1": {
+            "pending": 26
+          },
+          "JP_B2": {
+            "pending": 22
           },
           "KBL": {
             "scored": 72,
@@ -256,8 +263,8 @@
             "pending": 5
           },
           "TR_BSL": {
-            "pending": 51,
-            "scored": 16
+            "pending": 8,
+            "scored": 59
           },
           "UKR": {
             "scored": 37,
@@ -660,124 +667,124 @@
         },
         "E": {
           "model": {
-            "n": 116,
-            "accuracy": 0.603448275862069,
-            "log_loss": 0.642981580475272,
-            "brier": 0.22688600214973118,
+            "n": 117,
+            "accuracy": 0.5982905982905983,
+            "log_loss": 0.6458644933537716,
+            "brier": 0.22828328955573263,
             "ci95": {
               "accuracy": [
-                0.5124876143136842,
-                0.6877769705484594
+                0.507701980493569,
+                0.6826300481368339
               ],
               "log_loss": [
-                0.5667433157831702,
-                0.7241475712671387
+                0.5697169018873581,
+                0.7263597508380214
               ],
               "brier": [
-                0.19343826001250114,
-                0.26244772803880667
+                0.19481599724386808,
+                0.26304412630261076
               ]
             }
           },
           "always_home": {
-            "n": 116,
-            "accuracy": 0.5344827586206896,
-            "log_loss": 16.07839590797565,
-            "brier": 0.46551724137931033,
+            "n": 117,
+            "accuracy": 0.5384615384615384,
+            "log_loss": 15.940973720727996,
+            "brier": 0.46153846153846156,
             "ci95": {
               "accuracy": [
-                0.4440648694183697,
-                0.6226899922023448
+                0.44834691371990076,
+                0.626130836613735
               ],
               "log_loss": [
-                12.803167111906538,
-                19.05587663167485
+                12.693738333172295,
+                18.893005891233184
               ],
               "brier": [
-                0.3706896551724138,
-                0.5517241379310345
+                0.36752136752136755,
+                0.5470085470085471
               ]
             }
           },
           "expanding_rate": {
-            "n": 116,
-            "accuracy": 0.5344827586206896,
-            "log_loss": 0.6969570035996075,
-            "brier": 0.2518562119928917,
+            "n": 117,
+            "accuracy": 0.5384615384615384,
+            "log_loss": 0.6960408653304324,
+            "brier": 0.2514002610357294,
             "ci95": {
               "accuracy": [
-                0.4440648694183697,
-                0.6226899922023448
+                0.44834691371990076,
+                0.626130836613735
               ],
               "log_loss": [
-                0.6806964181158254,
-                0.7125369565659654
+                0.6810339633426101,
+                0.712469992925762
               ],
               "brier": [
-                0.243841326733906,
-                0.2596050475629525
+                0.24394037937658086,
+                0.25950529547285744
               ]
             }
           },
           "market": {
             "status": "available",
             "metrics": {
-              "n": 5,
-              "accuracy": 0.8,
-              "log_loss": 0.48520245522380784,
-              "brier": 0.1503250871379414,
+              "n": 6,
+              "accuracy": 0.6666666666666666,
+              "log_loss": 0.5783772259280435,
+              "brier": 0.19526455991247618,
               "ci95": {
                 "accuracy": [
-                  0.37553462976252533,
-                  0.9637758913675698
+                  0.299993315138392,
+                  0.9032285888942195
                 ],
                 "log_loss": [
-                  0.37391099512339726,
-                  0.6520297774170446
+                  0.3940098017456103,
+                  0.7965485121890178
                 ],
                 "brier": [
-                  0.09744884663193287,
-                  0.2309713209212199
+                  0.10652568578949567,
+                  0.3005151781322984
                 ]
               }
             },
             "model_same_games": {
-              "n": 5,
-              "accuracy": 0.8,
-              "log_loss": 0.5909170999958906,
-              "brier": 0.1962520722261512,
+              "n": 6,
+              "accuracy": 0.6666666666666666,
+              "log_loss": 0.655811314539863,
+              "brier": 0.22860483163044265,
               "ci95": {
                 "accuracy": [
-                  0.37553462976252533,
-                  0.9637758913675698
+                  0.299993315138392,
+                  0.9032285888942195
                 ],
                 "log_loss": [
-                  0.3098262882151716,
-                  1.076259928024674
+                  0.33480912448668626,
+                  1.0414261900643627
                 ],
                 "brier": [
-                  0.07250247022079681,
-                  0.41155682808390476
+                  0.08418582510232654,
+                  0.4009641402686696
                 ]
               }
             },
             "fixed_blend_same_games": {
-              "n": 5,
-              "accuracy": 0.8,
-              "log_loss": 0.49250560330531734,
-              "brier": 0.15413326725807885,
+              "n": 6,
+              "accuracy": 0.6666666666666666,
+              "log_loss": 0.5833795759577237,
+              "brier": 0.19794300733387482,
               "ci95": {
                 "accuracy": [
-                  0.37553462976252533,
-                  0.9637758913675698
+                  0.299993315138392,
+                  0.9032285888942195
                 ],
                 "log_loss": [
-                  0.3696248582057,
-                  0.6854984770047668
+                  0.3877702666570722,
+                  0.8046093008331029
                 ],
                 "brier": [
-                  0.09580127797523859,
-                  0.24748952014382972
+                  0.10381343674674944,
+                  0.30438603345755894
                 ]
               }
             }
@@ -793,9 +800,9 @@
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 34,
-              "forecast_mean": 0.6539610473727708,
-              "observed_frequency": 0.47058823529411764
+              "n": 35,
+              "forecast_mean": 0.6531277279980809,
+              "observed_frequency": 0.45714285714285713
             },
             {
               "lower": 0.7,
@@ -821,35 +828,35 @@
           ],
           "basketball_diagnostics": {
             "winner_margin": {
-              "compared": 116,
+              "compared": 117,
               "different": 0,
               "probability_pick_correct": 0,
               "margin_pick_correct": 0
             },
             "score": {
               "margin_absolute_error": {
-                "n": 116,
-                "mean": 10.190339746147908
+                "n": 117,
+                "mean": 10.203176492697581
               },
               "total_absolute_error": {
-                "n": 116,
-                "mean": 16.027040043497696
+                "n": 117,
+                "mean": 16.217576902727433
               },
               "margin_in_80": {
-                "n": 116,
-                "mean": 0.7844827586206896
+                "n": 117,
+                "mean": 0.7863247863247863
               },
               "total_in_80": {
-                "n": 116,
-                "mean": 0.7586206896551724
+                "n": 117,
+                "mean": 0.7521367521367521
               },
               "margin_width_80": {
-                "n": 116,
-                "mean": 29.750505426027697
+                "n": 117,
+                "mean": 29.7505054260277
               },
               "total_width_80": {
-                "n": 116,
-                "mean": 45.95070999872833
+                "n": 117,
+                "mean": 45.950709998728335
               }
             }
           }
@@ -1025,62 +1032,62 @@
         },
         "FEC": {
           "model": {
-            "n": 151,
-            "accuracy": 0.7218543046357616,
-            "log_loss": 0.5627445756446036,
-            "brier": 0.18939354222405824,
+            "n": 153,
+            "accuracy": 0.7189542483660131,
+            "log_loss": 0.5641911275414734,
+            "brier": 0.19025294273218368,
             "ci95": {
               "accuracy": [
-                0.6455586763994509,
-                0.7871419743841729
+                0.6430385596574171,
+                0.7841444090791618
               ],
               "log_loss": [
-                0.4998146780487775,
-                0.6308742101905543
+                0.5036295505289092,
+                0.6297895157527933
               ],
               "brier": [
-                0.16322228793140722,
-                0.21709877040660705
+                0.16454750385226896,
+                0.2168102891188938
               ]
             }
           },
           "always_home": {
-            "n": 151,
-            "accuracy": 0.6158940397350994,
-            "log_loss": 13.266549873541843,
-            "brier": 0.3841059602649007,
+            "n": 153,
+            "accuracy": 0.6143790849673203,
+            "log_loss": 13.318874557514569,
+            "brier": 0.38562091503267976,
             "ci95": {
               "accuracy": [
-                0.5363553277985231,
-                0.6896823255959073
+                0.5353504975749608,
+                0.6878047846008641
               ],
               "log_loss": [
-                10.75048006993908,
-                15.782619677144607
+                10.609950918698045,
+                15.802054559763048
               ],
               "brier": [
-                0.31125827814569534,
-                0.45695364238410596
+                0.30718954248366015,
+                0.45751633986928103
               ]
             }
           },
           "expanding_rate": {
-            "n": 151,
-            "accuracy": 0.609271523178808,
-            "log_loss": 0.68931830826135,
-            "brier": 0.24650941278063823,
+            "n": 153,
+            "accuracy": 0.6078431372549019,
+            "log_loss": 0.6896788232887822,
+            "brier": 0.2467066444192716,
             "ci95": {
               "accuracy": [
-                0.5296621782611091,
-                0.6834590377964966
+                0.5287473450056376,
+                0.68165620676014
               ],
               "log_loss": [
-                0.6484678941410854,
-                0.7298013774202907
+                0.6486360244544649,
+                0.7304804539464322
               ],
               "brier": [
-                0.22774782427750778,
-                0.2650428762170356
+                0.22753129431650743,
+                0.26525715906156616
               ]
             }
           },
@@ -1165,16 +1172,16 @@
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 30,
-              "forecast_mean": 0.7535613289116926,
-              "observed_frequency": 0.8
+              "n": 31,
+              "forecast_mean": 0.751958981330702,
+              "observed_frequency": 0.7741935483870968
             },
             {
               "lower": 0.8,
               "upper": 0.9,
-              "n": 21,
-              "forecast_mean": 0.8413220230056754,
-              "observed_frequency": 0.9047619047619048
+              "n": 22,
+              "forecast_mean": 0.8430018362964904,
+              "observed_frequency": 0.9090909090909091
             },
             {
               "lower": 0.9,
@@ -1186,35 +1193,319 @@
           ],
           "basketball_diagnostics": {
             "winner_margin": {
-              "compared": 151,
+              "compared": 153,
               "different": 0,
               "probability_pick_correct": 0,
               "margin_pick_correct": 0
             },
             "score": {
               "margin_absolute_error": {
-                "n": 151,
-                "mean": 11.290545534616324
+                "n": 153,
+                "mean": 11.283904871174881
               },
               "total_absolute_error": {
-                "n": 151,
-                "mean": 12.853378958483548
+                "n": 153,
+                "mean": 12.751562062485087
               },
               "margin_in_80": {
-                "n": 151,
-                "mean": 0.8807947019867549
+                "n": 153,
+                "mean": 0.8823529411764706
               },
               "total_in_80": {
-                "n": 151,
-                "mean": 0.7748344370860927
+                "n": 153,
+                "mean": 0.7777777777777778
               },
               "margin_width_80": {
-                "n": 151,
-                "mean": 42.399565792011046
+                "n": 153,
+                "mean": 42.39956579201105
               },
               "total_width_80": {
-                "n": 151,
-                "mean": 39.305746306370345
+                "n": 153,
+                "mean": 39.30574630637034
+              }
+            }
+          }
+        },
+        "JP_B1": {
+          "model": {
+            "n": 0,
+            "accuracy": null,
+            "log_loss": null,
+            "brier": null,
+            "ci95": {
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null
+            }
+          },
+          "always_home": {
+            "n": 0,
+            "accuracy": null,
+            "log_loss": null,
+            "brier": null,
+            "ci95": {
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null
+            }
+          },
+          "expanding_rate": {
+            "n": 0,
+            "accuracy": null,
+            "log_loss": null,
+            "brier": null,
+            "ci95": {
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null
+            }
+          },
+          "market": {
+            "status": "no market data",
+            "metrics": {
+              "n": 0,
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null,
+              "ci95": {
+                "accuracy": null,
+                "log_loss": null,
+                "brier": null
+              }
+            },
+            "model_same_games": {
+              "n": 0,
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null,
+              "ci95": {
+                "accuracy": null,
+                "log_loss": null,
+                "brier": null
+              }
+            },
+            "fixed_blend_same_games": {
+              "n": 0,
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null,
+              "ci95": {
+                "accuracy": null,
+                "log_loss": null,
+                "brier": null
+              }
+            }
+          },
+          "calibration": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            }
+          ],
+          "basketball_diagnostics": {
+            "winner_margin": {
+              "compared": 0,
+              "different": 0,
+              "probability_pick_correct": 0,
+              "margin_pick_correct": 0
+            },
+            "score": {
+              "margin_absolute_error": {
+                "n": 0,
+                "mean": null
+              },
+              "total_absolute_error": {
+                "n": 0,
+                "mean": null
+              },
+              "margin_in_80": {
+                "n": 0,
+                "mean": null
+              },
+              "total_in_80": {
+                "n": 0,
+                "mean": null
+              },
+              "margin_width_80": {
+                "n": 0,
+                "mean": null
+              },
+              "total_width_80": {
+                "n": 0,
+                "mean": null
+              }
+            }
+          }
+        },
+        "JP_B2": {
+          "model": {
+            "n": 0,
+            "accuracy": null,
+            "log_loss": null,
+            "brier": null,
+            "ci95": {
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null
+            }
+          },
+          "always_home": {
+            "n": 0,
+            "accuracy": null,
+            "log_loss": null,
+            "brier": null,
+            "ci95": {
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null
+            }
+          },
+          "expanding_rate": {
+            "n": 0,
+            "accuracy": null,
+            "log_loss": null,
+            "brier": null,
+            "ci95": {
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null
+            }
+          },
+          "market": {
+            "status": "no market data",
+            "metrics": {
+              "n": 0,
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null,
+              "ci95": {
+                "accuracy": null,
+                "log_loss": null,
+                "brier": null
+              }
+            },
+            "model_same_games": {
+              "n": 0,
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null,
+              "ci95": {
+                "accuracy": null,
+                "log_loss": null,
+                "brier": null
+              }
+            },
+            "fixed_blend_same_games": {
+              "n": 0,
+              "accuracy": null,
+              "log_loss": null,
+              "brier": null,
+              "ci95": {
+                "accuracy": null,
+                "log_loss": null,
+                "brier": null
+              }
+            }
+          },
+          "calibration": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "n": 0,
+              "forecast_mean": null,
+              "observed_frequency": null
+            }
+          ],
+          "basketball_diagnostics": {
+            "winner_margin": {
+              "compared": 0,
+              "different": 0,
+              "probability_pick_correct": 0,
+              "margin_pick_correct": 0
+            },
+            "score": {
+              "margin_absolute_error": {
+                "n": 0,
+                "mean": null
+              },
+              "total_absolute_error": {
+                "n": 0,
+                "mean": null
+              },
+              "margin_in_80": {
+                "n": 0,
+                "mean": null
+              },
+              "total_in_80": {
+                "n": 0,
+                "mean": null
+              },
+              "margin_width_80": {
+                "n": 0,
+                "mean": null
+              },
+              "total_width_80": {
+                "n": 0,
+                "mean": null
               }
             }
           }
@@ -1701,58 +1992,58 @@
         },
         "TR_BSL": {
           "model": {
-            "n": 16,
-            "accuracy": 0.8125,
-            "log_loss": 0.5137673842798025,
-            "brier": 0.165716120552779,
+            "n": 59,
+            "accuracy": 0.7457627118644068,
+            "log_loss": 0.572149522643364,
+            "brier": 0.19316548170451264,
             "ci95": {
               "accuracy": [
-                0.5699111903802586,
-                0.9340840092857187
+                0.6220385597107273,
+                0.839440224267631
               ],
               "log_loss": [
-                0.4296625946711732,
-                0.6054252732271234
+                0.5064135450757377,
+                0.6466491731426831
               ],
               "brier": [
-                0.12687931968462587,
-                0.2090779733859503
+                0.16283148120770988,
+                0.22716200495217403
               ]
             }
           },
           "always_home": {
-            "n": 16,
-            "accuracy": 0.75,
-            "log_loss": 8.634694098727671,
-            "brier": 0.25,
+            "n": 59,
+            "accuracy": 0.6440677966101694,
+            "log_loss": 12.29346278462922,
+            "brier": 0.3559322033898305,
             "ci95": {
               "accuracy": [
-                0.5050168346449122,
-                0.8981793250878696
+                0.5165549598185499,
+                0.7539670859618668
               ],
               "log_loss": [
-                2.1586735246819178,
-                17.269388197455342
+                8.195641856419481,
+                16.97668670258321
               ],
               "brier": [
-                0.0625,
-                0.5
+                0.23728813559322035,
+                0.4915254237288136
               ]
             }
           },
           "expanding_rate": {
-            "n": 16,
-            "accuracy": 0.75,
-            "log_loss": 0.6931471805599453,
+            "n": 59,
+            "accuracy": 0.6440677966101694,
+            "log_loss": 0.693147180559945,
             "brier": 0.25,
             "ci95": {
               "accuracy": [
-                0.5050168346449122,
-                0.8981793250878696
+                0.5165549598185499,
+                0.7539670859618668
               ],
               "log_loss": [
-                0.6931471805599453,
-                0.6931471805599453
+                0.693147180559945,
+                0.693147180559945
               ],
               "brier": [
                 0.25,
@@ -1800,30 +2091,30 @@
             {
               "lower": 0.5,
               "upper": 0.6,
-              "n": 9,
-              "forecast_mean": 0.5542204870186472,
-              "observed_frequency": 0.6666666666666666
+              "n": 26,
+              "forecast_mean": 0.5485874554512521,
+              "observed_frequency": 0.6923076923076923
             },
             {
               "lower": 0.6,
               "upper": 0.7,
-              "n": 3,
-              "forecast_mean": 0.6694309964451665,
-              "observed_frequency": 1.0
+              "n": 15,
+              "forecast_mean": 0.6407693296567508,
+              "observed_frequency": 0.6666666666666666
             },
             {
               "lower": 0.7,
               "upper": 0.8,
-              "n": 4,
-              "forecast_mean": 0.7554186934200477,
-              "observed_frequency": 1.0
+              "n": 15,
+              "forecast_mean": 0.7503772275920785,
+              "observed_frequency": 0.9333333333333333
             },
             {
               "lower": 0.8,
               "upper": 0.9,
-              "n": 0,
-              "forecast_mean": null,
-              "observed_frequency": null
+              "n": 3,
+              "forecast_mean": 0.8165693045690968,
+              "observed_frequency": 0.6666666666666666
             },
             {
               "lower": 0.9,
@@ -1835,35 +2126,35 @@
           ],
           "basketball_diagnostics": {
             "winner_margin": {
-              "compared": 16,
-              "different": 2,
-              "probability_pick_correct": 1,
-              "margin_pick_correct": 1
+              "compared": 59,
+              "different": 6,
+              "probability_pick_correct": 3,
+              "margin_pick_correct": 3
             },
             "score": {
               "margin_absolute_error": {
-                "n": 16,
-                "mean": 7.632662492761465
+                "n": 59,
+                "mean": 8.5048950429792
               },
               "total_absolute_error": {
-                "n": 16,
-                "mean": 14.9660194603757
+                "n": 59,
+                "mean": 12.833009997901442
               },
               "margin_in_80": {
-                "n": 16,
-                "mean": 0.8125
+                "n": 59,
+                "mean": 0.7796610169491526
               },
               "total_in_80": {
-                "n": 16,
-                "mean": 0.6875
+                "n": 59,
+                "mean": 0.7966101694915254
               },
               "margin_width_80": {
-                "n": 16,
-                "mean": 30.65795308519042
+                "n": 59,
+                "mean": 30.697423398576113
               },
               "total_width_80": {
-                "n": 16,
-                "mean": 42.59718209153101
+                "n": 59,
+                "mean": 42.59055359526083
               }
             }
           }
@@ -2040,10 +2331,11 @@
       },
       "market_join": {
         "total": {
-          "incomplete_price": 1,
-          "matched": 11,
-          "no_bulletin_event": 158,
-          "no_price": 558
+          "incomplete_price": 3,
+          "matched": 12,
+          "no_bulletin_event": 199,
+          "no_price": 559,
+          "start_time_differs": 1
         },
         "by_league": {
           "ABA": {
@@ -2056,15 +2348,16 @@
             "no_price": 76
           },
           "E": {
-            "matched": 5,
+            "matched": 6,
             "no_price": 111
           },
           "ECW": {
-            "no_bulletin_event": 4,
-            "no_price": 94
+            "no_bulletin_event": 3,
+            "no_price": 94,
+            "start_time_differs": 1
           },
           "FEC": {
-            "incomplete_price": 1,
+            "incomplete_price": 3,
             "matched": 3,
             "no_bulletin_event": 98,
             "no_price": 49
@@ -2078,8 +2371,8 @@
             "no_price": 83
           },
           "TR_BSL": {
-            "no_bulletin_event": 9,
-            "no_price": 7
+            "no_bulletin_event": 51,
+            "no_price": 8
           },
           "UKR": {
             "no_bulletin_event": 31,
@@ -2089,6 +2382,134 @@
         "quote_age_minutes": {
           "median": 144.20683611666666,
           "maximum": 3518.3391272
+        },
+        "coverage": {
+          "ABA": {
+            "games": 66,
+            "in_bulletin": 66,
+            "matched": 1,
+            "recent": {
+              "games": 15,
+              "in_bulletin": 15,
+              "matched": 0
+            },
+            "reasons": {
+              "no_price": 65
+            }
+          },
+          "ARG_LNB": {
+            "games": 79,
+            "in_bulletin": 78,
+            "matched": 2,
+            "recent": {
+              "games": 24,
+              "in_bulletin": 24,
+              "matched": 0
+            },
+            "reasons": {
+              "no_bulletin_event": 1,
+              "no_price": 76
+            }
+          },
+          "E": {
+            "games": 117,
+            "in_bulletin": 117,
+            "matched": 6,
+            "recent": {
+              "games": 35,
+              "in_bulletin": 35,
+              "matched": 5
+            },
+            "reasons": {
+              "no_price": 111
+            }
+          },
+          "ECW": {
+            "games": 98,
+            "in_bulletin": 95,
+            "matched": 0,
+            "recent": {
+              "games": 0,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_bulletin_event": 3,
+              "no_price": 94,
+              "start_time_differs": 1
+            }
+          },
+          "FEC": {
+            "games": 153,
+            "in_bulletin": 55,
+            "matched": 3,
+            "recent": {
+              "games": 53,
+              "in_bulletin": 35,
+              "matched": 3
+            },
+            "reasons": {
+              "incomplete_price": 3,
+              "no_bulletin_event": 98,
+              "no_price": 49
+            }
+          },
+          "KBL": {
+            "games": 72,
+            "in_bulletin": 67,
+            "matched": 0,
+            "recent": {
+              "games": 22,
+              "in_bulletin": 17,
+              "matched": 0
+            },
+            "reasons": {
+              "no_bulletin_event": 5,
+              "no_price": 67
+            }
+          },
+          "NBA": {
+            "games": 93,
+            "in_bulletin": 83,
+            "matched": 0,
+            "recent": {
+              "games": 93,
+              "in_bulletin": 83,
+              "matched": 0
+            },
+            "reasons": {
+              "no_bulletin_event": 10,
+              "no_price": 83
+            }
+          },
+          "TR_BSL": {
+            "games": 59,
+            "in_bulletin": 8,
+            "matched": 0,
+            "recent": {
+              "games": 16,
+              "in_bulletin": 7,
+              "matched": 0
+            },
+            "reasons": {
+              "no_bulletin_event": 51,
+              "no_price": 8
+            }
+          },
+          "UKR": {
+            "games": 37,
+            "in_bulletin": 6,
+            "matched": 0,
+            "recent": {
+              "games": 10,
+              "in_bulletin": 3,
+              "matched": 0
+            },
+            "reasons": {
+              "no_bulletin_event": 31,
+              "no_price": 6
+            }
+          }
         },
         "unresolved_names": {},
         "skipped_snapshots": 0
@@ -2121,25 +2542,25 @@
           },
           "retrospective": {
             "total": {
-              "scored": 728,
+              "scored": 774,
               "excluded_by_league": 131,
-              "coverage": 0.3324175824175824,
-              "n": 242,
-              "accuracy": 0.8140495867768595,
-              "log_loss": 0.4571739485876456,
-              "brier": 0.14529381738544855,
+              "coverage": 0.3385012919896641,
+              "n": 262,
+              "accuracy": 0.8091603053435115,
+              "log_loss": 0.46219266626526606,
+              "brier": 0.1473948108778827,
               "ci95": {
                 "accuracy": [
-                  0.7602608691821068,
-                  0.8580237795063069
+                  0.7572444416122368,
+                  0.8521413205583901
                 ],
                 "log_loss": [
-                  0.398023578281143,
-                  0.5210093205626151
+                  0.4055444507250124,
+                  0.5174168859537156
                 ],
                 "brier": [
-                  0.12011254034517074,
-                  0.1719389202743687
+                  0.12378550497466372,
+                  0.17101393718463762
                 ]
               }
             },
@@ -2182,11 +2603,11 @@
                     0.264371036275328
                   ]
                 },
-                "share_of_selected": 0.1487603305785124,
+                "share_of_selected": 0.13740458015267176,
                 "excluded_reason": null
               },
               "E": {
-                "scored": 116,
+                "scored": 117,
                 "excluded_by_league": 72,
                 "coverage": null,
                 "n": 0,
@@ -2223,32 +2644,32 @@
                     0.15870967839232344
                   ]
                 },
-                "share_of_selected": 0.2768595041322314,
+                "share_of_selected": 0.25572519083969464,
                 "excluded_reason": null
               },
               "FEC": {
-                "scored": 151,
+                "scored": 153,
                 "excluded_by_league": 0,
-                "coverage": 0.5695364238410596,
-                "n": 86,
-                "accuracy": 0.813953488372093,
-                "log_loss": 0.47828404921352224,
-                "brier": 0.15065922925211636,
+                "coverage": 0.5751633986928104,
+                "n": 88,
+                "accuracy": 0.8068181818181818,
+                "log_loss": 0.4827186343621955,
+                "brier": 0.1530337395212877,
                 "ci95": {
                   "accuracy": [
-                    0.7189498897582024,
-                    0.8821089165972619
+                    0.7122293318676104,
+                    0.8757404226789328
                   ],
                   "log_loss": [
-                    0.38036731640334864,
-                    0.5960709016359286
+                    0.3837932310878936,
+                    0.5985585595575933
                   ],
                   "brier": [
-                    0.1109560183262717,
-                    0.1961210079186174
+                    0.11187341002042964,
+                    0.19884673309451237
                   ]
                 },
-                "share_of_selected": 0.35537190082644626,
+                "share_of_selected": 0.33587786259541985,
                 "excluded_reason": null
               },
               "KBL": {
@@ -2289,32 +2710,32 @@
                     0.29615251542989174
                   ]
                 },
-                "share_of_selected": 0.10743801652892562,
+                "share_of_selected": 0.09923664122137404,
                 "excluded_reason": null
               },
               "TR_BSL": {
-                "scored": 16,
+                "scored": 59,
                 "excluded_by_league": 0,
-                "coverage": 0.375,
-                "n": 6,
-                "accuracy": 1.0,
-                "log_loss": 0.3139689260459983,
-                "brier": 0.07414395754820897,
+                "coverage": 0.4067796610169492,
+                "n": 24,
+                "accuracy": 0.8333333333333334,
+                "log_loss": 0.4581410403356319,
+                "brier": 0.14128854274269456,
                 "ci95": {
                   "accuracy": [
-                    0.6096657120978346,
-                    1.0
+                    0.6414692935030095,
+                    0.9332132367136705
                   ],
                   "log_loss": [
-                    0.2588620242006745,
-                    0.36478515564630554
+                    0.3270406580756566,
+                    0.6181674306995885
                   ],
                   "brier": [
-                    0.05295168973021174,
-                    0.09362385191686974
+                    0.08230610137570564,
+                    0.21213274271582022
                   ]
                 },
-                "share_of_selected": 0.024793388429752067,
+                "share_of_selected": 0.0916030534351145,
                 "excluded_reason": null
               },
               "UKR": {
@@ -2339,7 +2760,7 @@
                     0.1588567111471933
                   ]
                 },
-                "share_of_selected": 0.08677685950413223,
+                "share_of_selected": 0.08015267175572519,
                 "excluded_reason": null
               }
             }
@@ -2348,7 +2769,7 @@
       }
     },
     "football": {
-      "cutoff_utc": "2026-12-22T21:12:08.502683+00:00",
+      "cutoff_utc": "2026-12-22T23:11:07.493344+00:00",
       "class_order": [
         "home",
         "draw",
@@ -5263,38 +5684,157 @@
       },
       "market_join": {
         "total": {
-          "no_bulletin_event": 507
+          "no_capture_before_start": 507
         },
         "by_league": {
           "DE1": {
-            "no_bulletin_event": 48
+            "no_capture_before_start": 48
           },
           "EN1": {
-            "no_bulletin_event": 67
+            "no_capture_before_start": 67
           },
           "EN2": {
-            "no_bulletin_event": 112
+            "no_capture_before_start": 112
           },
           "ES1": {
-            "no_bulletin_event": 57
+            "no_capture_before_start": 57
           },
           "FR1": {
-            "no_bulletin_event": 42
+            "no_capture_before_start": 42
           },
           "IT1": {
-            "no_bulletin_event": 61
+            "no_capture_before_start": 61
           },
           "NL1": {
-            "no_bulletin_event": 52
+            "no_capture_before_start": 52
           },
           "PT1": {
-            "no_bulletin_event": 38
+            "no_capture_before_start": 38
           },
           "TR1": {
-            "no_bulletin_event": 30
+            "no_capture_before_start": 30
           }
         },
         "quote_age_minutes": null,
+        "coverage": {
+          "DE1": {
+            "games": 48,
+            "in_bulletin": 0,
+            "matched": 0,
+            "recent": {
+              "games": 18,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_capture_before_start": 48
+            }
+          },
+          "EN1": {
+            "games": 67,
+            "in_bulletin": 0,
+            "matched": 0,
+            "recent": {
+              "games": 19,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_capture_before_start": 67
+            }
+          },
+          "EN2": {
+            "games": 112,
+            "in_bulletin": 0,
+            "matched": 0,
+            "recent": {
+              "games": 36,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_capture_before_start": 112
+            }
+          },
+          "ES1": {
+            "games": 57,
+            "in_bulletin": 0,
+            "matched": 0,
+            "recent": {
+              "games": 18,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_capture_before_start": 57
+            }
+          },
+          "FR1": {
+            "games": 42,
+            "in_bulletin": 0,
+            "matched": 0,
+            "recent": {
+              "games": 9,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_capture_before_start": 42
+            }
+          },
+          "IT1": {
+            "games": 61,
+            "in_bulletin": 0,
+            "matched": 0,
+            "recent": {
+              "games": 20,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_capture_before_start": 61
+            }
+          },
+          "NL1": {
+            "games": 52,
+            "in_bulletin": 0,
+            "matched": 0,
+            "recent": {
+              "games": 15,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_capture_before_start": 52
+            }
+          },
+          "PT1": {
+            "games": 38,
+            "in_bulletin": 0,
+            "matched": 0,
+            "recent": {
+              "games": 16,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_capture_before_start": 38
+            }
+          },
+          "TR1": {
+            "games": 30,
+            "in_bulletin": 0,
+            "matched": 0,
+            "recent": {
+              "games": 12,
+              "in_bulletin": 0,
+              "matched": 0
+            },
+            "reasons": {
+              "no_capture_before_start": 30
+            }
+          }
+        },
         "unresolved_names": {},
         "skipped_snapshots": 0
       },
@@ -5743,7 +6283,9 @@
       "n": 0,
       "hits": 0,
       "hit_rate": null,
-      "ci95": null
+      "ci95": null,
+      "mean_probability": null,
+      "gap": null
     },
     "rules": [
       {
@@ -5765,7 +6307,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "basketball",
@@ -5786,7 +6330,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "basketball",
@@ -5807,7 +6353,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "basketball",
@@ -5828,7 +6376,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "football",
@@ -5849,7 +6399,10 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null,
+        "always_12_hit_rate": null
       },
       {
         "sport": "football",
@@ -5870,7 +6423,10 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null,
+        "always_12_hit_rate": null
       },
       {
         "sport": "football",
@@ -5891,7 +6447,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "football",
@@ -5909,7 +6467,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "football",
@@ -5927,7 +6487,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "football",
@@ -5948,7 +6510,10 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null,
+        "always_12_hit_rate": null
       },
       {
         "sport": "football",
@@ -5966,7 +6531,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "football",
@@ -5987,7 +6554,10 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null,
+        "always_12_hit_rate": null
       },
       {
         "sport": "football",
@@ -6005,7 +6575,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "football",
@@ -6026,7 +6598,10 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null,
+        "always_12_hit_rate": null
       },
       {
         "sport": "football",
@@ -6044,7 +6619,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "football",
@@ -6065,7 +6642,10 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null,
+        "always_12_hit_rate": null
       },
       {
         "sport": "football",
@@ -6083,7 +6663,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "football",
@@ -6104,7 +6686,10 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null,
+        "always_12_hit_rate": null
       },
       {
         "sport": "football",
@@ -6125,7 +6710,10 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null,
+        "always_12_hit_rate": null
       },
       {
         "sport": "football",
@@ -6146,7 +6734,10 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null,
+        "always_12_hit_rate": null
       },
       {
         "sport": "basketball",
@@ -6167,7 +6758,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "basketball",
@@ -6188,7 +6781,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "basketball",
@@ -6209,7 +6804,9 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       },
       {
         "sport": "basketball",
@@ -6230,8 +6827,62 @@
         "n": 0,
         "hits": 0,
         "hit_rate": null,
-        "ci95": null
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
+      },
+      {
+        "sport": "basketball",
+        "league": "JP_B1",
+        "market": "winner",
+        "threshold": 0.75,
+        "history": {
+          "season": "2025-26",
+          "n": 254,
+          "hits": 204,
+          "hit_rate": 0.8031496062992126,
+          "ci95": [
+            0.7498903181028481,
+            0.8473759272261986
+          ],
+          "mean_probability": 0.8265660029604308
+        },
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
+      },
+      {
+        "sport": "basketball",
+        "league": "JP_B2",
+        "market": "winner",
+        "threshold": 0.75,
+        "history": {
+          "season": "2025-26",
+          "n": 119,
+          "hits": 105,
+          "hit_rate": 0.8823529411764706,
+          "ci95": [
+            0.8121796237448505,
+            0.9286126207760194
+          ],
+          "mean_probability": 0.8317760994534397
+        },
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null,
+        "gap": null
       }
-    ]
+    ],
+    "stop_rule": {
+      "look_every": 200,
+      "min_picks": 30,
+      "upper_bound_below": 0.75
+    },
+    "suspended": []
   }
 }

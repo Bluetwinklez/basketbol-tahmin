@@ -6,8 +6,10 @@ import pytest
 
 from bbtahmin.football.daily import digest
 from bbtahmin.prospective import canonical
-from bbtahmin.target_picks import build_list, candidates, choose_pick, hit, list_markdown, load_policy, score_list
+from bbtahmin.target_picks import (LOOKS, build_list, candidates, choose_pick, due_looks, hit, list_markdown,
+                                   load_policy, read_looks, score_list, score_markdown, suspensions, write_looks)
 from scripts import evaluate_target_picks as evaluation
+from scripts import live_scorecard
 from scripts.target_picks import run
 
 REGISTERED = "2026-12-24T00:00:00+00:00"
@@ -79,7 +81,8 @@ def test_minimum_probability_overrides_a_lower_rule_threshold():
     records = [football("below", probabilities=(.4, .26, .34)), football("at", probabilities=(.45, .25, .30))]
     result = build_list(value, [], None, records, report(records), NOW)
     assert [(p["event_id"], p["pick"], p["threshold"]) for p in result["picks"]] == [("at", "12", .75)]
-    games = [("football", pd.Timestamp(NOW), r["fixture"], r["prediction"], 1, 0) for r in records]
+    games = [("football", pd.Timestamp(NOW), r["fixture"], r["prediction"], 1, 0, r["recorded_at_utc"])
+             for r in records]
     section = score_list(value, games)
     assert section["total"]["n"] == 1 and section["rules"][0]["threshold"] == .75
 
@@ -127,13 +130,56 @@ def test_tampered_forecast_is_rejected():
 
 
 def test_score_counts_only_games_from_registration():
-    games = [("football", pd.Timestamp(start), football("x")["fixture"], football("x")["prediction"], home, away)
+    games = [("football", pd.Timestamp(start), football("x")["fixture"], football("x")["prediction"], home, away,
+              football("x")["recorded_at_utc"])
              for start, home, away in (("2026-12-23T23:59:59Z", 1, 0), (REGISTERED, 1, 0), (NOW, 0, 0))]
     section = score_list(policy(rule("1x2")), games)
     assert section["scored_games"] == 2
     assert (section["total"]["n"], section["total"]["hits"]) == (2, 1)
+    assert section["total"]["mean_probability"] == pytest.approx(.7)
+    assert section["total"]["gap"] == pytest.approx(.2)
     empty = score_list(policy(rule("1x2")), games[:1])["total"]
-    assert empty == dict(n=0, hits=0, hit_rate=None, ci95=None)
+    assert empty == dict(n=0, hits=0, hit_rate=None, ci95=None, mean_probability=None, gap=None)
+
+
+def test_score_reports_mean_probability_and_calibration_gap():
+    def settled(event, probabilities, over, home, away):
+        record = football(event, probabilities=probabilities, over=over)
+        return "football", pd.Timestamp(NOW), record["fixture"], record["prediction"], home, away, record["recorded_at_utc"]
+
+    configured = policy(rule("1x2", .7), rule("over_under_2.5", .7, low=.71), rule("both_teams_score", .7))
+    games = [
+        settled("1", (.8, .1, .1), .5, 1, 0),
+        settled("2", (.5, .25, .25), .75, 2, 1),
+        settled("3", (.9, .05, .05), .5, 0, 1),
+    ]
+    section = score_list(configured, games)
+    assert section["total"]["mean_probability"] == pytest.approx(2.45 / 3)
+    assert section["total"]["gap"] == pytest.approx(.15)
+    by_market = {row["market"]: row for row in section["rules"]}
+    assert by_market["1x2"]["mean_probability"] == pytest.approx(.85)
+    assert by_market["1x2"]["gap"] == pytest.approx(.35)
+    assert by_market["over_under_2.5"]["mean_probability"] == pytest.approx(.75)
+    assert by_market["over_under_2.5"]["gap"] == pytest.approx(-.25)
+    assert (by_market["both_teams_score"]["mean_probability"], by_market["both_teams_score"]["gap"]) == (None, None)
+    text = "\n".join(score_markdown(section))
+    assert "| Mean probability | Gap |" in text
+    assert "descriptive only and no rule uses it." in text
+    assert "| Total | All | | 3 | 66.7% [20.8%, 93.9%] | 81.7% | +15.0 pp | | |" in text
+    assert "| EN1 | 1X2 | 70% | 2 | 50.0% [9.5%, 90.5%] | 85.0% | +35.0 pp |  | 80.0% [72.0%, 87.0%] |" in text
+    assert "| EN1 | Over/under 2.5 goals | 70% | 1 | 100.0% [20.7%, 100.0%] | 75.0% | -25.0 pp |  | 80.0% [71.0%, 87.0%] |" in text
+    assert "| EN1 | Both teams to score | 70% | 0 | — | — | — |  | 80.0% [72.0%, 87.0%] |" in text
+    empty = score_list(configured, [])
+    empty_text = "\n".join(score_markdown(empty))
+    assert "| Total | All | | 0 | — | — | — | | |" in empty_text
+    assert "| EN1 | 1X2 | 70% | 0 | — | — | — |  | 80.0% [72.0%, 87.0%] |" in empty_text
+    # Zero gap must not print a negative sign from floating-point rounding.
+    exact = score_list(policy(rule("1x2", .7)),
+                       [settled(str(i), (.7, .2, .1), .5, 1 if i < 7 else 0, 0 if i < 7 else 1) for i in range(10)])
+    assert exact["total"]["gap"] == pytest.approx(0.)
+    exact_text = "\n".join(score_markdown(exact))
+    assert "| 70.0% | +0.0 pp |" in exact_text
+    assert "-0.0 pp" not in exact_text
 
 
 def test_market_outcomes():
@@ -167,7 +213,8 @@ def test_published_policy_matches_its_evidence_and_every_rule_passed(tmp_path):
     evidence = json.loads((root / "evidence.json").read_text(encoding="utf-8"))
     passed = {(p["league"], p["market"]): p for p in evidence["pairs"] if p["status"] == "passed"}
     added = [item for item in published["rules"] if item.get("basis") == "extension"]
-    for item in (item for item in published["rules"] if item not in added):
+    japanese = [item for item in published["rules"] if item.get("basis") == "japan-transfer"]
+    for item in (item for item in published["rules"] if item not in added + japanese):
         pair = passed[item["league"], item["market"]]
         assert pair["threshold"] == item["threshold"] and item["confirm"]["hit_rate"] >= .7
         assert item["select"]["ci95"][0] >= .7 and item["select"]["n"] >= 100
@@ -182,13 +229,33 @@ def test_published_policy_matches_its_evidence_and_every_rule_passed(tmp_path):
         assert item["threshold"] == .75 and row["confirm"]["hit_rate"] >= .7 and row["confirm"]["n"] >= 20
         assert row["together"]["n"] >= 100 and row["together"]["ci95"][0] >= .7
         assert row["together"]["n"] == sum(row[name]["n"] for name in ("select", "confirm", "live"))
+    japan = json.loads((root / "japan.json").read_text(encoding="utf-8"))
+    tested = json.loads((root / japan["transfer"]["file"]).read_text(encoding="utf-8"))
+    assert hashlib.sha256(canonical(tested)).hexdigest() == japan["transfer"]["canonical_sha256"]
+    rows = {row["league"]: row for row in japan["leagues"]}
+    assert {item["league"] for item in japanese} == {"JP_B1", "JP_B2"}
+    for item in japanese:
+        row, run_ = rows[item["league"]], tested["leagues"][item["league"]]
+        assert row["passed"] and run_["passed"] and item["threshold"] == .75
+        assert item["models"] == ["asia-separate-prior-policy-v1"]
+        assert item["confirm"] == item["history"] == dict(season="2025-26", **row["confirm"])
+        assert item["select"] == row["select"] and row["transfer"] == run_["season_picks"]
+        for key in ("n", "hits"):
+            assert sum(row[name][key] for name in ("select", "confirm", "transfer")) == run_["all_seasons_picks"][key]
     for name in ("select", "confirm", "live"):
         assert published["record"][name]["n"] == (floor["minimums"]["0.75"][name]["n"]
-                                                  + sum(leagues[item["league"]][name]["n"] for item in added))
+                                                  + sum(leagues[item["league"]][name]["n"] for item in added)
+                                                  + sum(rows[item["league"]].get(name, {}).get("n", 0)
+                                                        for item in japanese))
     (tmp_path / "policy.json").write_text(json.dumps(published), encoding="utf-8")
     (tmp_path / "evidence.json").write_text(json.dumps(evidence), encoding="utf-8")
     (tmp_path / "extension.json").write_text(json.dumps(extension), encoding="utf-8")
+    (tmp_path / "japan.json").write_text(json.dumps(japan), encoding="utf-8")
     assert load_policy(tmp_path / "policy.json") == published
+    (tmp_path / "japan.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="japan"):
+        load_policy(tmp_path / "policy.json")
+    (tmp_path / "japan.json").write_text(json.dumps(japan), encoding="utf-8")
     (tmp_path / "extension.json").write_text("{}", encoding="utf-8")
     with pytest.raises(ValueError):
         load_policy(tmp_path / "policy.json")
@@ -214,3 +281,155 @@ def test_script_writes_both_files(tmp_path):
     assert len(run(tmp_path, tmp_path / "out", now=NOW)["picks"]) == 1
     assert json.loads((tmp_path / "out/target_picks.json").read_text(encoding="utf-8"))["spec"] == "target-picks-v1"
     assert "Home 1" in (tmp_path / "out/target_picks.md").read_text(encoding="utf-8")
+
+
+STOP = dict(look_every=4, min_picks=3, upper_bound_below=.75)
+LOOKED = "2026-12-27T00:00:00+00:00"
+
+
+def stopping(*rules):
+    return dict(policy(*(rules or [rule("1x2")])), stop_rule=STOP)
+
+
+def game(event, home=0, away=1, start="2026-12-25T15:00:00+00:00", recorded="2026-12-23T08:00:00+00:00"):
+    record = football(event, start=start, recorded=recorded)
+    return "football", pd.Timestamp(start), record["fixture"], record["prediction"], home, away, recorded
+
+
+def test_looks_happen_only_at_multiples_and_use_the_first_picks_in_order():
+    value = stopping()
+    assert due_looks(value, [game(str(i)) for i in range(3)], [], LOOKED) == []
+    # Four losses come first; the later wins (same start, later id) wait for the next look.
+    games = [game(str(i), 1, 0) for i in range(5, 9)] + [game(str(i)) for i in range(1, 5)]
+    first, second = due_looks(value, games, [], LOOKED)
+    assert (first["settled_picks"], first["rules"][0]["n"], first["rules"][0]["hits"]) == (4, 4, 0)
+    assert set(first["rules"][0]) == {"sport", "league", "market", "n", "hits", "hit_rate", "ci95"}
+    assert [row["market"] for row in first["suspended"]] == ["1x2"]
+    assert set(first["suspended"][0]) == {"sport", "league", "market", "n", "hits", "hit_rate", "ci95"}
+    # A suspension is not lifted or repeated, however well the rule does afterwards.
+    assert second["rules"][0]["hits"] == 4 and second["suspended"] == []
+    assert list(suspensions([first, second])) == [("football", "EN1", "1x2")]
+    assert due_looks(value, games, [first, second], LOOKED) == []
+
+
+def test_stop_rule_needs_enough_picks_and_a_low_upper_bound():
+    games = [game(str(i), 1, 0) for i in range(4)]
+    assert due_looks(stopping(), games, [], LOOKED)[0]["suspended"] == []
+    few = dict(stopping(), stop_rule=dict(STOP, min_picks=5))
+    assert due_looks(few, [game(str(i)) for i in range(4)], [], LOOKED)[0]["suspended"] == []
+
+
+def test_late_results_do_not_rewrite_a_recorded_look(tmp_path):
+    value = stopping()
+    games = [game(str(i), 1, 0) for i in range(4)]
+    write_looks(tmp_path, value, due_looks(value, games, [], LOOKED))
+    saved = read_looks(tmp_path, value)
+    # Earlier games whose losses arrive afterwards would have changed the first look.
+    late = games + [game(f"late{i}", start="2026-12-24T12:00:00+00:00") for i in range(3)]
+    assert due_looks(value, late, saved, LOOKED) == [] and read_looks(tmp_path, value) == saved
+    second = due_looks(value, late + [game("9", 1, 0)], saved, LOOKED)[0]
+    assert (second["settled_picks"], second["rules"][0]["n"], second["rules"][0]["hits"]) == (8, 8, 5)
+    with pytest.raises(FileExistsError):
+        write_looks(tmp_path, value, saved)
+    # A new registration starts with no looks.
+    assert read_looks(tmp_path, dict(value, registered_at_utc="2027-02-01T00:00:00+00:00")) == []
+    write_looks(tmp_path, value, [dict(second, settled_picks=12)])
+    with pytest.raises(ValueError):
+        read_looks(tmp_path, value)
+
+
+def test_suspended_rule_adds_no_new_pick_but_earlier_picks_still_count():
+    value = stopping(rule("1x2"), rule("double_chance", low=.71))
+    looks = due_looks(value, [game(str(i)) for i in range(4)], [], LOOKED)
+    before = football("old", start="2027-01-02T15:00:00+00:00")
+    after = football("new", start="2027-01-02T15:00:00+00:00", recorded=LOOKED)
+    result = build_list(value, [], None, [before, after], report([before, after]), "2026-12-28T00:00:00+00:00", looks)
+    # The lower ranked rule of the same game is still used.
+    assert {p["event_id"]: p["market"] for p in result["picks"]} == {"old": "1x2", "new": "double_chance"}
+    assert "Suspended: EN1 1X2, 0 of 4 hit" in list_markdown(result)
+    games = [game(str(i)) for i in range(4)]
+    games += [game("old", 1, 0), game("new", 0, 0, recorded=LOOKED)]
+    section = score_list(value, games, looks)
+    assert [(row["market"], row["n"], row["hits"]) for row in section["rules"]] == [
+        ("1x2", 5, 1), ("double_chance", 1, 1)]
+    assert section["rules"][1]["always_12_hit_rate"] == 0.
+    assert "Suspended: EN1 1X2" in "\n".join(score_markdown(section))
+    only = stopping()
+    result = build_list(only, [], None, [after], report([after]), "2026-12-28T00:00:00+00:00",
+                        due_looks(only, games[:4], [], LOOKED))
+    assert result["picks"] == []
+
+
+def test_no_settled_picks_only_adds_the_stop_rule_text():
+    section = score_list(stopping(), [])
+    assert section["total"]["n"] == 0 and section["suspended"] == []
+    assert "No rule is suspended." in "\n".join(score_markdown(section))
+
+
+@pytest.mark.parametrize("change", [dict(look_every=0), dict(min_picks=2.5), dict(upper_bound_below=1.), dict(extra=1)])
+def test_invalid_stop_rule_is_rejected(tmp_path, change):
+    root = evaluation.OUTPUT
+    published = load_policy(root / "policy.json")
+    assert published["stop_rule"] == dict(look_every=200, min_picks=30, upper_bound_below=.75)
+    for name in ("evidence.json", "extension.json", "japan.json"):
+        (tmp_path / name).write_bytes((root / name).read_bytes())
+    published["stop_rule"].update(change)
+    (tmp_path / "policy.json").write_text(json.dumps(published), encoding="utf-8")
+    with pytest.raises(ValueError, match="stop rule"):
+        load_policy(tmp_path / "policy.json")
+
+
+def test_scorecard_script_records_looks_only_when_asked(tmp_path, monkeypatch):
+    source = tmp_path / "docs/kanit/target_picks"
+    source.mkdir(parents=True)
+    evidence = {"spec": "test"}
+    (source / "evidence.json").write_text(json.dumps(evidence), encoding="utf-8")
+    value = dict(stopping(), evidence=dict(
+        file="evidence.json", canonical_sha256=hashlib.sha256(canonical(evidence)).hexdigest()))
+    (source / "policy.json").write_text(json.dumps(value), encoding="utf-8")
+    monkeypatch.setattr("bbtahmin.live_scorecard.settled_games",
+                        lambda *inputs: [game(str(i)) for i in range(4)])
+    (tmp_path / "data/football_ledger").mkdir(parents=True)
+    live_scorecard.run(tmp_path, tmp_path / "out")
+    assert not (tmp_path / LOOKS).exists()
+    result = live_scorecard.run(tmp_path, tmp_path / "out", record_looks=True, now=LOOKED)
+    assert [row["league"] for row in result["target_picks"]["suspended"]] == ["EN1"]
+    assert [path.name for path in (tmp_path / LOOKS).iterdir()] == ["20261224T000000Z_000004.json"]
+    live_scorecard.run(tmp_path, tmp_path / "out", record_looks=True, now=LOOKED)
+    assert len(list((tmp_path / LOOKS).iterdir())) == 1
+
+
+@pytest.mark.parametrize("league", ["JP_B1", "JP_B2"])
+def test_published_japan_rules_need_the_minimum_and_the_data_gate(league):
+    published = load_policy(evaluation.OUTPUT / "policy.json")
+    prediction = dict(model="asia-separate-prior-policy-v1/elo", ev_kazanir=.25, selection_eligible=True)
+    chosen = choose_pick(published, "basketball", dict(league=league), prediction)
+    assert (chosen["pick"], chosen["market"]) == ("away", "winner")
+    assert choose_pick(published, "basketball", dict(league=league), dict(prediction, ev_kazanir=.74)) is None
+    assert choose_pick(published, "basketball", dict(league=league), dict(prediction, selection_eligible=False)) is None
+
+
+def japan_report(home, away, league="JP_B1"):
+    row = dict(league=league, home=home, away=away, start_utc="2026-12-25T10:05:00+00:00", market="winner",
+               pick="home", model_probability=.8, threshold=.7, history=dict(n=0), event_id="1")
+    return dict(generated_at_utc=NOW, upcoming_forecasts=1, picks=[row], withheld=[], record=None,
+                stop_rule=None, suspended=[], in_force=True, registered_at_utc=REGISTERED, note="Note.")
+
+
+def test_japanese_club_is_shown_in_english_and_unknown_name_falls_back():
+    text = list_markdown(japan_report("北海道", "群馬"))
+    assert "| Levanga Hokkaido – Gunma Crane Thunders |" in text
+    assert "Winner: Levanga Hokkaido" in text
+    assert "北海道" not in text and "群馬" not in text
+    text = list_markdown(japan_report("未知クラブ", "群馬"))
+    assert "未知クラブ – Gunma Crane Thunders" in text
+    text = list_markdown(japan_report("Home", "Away", league="EN1"))
+    assert "| Home – Away |" in text
+
+
+def test_display_names_leave_report_unchanged():
+    result = japan_report("北海道", "群馬")
+    before = json.dumps(result, ensure_ascii=False, sort_keys=True)
+    list_markdown(result)
+    assert json.dumps(result, ensure_ascii=False, sort_keys=True) == before
+    assert result["picks"][0]["home"] == "北海道"

@@ -16,7 +16,8 @@ from bbtahmin.football.daily import digest as football_digest
 from bbtahmin.football.data import load, write_json
 from bbtahmin.football.fixture_confirmation import SETTLEMENT_FILE, read_settlement_evidence
 from bbtahmin.football_rating_stack import (
-    COEFFICIENTS, LABELS, LEAGUES, Stack, compare, decide, fixture_features, load_coefficients, picks, with_log_odds,
+    COEFFICIENTS, LABELS, LEAGUES, Stack, compare, decide, fixture_features, load_coefficients, picks,
+    picks_by_league, with_log_odds,
 )
 from bbtahmin.live_scorecard import _football_games
 from bbtahmin.quality import timestamp
@@ -172,6 +173,14 @@ def summarize(rows, policy):
                 picks_at_least_75=dict(base=picks(frame, base, policy), stack=picks(frame, stack, policy)))
 
 
+def summarize_picks_by_league(rows, policy):
+    if not rows:
+        return {}
+    frame = pd.DataFrame(rows)
+    base, stack = np.array(frame.base.tolist()), np.array(frame["stack"].tolist())
+    return picks_by_league(frame, base, stack, policy)
+
+
 def primary_read(path, rows, policy, clock):
     """The one registered read: the first 500 settled pairs, written once and never recomputed."""
     if path.exists():
@@ -197,6 +206,10 @@ def markdown(report):
     else:
         lines.append(f"The only decision is read once, at {PRIMARY_PAIRS} settled pairs. "
                      "Until then every number here is descriptive.")
+
+    def pick_cell(row):
+        return f"{row['hits']} of {row['n']} ({row['hit_rate']:.1%})" if row["n"] else "none"
+
     for title, result in (("All settled pairs", report["settled"]), ("Primary read", primary and primary["result"])):
         if not result or not result["games"]:
             continue
@@ -216,9 +229,21 @@ def markdown(report):
         for label, key in (("Brier", "brier"), ("Log loss", "log_loss")):
             lines.append(f"| {label} | {base[key]:.5f} | {stack[key]:.5f} | {ci(key)} |")
         chosen = [result["picks_at_least_75"][arm]["all"] for arm in ("base", "stack")]
-        lines.append("| Picks of at least 75% | " + " | ".join(
-            f"{row['hits']} of {row['n']} ({row['hit_rate']:.1%})" if row["n"] else "none" for row in chosen)
-            + " | not paired |")
+        lines.append("| Picks of at least 75% | " + " | ".join(pick_cell(row) for row in chosen)
+                     + " | not paired |")
+    by_league = report.get("picks_at_least_75_by_league") or {}
+    if by_league:
+        lines += ["", "## Picks of at least 75% by league (descriptive)", "",
+                  "All settled pairs. Base and stack columns are not paired. "
+                  "The last four columns count games where both arms list a pick.", "",
+                  "| League | Base | Stack | Both hit | Only base | Only stack | Neither |",
+                  "|---|---:|---:|---:|---:|---:|---:|"]
+        for league, entry in by_league.items():
+            paired = entry["paired"]
+            lines.append(
+                f"| {league} | {pick_cell(entry['base'])} | {pick_cell(entry['stack'])} "
+                f"| {paired['both_hit']} | {paired['only_base']} | {paired['only_stack']} | {paired['neither']} |"
+            )
     return "\n".join(lines + ["", "Research only. The published forecasts do not use the stack.", ""])
 
 
@@ -253,7 +278,9 @@ def run(output=SHADOW_ROOT, *, root=REPO, now=None, start=START):
         spec="football-stack-shadow-report-v1", checked_at_utc=clock().isoformat(), start_utc=start.isoformat(),
         model=MODEL, coefficients_sha256=coefficients["sha256"], pairs=len(pairs), new_pairs=counts["new"],
         reused_pairs=counts["reused"], skipped=skipped, unsettled=len(pairs) - len(rows),
-        settled=summarize(rows, policy), primary_pairs=PRIMARY_PAIRS,
+        settled=summarize(rows, policy),
+        picks_at_least_75_by_league=summarize_picks_by_league(rows, policy),
+        primary_pairs=PRIMARY_PAIRS,
         primary_read=primary_read(output / "primary_read.json", rows, policy, clock()),
         production_default_changed=False)
     write_json(output / "latest.json", result)

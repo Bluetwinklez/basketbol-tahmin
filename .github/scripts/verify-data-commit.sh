@@ -17,8 +17,8 @@
 #   - in an automated profile, touches a human-curated policy file (the known-missing
 #     list that silences refresh alerts, the improvement policy registry),
 #   - modifies or deletes a frozen record: forecasts, ledger and shadow checks,
-#     experiment protocols, source snapshots, registered primary reads, and the prospective evidence and
-#     runtime settlement reports under docs/kanit may only be added.
+#     experiment protocols, source snapshots, pick-list stop-rule looks, registered primary reads,
+#     and the prospective evidence and runtime settlement reports under docs/kanit may only be added.
 # Renames are disabled, so a move is seen as a delete of its source plus an add.
 # Paths are read NUL-separated and printed escaped: they come from untrusted commits
 # and must not inject workflow commands into the log.
@@ -33,7 +33,7 @@ case "$profile" in
   any) allow='' ;;
   *) echo "unknown allowlist: $profile" >&2; exit 2 ;;
 esac
-frozen='^data/(.+/)?forecasts/|^data/[^/]+_ledger/check_[^/]+\.json$|^data/[^/]+/experiments/[^/]+/(protocol\.json|source_snapshot\.json\.gz)$|^data/improvement_shadow/checks/|^data/[^/]+/primary_read\.json$|^docs/kanit/(.+/)?prospective/|^docs/kanit/[^/]+_runtime/(forecasts/|check_[^/]+\.json$)'
+frozen='^data/(.+/)?forecasts/|^data/target_pick_looks/|^data/[^/]+_ledger/check_[^/]+\.json$|^data/[^/]+/experiments/[^/]+/(protocol\.json|source_snapshot\.json\.gz)$|^data/improvement_shadow/checks/|^data/(.+/)?primary_read\.json$|^docs/kanit/(.+/)?prospective/|^docs/kanit/[^/]+_runtime/(forecasts/|check_[^/]+\.json$)'
 # Read as trusted policy by later scheduled runs; only a reviewed pull request may change them.
 curated='^data/refresh/known_missing\.json$|^data/improvement_policy/'
 meta='(^|/)\.(gitattributes|gitmodules|lfsconfig)$'

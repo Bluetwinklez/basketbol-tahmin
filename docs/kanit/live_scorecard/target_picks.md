@@ -1,15 +1,24 @@
 # Target picks
 
-Generated 23 Dec 2026 00:12 (Istanbul). 157 upcoming frozen forecasts checked, 34 picks.
+Generated 23 Dec 2026 02:11 (Istanbul). 205 upcoming frozen forecasts checked, 49 picks.
 
 The policy takes effect at 2026-12-24T00:00:00+00:00. Earlier games are not listed.
 
-Only picks with a model probability of at least 75% are listed. With the same rules, 80.6% [79.1%, 82.1%] of 2527 picks hit in the last completed season and 81.2% [80.7%, 81.7%] of 24776 in earlier seasons.
+Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
+
+Stop rule: at every 200 settled listed picks, a rule with at least 30 of them and a 95% upper bound below 75% is suspended until a new registration. No rule is suspended.
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
 | Fri 25 Dec 18:30 | ABA | Dubai Basketball – Bosna BH Telecom | Winner: Dubai Basketball | 88.4% | 84.8% [77.0%, 90.3%] | 112 |
 | Fri 25 Dec 19:00 | TR_BSL | Bahçeşehir Koleji – Trabzonspor | Winner: Bahçeşehir Koleji | 76.7% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 26 Dec 07:05 | JP_B1 | Shinshu Brave Warriors – Nagasaki Velca | Winner: Nagasaki Velca | 76.7% | 80.3% [75.0%, 84.7%] | 254 |
+| Sat 26 Dec 07:05 | JP_B2 | Niigata Albirex BB – Tokyo Hachioji Bee Trains | Winner: Niigata Albirex BB | 76.4% | 88.2% [81.2%, 92.9%] | 119 |
+| Sat 26 Dec 07:10 | JP_B1 | Shimane Susanoo Magic – Saga Ballooners | Winner: Shimane Susanoo Magic | 77.0% | 80.3% [75.0%, 84.7%] | 254 |
+| Sat 26 Dec 08:05 | JP_B1 | Altiri Chiba – Alvark Tokyo | Winner: Alvark Tokyo | 89.1% | 80.3% [75.0%, 84.7%] | 254 |
+| Sat 26 Dec 08:05 | JP_B1 | Nagoya Diamond Dolphins – Osaka Evessa | Winner: Nagoya Diamond Dolphins | 92.1% | 80.3% [75.0%, 84.7%] | 254 |
+| Sat 26 Dec 09:05 | JP_B1 | Yokohama B-Corsairs – Sendai 89ers | Winner: Sendai 89ers | 87.6% | 80.3% [75.0%, 84.7%] | 254 |
+| Sat 26 Dec 09:05 | JP_B2 | Fukushima Firebonds – Koshigaya Alphas | Winner: Koshigaya Alphas | 81.0% | 88.2% [81.2%, 92.9%] | 119 |
 | Sat 26 Dec 13:00 | TR_BSL | Yukatel Denizli Basket – Fenerbahçe Tarfin | Winner: Fenerbahçe Tarfin | 77.4% | 84.8% [77.0%, 90.3%] | 112 |
 | Sat 26 Dec 15:30 | EN2 | Bolton Wanderers FC – Burnley FC | Double chance: 12 | 77.9% | 78.5% [71.9%, 83.8%] | 181 |
 | Sat 26 Dec 18:00 | ABA | U-BT Cluj-Napoca – Partizan Mozzart Bet | Winner: Partizan Mozzart Bet | 79.9% | 84.8% [77.0%, 90.3%] | 112 |
@@ -22,6 +31,14 @@ Only picks with a model probability of at least 75% are listed. With the same ru
 | Sat 26 Dec 18:00 | TR_BSL | Beşiktaş Fuzul – Biotekno Körfez Basket | Winner: Beşiktaş Fuzul | 76.2% | 84.8% [77.0%, 90.3%] | 112 |
 | Sat 26 Dec 20:30 | ABA | Budućnost VOLI – FMP MrBit | Winner: Budućnost VOLI | 89.1% | 84.8% [77.0%, 90.3%] | 112 |
 | Sat 26 Dec 23:00 | EN1 | Newcastle United FC – Manchester City FC | Double chance: 12 | 76.0% | 78.2% [72.7%, 82.9%] | 248 |
+| Sun 27 Dec 07:05 | JP_B2 | Niigata Albirex BB – Tokyo Hachioji Bee Trains | Winner: Niigata Albirex BB | 76.4% | 88.2% [81.2%, 92.9%] | 119 |
+| Sun 27 Dec 07:35 | JP_B1 | Shimane Susanoo Magic – Saga Ballooners | Winner: Shimane Susanoo Magic | 76.9% | 80.3% [75.0%, 84.7%] | 254 |
+| Sun 27 Dec 07:35 | JP_B2 | Fukushima Firebonds – Koshigaya Alphas | Winner: Koshigaya Alphas | 81.0% | 88.2% [81.2%, 92.9%] | 119 |
+| Sun 27 Dec 08:05 | JP_B1 | Altiri Chiba – Alvark Tokyo | Winner: Alvark Tokyo | 89.1% | 80.3% [75.0%, 84.7%] | 254 |
+| Sun 27 Dec 08:05 | JP_B1 | Nagoya Diamond Dolphins – Osaka Evessa | Winner: Nagoya Diamond Dolphins | 92.2% | 80.3% [75.0%, 84.7%] | 254 |
+| Sun 27 Dec 09:05 | JP_B1 | Yokohama B-Corsairs – Sendai 89ers | Winner: Sendai 89ers | 87.6% | 80.3% [75.0%, 84.7%] | 254 |
+| Sun 27 Dec 09:05 | JP_B1 | Shinshu Brave Warriors – Nagasaki Velca | Winner: Nagasaki Velca | 76.6% | 80.3% [75.0%, 84.7%] | 254 |
+| Sun 27 Dec 09:05 | JP_B2 | Earthfriends Tokyo Z – Tokyo United BC | Winner: Tokyo United BC | 76.2% | 88.2% [81.2%, 92.9%] | 119 |
 | Sun 27 Dec 17:00 | EN1 | Coventry City FC – Chelsea FC | Double chance: 12 | 78.5% | 78.2% [72.7%, 82.9%] | 248 |
 | Sun 27 Dec 18:30 | PT1 | CD Santa Clara – CF Estrela da Amadora | Double chance: 1X | 75.7% | 88.2% [82.6%, 92.2%] | 178 |
 | Sun 27 Dec 19:30 | EN1 | Manchester United FC – Nottingham Forest FC | Double chance: 12 | 75.5% | 78.2% [72.7%, 82.9%] | 248 |
