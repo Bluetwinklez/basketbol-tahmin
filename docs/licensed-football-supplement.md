@@ -30,3 +30,13 @@ The supplement does not certify calendar completeness.
 `python scripts/confirm_football_fixtures.py --lookback 40` checks existing fixture
 days for an initial limited backfill; `python scripts/collect_licensed_football.py`
 performs the validated import. Normal daily confirmation uses a two-day lookback.
+
+## Archive gap report (read only)
+
+`python scripts/audit_archive_gaps.py --as-of YYYY-MM-DD --json OUT.json --markdown OUT.md`
+lists, per league and season, games dated more than 7 days before `--as-of` that
+still have no final score after the licensed overlay is applied. Pick-list leagues
+(from `docs/kanit/target_picks/policy.json`) come first. Postponed, interrupted or
+cancelled games are counted apart, not as missing. The script reads local files
+only, is deterministic for a given `--as-of`, and changes nothing. It is not wired
+into any workflow and does not fix gaps.
