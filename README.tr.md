@@ -7,7 +7,7 @@
 [![Testler](https://github.com/Bluetwinklez/basketbol-tahmin/actions/workflows/tests.yml/badge.svg)](https://github.com/Bluetwinklez/basketbol-tahmin/actions/workflows/tests.yml)
 [![Spor verisi yenileme](https://github.com/Bluetwinklez/basketbol-tahmin/actions/workflows/sports-data.yml/badge.svg)](https://github.com/Bluetwinklez/basketbol-tahmin/actions/workflows/sports-data.yml)
 
-[Güncel performans karnesi](docs/kanit/live_scorecard/scorecard.md) · [Eşleştirilmiş deney durumu](data/improvement_shadow/latest.json) · [Belgeler](docs/INDEX.md) · [Değişiklik geçmişi](docs/CHANGELOG.md)
+[Günün tahmin listesi](docs/kanit/live_scorecard/target_picks.tr.md) · [Güncel performans karnesi](docs/kanit/live_scorecard/scorecard.md) · [Eşleştirilmiş deney durumu](data/improvement_shadow/latest.json) · [Belgeler](docs/INDEX.md) · [Değişiklik geçmişi](docs/CHANGELOG.md)
 
 ## Hızlı başlangıç
 
