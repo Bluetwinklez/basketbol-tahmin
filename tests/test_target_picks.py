@@ -8,7 +8,7 @@ import pytest
 from bbtahmin.football.daily import digest
 from bbtahmin.prospective import canonical
 from bbtahmin.target_picks import (LOOKS, _band, _rate, build_list, candidates, choose_pick, due_looks, hit,
-                                   list_markdown, load_policy, read_looks, score_list, score_markdown, suspensions,
+                                   list_markdown, list_results, load_policy, read_looks, score_list, score_markdown, suspensions,
                                    wilson, write_looks)
 from scripts import evaluate_target_picks as evaluation
 from scripts import live_scorecard
@@ -284,7 +284,9 @@ def test_script_writes_both_files(tmp_path):
     ledger.mkdir(parents=True)
     record = football("1")
     (ledger / "1.json").write_text(json.dumps(record), encoding="utf-8")
-    (ledger.parent / "latest.json").write_text(json.dumps(report([record])), encoding="utf-8")
+    check = dict(spec="football-daily-v1", checked_at_utc=NOW, forecasts=[
+        dict(report([record])["forecasts"][0], recorded_at_utc=record["recorded_at_utc"])])
+    (ledger.parent / "latest.json").write_text(json.dumps(check), encoding="utf-8")
     assert len(run(tmp_path, tmp_path / "out", now=NOW)["picks"]) == 1
     assert json.loads((tmp_path / "out/target_picks.json").read_text(encoding="utf-8"))["spec"] == "target-picks-v1"
     assert "Home 1" in (tmp_path / "out/target_picks.md").read_text(encoding="utf-8")
@@ -729,7 +731,7 @@ def test_turkish_layout_sorts_by_kickoff_under_istanbul_days():
     assert report == before and turkish_markdown(report) == text
     assert "Hazırlanma: 25 Aralık 2026 03:36 (İstanbul)" in text
     assert "**3 tahmin** · %75–80: 0 · %80–90: 2 · %90–100: 1" in text
-    assert "## 25 Aralık Cuma\n\n**18:30** · Basketbol Süper Ligi · Ev – Konuk\\\nEv kazanır · **%95**" in text
+    assert "## Bugün · 25 Aralık Cuma\n\n**18:30** · Basketbol Süper Ligi · Ev – Konuk\\\nEv kazanır · **%95**" in text
     assert text.index("**18:30**") < text.index("## 26 Aralık Cumartesi") < text.index("**01:30**")
     assert text.index("**01:30**") < text.index("**15:00**")
     assert text.count("Bahis tavsiyesi değildir") == 1 and "|" not in text
@@ -780,3 +782,67 @@ def test_turkish_failure_leaves_a_notice_instead_of_stopping_the_list(capsys):
     text = turkish_or_notice(turkish_report(turkish_row(league="XX")))
     assert "target_picks.md" in text and "%88" not in text
     assert "::warning::" in capsys.readouterr().out
+
+
+def finished(event, start, home, away, league="EN1"):
+    return ("football", pd.Timestamp(start), dict(football(event, start=start)["fixture"], league=league),
+            football(event)["prediction"], home, away, pd.Timestamp("2026-12-23T08:00:00+00:00"))
+
+
+def test_results_match_the_scorecard_and_keep_a_week():
+    value = policy(rule("1x2"))
+    games = [finished("old", "2026-12-25T15:00:00+00:00", 2, 0), finished("won", "2027-01-02T15:00:00+00:00", 2, 0),
+             finished("lost", "2027-01-03T15:00:00+00:00", 0, 1)]
+    # 21:30 UTC on the 3rd is already the 4th in Istanbul.
+    records = [football("won", start="2027-01-02T15:00:00+00:00"), football("open", start="2027-01-03T21:30:00+00:00"),
+               football("held", start="2027-01-03T16:00:00+00:00"), football("next", start="2027-01-09T15:00:00+00:00")]
+    check = dict(forecasts=[dict(fixture=records[2]["fixture"], status="fixture_review_required")])
+    result = list_results(value, games, [], records, check, "2027-01-04T06:00:00+00:00")
+    total = score_list(value, games)["total"]
+    assert (result["totals"][0]["n"], result["totals"][0]["hits"]) == (total["n"], total["hits"]) == (3, 2)
+    assert [(row["event_id"], row["state"], row["home_score"]) for row in result["picks"]] == [
+        ("won", "hit", 2), ("lost", "miss", 0), ("held", "excluded", None), ("open", "pending", None)]
+
+
+def test_turkish_results_come_first_and_every_state_is_shown():
+    def done(event, start, state, score=(None, None), **extra):
+        return turkish_row(event, start, state=state, home_score=score[0], away_score=score[1], **extra)
+    since = "2027-01-01T00:00:00+00:00"
+    results = dict(days=7, totals=[dict(registered_at_utc=REGISTERED, n=4, hits=3),
+                                   dict(registered_at_utc=since, n=1, hits=1)],
+                   picks=[done("a", "2026-12-23T12:00:00+00:00", "miss", (70, 80)),
+                          done("b", "2026-12-24T12:00:00+00:00", "hit", (90, 80)),
+                          done("c", "2026-12-24T13:00:00+00:00", "pending"),
+                          done("d", "2026-12-24T14:00:00+00:00", "excluded"),
+                          done("e", "2026-12-24T22:00:00+00:00", "hit", (81, 80), registered_at_utc=since)])
+    text = turkish_markdown(turkish_report(turkish_row(), turkish_row("z", "2026-12-26T12:00:00+00:00"),
+                                           results=results))
+    order = ["Listenin başından beri: 3/4 tuttu (%75)", "ayrı): 1/1 tuttu", "## Bugün · 25 Aralık Cuma\n", "81–80",
+             "**18:30**", "## Son 7 gün · 1/2 tuttu", "### 24 Aralık Perşembe · 1/1 tuttu", "✅ tuttu · 90–80",
+             "⏳ sonuç bekliyor", "➖ sayılmadı", "### 23 Aralık Çarşamba · 0/1 tuttu", "❌ tutmadı · 70–80",
+             "## 26 Aralık Cumartesi"]
+    assert [text.index(part) for part in order] == sorted(text.index(part) for part in order)
+    assert "sonuçları bu kez hazırlanamadı" in turkish_markdown(turkish_report(turkish_row(), results=None))
+
+
+def test_failed_results_or_old_football_report_do_not_stop_the_list(tmp_path, monkeypatch, capsys):
+    test_script_writes_both_files(tmp_path)
+    assert json.loads((tmp_path / "out/target_picks.json").read_text(encoding="utf-8"))["results"]["picks"] == []
+    monkeypatch.setattr("scripts.live_scorecard.load_inputs", lambda root: 1 / 0)
+    result = run(tmp_path, tmp_path / "out", now=NOW)
+    assert result["results"] is None and len(result["picks"]) == 1 and "::warning::" in capsys.readouterr().out
+    path = tmp_path / "data/football_ledger/latest.json"
+    path.write_text(json.dumps(dict(json.loads(path.read_text(encoding="utf-8")),
+                                    checked_at_utc="2026-12-22T00:00:00+00:00")), encoding="utf-8")
+    result = run(tmp_path, tmp_path / "out", now="2026-12-24T10:00:00+00:00")
+    assert not result["picks"] and len(result["withheld"]) == 1
+
+
+def test_workflow_lists_basketball_when_football_fails_and_skips_only_the_daily_backup():
+    text = (evaluation.ROOT / ".github/workflows/sports-data.yml").read_text(encoding="utf-8")
+    steps = {step.split("id: ")[1].split()[0]: step for step in text.split("      - name: ") if "        id: " in step}
+    restored = "(steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')"
+    assert all(restored in steps[name] for name in ("scorecard", "target_picks", "persist"))
+    assert "steps.football.outcome != 'success'" in steps["football_restore"]
+    assert "github.event.schedule == '30 6 * * *'" in steps["recent"] and "|| recent=0" in steps["recent"]
+    assert "needs.gate.outputs.needed != 'false'" in text

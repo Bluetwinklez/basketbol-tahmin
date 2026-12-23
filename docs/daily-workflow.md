@@ -27,6 +27,16 @@ python -m bbtahmin gunluk --guncelle --cikti rapor/my-ledger
 
 `--guncelle` is a one-time refresh when the command runs. It does not install a scheduler or continuously monitor scores. Run it again after games finish to check results. Refresh failures are shown per source, and no new forecast is made for a failed source. Fixtures must have been captured within 24 hours. Existing predictions remain readable when a source becomes stale, but are not marked selected. Changed fixture identities/tipoffs require explicit review; their original forecasts remain intact. A checksum failure in an existing forecast stops the run instead of silently replacing it.
 
+## Starting the repository refresh at a fixed time
+
+GitHub starts scheduled workflows late: often by hours, and sometimes not at all. A Windows PC can request the same workflow at 09:30 Istanbul time instead. It needs the GitHub CLI, signed in with `gh auth login`.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\windows\install-daily-refresh.ps1
+```
+
+Add `-Remove` to delete the task. If the PC is off at 09:30, the task runs once it is on again. The daily GitHub schedule stays as a backup. It collects nothing when a requested run succeeded in the last 18 hours; a failed or incomplete requested run does not count. The Sunday backfill always runs.
+
 ## What the performance numbers mean
 
 Only final results with compatible event/league/team identities, a sufficiently precise start time and a valid capture time enter accuracy. Pending, failed and unverified matches are excluded. With zero finals, accuracy is **unavailable**, not 0%. The report retains winner correctness, both team errors, team MAE, total and margin errors, probability scores, and 80% total/margin interval coverage. JSON also retains signed and percentage errors. Signed error is forecast minus actual; absolute errors are measured in points.
