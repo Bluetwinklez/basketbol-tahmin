@@ -64,6 +64,20 @@ Use the [generated Markdown report](kanit/live_scorecard/scorecard.md) or its [J
 
 The [GitHub sports data workflow](../.github/workflows/sports-data.yml) generates both scorecard files in a temporary directory and publishes them after successful generation. If the scorecard step fails, eligible data and forecast updates can still publish, the previous scorecard stays in place and the run reports failure with the scorecard outcome. Refer to the cutoff printed in the report when citing results.
 
+## Freshness watchdog
+
+`scripts/check_freshness.py` checks saved files read-only (standard library only, no network, no writes) and prints one `OK` or `STALE` line per check with its age in hours and limit:
+
+- **Football ledger:** `data/football_ledger/latest.json` (`checked_at_utc`), at most `36` hours old.
+- **Basketball ledger:** newest `data/basketball_ledger/check_*.json` (`checked_at_utc`, readable directly in both full and `check-delta-v1` files), at most `36` hours old.
+- **Target pick list:** `docs/kanit/live_scorecard/target_picks.json` (`generated_at_utc`), at most `36` hours old.
+- **Basketball odds snapshot:** newest `data/observations/odds/iddaa_*.json` (`captured_at_utc`), at most `30` hours old with at least one priced `moneyline` row (`home_odds`, `away_odds` > 1).
+- **Football odds snapshot:** newest `data/observations/football_odds/iddaa_*.json` (`captured_at_utc`), at most `30` hours old with at least one priced `three_way` row (`home_odds`, `draw_odds`, `away_odds` > 1).
+
+Basketball and football bulletin snapshots are stored in separate directories with separate schemas, so they are checked separately. Missing, unreadable, invalid, zero-priced, or future-dated (more than `1` hour ahead) inputs fail and exit `1`. Pass `--root` or `--now` (ISO 8601 UTC) to check another directory or timestamp.
+
+The [watchdog workflow](../.github/workflows/watchdog.yml) runs the script four times a day (`41 3,9,15,21 * * *` UTC) and on manual dispatch with read-only permissions, no secrets, and no issue creation.
+
 ## Limitations
 
 - **Football observation coverage:** A missing first-seen timestamp does not establish when a game could have informed the baseline. The report counts scored games with no usable observation and excludes those games from the expanding history. A visible disputed or incompatible final is excluded from scoring and reported.
