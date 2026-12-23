@@ -1,8 +1,8 @@
 # Günün tahmin listesi
 
-Hazırlanma: 23 Aralık 2026 11:32 (İstanbul)
+Hazırlanma: 23 Aralık 2026 17:19 (İstanbul)
 
-**51 tahmin** · %75–80: 33 · %80–90: 16 · %90–100: 2
+**52 tahmin** · %75–80: 33 · %80–90: 17 · %90–100: 2
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
@@ -176,3 +176,6 @@ Oklahoma City Thunder kazanır · **%79**
 
 **08:05** · Japonya B.PREMIER · Nagoya Diamond Dolphins – Shimane Susanoo Magic\
 Nagoya Diamond Dolphins kazanır · **%75**
+
+**13:05** · Japonya B.PREMIER · Nagasaki Velca – Akita Northern Happinets\
+Nagasaki Velca kazanır · **%86**

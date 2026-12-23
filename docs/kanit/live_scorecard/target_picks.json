@@ -1,6 +1,6 @@
 {
   "spec": "target-picks-v1",
-  "generated_at_utc": "2026-12-23T08:32:31.290620+00:00",
+  "generated_at_utc": "2026-12-23T14:19:17.731463+00:00",
   "registered_at_utc": "2026-12-24T00:00:00+00:00",
   "in_force": false,
   "minimum_probability": 0.75,
@@ -36,7 +36,7 @@
       "mean_probability": 0.8087543092808045
     }
   },
-  "upcoming_forecasts": 216,
+  "upcoming_forecasts": 217,
   "picks": [
     {
       "sport": "basketball",
@@ -1363,6 +1363,32 @@
       },
       "forecast_recorded_at_utc": "2026-12-23T08:30:22.177935+00:00",
       "forecast_sha256": "b27c58814bf1da79844668043966bd063e61e963ee1d6501be3fc24b494d32e8"
+    },
+    {
+      "sport": "basketball",
+      "league": "JP_B1",
+      "event_id": "JP_B1_506728",
+      "start_utc": "2026-12-30T10:05:00+00:00",
+      "start_istanbul": "2026-12-30T13:05:00+03:00",
+      "home": "長崎",
+      "away": "秋田",
+      "market": "winner",
+      "pick": "home",
+      "model_probability": 0.8642605777282407,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 254,
+        "hits": 204,
+        "hit_rate": 0.8031496062992126,
+        "ci95": [
+          0.7498903181028481,
+          0.8473759272261986
+        ],
+        "mean_probability": 0.8265660029604308
+      },
+      "forecast_recorded_at_utc": "2026-12-23T14:18:12.857324+00:00",
+      "forecast_sha256": "b0004fbff6cb8743c3e5c7ad06b6cd67a8caf6904d605da8a03707f93cd67d66"
     }
   ],
   "withheld": [],

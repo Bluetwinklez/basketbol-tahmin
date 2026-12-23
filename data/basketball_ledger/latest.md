@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-23T08:30:19.073807+00:00
+Checked: 2026-12-23T14:18:11.094133+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -14,7 +14,6 @@ Checked: 2026-12-23T08:30:19.073807+00:00
 | 29 Dec 22:30 | E | Kosner Baskonia Vitoria-Gasteiz – Valencia Basket | 88.6–91.4 | 40.5% | not selected |
 | 29 Dec 22:45 | E | Partizan Mozzart Bet Belgrade – Zalgiris Kaunas | 87.7–83.3 | 64.9% | not selected |
 | 29 Dec 23:00 | E | Real Madrid – Dubai Basketball | 93.8–87.5 | 70.7% | passed |
-| 23 Dec 13:00 | KBL | 고양 소노 스카이거너스 – 대구 한국가스공사 페가수스 | 79.7–79.7 | 58.0% | not selected |
 | 24 Dec 13:00 | KBL | 부산 KCC 이지스 – 원주 DB 프로미 | 81.1–81.9 | 52.8% | not selected |
 | 24 Dec 13:00 | KBL | 수원 KT 소닉붐 – 안양 정관장 레드부스터스 | 79.5–79.5 | 42.7% | not selected |
 | 25 Dec 08:00 | KBL | 고양 소노 스카이거너스 – 울산 현대모비스 피버스 | 82.8–76.3 | 74.5% | passed |
@@ -27,6 +26,7 @@ Checked: 2026-12-23T08:30:19.073807+00:00
 | 27 Dec 10:30 | KBL | 창원 LG 세이커스 – 고양 소노 스카이거너스 | 80.5–78.0 | 62.8% | not selected |
 | 28 Dec 13:00 | KBL | 원주 DB 프로미 – 수원 KT 소닉붐 | 83.0–80.1 | 62.1% | not selected |
 | 29 Dec 13:00 | KBL | 안양 정관장 레드부스터스 – 창원 LG 세이커스 | 81.0–78.9 | 60.1% | not selected |
+| 30 Dec 13:00 | KBL | 울산 현대모비스 피버스 – 대구 한국가스공사 페가수스 | 78.2–82.7 | 41.5% | not selected |
 | 25 Dec 13:05 | JP_B1 | 北海道 – 群馬 | 82.7–91.5 | 25.9% | passed |
 | 25 Dec 13:05 | JP_B1 | 宇都宮 – 神戸 | 80.3–73.2 | 74.2% | passed |
 | 26 Dec 07:05 | JP_B1 | 信州 – 長崎 | 74.4–84.9 | 23.3% | passed |
@@ -59,6 +59,7 @@ Checked: 2026-12-23T08:30:19.073807+00:00
 | 30 Dec 08:05 | JP_B1 | 滋賀 – 京都 | 81.3–83.0 | 46.7% | not selected |
 | 30 Dec 08:05 | JP_B1 | 大阪 – 北海道 | 80.1–89.1 | 25.2% | passed |
 | 30 Dec 08:05 | JP_B1 | 琉球 – 三河 | 81.1–80.6 | 53.2% | not selected |
+| 30 Dec 13:05 | JP_B1 | 長崎 – 秋田 | 88.1–74.6 | 86.4% | passed |
 | 25 Dec 13:05 | JP_B2 | 福岡 – 鹿児島 | 85.9–82.3 | 66.0% | passed |
 | 26 Dec 07:05 | JP_B2 | 東京Z – 東京U | 70.4–80.0 | 25.2% | passed |
 | 26 Dec 07:05 | JP_B2 | 新潟 – 八王子 | 80.5–71.8 | 76.4% | passed |
@@ -81,7 +82,6 @@ Checked: 2026-12-23T08:30:19.073807+00:00
 | 27 Dec 08:05 | JP_B2 | 香川 – 愛媛 | 76.0–77.1 | 42.4% | not selected |
 | 27 Dec 09:05 | JP_B2 | 青森 – 岐阜 | 79.8–80.8 | 45.6% | not selected |
 | 27 Dec 09:05 | JP_B2 | 東京Z – 東京U | 70.8–80.6 | 23.8% | passed |
-| 25 Dec 14:00 | PBA_GOV | TNT Tropang 5G – NLEX Road Warriors | 108.1–98.8 | 57.7% | not selected |
 | 25 Dec 18:30 | ABA | Dubai Basketball – Bosna BH Telecom | 93.2–78.4 | 88.4% | passed |
 | 26 Dec 18:00 | ABA | U-BT Cluj-Napoca – Partizan Mozzart Bet | 80.1–90.6 | 20.1% | passed |
 | 26 Dec 20:30 | ABA | Budućnost VOLI – FMP MrBit | 89.4–73.7 | 89.1% | passed |
@@ -175,7 +175,7 @@ Checked: 2026-12-23T08:30:19.073807+00:00
 | 30 Dec 06:00 | NBA | Sacramento Kings – Philadelphia 76ers | 108.7–113.6 | 36.7% | not selected |
 | 30 Dec 06:30 | NBA | Los Angeles Lakers – Houston Rockets | 113.4–113.4 | 49.9% | not selected |
 
-Settled: 781; pending: 217; winner accuracy: 67.0%.
+Settled: 782; pending: 218; winner accuracy: 67.0%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -397,6 +397,7 @@ Settled: 781; pending: 217; winner accuracy: 67.0%.
 | E2026_186 | pending | — | — | — | — | — | — |
 | UKR_2026_N28_UKR_2226_UKR_4680419 | final | 75–70 | False | 7.59 | 5.21 | 15.17 | True / True |
 | ARG_LNB_3680e46697930dd91f4e990f | final | 82–89 | False | 4.22 | 5.94 | 8.44 | True / True |
+| JP_B1_506728 | pending | — | — | — | — | — | — |
 | FEC_F135689 | final | 93–94 | False | 7.97 | 15.94 | 6.25 | True / True |
 | FEC_F135688 | final | 112–48 | True | 20.03 | 6.42 | 40.07 | True / False |
 | ABA_2026_123 | pending | — | — | — | — | — | — |
@@ -600,7 +601,7 @@ Settled: 781; pending: 217; winner accuracy: 67.0%.
 | KBL_S49G01N87 | final | 79–74 | True | 4.72 | 9.44 | 0.47 | True / True |
 | 401910138 | final | 118–109 | True | 2.55 | 5.09 | 4.61 | True / True |
 | ARG_LNB_0528cee7c8bb43dd6bfa0a73 | final | 78–65 | True | 9.11 | 18.22 | 10.18 | True / True |
-| KBL_S49G01N112 | pending | — | — | — | — | — | — |
+| KBL_S49G01N112 | final | 105–99 | True | 22.30 | 44.59 | 6.04 | False / True |
 | FEC_F135734 | final | 103–86 | True | 10.98 | 21.95 | 12.01 | False / True |
 | FEC_F135736 | final | 105–96 | True | 17.62 | 35.23 | 5.99 | False / True |
 | JP_B1_506717 | pending | — | — | — | — | — | — |
@@ -930,6 +931,7 @@ Settled: 781; pending: 217; winner accuracy: 67.0%.
 | 401910153 | final | 119–107 | True | 3.16 | 6.33 | 4.98 | True / True |
 | FEC_F135896 | final | 83–82 | True | 3.36 | 6.72 | 6.06 | True / True |
 | E2026_165 | final | 64–71 | True | 21.02 | 42.03 | 2.25 | False / True |
+| KBL_S49G01N125 | pending | — | — | — | — | — | — |
 | FEC_F135681 | final | 81–71 | True | 6.43 | 12.85 | 3.24 | True / True |
 | ECW_F135307 | final | 50–61 | True | 15.08 | 30.17 | 10.47 | False / True |
 | E2026_148 | final | 89–64 | False | 12.57 | 24.85 | 25.14 | False / False |
@@ -1186,13 +1188,13 @@ Settled: 781; pending: 217; winner accuracy: 67.0%.
 | ARG_LNB | duplicate_forecast | 4 |
 | ARG_LNB | start_moved | 17 |
 | PBA_GOV | no_exact_time | 4 |
-| UKR | duplicate_forecast | 7 |
+| UKR | duplicate_forecast | 10 |
 | UKR | no_result | 4 |
 | UKR | start_moved | 9 |
 
 ## Unresolved inputs
 
-- FEC_F135873: Fixture changed; original forecast retained, manual review required
+- PBA_GOV: No timestamped fixture provenance for PBA_GOV; refresh first
 - FEC_F135901: Fixture changed; original forecast retained, manual review required
 - FEC_F135691: Fixture changed; original forecast retained, manual review required
 - FEC_F135693: Fixture changed; original forecast retained, manual review required
