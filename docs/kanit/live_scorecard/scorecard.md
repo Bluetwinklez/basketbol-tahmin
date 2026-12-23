@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-12-22T23:48:19.064571+00:00**.
+Data cutoff (UTC) **2026-12-23T00:35:44.232085+00:00**.
 
 ## Definitions
 
@@ -21,9 +21,9 @@ Data cutoff (UTC) **2026-12-22T23:48:19.064571+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-12-22T23:46:52.723359+00:00**.
+Ledger cutoff (UTC) **2026-12-23T00:35:07.659207+00:00**.
 Class order is home, away.
-Ledger availability: pending: 215, scored: 774.
+Ledger availability: pending: 220, scored: 774.
 Archived odds join for scored games: incomplete price: 3, matched: 12, no bulletin event: 199, no price: 559, start time differs: 1.
 Joined quote age before tipoff: median 2.4 h, maximum 58.6 h.
 
@@ -311,7 +311,7 @@ Scored games 774. Removed by league exclusion 131.
 
 ## Football
 
-Ledger cutoff (UTC) **2026-12-22T23:48:19.064571+00:00**.
+Ledger cutoff (UTC) **2026-12-23T00:35:44.232085+00:00**.
 Class order is home, draw, away.
 Excluded 128 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 7, FR1 11, IT1 27, NL1 15, PT1 13, TR1 5).
@@ -624,6 +624,12 @@ Games that started at or after 2026-12-24T00:00:00+00:00, scored with the rules 
 
 Stop rule: at every 200 settled listed picks, a rule with at least 30 of them and a 95% upper bound below 75% is suspended until a new registration. No rule is suspended.
 
+Registered later, for games from 2027-01-01T00:00:00+00:00: ES1 Double chance. Used only where no earlier rule is met, and counted apart with its own stop rule.
+
+Stop rule: at every 200 settled listed picks, a rule with at least 30 of them and a 95% upper bound below 75% is suspended until a new registration. No rule is suspended.
+
+Its rows show the start date. The total and the probability bands below leave its picks out.
+
 "Always 12" is the hit rate of picking no draw on the same games as a double chance rule. It is descriptive only. Gap is mean probability minus hit rate in percentage points; it is descriptive only and no rule uses it.
 
 | League | Market | Threshold | n | Hit rate (95% CI) | Mean probability | Gap | Always 12, same games | Rule's hit rate, last completed season |
@@ -655,3 +661,17 @@ Stop rule: at every 200 settled listed picks, a rule with at least 30 of them an
 | ARG_LNB | Winner | 75% | 0 | — | — | — |  | 76.9% [61.7%, 87.4%] |
 | JP_B1 | Winner | 75% | 0 | — | — | — |  | 80.3% [75.0%, 84.7%] |
 | JP_B2 | Winner | 75% | 0 | — | — | — |  | 88.2% [81.2%, 92.9%] |
+| ES1 | Double chance (from 01 Jan 2027) | 75% | 0 | — | — | — | — | 79.5% [73.2%, 84.6%] |
+
+### Settled picks by model probability
+
+These bands are descriptive only, fixed before the first settlement, and no rule uses them.
+
+| Sport | Band | n | Hits | Hit rate (95% CI) | Mean probability | Gap |
+|---|---|---:|---:|---:|---:|---:|
+| Basketball | 75%–80% | 0 | — | — | — | — |
+| Basketball | 80%–90% | 0 | — | — | — | — |
+| Basketball | 90%–100% | 0 | — | — | — | — |
+| Football | 75%–80% | 0 | — | — | — | — |
+| Football | 80%–90% | 0 | — | — | — | — |
+| Football | 90%–100% | 0 | — | — | — | — |

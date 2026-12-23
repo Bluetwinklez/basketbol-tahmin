@@ -1,6 +1,6 @@
 {
   "spec": "target-picks-v1",
-  "generated_at_utc": "2026-12-22T23:48:38.961524+00:00",
+  "generated_at_utc": "2026-12-23T00:36:00.012562+00:00",
   "registered_at_utc": "2026-12-24T00:00:00+00:00",
   "in_force": false,
   "minimum_probability": 0.75,
@@ -36,7 +36,7 @@
       "mean_probability": 0.8087543092808045
     }
   },
-  "upcoming_forecasts": 205,
+  "upcoming_forecasts": 206,
   "picks": [
     {
       "sport": "basketball",
@@ -1320,5 +1320,36 @@
     "upper_bound_below": 0.75
   },
   "suspended": [],
-  "note": "Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results."
+  "note": "Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.",
+  "groups": [
+    {
+      "registered_at_utc": "2027-01-01T00:00:00+00:00",
+      "in_force": false,
+      "rules": [
+        {
+          "sport": "football",
+          "league": "ES1",
+          "market": "double_chance",
+          "threshold": 0.75,
+          "history": {
+            "season": "2025-26",
+            "n": 190,
+            "hits": 151,
+            "hit_rate": 0.7947368421052632,
+            "ci95": [
+              0.7317386101296356,
+              0.8460531619783193
+            ],
+            "mean_probability": 0.805134100886965
+          }
+        }
+      ],
+      "stop_rule": {
+        "look_every": 200,
+        "min_picks": 30,
+        "upper_bound_below": 0.75
+      },
+      "suspended": []
+    }
+  ]
 }

@@ -1,10 +1,16 @@
 # Target picks
 
-Generated 23 Dec 2026 02:48 (Istanbul). 205 upcoming frozen forecasts checked, 49 picks.
+Generated 23 Dec 2026 03:36 (Istanbul). 206 upcoming frozen forecasts checked, 49 picks.
+
+By probability band: 75%–80%: 31, 80%–90%: 16, 90%–100%: 2.
 
 The policy takes effect at 2026-12-24T00:00:00+00:00. Earlier games are not listed.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
+
+Stop rule: at every 200 settled listed picks, a rule with at least 30 of them and a 95% upper bound below 75% is suspended until a new registration. No rule is suspended.
+
+Registered later, for games from 2027-01-01T00:00:00+00:00: ES1 Double chance. Used only where no earlier rule is met, and counted apart with its own stop rule.
 
 Stop rule: at every 200 settled listed picks, a rule with at least 30 of them and a 95% upper bound below 75% is suspended until a new registration. No rule is suspended.
 

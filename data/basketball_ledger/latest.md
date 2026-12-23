@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-22T23:46:47.099902+00:00
+Checked: 2026-12-23T00:34:51.431521+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -106,9 +106,6 @@ Checked: 2026-12-22T23:46:47.099902+00:00
 | 27 Dec 15:30 | TR_BSL | Karşıyaka – TOFAŞ | 81.9–82.4 | 50.8% | not selected |
 | 27 Dec 18:00 | TR_BSL | Pizzabulls Bordo Bandırma – Esenler Erokspor | 86.9–82.2 | 56.5% | not selected |
 | 28 Dec 19:00 | TR_BSL | Bursaspor – Aliağa Petkim Spor | 82.0–82.3 | 48.9% | not selected |
-| 23 Dec 03:00 | ARG_LNB | PEÑAROL (MDP) – ARGENTINO (J) | 85.7–73.2 | 83.0% | passed |
-| 23 Dec 03:00 | ARG_LNB | INDEPENDIENTE (O) – PLATENSE | 86.9–81.4 | 64.3% | not selected |
-| 23 Dec 03:30 | ARG_LNB | SAN MARTÍN (C) – LA UNION FSA | 82.0–79.2 | 57.5% | not selected |
 | 23 Dec 04:05 | ARG_LNB | LANÚS – SAN LORENZO | 81.7–72.4 | 75.7% | not selected |
 | 28 Dec 03:00 | ARG_LNB | INDEPENDIENTE (O) – ATENAS (C) | 87.3–82.2 | 62.3% | not selected |
 | 28 Dec 03:00 | ARG_LNB | OBERÁ – REGATAS (C) | 82.3–78.4 | 62.1% | not selected |
@@ -116,7 +113,8 @@ Checked: 2026-12-22T23:46:47.099902+00:00
 | 29 Dec 02:05 | ARG_LNB | FERRO – SAN LORENZO | 84.9–75.0 | 77.8% | passed |
 | 29 Dec 03:00 | ARG_LNB | RACING (CH) – ARGENTINO (J) | 86.5–75.9 | 78.3% | passed |
 | 29 Dec 04:05 | ARG_LNB | PLATENSE – BOCA | 79.6–80.0 | 47.0% | not selected |
-| 23 Dec 03:00 | NBA | Washington Wizards – Toronto Raptors | 109.6–116.9 | 30.7% | not selected |
+| 30 Dec 03:00 | ARG_LNB | INSTITUTO – INDEPENDIENTE (O) | 84.7–79.6 | 67.4% | passed |
+| 30 Dec 03:00 | ARG_LNB | OBERÁ – LA UNION FSA | 84.8–77.8 | 71.4% | passed |
 | 23 Dec 04:00 | NBA | Oklahoma City Thunder – Detroit Pistons | 112.6–108.3 | 61.6% | not selected |
 | 23 Dec 06:30 | NBA | Golden State Warriors – Dallas Mavericks | 115.5–112.1 | 59.4% | not selected |
 | 24 Dec 03:00 | NBA | Atlanta Hawks – Detroit Pistons | 110.8–112.3 | 45.8% | not selected |
@@ -163,8 +161,11 @@ Checked: 2026-12-22T23:46:47.099902+00:00
 | 29 Dec 04:00 | NBA | Boston Celtics – Cleveland Cavaliers | 112.2–108.8 | 59.3% | not selected |
 | 29 Dec 05:00 | NBA | Phoenix Suns – Golden State Warriors | 112.6–109.0 | 59.6% | not selected |
 | 29 Dec 06:30 | NBA | Denver Nuggets – Minnesota Timberwolves | 114.7–111.2 | 59.5% | not selected |
+| 30 Dec 03:00 | NBA | Atlanta Hawks – Chicago Bulls | 118.3–111.8 | 67.2% | passed |
+| 30 Dec 03:00 | NBA | Charlotte Hornets – Orlando Magic | 104.6–105.6 | 47.2% | not selected |
+| 30 Dec 03:00 | NBA | Indiana Pacers – LA Clippers | 116.3–109.7 | 67.6% | passed |
 
-Settled: 774; pending: 206; winner accuracy: 67.2%.
+Settled: 774; pending: 211; winner accuracy: 67.2%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -282,6 +283,7 @@ Settled: 774; pending: 206; winner accuracy: 67.2%.
 | FEC_F135692 | pending | — | — | — | — | — | — |
 | FEC_F135894 | final | 104–99 | True | 17.49 | 34.98 | 8.39 | False / True |
 | ARG_LNB_dee94872f91b3a975b7f5b65 | pending | — | — | — | — | — | — |
+| 401910213 | pending | — | — | — | — | — | — |
 | UKR_2026_N36_UKR_2233_UKR_4704541 | final | 94–78 | True | 8.67 | 17.34 | 5.76 | True / True |
 | 401910161 | final | 136–103 | True | 12.75 | 17.21 | 25.50 | True / False |
 | ECW_F135306 | final | 89–48 | True | 15.05 | 4.97 | 30.10 | True / False |
@@ -320,6 +322,7 @@ Settled: 774; pending: 206; winner accuracy: 67.2%.
 | E2026_134 | final | 79–87 | False | 9.58 | 19.16 | 12.44 | True / True |
 | JP_B1_506718 | pending | — | — | — | — | — | — |
 | 401909100 | pending | — | — | — | — | — | — |
+| ARG_LNB_7675893dc0ec3b5b0d365474 | pending | — | — | — | — | — | — |
 | FEC_F135798 | final | 113–79 | True | 14.70 | 27.30 | 29.40 | False / False |
 | FEC_F135770 | final | 92–90 | False | 8.89 | 17.78 | 11.07 | True / True |
 | FEC_F135832 | final | 84–95 | False | 7.89 | 13.24 | 15.78 | True / True |
@@ -507,6 +510,7 @@ Settled: 774; pending: 206; winner accuracy: 67.2%.
 | FEC_F135750 | final | 81–69 | True | 9.25 | 18.50 | 3.45 | True / True |
 | TR_BSL_BID2026_1518203 | final | 93–85 | True | 3.84 | 7.69 | 5.74 | True / True |
 | ARG_LNB_3b0c64f197505fdbb8b50771 | pending | — | — | — | — | — | — |
+| 401910211 | pending | — | — | — | — | — | — |
 | E2026_83 | final | 95–76 | True | 7.18 | 3.01 | 14.36 | True / True |
 | UKR_2026_N40_UKR_2233_UKR_2226 | final | 80–77 | True | 4.09 | 0.48 | 8.18 | True / True |
 | TR_BSL_BID2026_1518188 | final | 96–94 | True | 11.16 | 22.32 | 3.01 | False / True |
@@ -806,6 +810,7 @@ Settled: 774; pending: 206; winner accuracy: 67.2%.
 | E2026_82 | final | 94–99 | False | 4.20 | 8.41 | 8.16 | True / True |
 | 401910188 | pending | — | — | — | — | — | — |
 | ECW_F135274 | final | 66–84 | True | 8.59 | 0.24 | 17.18 | True / True |
+| ARG_LNB_777727da3c7a4c62aea1c1ca | pending | — | — | — | — | — | — |
 | ECW_F135278 | final | 82–81 | True | 8.57 | 17.13 | 7.89 | True / True |
 | KBL_S49G01N92 | final | 87–81 | True | 4.02 | 8.03 | 0.85 | True / True |
 | TR_BSL_BID2026_1518200 | final | 99–82 | True | 7.78 | 15.55 | 4.98 | True / True |
@@ -1142,6 +1147,7 @@ Settled: 774; pending: 206; winner accuracy: 67.2%.
 | FEC_F135703 | final | 76–78 | False | 5.96 | 7.00 | 11.92 | True / True |
 | FEC_F135710 | final | 103–66 | True | 14.58 | 4.47 | 29.17 | True / False |
 | TR_BSL_BID2026_1518164 | final | 84–83 | False | 1.83 | 2.89 | 3.66 | True / True |
+| 401910212 | pending | — | — | — | — | — | — |
 | JP_B2_507515 | pending | — | — | — | — | — | — |
 | UKR_2026_N15_UKR_4638193_UKR_2226 | final | 65–81 | False | 9.53 | 10.34 | 19.06 | True / False |
 | 401910200 | pending | — | — | — | — | — | — |
