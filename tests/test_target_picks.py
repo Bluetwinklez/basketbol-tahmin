@@ -6,8 +6,9 @@ import pytest
 
 from bbtahmin.football.daily import digest
 from bbtahmin.prospective import canonical
-from bbtahmin.target_picks import (LOOKS, build_list, candidates, choose_pick, due_looks, hit, list_markdown,
-                                   load_policy, read_looks, score_list, score_markdown, suspensions, write_looks)
+from bbtahmin.target_picks import (LOOKS, _band, _rate, build_list, candidates, choose_pick, due_looks, hit,
+                                   list_markdown, load_policy, read_looks, score_list, score_markdown, suspensions,
+                                   wilson, write_looks)
 from scripts import evaluate_target_picks as evaluation
 from scripts import live_scorecard
 from scripts.target_picks import run
@@ -433,3 +434,96 @@ def test_display_names_leave_report_unchanged():
     list_markdown(result)
     assert json.dumps(result, ensure_ascii=False, sort_keys=True) == before
     assert result["picks"][0]["home"] == "北海道"
+
+
+@pytest.mark.parametrize(("probability", "expected"), [
+    (.7499, None),
+    (.75, "75%–80%"),
+    (.7999, "75%–80%"),
+    (.80, "80%–90%"),
+    (.8999, "80%–90%"),
+    (.90, "90%–100%"),
+    (1.0, "90%–100%"),
+    (1.0 - .2, "80%–90%"),
+    (.1 + .7, "80%–90%"),
+    (.3 + .6, "90%–100%"),
+])
+def test_probability_band_edges(probability, expected):
+    assert _band(probability) == expected
+
+
+def test_probability_bands_leave_existing_tables_and_json_picks_unchanged():
+    winner = rule("winner", .75, "TR_BSL", models=("regional-prior-policy-v1",))
+    one_x_two = rule("1x2", .75, "EN1")
+    configured = dict(policy(winner, one_x_two), minimum_probability=.75)
+    b_records = [basketball("b1", .75), basketball("b2", .7999), basketball("b3", .90), basketball("b4", 1.0)]
+    b_report = dict(upcoming=[dict(fixture=r["forecasts"][0]["fixture"], source_confirmation_fresh=True)
+                              for r in b_records])
+    f_records = [football("f1", probabilities=(.80, .10, .10))]
+    listed = build_list(configured, b_records, b_report, f_records, report(f_records), NOW)
+    assert set(listed) == {
+        "spec", "generated_at_utc", "registered_at_utc", "in_force", "minimum_probability", "record",
+        "upcoming_forecasts", "picks", "withheld", "stop_rule", "suspended", "note",
+    }
+    assert len(listed["picks"]) == 5
+    for pick in listed["picks"]:
+        assert set(pick) == {
+            "sport", "league", "event_id", "start_utc", "start_istanbul", "home", "away",
+            "market", "pick", "model_probability", "threshold", "history",
+            "forecast_recorded_at_utc", "forecast_sha256",
+        }
+    assert "By probability band: 75%–80%: 2, 80%–90%: 1, 90%–100%: 2." in list_markdown(listed)
+    empty_listed = build_list(configured, [], None, [], None, NOW)
+    assert "By probability band: 75%–80%: 0, 80%–90%: 0, 90%–100%: 0." in list_markdown(empty_listed)
+
+    games = [
+        ("basketball", pd.Timestamp(NOW), b_records[0]["forecasts"][0]["fixture"],
+         b_records[0]["forecasts"][0]["prediction"], 90, 80, b_records[0]["recorded_at_utc"]),
+        ("basketball", pd.Timestamp(NOW), b_records[1]["forecasts"][0]["fixture"],
+         b_records[1]["forecasts"][0]["prediction"], 80, 90, b_records[1]["recorded_at_utc"]),
+        ("basketball", pd.Timestamp(NOW), b_records[2]["forecasts"][0]["fixture"],
+         b_records[2]["forecasts"][0]["prediction"], 90, 80, b_records[2]["recorded_at_utc"]),
+        ("basketball", pd.Timestamp(NOW), b_records[3]["forecasts"][0]["fixture"],
+         b_records[3]["forecasts"][0]["prediction"], 90, 80, b_records[3]["recorded_at_utc"]),
+        ("football", pd.Timestamp(NOW), f_records[0]["fixture"],
+         f_records[0]["prediction"], 2, 0, f_records[0]["recorded_at_utc"]),
+    ]
+    section = score_list(configured, games)
+    by_band = {(row["sport"], row["band"]): row for row in section["probability_bands"]}
+    assert len(section["probability_bands"]) == 6
+    assert by_band["basketball", "75%–80%"] == dict(
+        sport="basketball", band="75%–80%", n=2, hits=1, hit_rate=.5, ci95=wilson(.5, 2),
+        mean_probability=pytest.approx((.75 + .7999) / 2), gap=pytest.approx((.75 + .7999) / 2 - .5))
+    assert by_band["basketball", "80%–90%"] == dict(
+        sport="basketball", band="80%–90%", n=0, hits=0, hit_rate=None, ci95=None,
+        mean_probability=None, gap=None)
+    assert by_band["basketball", "90%–100%"] == dict(
+        sport="basketball", band="90%–100%", n=2, hits=2, hit_rate=1.0, ci95=wilson(1.0, 2),
+        mean_probability=pytest.approx(.95), gap=pytest.approx(-.05))
+    assert by_band["football", "75%–80%"] == dict(
+        sport="football", band="75%–80%", n=0, hits=0, hit_rate=None, ci95=None,
+        mean_probability=None, gap=None)
+    assert by_band["football", "80%–90%"] == dict(
+        sport="football", band="80%–90%", n=1, hits=1, hit_rate=1.0, ci95=wilson(1.0, 1),
+        mean_probability=pytest.approx(.80), gap=pytest.approx(-.20))
+    assert by_band["football", "90%–100%"] == dict(
+        sport="football", band="90%–100%", n=0, hits=0, hit_rate=None, ci95=None,
+        mean_probability=None, gap=None)
+
+    lines = score_markdown(section)
+    header = ("| League | Market | Threshold | n | Hit rate (95% CI) | Mean probability | Gap | "
+              "Always 12, same games | Rule's hit rate, last completed season |")
+    assert lines[lines.index(header):lines.index("### Settled picks by model probability") - 1] == [
+        header,
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        f"| Total | All | | 5 | {_rate(section['total'])} | 85.0% | +5.0 pp | | |",
+        f"| TR_BSL | Winner | 75% | 4 | {_rate(section['rules'][0])} | 86.2% | +11.2 pp |  | 80.0% [72.0%, 87.0%] |",
+        "| EN1 | 1X2 | 75% | 1 | 100.0% [20.7%, 100.0%] | 80.0% | -20.0 pp |  | 80.0% [72.0%, 87.0%] |",
+    ]
+    assert "| Sport | Band | n | Hits | Hit rate (95% CI) | Mean probability | Gap |" in lines
+    assert "| Basketball | 75%–80% | 2 | 1 | 50.0% [9.5%, 90.5%] | 77.5% | +27.5 pp |" in lines
+    assert "| Basketball | 80%–90% | 0 | — | — | — | — |" in lines
+    assert "| Basketball | 90%–100% | 2 | 2 | 100.0% [34.2%, 100.0%] | 95.0% | -5.0 pp |" in lines
+    assert "| Football | 75%–80% | 0 | — | — | — | — |" in lines
+    assert "| Football | 80%–90% | 1 | 1 | 100.0% [20.7%, 100.0%] | 80.0% | -20.0 pp |" in lines
+    assert "| Football | 90%–100% | 0 | — | — | — | — |" in lines

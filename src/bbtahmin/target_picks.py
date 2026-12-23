@@ -22,6 +22,22 @@ Z95 = 1.959963984540054
 LOOK_SPEC = "target-picks-look-v1"
 # One write-once file per stop-rule look.
 LOOKS = "data/target_pick_looks"
+# Descriptive only; fixed before the first listed pick settled.
+PROBABILITY_BANDS = (
+    ("75%–80%", .75, .80),
+    ("80%–90%", .80, .90),
+    ("90%–100%", .90, 1.0),
+)
+
+
+def _band(probability):
+    """Fixed descriptive probability band name, or None outside 75% to 100%."""
+    if not .75 - TOLERANCE <= probability <= 1.0 + TOLERANCE:
+        return None
+    for label, _, upper in PROBABILITY_BANDS[:-1]:
+        if probability < upper - TOLERANCE:
+            return label
+    return PROBABILITY_BANDS[-1][0]
 
 
 def wilson(rate, n):
@@ -230,8 +246,12 @@ def list_markdown(report):
     def cell(value):
         return str(value).replace("|", "/").replace("\n", " ").replace("\r", " ")
     generated = timestamp(report["generated_at_utc"]).tz_convert("Europe/Istanbul")
+    counts = Counter(band for row in report["picks"] if (band := _band(row["model_probability"])) is not None)
+    band_line = "By probability band: " + ", ".join(
+        f"{label}: {counts[label]}" for label, _, _ in PROBABILITY_BANDS) + "."
     lines = ["# Target picks", "", f"Generated {generated:%d %b %Y %H:%M} (Istanbul). "
-             f"{report['upcoming_forecasts']} upcoming frozen forecasts checked, {len(report['picks'])} picks.", ""]
+             f"{report['upcoming_forecasts']} upcoming frozen forecasts checked, {len(report['picks'])} picks.", "",
+             band_line, ""]
     if not report["in_force"]:
         lines += [f"The policy takes effect at {report['registered_at_utc']}. Earlier games are not listed.", ""]
     if report["record"]:
@@ -382,10 +402,29 @@ def score_list(policy, games, looks=()):
         if key[2] == "double_chance":
             item["always_12_hit_rate"] = always_12[key] / counts[key] if counts[key] else None
         rules.append(item)
+    band_counts = Counter()
+    band_hits = Counter()
+    band_probability_sums = defaultdict(float)
+    for row in rows:
+        band = _band(row["probability"])
+        if band is None:
+            continue
+        band_key = row["key"][0], band
+        band_counts[band_key] += 1
+        band_hits[band_key] += int(row["hit"])
+        band_probability_sums[band_key] += row["probability"]
+    probability_bands = [
+        dict(sport=sport, band=label,
+             **_score_row(band_counts[sport, label], band_hits[sport, label],
+                          band_probability_sums[sport, label]))
+        for sport in MARKETS
+        for label, _, _ in PROBABILITY_BANDS
+    ]
     return dict(registered_at_utc=registered.isoformat(),
                 scored_games=sum(game[1] >= registered for game in games),
                 total=_score_row(len(rows), sum(hits.values()), sum(row["probability"] for row in rows)),
-                rules=rules, stop_rule=policy.get("stop_rule"), suspended=list(suspended.values()))
+                rules=rules, probability_bands=probability_bands,
+                stop_rule=policy.get("stop_rule"), suspended=list(suspended.values()))
 
 
 def score_markdown(section):
@@ -408,4 +447,14 @@ def score_markdown(section):
         lines.append(f"| {row['league']} | {MARKET_NAMES[row['market']]} | {row['threshold']:.0%} | {row['n']} | "
                      f"{_rate(row)} | {_percent(row['mean_probability'])} | {_gap_text(row['gap'])} | "
                      f"{base} | {_rate(row['history'])} |")
+    if section.get("probability_bands"):
+        lines += ["", "### Settled picks by model probability", "",
+                  "These bands are descriptive only, fixed before the first settlement, "
+                  "and no rule uses them.", "",
+                  "| Sport | Band | n | Hits | Hit rate (95% CI) | Mean probability | Gap |",
+                  "|---|---|---:|---:|---:|---:|---:|"]
+        for row in section["probability_bands"]:
+            lines.append(f"| {row['sport'].capitalize()} | {row['band']} | {row['n']} | "
+                         f"{row['hits'] if row['n'] else '—'} | {_rate(row)} | "
+                         f"{_percent(row['mean_probability'])} | {_gap_text(row['gap'])} |")
     return lines

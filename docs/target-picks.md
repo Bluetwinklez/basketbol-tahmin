@@ -90,6 +90,10 @@ The daily workflow records due looks (`scripts/live_scorecard.py --record-looks`
 
 The table includes the two Japanese rules added above. The rule is cautious: it rarely stops a good rule, and it is slow to stop a bad one. After 400 picks a rule that truly hits 65% is still listed in most runs, and a small league almost never reaches 30 picks. It is no proof that the remaining rules are good. The simulation assumes independent games and constant shares and hit rates.
 
+## Probability bands
+
+The pick list and the scorecard's "Target picks" section also break listed picks down into three left-closed probability bands: 75%–80%, 80%–90%, and 90%–100% (with 1.0 in the last band). These bands are descriptive only and were fixed on 22 December 2026, before the first listed pick settled. They are never used to choose picks, suspend rules, or change any threshold.
+
 ## Protocol
 
 Written and committed before any result below was computed. The rule is not revised afterwards.
