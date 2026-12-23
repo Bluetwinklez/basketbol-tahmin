@@ -76,7 +76,7 @@ The [GitHub sports data workflow](../.github/workflows/sports-data.yml) generate
 
 Basketball and football bulletin snapshots are stored in separate directories with separate schemas, so they are checked separately. Missing, unreadable, invalid, zero-priced, or future-dated (more than `1` hour ahead) inputs fail and exit `1`. Pass `--root` or `--now` (ISO 8601 UTC) to check another directory or timestamp.
 
-The [watchdog workflow](../.github/workflows/watchdog.yml) runs the script four times a day (`41 3,9,15,21 * * *` UTC) and on manual dispatch with read-only permissions, no secrets, and no issue creation.
+The [watchdog workflow](../.github/workflows/watchdog.yml) runs the script four times a day (`41 3,9,15,21 * * *` UTC) and on manual dispatch with read-only permissions, no secrets, and no issue creation. A second job runs `scripts/audit_target_picks.py` on the full history. It fails when a pick the list showed is neither counted, pending, excluded with a reason, nor overdue, or when a counted hit differs from the stored final.
 
 ## Limitations
 
