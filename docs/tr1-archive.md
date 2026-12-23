@@ -19,3 +19,18 @@ Fixed on 22 December 2026, before any hit rate with the added scores was compute
 - Reported: picks, hits, 95% Wilson interval; always "12" on the same games; and the same split into the games that already had a score and the added games.
 - Before it, the stored 37 of 53 is reproduced from the unchanged archive as a check of the code.
 - The result is reported whatever it is. No rule is changed, suspended or registered because of it.
+
+## Result
+
+One run on 22 December 2026. The stored 37 of 53 was reproduced first. Numbers: [result.json](kanit/tr1_archive/result.json). Code: `scripts/evaluate_tr1_archive.py`.
+
+| TR1 double chance, 2025-26, at least 75% | Picks | Model (95% Wilson) | Always "12", same games (95% Wilson) |
+|---|---:|---|---|
+| Stored archive | 53 | 37, 69.8% [56.5%, 80.5%] | 35, 66.0% [52.6%, 77.3%] |
+| **Completed scores** | **168** | **130, 77.4% [70.5%, 83.1%]** | 116, 69.0% [61.7%, 75.5%] |
+| of which already scored | 53 | 37, 69.8% [56.5%, 80.5%] | 35, 66.0% [52.6%, 77.3%] |
+| of which added | 115 | 93, 80.9% [72.7%, 87.0%] | 81, 70.4% [61.5%, 78.0%] |
+
+- The model could be evaluated on 282 of the 306 games, against 75 before. The rest carry history issues, which production refuses.
+- The completed hit rate is above 75%, but its interval reaches down to 70.5%.
+- The listed rule, its stored record and every number in [target-picks.md](target-picks.md) stay as they are.
