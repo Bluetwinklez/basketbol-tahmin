@@ -15,6 +15,7 @@ Guide to the documents under `docs/` and the `docs/kanit/` evidence directory. F
 - [target-picks.md](target-picks.md) — Pick list with per-league probability thresholds chosen on earlier seasons and confirmed once on 2025–26, with failures and limits.
 - [football-list-extension.md](football-list-extension.md) — One test of all 26 league and market pairs without a pick list rule: ES1 double chance passes the fixed bar but trails always "12" in 2025–26; nothing added.
 - [tr1-archive.md](tr1-archive.md) — The 207 missing TR1 2025–26 scores kept as separate evidence, and one recomputation of TR1 double chance.
+- [tr1-history.md](tr1-history.md) — Paired test of the added TR1 2025–26 scores on 2026–27 forecasts: bar missed, nothing changed.
 - [euro-leagues-daily.md](euro-leagues-daily.md) — Admission protocol for EuroCup, the Champions League and EuroLeague Women, fixed before any result.
 - [football-rating-stack.md](football-rating-stack.md) — Pi-ratings and goal-based Elo stacked on the football model: fixed protocol, 2025–26 confirmation, limits, an archive date fault in 2019–20 and the registered prospective shadow run.
 - [refresh-known-missing.md](refresh-known-missing.md) — Operational rules for `data/refresh/known_missing.json`, error classification, exit codes, and `PBA_GOV` auto-disable/retry behavior in `scripts/refresh_sports.py`.
