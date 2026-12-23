@@ -24,11 +24,13 @@ POLICY = "docs/kanit/target_picks/policy.json"
 
 def load_inputs(root):
     """Parsed local ledgers in the argument order of build_scorecard."""
+    from bbtahmin.check_delta import CheckReader
     from bbtahmin.football.fixture_confirmation import read_settlement_evidence, SETTLEMENT_FILE
 
     basketball = root / "data/basketball_ledger"
     football = root / "data/football_ledger"
-    basketball_checks = [_read(path) for path in sorted(basketball.glob("check_*.json"))]
+    reader = CheckReader()
+    basketball_checks = [reader.read(path) for path in sorted(basketball.glob("check_*.json"))]
     basketball_paths = set((basketball / "forecasts").glob("*.json"))
     # Daily basketball checks also settle frozen records from these two older ledgers.
     references = {Path(batch["record"].replace("\\", "/"))

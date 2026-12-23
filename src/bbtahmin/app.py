@@ -18,6 +18,7 @@ from importlib.resources import files
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+from .check_delta import CheckReader
 from .daily import LEAGUES, markdown, run
 
 
@@ -44,13 +45,14 @@ def options(payload):
 
 def load_report(directory):
     """Use the local ledger; label the checked-in verification run as a sample."""
+    reader = CheckReader()
     for folder, sample in ((Path(directory), False), (Path('docs/kanit/daily_runtime'), True)):
         for path in sorted(folder.glob('check_*.json'), reverse=True):
             try:
-                report = json.loads(path.read_text('utf8'))
+                report = reader.read(path)
                 if report.get('spec') == 'daily-research-v1':
                     return report, sample
-            except (OSError, ValueError, AttributeError):
+            except (OSError, ValueError, AttributeError, KeyError, TypeError, IndexError):
                 continue
     return None, False
 

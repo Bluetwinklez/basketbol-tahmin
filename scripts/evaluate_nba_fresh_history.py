@@ -29,6 +29,7 @@ import numpy as np
 import pandas as pd
 
 from bbtahmin import runtime_history, tahmin
+from bbtahmin.check_delta import CheckReader
 from bbtahmin.experiment_metrics import metrics, paired
 from bbtahmin.live_scorecard import _basketball_games
 from bbtahmin.quality import timestamp
@@ -48,7 +49,8 @@ def finished_before(overlay, moment, hours=FINISH_HOURS):
 def scored_forecasts(ledger=LEDGER):
     """Earliest frozen record and final outcome of each scored NBA fixture."""
     records = [json.loads(p.read_text(encoding="utf8")) for p in sorted((ledger / "forecasts").glob("*.json"))]
-    checks = [json.loads(p.read_text(encoding="utf8")) for p in sorted(ledger.glob("check_*.json"))]
+    reader = CheckReader()
+    checks = [reader.read(p) for p in sorted(ledger.glob("check_*.json"))]
     # Checks also settle records from older ledgers; those hold no NBA forecast.
     known = {record["payload_sha256"] for record in records}
     checks = [dict(c, settlements=[b for b in c["settlements"] if b["forecast_sha256"] in known]) for c in checks]

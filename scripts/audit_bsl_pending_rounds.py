@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 import pandas as pd
 
 from bbtahmin import daily, prospective
+from bbtahmin.check_delta import CheckReader
 from bbtahmin.quality import timestamp
 from bbtahmin.veri import turkey
 
@@ -35,7 +36,8 @@ def read(path):
 def frozen_bsl(repository):
     folder = repository / "data/basketball_ledger"
     paths = set((folder / "forecasts").glob("*.json"))
-    checks = [read(path) for path in folder.glob("check_*.json")]
+    reader = CheckReader()
+    checks = [reader.read(path) for path in sorted(folder.glob("check_*.json"))]
     external = {batch["record"].replace("\\", "/")
                 for check in checks for batch in check["settlements"]}
     for name in ("data/argentina_ledger/forecasts", "docs/kanit/prospective"):

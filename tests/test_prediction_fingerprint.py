@@ -22,6 +22,7 @@ NON_PREDICTION = {
     'backtest.py': 'Historical training/evaluation runner and artifact writer.',
     'bulletin.py': 'Market event listing and forecast adapter.',
     'context_import.py': 'Observation archive ingestion.',
+    'check_delta.py': 'Storage format of saved check reports.',
     'daily.py': 'Daily orchestration and fixture/result transport.',
     'defter.py': 'Prediction ledger and settlement output.',
     'eda.py': 'Exploratory data summaries.',

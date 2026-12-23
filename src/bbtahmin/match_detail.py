@@ -10,6 +10,7 @@ import json
 import os
 import re
 
+from .check_delta import CheckReader
 from .football.daily import digest as football_digest
 from .football.fixture_confirmation import SETTLEMENT_FILE, settlement_finals
 from .forecast_exchange import CLASSES, FINAL_SPEC, LIVE, PREDICTION_SPEC, verify_delivery
@@ -144,9 +145,10 @@ class Ledger:
                     except NATIVE_ERRORS:
                         self.unreadable += 1
         if sport in (None, "basketball"):
+            reader = CheckReader(self.read)
             for path in sorted((self.root / "data/basketball_ledger").glob("check_*.json")):
                 try:
-                    report = self.read(path)
+                    report = reader.read(path)
                     if report["spec"] == "daily-research-v1":
                         for batch in report["settlements"]:
                             for result in batch["games"]:
