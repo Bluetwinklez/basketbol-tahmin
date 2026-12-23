@@ -83,6 +83,15 @@ def judge(frame, market, last):
                 passed=all(checks.values()))
 
 
+def by_season(frame, market):
+    """Added after the results were seen; it decides nothing. Passed pairs, season by season."""
+    rows = []
+    for season, picks in selected(frame, MINIMUM).groupby("season"):
+        rows.append(dict(season=season, **summary(picks),
+                         against_fixed={choice: paired_gain(picks, market, choice) for choice in CHOICES[market]}))
+    return rows
+
+
 def compare_listed(policy, cache):
     """Counts of the listed football rules now, against the stored ones."""
     evidence = json.loads((TARGET_PICKS / "evidence.json").read_text(encoding="utf-8"))
@@ -128,6 +137,9 @@ def main(cache):
         results.append(dict(sport=sport, league=league, market=market,
                             **judge(frame[frame.market == market], market, confirm_season(league)),
                             live=summary(selected(ledger, MINIMUM))))
+        if results[-1]["passed"]:
+            last = frame[(frame.market == market) & (frame.season <= confirm_season(league))]
+            results[-1]["post_hoc_by_season"] = by_season(last, market)
     result = dict(spec="football-list-extension-v1", protocol="docs/football-list-extension.md",
                   code_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                   minimum_probability=MINIMUM, seed=SEED, resamples=RESAMPLES, pairs_tested=len(results),
