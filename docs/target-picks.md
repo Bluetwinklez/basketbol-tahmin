@@ -300,7 +300,7 @@ Some seasons are missing or incomplete in the archives. The TR1 archive for 2025
 
 - [policy.json](kanit/target_picks/policy.json) holds the registration time, the rules with their records, and a hash of the evidence. The code refuses a policy that does not match its evidence.
 - `scripts/target_picks.py` writes `target_picks.md` and `target_picks.json` to `docs/kanit/live_scorecard/`. The scheduled refresh runs it after the scorecard step.
-- The same step writes `target_picks.tr.md`, a Turkish view of `target_picks.json` for phones. Probabilities there are rounded down to whole percents, and an unknown league or market stops the step.
+- The same step writes `target_picks.tr.md`, a Turkish view of `target_picks.json` for phones. Probabilities there are rounded down to whole percents, and if a league or market has no Turkish text, the page points to the English list instead and the run shows a warning.
 - It reads frozen forecasts only: games that have not started, that start at or after registration, and whose forecast comes from the model the rule was measured with. Kickoff times are in Europe/Istanbul.
 - A qualifying game that the latest schedule check no longer confirms is shown as withheld. With no qualifying game the list says so.
 - The scorecard section "Target picks" applies the same rules to every scored game that started at or after registration, including any the list withheld. Earlier results are never added.

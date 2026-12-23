@@ -26,7 +26,7 @@ LEAGUE_NAMES = {
 PICK_TEXTS = {
     ("winner", "home"): "{home} kazanır", ("winner", "away"): "{away} kazanır",
     ("1x2", "home"): "{home} kazanır", ("1x2", "away"): "{away} kazanır", ("1x2", "draw"): "beraberlik",
-    ("double_chance", "1X"): "ev sahibi kaybetmez", ("double_chance", "X2"): "deplasman kaybetmez",
+    ("double_chance", "1X"): "{home} kaybetmez", ("double_chance", "X2"): "{away} kaybetmez",
     ("double_chance", "12"): "beraberlik olmaz",
     ("over_under_2.5", "over"): "2,5 gol üstü", ("over_under_2.5", "under"): "2,5 gol altı",
     ("both_teams_score", "yes"): "karşılıklı gol var", ("both_teams_score", "no"): "karşılıklı gol yok",
@@ -140,6 +140,16 @@ def turkish_markdown(report):
     return "\n".join(lines + [""])
 
 
+def turkish_or_notice(report):
+    """The Turkish view, or a short notice when it cannot be written: the main list must not wait for a translation."""
+    try:
+        return turkish_markdown(report)
+    except (KeyError, TypeError, ValueError) as error:
+        print(f"::warning::Turkish pick list not written: {error}")
+        return ("# Günün tahmin listesi\n\nTürkçe liste bu kez hazırlanamadı. "
+                "Güncel liste: [İngilizce liste](target_picks.md).\n")
+
+
 def run(root, output, now=None):
     import pandas as pd
     from bbtahmin.check_delta import CheckReader
@@ -158,13 +168,11 @@ def run(root, output, now=None):
         now if now is not None else pd.Timestamp.now(tz="UTC"),
         read_looks(root / LOOKS, policy),
     )
-    # Rendered first: text that cannot be written correctly stops the run before any file.
-    turkish = turkish_markdown(report)
     output.mkdir(parents=True, exist_ok=True)
     (output / "target_picks.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     (output / "target_picks.md").write_text(list_markdown(report), encoding="utf-8")
-    (output / "target_picks.tr.md").write_text(turkish, encoding="utf-8")
+    (output / "target_picks.tr.md").write_text(turkish_or_notice(report), encoding="utf-8")
     return report
 
 

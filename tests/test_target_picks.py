@@ -12,7 +12,7 @@ from bbtahmin.target_picks import (LOOKS, _band, _rate, build_list, candidates, 
                                    wilson, write_looks)
 from scripts import evaluate_target_picks as evaluation
 from scripts import live_scorecard
-from scripts.target_picks import LEAGUE_NAMES, run, turkish_markdown
+from scripts.target_picks import LEAGUE_NAMES, run, turkish_markdown, turkish_or_notice
 
 REGISTERED = "2026-12-24T00:00:00+00:00"
 NOW = "2026-12-24T06:00:00+00:00"
@@ -709,7 +709,7 @@ def turkish_report(*rows, **extra):
 
 @pytest.mark.parametrize(("market", "pick", "text"), [
     ("winner", "home", "Ev kazanır"), ("winner", "away", "Konuk kazanır"), ("1x2", "draw", "beraberlik"),
-    ("double_chance", "1X", "ev sahibi kaybetmez"), ("double_chance", "X2", "deplasman kaybetmez"),
+    ("double_chance", "1X", "Ev kaybetmez"), ("double_chance", "X2", "Konuk kaybetmez"),
     ("double_chance", "12", "beraberlik olmaz"), ("over_under_2.5", "over", "2,5 gol üstü"),
     ("over_under_2.5", "under", "2,5 gol altı"), ("both_teams_score", "yes", "karşılıklı gol var"),
     ("both_teams_score", "no", "karşılıklı gol yok")])
@@ -757,7 +757,7 @@ def test_turkish_later_es1_group_and_its_picks_are_marked():
                       registered_at_utc=since)
     text = turkish_markdown(turkish_report(row, groups=[group]))
     assert "Ek kural, 1 Ocak 2027 03:00 (İstanbul)" in text and "İspanya La Liga çifte şans. Ayrı sayılır." in text
-    assert "ev sahibi kaybetmez · **%88** · ayrı sayılır" in text
+    assert "Ev kaybetmez · **%88** · ayrı sayılır" in text
 
 
 @pytest.mark.parametrize("change", [dict(market="handicap"), dict(pick="draw"), dict(league="XX1"),
@@ -771,3 +771,12 @@ def test_every_policy_league_has_a_turkish_name():
     published = load_policy(evaluation.ROOT / "docs/kanit/target_picks/policy.json")
     codes = {r["league"] for group in [published, *published.get("groups", [])] for r in group["rules"]}
     assert codes <= set(LEAGUE_NAMES)
+
+
+def test_turkish_failure_leaves_a_notice_instead_of_stopping_the_list(capsys):
+    good = turkish_report(turkish_row())
+    assert turkish_or_notice(good) == turkish_markdown(good)
+    assert "::warning::" not in capsys.readouterr().out
+    text = turkish_or_notice(turkish_report(turkish_row(league="XX")))
+    assert "target_picks.md" in text and "%88" not in text
+    assert "::warning::" in capsys.readouterr().out
