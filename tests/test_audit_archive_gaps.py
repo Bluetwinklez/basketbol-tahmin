@@ -105,3 +105,13 @@ def test_pick_list_first_and_marked(tmp_path):
     assert report["pick_list_leagues"] == ["TR1"]
     assert [r["league"] for r in report["rows"]] == ["TR1", "IT1"]
     assert report["rows"][0]["pick_list"] is True and report["rows"][1]["pick_list"] is False
+
+
+def test_markdown_leaves_out_seasons_without_a_gap():
+    from scripts.audit_archive_gaps import markdown
+    row = dict(league="AA1", season="2025-26", pick_list=True, past_games=2, final=2, missing=0,
+               first_missing=None, last_missing=None, postponed_or_cancelled=0)
+    gap = dict(row, league="BB1", final=1, missing=1, first_missing="2026-01-01", last_missing="2026-01-01")
+    text = markdown(dict(as_of="2026-12-22", cutoff_before="2026-12-15", rows=[row, gap], note="",
+                         totals=dict(past_games=4, final=3, missing=1, postponed_or_cancelled=0)))
+    assert "BB1" in text and "AA1" not in text

@@ -55,10 +55,13 @@ def run(root, as_of, policy_path):
 def markdown(report):
     lines = [f"# Archive gaps as of {report['as_of']}", "",
              f"Games dated before {report['cutoff_before']} (more than {GRACE_DAYS} days past) with no final score "
-             "after the licensed overlay. Pick-list leagues are marked and listed first.", "",
+             "after the licensed overlay. Pick-list leagues are marked and listed first. Seasons without a gap are only in the JSON. "
+             "A season that was abandoned, such as FR1 and NL1 2019-20, also shows as missing.", "",
              "| Pick list | League | Season | Past games | Final | Missing | First missing | Last missing | Postponed or cancelled |",
              "|---|---|---|---:|---:|---:|---|---|---:|"]
     for r in report["rows"]:
+        if not r["missing"] and not r["postponed_or_cancelled"]:
+            continue
         lines.append(f"| {'yes' if r['pick_list'] else ''} | {r['league']} | {r['season']} | {r['past_games']} | "
                      f"{r['final']} | {r['missing']} | {r['first_missing'] or ''} | {r['last_missing'] or ''} | "
                      f"{r['postponed_or_cancelled']} |")
