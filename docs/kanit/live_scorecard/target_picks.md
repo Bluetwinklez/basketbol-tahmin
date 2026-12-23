@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 23 Dec 2026 03:36 (Istanbul). 206 upcoming frozen forecasts checked, 49 picks.
+Generated 23 Dec 2026 11:32 (Istanbul). 216 upcoming frozen forecasts checked, 51 picks.
 
-By probability band: 75%–80%: 31, 80%–90%: 16, 90%–100%: 2.
+By probability band: 75%–80%: 33, 80%–90%: 16, 90%–100%: 2.
 
 The policy takes effect at 2026-12-24T00:00:00+00:00. Earlier games are not listed.
 
@@ -65,6 +65,8 @@ Stop rule: at every 200 settled listed picks, a rule with at least 30 of them an
 | Tue 29 Dec 23:00 | EN2 | Birmingham City FC – Cardiff City FC | Double chance: 12 | 78.5% | 78.5% [71.9%, 83.8%] | 181 |
 | Tue 29 Dec 23:15 | EN1 | Everton FC – Manchester City FC | Double chance: 12 | 75.4% | 78.2% [72.7%, 82.9%] | 248 |
 | Tue 29 Dec 23:15 | EN2 | Southampton FC – West Ham United FC | Double chance: 12 | 76.9% | 78.5% [71.9%, 83.8%] | 181 |
+| Wed 30 Dec 04:00 | NBA | Oklahoma City Thunder – Milwaukee Bucks | Winner: Oklahoma City Thunder | 79.5% | 82.7% [77.5%, 86.8%] | 254 |
+| Wed 30 Dec 08:05 | JP_B1 | Nagoya Diamond Dolphins – Shimane Susanoo Magic | Winner: Nagoya Diamond Dolphins | 75.2% | 80.3% [75.0%, 84.7%] | 254 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
 

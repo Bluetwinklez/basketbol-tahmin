@@ -1,6 +1,6 @@
 {
   "spec": "target-picks-v1",
-  "generated_at_utc": "2026-12-23T00:36:00.012562+00:00",
+  "generated_at_utc": "2026-12-23T08:32:31.290620+00:00",
   "registered_at_utc": "2026-12-24T00:00:00+00:00",
   "in_force": false,
   "minimum_probability": 0.75,
@@ -36,7 +36,7 @@
       "mean_probability": 0.8087543092808045
     }
   },
-  "upcoming_forecasts": 206,
+  "upcoming_forecasts": 216,
   "picks": [
     {
       "sport": "basketball",
@@ -1311,6 +1311,58 @@
       },
       "forecast_recorded_at_utc": "2026-12-22T20:15:38.816760+00:00",
       "forecast_sha256": "81d7d25a7e1c9f42ce3c3f1c912204e527a44b4cc9ab4d6d55dd0c031e6e56fe"
+    },
+    {
+      "sport": "basketball",
+      "league": "NBA",
+      "event_id": "401910216",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "start_istanbul": "2026-12-30T04:00:00+03:00",
+      "home": "Oklahoma City Thunder",
+      "away": "Milwaukee Bucks",
+      "market": "winner",
+      "pick": "home",
+      "model_probability": 0.7952776059500382,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 254,
+        "hits": 210,
+        "hit_rate": 0.8267716535433071,
+        "ci95": [
+          0.7754546270532428,
+          0.8683518451845609
+        ],
+        "mean_probability": 0.811076981328936
+      },
+      "forecast_recorded_at_utc": "2026-12-23T08:30:41.078658+00:00",
+      "forecast_sha256": "7f5300c5230f134ad43fada577b58968c47d597dd0af8e84af711de02ee282f6"
+    },
+    {
+      "sport": "basketball",
+      "league": "JP_B1",
+      "event_id": "JP_B1_506725",
+      "start_utc": "2026-12-30T05:05:00+00:00",
+      "start_istanbul": "2026-12-30T08:05:00+03:00",
+      "home": "名古屋D",
+      "away": "島根",
+      "market": "winner",
+      "pick": "home",
+      "model_probability": 0.7520040330068992,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 254,
+        "hits": 204,
+        "hit_rate": 0.8031496062992126,
+        "ci95": [
+          0.7498903181028481,
+          0.8473759272261986
+        ],
+        "mean_probability": 0.8265660029604308
+      },
+      "forecast_recorded_at_utc": "2026-12-23T08:30:22.177935+00:00",
+      "forecast_sha256": "b27c58814bf1da79844668043966bd063e61e963ee1d6501be3fc24b494d32e8"
     }
   ],
   "withheld": [],

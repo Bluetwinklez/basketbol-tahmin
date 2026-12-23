@@ -1,0 +1,178 @@
+# Günün tahmin listesi
+
+Hazırlanma: 23 Aralık 2026 11:32 (İstanbul)
+
+**51 tahmin** · %75–80: 33 · %80–90: 16 · %90–100: 2
+
+Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
+
+Liste başlangıcı: 24 Aralık 2026 03:00 (İstanbul). Daha önce başlayan maçlar listelenmez.
+
+Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonuçlar: [karne](scorecard.md).
+
+Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya La Liga çifte şans. Ayrı sayılır.
+
+## 25 Aralık Cuma
+
+**18:30** · Adriyatik Ligi (ABA) · Dubai Basketball – Bosna BH Telecom\
+Dubai Basketball kazanır · **%88**
+
+**19:00** · Basketbol Süper Ligi · Bahçeşehir Koleji – Trabzonspor\
+Bahçeşehir Koleji kazanır · **%76**
+
+## 26 Aralık Cumartesi
+
+**07:05** · Japonya B.PREMIER · Shinshu Brave Warriors – Nagasaki Velca\
+Nagasaki Velca kazanır · **%76**
+
+**07:05** · Japonya B.ONE · Niigata Albirex BB – Tokyo Hachioji Bee Trains\
+Niigata Albirex BB kazanır · **%76**
+
+**07:10** · Japonya B.PREMIER · Shimane Susanoo Magic – Saga Ballooners\
+Shimane Susanoo Magic kazanır · **%77**
+
+**08:05** · Japonya B.PREMIER · Altiri Chiba – Alvark Tokyo\
+Alvark Tokyo kazanır · **%89**
+
+**08:05** · Japonya B.PREMIER · Nagoya Diamond Dolphins – Osaka Evessa\
+Nagoya Diamond Dolphins kazanır · **%92**
+
+**09:05** · Japonya B.PREMIER · Yokohama B-Corsairs – Sendai 89ers\
+Sendai 89ers kazanır · **%87**
+
+**09:05** · Japonya B.ONE · Fukushima Firebonds – Koshigaya Alphas\
+Koshigaya Alphas kazanır · **%81**
+
+**13:00** · Basketbol Süper Ligi · Yukatel Denizli Basket – Fenerbahçe Tarfin\
+Fenerbahçe Tarfin kazanır · **%77**
+
+**15:30** · İngiltere Championship · Bolton Wanderers FC – Burnley FC\
+beraberlik olmaz · **%77**
+
+**18:00** · Adriyatik Ligi (ABA) · U-BT Cluj-Napoca – Partizan Mozzart Bet\
+Partizan Mozzart Bet kazanır · **%79**
+
+**18:00** · İngiltere Premier Lig · Ipswich Town FC – Brentford FC\
+beraberlik olmaz · **%78**
+
+**18:00** · İngiltere Championship · West Ham United FC – Norwich City FC\
+beraberlik olmaz · **%78**
+
+**18:00** · İngiltere Championship · Cardiff City FC – Millwall FC\
+beraberlik olmaz · **%76**
+
+**18:00** · İngiltere Championship · Wolverhampton Wanderers FC – Swansea City AFC\
+Wolverhampton Wanderers FC kaybetmez · **%77**
+
+**18:00** · İngiltere Championship · Portsmouth FC – Watford FC\
+Portsmouth FC kaybetmez · **%77**
+
+**18:00** · İngiltere Championship · Queens Park Rangers FC – Bristol City FC\
+Queens Park Rangers FC kaybetmez · **%77**
+
+**18:00** · Basketbol Süper Ligi · Beşiktaş Fuzul – Biotekno Körfez Basket\
+Beşiktaş Fuzul kazanır · **%76**
+
+**20:30** · Adriyatik Ligi (ABA) · Budućnost VOLI – FMP MrBit\
+Budućnost VOLI kazanır · **%89**
+
+**23:00** · İngiltere Premier Lig · Newcastle United FC – Manchester City FC\
+beraberlik olmaz · **%76**
+
+## 27 Aralık Pazar
+
+**07:05** · Japonya B.ONE · Niigata Albirex BB – Tokyo Hachioji Bee Trains\
+Niigata Albirex BB kazanır · **%76**
+
+**07:35** · Japonya B.PREMIER · Shimane Susanoo Magic – Saga Ballooners\
+Shimane Susanoo Magic kazanır · **%76**
+
+**07:35** · Japonya B.ONE · Fukushima Firebonds – Koshigaya Alphas\
+Koshigaya Alphas kazanır · **%81**
+
+**08:05** · Japonya B.PREMIER · Altiri Chiba – Alvark Tokyo\
+Alvark Tokyo kazanır · **%89**
+
+**08:05** · Japonya B.PREMIER · Nagoya Diamond Dolphins – Osaka Evessa\
+Nagoya Diamond Dolphins kazanır · **%92**
+
+**09:05** · Japonya B.PREMIER · Yokohama B-Corsairs – Sendai 89ers\
+Sendai 89ers kazanır · **%87**
+
+**09:05** · Japonya B.PREMIER · Shinshu Brave Warriors – Nagasaki Velca\
+Nagasaki Velca kazanır · **%76**
+
+**09:05** · Japonya B.ONE · Earthfriends Tokyo Z – Tokyo United BC\
+Tokyo United BC kazanır · **%76**
+
+**17:00** · İngiltere Premier Lig · Coventry City FC – Chelsea FC\
+beraberlik olmaz · **%78**
+
+**18:30** · Portekiz Ligi · CD Santa Clara – CF Estrela da Amadora\
+CD Santa Clara kaybetmez · **%75**
+
+**19:30** · İngiltere Premier Lig · Manchester United FC – Nottingham Forest FC\
+beraberlik olmaz · **%75**
+
+**20:00** · Adriyatik Ligi (ABA) · Spartak Office Shoes – Mega Superbet\
+Spartak Office Shoes kazanır · **%82**
+
+**21:00** · Adriyatik Ligi (ABA) · Cedevita Olimpija – HKK Široki TT Kabeli\
+Cedevita Olimpija kazanır · **%80**
+
+**22:00** · İngiltere Premier Lig · Crystal Palace FC – Arsenal FC\
+Arsenal FC kaybetmez · **%80**
+
+## 28 Aralık Pazartesi
+
+**21:00** · Portekiz Ligi · CS Marítimo – Sporting Clube de Braga\
+Sporting Clube de Braga kaybetmez · **%78**
+
+**23:45** · Portekiz Ligi · FC Porto – CD Nacional\
+FC Porto kaybetmez · **%88**
+
+## 29 Aralık Salı
+
+**02:05** · Arjantin Basketbol Ligi · FERRO – SAN LORENZO\
+FERRO kazanır · **%77**
+
+**03:00** · Arjantin Basketbol Ligi · RACING (CH) – ARGENTINO (J)\
+RACING (CH) kazanır · **%78**
+
+**22:00** · EuroLeague · Hapoel IBI Tel Aviv – Maccabi Rapyd Tel Aviv\
+Hapoel IBI Tel Aviv kazanır · **%80**
+
+**22:45** · İngiltere Championship · Middlesbrough FC – Bolton Wanderers FC\
+Middlesbrough FC kaybetmez · **%81**
+
+**22:45** · İngiltere Championship · Swansea City AFC – Queens Park Rangers FC\
+beraberlik olmaz · **%75**
+
+**22:45** · İngiltere Championship · Norwich City FC – Charlton Athletic FC\
+Norwich City FC kaybetmez · **%80**
+
+**22:45** · İngiltere Championship · Burnley FC – Lincoln City FC\
+beraberlik olmaz · **%76**
+
+**22:45** · İngiltere Championship · Watford FC – Wolverhampton Wanderers FC\
+Wolverhampton Wanderers FC kaybetmez · **%75**
+
+**22:45** · İngiltere Championship · West Bromwich Albion FC – Preston North End FC\
+West Bromwich Albion FC kaybetmez · **%81**
+
+**23:00** · İngiltere Championship · Birmingham City FC – Cardiff City FC\
+beraberlik olmaz · **%78**
+
+**23:15** · İngiltere Premier Lig · Everton FC – Manchester City FC\
+beraberlik olmaz · **%75**
+
+**23:15** · İngiltere Championship · Southampton FC – West Ham United FC\
+beraberlik olmaz · **%76**
+
+## 30 Aralık Çarşamba
+
+**04:00** · NBA · Oklahoma City Thunder – Milwaukee Bucks\
+Oklahoma City Thunder kazanır · **%79**
+
+**08:05** · Japonya B.PREMIER · Nagoya Diamond Dolphins – Shimane Susanoo Magic\
+Nagoya Diamond Dolphins kazanır · **%75**
