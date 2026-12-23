@@ -1,0 +1,147 @@
+{
+  "added": {
+    "candidate": {
+      "brier": 0.2363755690917656,
+      "correct": 3.0,
+      "log_loss": 0.66347587218387
+    },
+    "reference": {
+      "brier": 0.22777316832212993,
+      "correct": 3.0,
+      "log_loss": 0.6496920123456165
+    }
+  },
+  "board_capture_utc": "2026-12-23T04:46:42.537996994Z",
+  "board_sha256": "95390853cc36a51681da9efd5ada01fded1f757ce38042bc7b2425f8c630abe5",
+  "date": "2026-12-22",
+  "epoch": {
+    "candidate": {
+      "brier": 0.23386660691333425,
+      "correct": 25,
+      "log_loss": 0.6519456439709586,
+      "n": 44
+    },
+    "reference": {
+      "brier": 0.23338135878848398,
+      "correct": 26,
+      "log_loss": 0.6522311900806437,
+      "n": 44
+    }
+  },
+  "ledger_sha256": "af5dbd9a9e5ff9b5c79fdaed6a6b69501922c582b250f21040eb09c9e95bc621",
+  "main": "e905ae7c05b37d4442014987c6509aad7c828f15",
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "n_registered": 114,
+  "prior_sha256": "0ca7c5b25828481c67ff46752f460ff7e6f260c22003f935929d2faa18c233c3",
+  "research_only": true,
+  "rows": [
+    {
+      "already_in_main_ledger": false,
+      "candidate": {
+        "brier": 0.2250196945266183,
+        "correct": 1,
+        "log_loss": 0.643143293107547
+      },
+      "detail_capture_utc": "2026-12-23T04:46:33.923495535Z",
+      "event_id": "ARG_LNB_0528cee7c8bb43dd6bfa0a73",
+      "main_status": "pending",
+      "match_local_date": "2026-12-22",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v24TmBHIylPdOaHazAmk5NuErVDWAJaphC_lDALtdPXF-QjvcRTptHzw==/san-martin-c-vs-la-union-fsa",
+      "periods": 4,
+      "reference": {
+        "brier": 0.1807120276492512,
+        "correct": 1,
+        "log_loss": 0.5535632942792929
+      },
+      "reference_sha256": "fd9998c653b3af6dd1fe47a945fc68a2e0fb27db40acd9ba767f903392664384",
+      "scheduled_tip_utc": "2026-12-23T00:30:00+00:00",
+      "scores": [
+        78,
+        65
+      ],
+      "source_sha256": "36c9898a79a5b5e818ed100179234ace7d0ea76017098dbc9ba31972b24b91c6",
+      "terminal_closure_pairs": 1
+    },
+    {
+      "already_in_main_ledger": false,
+      "candidate": {
+        "brier": 0.04008695250221202,
+        "correct": 1,
+        "log_loss": 0.2234151672575225
+      },
+      "detail_capture_utc": "2026-12-23T04:46:33.993147327Z",
+      "event_id": "ARG_LNB_565f26fd065a2775aef79fbb",
+      "main_status": "pending",
+      "match_local_date": "2026-12-22",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2SHYvmTk0CbPH-4koNeDb7iaFsugkUCDzWSAcmrcA3_RFhM15_PJFiA==/penarol-mdp-vs-argentino-j",
+      "periods": 4,
+      "reference": {
+        "brier": 0.0289705346295761,
+        "correct": 1,
+        "log_loss": 0.18657940260736247
+      },
+      "reference_sha256": "830d2df31237b1e131bb0c75fba127933b04daf7ad9a09779b259c56d19042e6",
+      "scheduled_tip_utc": "2026-12-23T00:00:00+00:00",
+      "scores": [
+        85,
+        76
+      ],
+      "source_sha256": "5d4030ef3533b365765b2882a0826425f3264b7c8e1b00cc7d1c7933a3bba26c",
+      "terminal_closure_pairs": 2
+    },
+    {
+      "already_in_main_ledger": false,
+      "candidate": {
+        "brier": 0.5169004428875229,
+        "correct": 0,
+        "log_loss": 1.2692507515801488
+      },
+      "detail_capture_utc": "2026-12-23T04:46:33.847211932Z",
+      "event_id": "ARG_LNB_71dce49dc9c0bad69da97053",
+      "main_status": "pending",
+      "match_local_date": "2026-12-22",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2eIs3lhSTjyDKt4zoAOGjy2Wew2ev7xUj5jklM-aJ7ExXAI2B-8KBLw==/lanus-vs-san-lorenzo",
+      "periods": 4,
+      "reference": {
+        "brier": 0.5736665399639532,
+        "correct": 0,
+        "log_loss": 1.416373337975462
+      },
+      "reference_sha256": "bc2316ba2cd497299e744136069434329e3ae62418f7669a7cbb4a23ff8bc1b6",
+      "scheduled_tip_utc": "2026-12-23T01:05:00+00:00",
+      "scores": [
+        67,
+        69
+      ],
+      "source_sha256": "80193017e393f9c41d7e3dc14a14c57a870138f58846573009613ccaee2ba456",
+      "terminal_closure_pairs": 1
+    },
+    {
+      "already_in_main_ledger": false,
+      "candidate": {
+        "brier": 0.16349518645070915,
+        "correct": 1,
+        "log_loss": 0.518094276790262
+      },
+      "detail_capture_utc": "2026-12-23T04:46:33.929594285Z",
+      "event_id": "ARG_LNB_dd06174872334762b2d7a823",
+      "main_status": "pending",
+      "match_local_date": "2026-12-22",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2QJY36KRgru7geLPJufbN9DBLtItDt5y_9D9SfonADHuZmcwX7qZP-w==/independiente-o-vs-platense",
+      "periods": 4,
+      "reference": {
+        "brier": 0.12774357104573922,
+        "correct": 1,
+        "log_loss": 0.4422520145203488
+      },
+      "reference_sha256": "230ba1b5b40cef4aee4f51772be1a0ce87f7eb5ad2ae2cdff2b14c6ebcc1eb62",
+      "scheduled_tip_utc": "2026-12-23T00:00:00+00:00",
+      "scores": [
+        75,
+        73
+      ],
+      "source_sha256": "f54ee01872bebbdfd4170730ea14d37afd6a584afdbece7771a88bf3f38157c0",
+      "terminal_closure_pairs": 2
+    }
+  ]
+}
