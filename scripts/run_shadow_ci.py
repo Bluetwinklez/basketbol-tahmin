@@ -3,6 +3,10 @@
 import os
 from pathlib import Path
 
+ROOT = Path("data/improvement_shadow")
+# A shadow check is large and changes slowly, so a fresh full check pays off early.
+MAX_SHARE = .1
+
 
 def render_summary(report):
     experiment_id = report["experiment_id"]
@@ -43,12 +47,27 @@ def render_summary(report):
     return "\n".join(lines) + "\n"
 
 
+def run_and_compact(run, root=ROOT):
+    """Run the cycle, then store the check it wrote as a difference from the one before."""
+    from bbtahmin.check_delta import compact
+
+    before = set((root / "checks").glob("*.json"))
+    report = run(root)
+    written = set((root / "checks").glob("*.json")) - before
+    try:
+        for path in written:
+            compact(path, max(before, default=None), MAX_SHARE)
+    except Exception as exc:  # The full check is already saved and stays valid.
+        print(f"::warning::Shadow check kept in full: {type(exc).__name__}: {exc}")
+    return report
+
+
 def main():
     # The cycle's file hash is part of the frozen experiment identity. Keep
     # Actions presentation here so report changes preserve the active cohort.
     from scripts.run_shadow_cycle import run
 
-    summary = render_summary(run())
+    summary = render_summary(run_and_compact(run))
     print(summary, end="")
     if summary_path := os.getenv("GITHUB_STEP_SUMMARY"):
         with Path(summary_path).open("a", encoding="utf-8") as output:

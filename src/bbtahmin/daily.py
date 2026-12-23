@@ -16,6 +16,7 @@ from uuid import uuid4
 import pandas as pd
 
 from .atomic import create_exclusive
+from .check_delta import CheckReader, difference
 from .prospective import NEUTRAL_EURO_REASON, freeze, settle, unsupported_euro_neutral, verify
 from .quality import timestamp
 
@@ -250,8 +251,9 @@ def older_results(known, results):
 def recorded_finals(root):
     """Earliest final of each frozen game in the append-only checks."""
     finals = {}
+    reader = CheckReader()
     for path in sorted(root.glob('check_*.json')):
-        for batch in json.loads(path.read_text(encoding='utf8'))['settlements']:
+        for batch in reader.read(path)['settlements']:
             for game in batch['games']:
                 if game['status'] != 'final':
                     continue
@@ -481,6 +483,8 @@ def run(leagues=LEAGUES, output='rapor/daily', update=False, hours=48, threshold
 
 def write_check(root, stamp, report):
     payload = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)
+    # Most of a check repeats the one before it; store only the difference when that is much smaller.
+    payload = difference(max(root.glob('check_*.json'), default=None), report) or payload
     path = root / f'check_{stamp}.json'
     try:
         create_exclusive(path, payload)

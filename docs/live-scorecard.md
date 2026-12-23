@@ -24,7 +24,7 @@ Pass `--output PATH` to generate both reports in a separate directory.
 
 ### Inputs
 
-- **Basketball settlement checks:** `data/basketball_ledger/check_*.json` (`spec: "daily-research-v1"`).
+- **Basketball settlement checks:** `data/basketball_ledger/check_*.json` (`spec: "daily-research-v1"`). Most are stored as `check-delta-v1`: only what changed since the full check named in `base`. Read both forms with `bbtahmin.check_delta.CheckReader`, and never remove a full check. `data/improvement_shadow/checks/` uses the same format.
 - **Basketball frozen forecasts:** `data/basketball_ledger/forecasts/*.json` (`spec: "prospective-v1"`), plus any JSON files under `data/argentina_ledger/forecasts/` and `docs/kanit/prospective/` referenced by a settlement batch's `record` path in `check_*.json`.
 - **Football frozen forecasts:** `data/football_ledger/forecasts/*.json` (`spec: "football-prospective-v1"`).
 - **Football daily report:** `data/football_ledger/latest.json` (`spec: "football-daily-v1"`, optional if absent).

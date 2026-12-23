@@ -12,6 +12,7 @@ def _read(path):
 
 def run(root, output, now=None):
     import pandas as pd
+    from bbtahmin.check_delta import CheckReader
     from bbtahmin.target_picks import LOOKS, build_list, list_markdown, load_policy, read_looks
 
     basketball, football = root / "data/basketball_ledger", root / "data/football_ledger"
@@ -21,7 +22,7 @@ def run(root, output, now=None):
     report = build_list(
         policy,
         [_read(path) for path in sorted((basketball / "forecasts").glob("*.json"))],
-        _read(checks[-1]) if checks else None,
+        CheckReader().read(checks[-1]) if checks else None,
         [_read(path) for path in sorted((football / "forecasts").glob("*.json"))],
         _read(football_report) if football_report.exists() else None,
         now if now is not None else pd.Timestamp.now(tz="UTC"),
