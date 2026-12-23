@@ -86,6 +86,13 @@ jobs:
         if: always() && steps.collect.outcome != 'skipped'
         continue-on-error: true
         run: python -m scripts.run_shadow_ci
+      # The experiment is research only, so its failure must not hold back published forecasts.
+      - name: Restore the published paired experiment after a failed shadow step
+        id: shadow_restore
+        if: always() && steps.collect.outcome != 'skipped' && steps.shadow.outcome != 'success'
+        run: |
+          git checkout HEAD -- data/improvement_shadow
+          git clean -fdq -- data/improvement_shadow
       - name: Freeze and settle the Ligue 1 Davidson–Elo shadow test
         id: ligue1_shadow
         if: always() && steps.collect.outcome != 'skipped'
@@ -162,7 +169,7 @@ jobs:
         run: python scripts/target_picks.py --output "$RUNNER_TEMP/target-picks"
       - name: Preserve data and earliest forecasts even on partial failure
         id: persist
-        if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && steps.shadow.outcome == 'success' && (steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')
+        if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && (steps.shadow.outcome == 'success' || steps.shadow_restore.outcome == 'success') && (steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')
         env:
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
           TARGET_PICKS_OUTCOME: ${{ steps.target_picks.outcome }}

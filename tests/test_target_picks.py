@@ -844,5 +844,7 @@ def test_workflow_lists_basketball_when_football_fails_and_skips_only_the_daily_
     restored = "(steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')"
     assert all(restored in steps[name] for name in ("scorecard", "target_picks", "persist"))
     assert "steps.football.outcome != 'success'" in steps["football_restore"]
+    assert "steps.shadow.outcome != 'success'" in steps["shadow_restore"]
+    assert "(steps.shadow.outcome == 'success' || steps.shadow_restore.outcome == 'success')" in steps["persist"]
     assert "github.event.schedule == '30 6 * * *'" in steps["recent"] and "|| recent=0" in steps["recent"]
     assert "needs.gate.outputs.needed != 'false'" in text
