@@ -12,7 +12,7 @@ from bbtahmin.target_picks import (LOOKS, _band, _rate, build_list, candidates, 
                                    wilson, write_looks)
 from scripts import evaluate_target_picks as evaluation
 from scripts import live_scorecard
-from scripts.target_picks import run
+from scripts.target_picks import LEAGUE_NAMES, run, turkish_markdown
 
 REGISTERED = "2026-12-24T00:00:00+00:00"
 NOW = "2026-12-24T06:00:00+00:00"
@@ -288,6 +288,7 @@ def test_script_writes_both_files(tmp_path):
     assert len(run(tmp_path, tmp_path / "out", now=NOW)["picks"]) == 1
     assert json.loads((tmp_path / "out/target_picks.json").read_text(encoding="utf-8"))["spec"] == "target-picks-v1"
     assert "Home 1" in (tmp_path / "out/target_picks.md").read_text(encoding="utf-8")
+    assert "Home 1 – Away" in (tmp_path / "out/target_picks.tr.md").read_text(encoding="utf-8")
 
 
 STOP = dict(look_every=4, min_picks=3, upper_bound_below=.75)
@@ -693,3 +694,80 @@ def test_published_es1_double_chance_needs_no_existing_rule_met():
     assert listed(january, (.8, .1, .1)) == ["1x2"]
     assert listed(january, (.5, .3, .2), over=.8) == ["over_under_2.5"]
     assert listed("2026-12-31T23:59:59+00:00", (.5, .3, .2)) == []
+
+
+def turkish_row(event="1", start="2026-12-25T15:30:00+00:00", market="winner", pick="home",
+                probability=.8844, league="TR_BSL", **extra):
+    return dict(sport="basketball", league=league, event_id=event, start_utc=start, home="Ev", away="Konuk",
+                market=market, pick=pick, model_probability=probability, **extra)
+
+
+def turkish_report(*rows, **extra):
+    return dict(dict(generated_at_utc="2026-12-25T00:36:00+00:00", registered_at_utc=REGISTERED, in_force=True,
+                     picks=list(rows), withheld=[], suspended=[], record=None), **extra)
+
+
+@pytest.mark.parametrize(("market", "pick", "text"), [
+    ("winner", "home", "Ev kazanır"), ("winner", "away", "Konuk kazanır"), ("1x2", "draw", "beraberlik"),
+    ("double_chance", "1X", "ev sahibi kaybetmez"), ("double_chance", "X2", "deplasman kaybetmez"),
+    ("double_chance", "12", "beraberlik olmaz"), ("over_under_2.5", "over", "2,5 gol üstü"),
+    ("over_under_2.5", "under", "2,5 gol altı"), ("both_teams_score", "yes", "karşılıklı gol var"),
+    ("both_teams_score", "no", "karşılıklı gol yok")])
+def test_turkish_pick_words(market, pick, text):
+    result = turkish_markdown(turkish_report(turkish_row(market=market, pick=pick)))
+    assert f"\n{text} · **%88**\n" in result
+
+
+def test_turkish_layout_sorts_by_kickoff_under_istanbul_days():
+    rows = [turkish_row("late", "2026-12-26T12:00:00+00:00"),
+            # 22:30 UTC on the 25th is already the 26th in Istanbul.
+            turkish_row("night", "2026-12-25T22:30:00+00:00", probability=.7999999999999999),
+            turkish_row("first", probability=.95)]
+    before = copy.deepcopy(turkish_report(*rows))
+    report = copy.deepcopy(before)
+    text = turkish_markdown(report)
+    assert report == before and turkish_markdown(report) == text
+    assert "Hazırlanma: 25 Aralık 2026 03:36 (İstanbul)" in text
+    assert "**3 tahmin** · %75–80: 0 · %80–90: 2 · %90–100: 1" in text
+    assert "## 25 Aralık Cuma\n\n**18:30** · Basketbol Süper Ligi · Ev – Konuk\\\nEv kazanır · **%95**" in text
+    assert text.index("**18:30**") < text.index("## 26 Aralık Cumartesi") < text.index("**01:30**")
+    assert text.index("**01:30**") < text.index("**15:00**")
+    assert text.count("Bahis tavsiyesi değildir") == 1 and "|" not in text
+    assert "[karne](scorecard.md)" in text and "Canlı kayıt" not in text
+
+
+def test_turkish_empty_list_live_record_and_start():
+    live = dict(n=413, hits=339, hit_rate=339 / 413)
+    text = turkish_markdown(turkish_report(in_force=False, record=dict(live=live)))
+    assert "**0 tahmin**" in text and "listelenecek tahmin yok" in text and "## " not in text
+    assert "339/413 tuttu (%82)" in text and "geriye dönük" in text
+    assert "Liste başlangıcı: 24 Aralık 2026 03:00 (İstanbul)" in text
+
+
+def test_turkish_held_picks_say_why():
+    text = turkish_markdown(turkish_report(withheld=[turkish_row(league="ABA")]))
+    assert "Bekletilen: 1 maç." in text and "program kontrolü maçı doğrulayamadı" in text
+    assert "- 25 Aralık 18:30 · Adriyatik Ligi (ABA) · Ev – Konuk" in text
+
+
+def test_turkish_later_es1_group_and_its_picks_are_marked():
+    since = "2027-01-01T00:00:00+00:00"
+    group = dict(registered_at_utc=since, rules=[dict(league="ES1", market="double_chance")], suspended=[])
+    row = turkish_row(league="ES1", market="double_chance", pick="1X", start="2027-01-02T15:00:00+00:00",
+                      registered_at_utc=since)
+    text = turkish_markdown(turkish_report(row, groups=[group]))
+    assert "Ek kural, 1 Ocak 2027 03:00 (İstanbul)" in text and "İspanya La Liga çifte şans. Ayrı sayılır." in text
+    assert "ev sahibi kaybetmez · **%88** · ayrı sayılır" in text
+
+
+@pytest.mark.parametrize("change", [dict(market="handicap"), dict(pick="draw"), dict(league="XX1"),
+                                    dict(probability=1.2), dict(probability=float("nan"))])
+def test_turkish_unknown_values_raise(change):
+    with pytest.raises(ValueError):
+        turkish_markdown(turkish_report(turkish_row(**change)))
+
+
+def test_every_policy_league_has_a_turkish_name():
+    published = load_policy(evaluation.ROOT / "docs/kanit/target_picks/policy.json")
+    codes = {r["league"] for group in [published, *published.get("groups", [])] for r in group["rules"]}
+    assert codes <= set(LEAGUE_NAMES)
