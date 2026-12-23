@@ -33,6 +33,7 @@ PICK_TEXTS = {
 }
 STATE_TEXTS = {"hit": "✅ tuttu", "miss": "❌ tutmadı", "pending": "⏳ sonuç bekliyor",
                "excluded": "➖ sayılmadı (sonuç doğrulanamadı ya da maç incelemede)"}
+SECOND_LIST = "İkinci liste (%70–75)"
 # A football report older than this no longer confirms a fixture; same limit as check_freshness.py.
 FOOTBALL_REPORT_HOURS = 36
 MARKET_TEXTS = {"winner": "maç kazananı", "1x2": "maç sonucu", "double_chance": "çifte şans",
@@ -98,9 +99,9 @@ def turkish_markdown(report):
         return lines
 
     def tally(rows):
-        """Hits of the settled main-list picks of one day; later rules are counted apart."""
-        done = [row["state"] == "hit" for row in rows
-                if row.get("state") in ("hit", "miss") and "registered_at_utc" not in row]
+        """Hits of the settled picks of one list; the first list leaves out rules that are counted apart."""
+        done = [row["state"] == "hit" for row in rows if row.get("state") in ("hit", "miss")
+                and ("registered_at_utc" not in row or "maximum_probability" in row)]
         return f" · {sum(done)}/{len(done)} tuttu" if done else ""
 
     def record(total):
@@ -112,7 +113,7 @@ def turkish_markdown(report):
         start = local(row["start_utc"])
         text = _known(PICK_TEXTS, (row["market"], row["pick"]), "pick")
         text = text.format(home=team(row, "home"), away=team(row, "away"))
-        apart = " · ayrı sayılır" if "registered_at_utc" in row else ""
+        apart = " · ayrı sayılır" if "registered_at_utc" in row and "maximum_probability" not in row else ""
         # The trailing backslash is a Markdown line break.
         lines = [f"**{start:%H:%M}** · {league(row['league'])} · {match(row)}\\",
                  f"{text} · **{percent(row['model_probability'])}**{apart}"]
@@ -122,7 +123,9 @@ def turkish_markdown(report):
             lines.append(f"{_known(STATE_TEXTS, row['state'], 'state')}{score}")
         return lines
 
-    picks = report["picks"]
+    # The second list has its own section below, so every count above it is the first list's.
+    picks = [row for row in report["picks"] if "maximum_probability" not in row]
+    second_picks = [row for row in report["picks"] if "maximum_probability" in row]
     bands = [_band(row["model_probability"]) for row in picks]
     summary = [f"**{len(picks)} tahmin**"]
     for label, lower, upper in PROBABILITY_BANDS:
@@ -137,12 +140,15 @@ def turkish_markdown(report):
         lines += ["", f"**Listenin başından beri: {record(results['totals'][0])}**"]
         for total in results["totals"][1:]:
             if total["n"]:
-                lines += ["", f"Ek kural ({moment(total['registered_at_utc'])} sonrası, ayrı): {record(total)}"]
+                name = (SECOND_LIST if "maximum_probability" in total
+                        else f"Ek kural ({moment(total['registered_at_utc'])} sonrası, ayrı)")
+                lines += ["", f"{name}: {record(total)}"]
     elif "results" in report:
         lines += ["", "Biten maçların sonuçları bu kez hazırlanamadı. Sayılar için: [karne](scorecard.md)."]
     # The day the list was written, not the day it is read, so the heading always carries its date.
     today = local(report["generated_at_utc"]).date()
-    finished = results["picks"] if results else []
+    finished = [row for row in (results["picks"] if results else []) if "maximum_probability" not in row]
+    second_finished = [row for row in (results["picks"] if results else []) if "maximum_probability" in row]
     current = [row for row in [*finished, *picks] if local(row["start_utc"]).date() == today]
     if picks or finished:
         lines += ["", f"## Bugün · {day_name(today)}{tally(current)}"]
@@ -158,6 +164,14 @@ def turkish_markdown(report):
         lines += by_day(upcoming)
     elif not picks:
         lines += ["", "Şu anda listelenecek tahmin yok."]
+    if second_picks or second_finished:
+        lines += ["", f"## {SECOND_LIST}", "", "Ana listeden daha zayıf tahminler: geçmişte yaklaşık %73'ü tuttu. "
+                  "Ana listenin isabetine katılmaz."]
+        if second_picks:
+            lines += by_day(second_picks, "###")
+        if second_finished:
+            lines += ["", f"### Biten maçlar{tally(second_finished)}",
+                      *by_day(second_finished, "####", newest_first=True)]
     lines += ["", "---"]
     if not report["in_force"]:
         lines += ["", f"Liste başlangıcı: {moment(report['registered_at_utc'])} (İstanbul). "
@@ -171,7 +185,8 @@ def turkish_markdown(report):
     for group in report.get("groups", []):
         rules = ", ".join(f"{league(row['league'])} {_known(MARKET_TEXTS, row['market'], 'market')}"
                           for row in group["rules"])
-        lines += ["", f"Ek kural, {moment(group['registered_at_utc'])} (İstanbul) ve sonrasındaki maçlar için: "
+        name = SECOND_LIST if "maximum_probability" in group else "Ek kural"
+        lines += ["", f"{name}, {moment(group['registered_at_utc'])} (İstanbul) ve sonrasındaki maçlar için: "
                   f"{rules}. Ayrı sayılır."]
     stopped = [*report.get("suspended", []),
                *(row for group in report.get("groups", []) for row in group["suspended"])]
