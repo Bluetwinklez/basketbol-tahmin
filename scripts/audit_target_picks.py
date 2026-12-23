@@ -183,6 +183,22 @@ def _sum_failures(source, section):
     return failures
 
 
+def _page_failures(page, counted):
+    """Finished picks on the published page must agree with the scorecard's own counting."""
+    failures = []
+    for row in page["picks"]:
+        key = row["sport"], row["league"], row["event_id"]
+        if row["state"] not in ("hit", "miss"):
+            continue
+        own = counted.get(key)
+        if own is None:
+            failures.append(f"{_name(key)} is shown as {row['state']} on the page but is not counted")
+        elif ((row["state"] == "hit"), row["market"], row["pick"], row["home_score"], row["away_score"]) != (
+                bool(own["hit"]), own["market"], own["pick"], *own["score"]):
+            failures.append(f"{_name(key)} is shown differently on the page than it is counted")
+    return failures
+
+
 def audit(root, now=None):
     root = Path(root).resolve()
     now = timestamp(now if now is not None else pd.Timestamp.now(tz="UTC"))
@@ -282,6 +298,17 @@ def audit(root, now=None):
         old = [(g["total"]["n"], g["total"]["hits"]) for g in (published, *published.get("groups", []))]
         if old != [(t["n"], t["hits"]) for t in totals]:
             notes.append(f"Committed scorecard totals (n, hits) {old} differ from the ledgers now; it may be stale.")
+    page = history[-1][2].get("results")
+    if page:
+        failures += _page_failures(page, counted)
+        page_totals = [(t["n"], t["hits"]) for t in page["totals"]]
+        if published is not None and page_totals != old:
+            notes.append(f"Page totals (n, hits) {page_totals} differ from the committed scorecard {old}; "
+                         "one of the two was not written in the last run.")
+        elif published is not None:
+            notes.append(f"Page totals equal the committed scorecard: {page_totals}.")
+    elif "results" in history[-1][2]:
+        notes.append("The last published page has no results; that step failed.")
     if not any(t["n"] for t in totals):
         notes.append("No settled listed or counted picks yet, so no hit has been checked.")
 

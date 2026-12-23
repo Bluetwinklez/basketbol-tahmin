@@ -31,6 +31,10 @@ PICK_TEXTS = {
     ("over_under_2.5", "over"): "2,5 gol üstü", ("over_under_2.5", "under"): "2,5 gol altı",
     ("both_teams_score", "yes"): "karşılıklı gol var", ("both_teams_score", "no"): "karşılıklı gol yok",
 }
+STATE_TEXTS = {"hit": "✅ tuttu", "miss": "❌ tutmadı", "pending": "⏳ sonuç bekliyor",
+               "excluded": "➖ sayılmadı (sonuç doğrulanamadı ya da maç incelemede)"}
+# A football report older than this no longer confirms a fixture; same limit as check_freshness.py.
+FOOTBALL_REPORT_HOURS = 36
 MARKET_TEXTS = {"winner": "maç kazananı", "1x2": "maç sonucu", "double_chance": "çifte şans",
                 "over_under_2.5": "2,5 gol alt/üst", "both_teams_score": "karşılıklı gol"}
 
@@ -79,23 +83,44 @@ def turkish_markdown(report):
     def ordered(rows):
         return sorted(rows, key=lambda row: (timestamp(row["start_utc"]), row["league"], row["event_id"]))
 
-    def by_day(rows, lines_of):
-        lines, day = [], None
+    def day_name(day):
+        return f"{date(day)} {WEEKDAYS[day.weekday()]}"
+
+    def by_day(rows, level="##", newest_first=False):
+        days = {}
         for row in ordered(rows):
-            start = local(row["start_utc"])
-            if start.date() != day:
-                day = start.date()
-                lines += ["", f"## {date(start)} {WEEKDAYS[start.weekday()]}"]
-            lines += ["", *lines_of(row, start)]
+            days.setdefault(local(row["start_utc"]).date(), []).append(row)
+        lines = []
+        for day in sorted(days, reverse=newest_first):
+            lines += ["", f"{level} {day_name(day)}{tally(days[day])}"]
+            for row in days[day]:
+                lines += ["", *pick_lines(row)]
         return lines
 
-    def pick_lines(row, start):
+    def tally(rows):
+        """Hits of the settled main-list picks of one day; later rules are counted apart."""
+        done = [row["state"] == "hit" for row in rows
+                if row.get("state") in ("hit", "miss") and "registered_at_utc" not in row]
+        return f" · {sum(done)}/{len(done)} tuttu" if done else ""
+
+    def record(total):
+        if not total["n"]:
+            return "henüz sonuç yok"
+        return f"{total['hits']}/{total['n']} tuttu ({percent(total['hits'] / total['n'])})"
+
+    def pick_lines(row):
+        start = local(row["start_utc"])
         text = _known(PICK_TEXTS, (row["market"], row["pick"]), "pick")
         text = text.format(home=team(row, "home"), away=team(row, "away"))
         apart = " · ayrı sayılır" if "registered_at_utc" in row else ""
         # The trailing backslash is a Markdown line break.
-        return [f"**{start:%H:%M}** · {league(row['league'])} · {match(row)}\\",
-                f"{text} · **{percent(row['model_probability'])}**{apart}"]
+        lines = [f"**{start:%H:%M}** · {league(row['league'])} · {match(row)}\\",
+                 f"{text} · **{percent(row['model_probability'])}**{apart}"]
+        if "state" in row:
+            score = "" if row["home_score"] is None else f" · {row['home_score']}–{row['away_score']}"
+            lines[-1] += "\\"
+            lines.append(f"{_known(STATE_TEXTS, row['state'], 'state')}{score}")
+        return lines
 
     picks = report["picks"]
     bands = [_band(row["model_probability"]) for row in picks]
@@ -107,6 +132,33 @@ def turkish_markdown(report):
     lines = ["# Günün tahmin listesi", "", f"Hazırlanma: {moment(report['generated_at_utc'])} (İstanbul)", "",
              " · ".join(summary), "",
              "Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir."]
+    results = report.get("results")
+    if results:
+        lines += ["", f"**Listenin başından beri: {record(results['totals'][0])}**"]
+        for total in results["totals"][1:]:
+            if total["n"]:
+                lines += ["", f"Ek kural ({moment(total['registered_at_utc'])} sonrası, ayrı): {record(total)}"]
+    elif "results" in report:
+        lines += ["", "Biten maçların sonuçları bu kez hazırlanamadı. Sayılar için: [karne](scorecard.md)."]
+    # The day the list was written, not the day it is read, so the heading always carries its date.
+    today = local(report["generated_at_utc"]).date()
+    finished = results["picks"] if results else []
+    current = [row for row in [*finished, *picks] if local(row["start_utc"]).date() == today]
+    if picks or finished:
+        lines += ["", f"## Bugün · {day_name(today)}{tally(current)}"]
+        for row in ordered(current):
+            lines += ["", *pick_lines(row)]
+        if not current:
+            lines += ["", "Bugün listede maç yok."]
+    older = [row for row in finished if local(row["start_utc"]).date() != today]
+    if older:
+        lines += ["", f"## Son {results['days']} gün{tally(older)}", *by_day(older, "###", newest_first=True)]
+    upcoming = [row for row in picks if local(row["start_utc"]).date() != today]
+    if upcoming:
+        lines += by_day(upcoming)
+    elif not picks:
+        lines += ["", "Şu anda listelenecek tahmin yok."]
+    lines += ["", "---"]
     if not report["in_force"]:
         lines += ["", f"Liste başlangıcı: {moment(report['registered_at_utc'])} (İstanbul). "
                   "Daha önce başlayan maçlar listelenmez."]
@@ -126,10 +178,6 @@ def turkish_markdown(report):
     for row in stopped:
         lines += ["", f"Durdurulan kural: {league(row['league'])} "
                   f"{_known(MARKET_TEXTS, row['market'], 'market')} (isabet düşük kaldı; yeni tahmin eklenmez)."]
-    if picks:
-        lines += by_day(picks, pick_lines)
-    else:
-        lines += ["", "Şu anda listelenecek tahmin yok."]
     if report["withheld"]:
         lines += ["", "---", "", f"**Bekletilen: {len(report['withheld'])} maç.** Kurala uyuyorlar, ama son "
                   "program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). "
@@ -150,24 +198,43 @@ def turkish_or_notice(report):
                 "Güncel liste: [İngilizce liste](target_picks.md).\n")
 
 
+def results_or_none(root, policy, now, looks):
+    """Finished picks from the scorecard's own inputs, or None: the list must not wait for its results."""
+    from bbtahmin.live_scorecard import settled_games
+    from bbtahmin.target_picks import list_results
+    from scripts.live_scorecard import load_inputs
+
+    try:
+        inputs = load_inputs(root)
+        return list_results(policy, settled_games(*inputs[:5]), inputs[0], inputs[2], inputs[3], now, looks)
+    except Exception as error:  # Reported here, and the page says so.
+        print(f"::warning::Pick list results not written: {type(error).__name__}: {error}")
+        return None
+
+
 def run(root, output, now=None):
     import pandas as pd
     from bbtahmin.check_delta import CheckReader
+    from bbtahmin.quality import timestamp
     from bbtahmin.target_picks import LOOKS, build_list, list_markdown, load_policy, read_looks
 
     basketball, football = root / "data/basketball_ledger", root / "data/football_ledger"
     checks = sorted(basketball.glob("check_*.json"))
     football_report = football / "latest.json"
     policy = load_policy(root / "docs/kanit/target_picks/policy.json")
+    now = timestamp(now if now is not None else pd.Timestamp.now(tz="UTC"))
+    looks = read_looks(root / LOOKS, policy)
+    football_check = _read(football_report) if football_report.exists() else None
+    if football_check and now - timestamp(football_check["checked_at_utc"]) > pd.Timedelta(hours=FOOTBALL_REPORT_HOURS):
+        football_check = None  # The football step has been failing; its picks are withheld, basketball goes on.
     report = build_list(
         policy,
         [_read(path) for path in sorted((basketball / "forecasts").glob("*.json"))],
         CheckReader().read(checks[-1]) if checks else None,
         [_read(path) for path in sorted((football / "forecasts").glob("*.json"))],
-        _read(football_report) if football_report.exists() else None,
-        now if now is not None else pd.Timestamp.now(tz="UTC"),
-        read_looks(root / LOOKS, policy),
+        football_check, now, looks,
     )
+    report["results"] = results_or_none(root, policy, now, looks)
     output.mkdir(parents=True, exist_ok=True)
     (output / "target_picks.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -178,7 +245,7 @@ def run(root, output, now=None):
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
-    sys.path.insert(0, str(root / "src"))
+    sys.path[:0] = [str(root), str(root / "src")]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=root / "docs/kanit/live_scorecard")
     run(root, parser.parse_args().output)

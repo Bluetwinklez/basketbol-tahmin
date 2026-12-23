@@ -177,3 +177,19 @@ def test_shallow_clone_and_json_inside_the_repository_are_errors(repo, tmp_path,
     assert "shallow clone" in capsys.readouterr().err
     assert audit.main(["--root", str(root), "--json", str(root / "out.json")]) == 2
     assert not (root / "out.json").exists()
+
+
+def test_page_results_must_match_the_counting(repo):
+    root, records = repo
+    page = dict(days=7, totals=[dict(n=1, hits=1)], picks=[dict(
+        sport="football", league="EN1", event_id="won", market="1x2", pick="home", state="hit", home_score=2, away_score=0)])
+
+    def published(**change):
+        page["picks"][0].update(change)
+        _write(root, LIST, dict(generated_at_utc="2026-12-24T10:00:00+00:00", picks=[shown(records[0])], results=page))
+        _git(root, "add", LIST)
+        _git(root, "commit", "-m", "list", date="2026-12-24T10:00:00+00:00")
+        return audit.audit(root, NOW)["failures"]
+    assert published() == []
+    assert any("shown differently" in item for item in published(state="miss"))
+    assert any("not counted" in item for item in published(event_id="open"))

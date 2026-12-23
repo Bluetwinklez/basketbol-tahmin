@@ -397,7 +397,8 @@ def _listed(policy, games, looks):
             continue
         rows.append(dict(order=(start, str(fixture["event_id"]), sport, fixture["league"]),
                          group=number, key=(sport, fixture["league"], chosen["market"]),
-                         probability=chosen["probability"],
+                         probability=chosen["probability"], fixture=fixture, market=chosen["market"],
+                         pick=chosen["pick"], score=(home, away),
                          hit=hit(chosen["market"], chosen["pick"], home, away),
                          always_12=home != away))
     return sorted(rows, key=lambda row: row["order"])
@@ -478,6 +479,61 @@ def score_list(policy, games, looks=()):
                      for number, (group, suspended)
                      in enumerate(zip(groups(policy), _group_suspensions(policy, looks)))]
     return dict(first, groups=later) if later else first
+
+
+RESULT_DAYS = 7
+
+
+def _not_counted(football_report):
+    """Football games the scorecard leaves out for good or until a review, by (league, event id)."""
+    return {(row["fixture"]["league"], row["fixture"]["event_id"]) for row in (football_report or {}).get("forecasts", [])
+            if row.get("fixture_review") or row["status"] in ("fixture_review_required", "publisher_final")}
+
+
+def list_results(policy, games, basketball_records, football_records, football_report, now, looks=()):
+    """Totals since registration, and every pick that started today or in the last seven Istanbul days.
+
+    games has the same shape as for _listed and must be the scorecard's own, so the totals are the
+    scorecard's by construction. A started pick without a scored game is pending or excluded.
+    """
+    now, games, looks = timestamp(now), list(games), list(looks)
+    today = now.tz_convert("Europe/Istanbul").date()
+
+    def recent(start):
+        return start <= now and 0 <= (today - start.tz_convert("Europe/Istanbul").date()).days <= RESULT_DAYS
+
+    def shown(sport, fixture, start, number, market, pick, probability, state, score=None):
+        row = dict(sport=sport, league=fixture["league"], event_id=fixture["event_id"], start_utc=start.isoformat(),
+                   home=fixture.get("home_name") or fixture["home"], away=fixture.get("away_name") or fixture["away"],
+                   market=market, pick=pick, model_probability=probability, state=state,
+                   home_score=score[0] if score else None, away_score=score[1] if score else None)
+        if number:
+            row["registered_at_utc"] = timestamp(groups(policy)[number]["registered_at_utc"]).isoformat()
+        return row
+
+    rows = [shown(row["key"][0], row["fixture"], row["order"][0], row["group"], row["market"], row["pick"],
+                  row["probability"], "hit" if row["hit"] else "miss", row["score"])
+            for row in _listed(policy, games, looks) if recent(row["order"][0])]
+    scored = {(sport, fixture["league"], fixture["event_id"]) for sport, _, fixture, *_ in games}
+    suspended, left_out = _group_suspensions(policy, looks), _not_counted(football_report)
+    for sport, records in (("basketball", basketball_records), ("football", football_records)):
+        for key, (recorded, _, fixture, prediction) in _earliest(records, sport).items():
+            value = fixture.get("start_utc" if sport == "basketball" else "verified_start_utc")
+            if not value or (sport, *key) in scored:
+                continue
+            start = timestamp(value)
+            if not recent(start) or recorded >= start:
+                continue
+            number, chosen = _choose(policy, sport, fixture, prediction, start, recorded, suspended)
+            if chosen is not None:
+                state = "excluded" if sport == "football" and key in left_out else "pending"
+                rows.append(shown(sport, fixture, start, number, chosen["market"], chosen["pick"],
+                                  chosen["probability"], state))
+    rows.sort(key=lambda row: (row["start_utc"], row["league"], str(row["event_id"])))
+    section = score_list(policy, games, looks)
+    return dict(days=RESULT_DAYS, picks=rows, totals=[
+        dict(registered_at_utc=group["registered_at_utc"], n=group["total"]["n"], hits=group["total"]["hits"])
+        for group in (section, *section.get("groups", []))])
 
 
 def _score_group(policy, games, rows, suspended):

@@ -10,9 +10,34 @@ concurrency:
   group: sports-data-refresh
   cancel-in-progress: false
 jobs:
+  # The daily schedule is the backup of a run requested at a fixed time (docs/daily-workflow.md).
+  # It is skipped only when such a run succeeded recently. If that cannot be read, it runs.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      needed: ${{ steps.recent.outputs.needed }}
+    steps:
+      - name: Look for a successful requested run in the last 18 hours
+        id: recent
+        if: github.event_name == 'schedule' && github.event.schedule == '30 6 * * *'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '18 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sports-data.yml/runs?branch=main&event=workflow_dispatch&status=success&created=%3E%3D$since" --jq .total_count) || recent=0
+          if [[ "$recent" =~ ^[1-9][0-9]*$ ]]; then
+            echo 'needed=false' >> "$GITHUB_OUTPUT"
+            echo "A requested refresh succeeded since $since, so this backup run collects nothing." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   # Collection parses untrusted public responses and installs dependencies, so it runs
   # without a write token. It hands one commit to the publish job as a git bundle.
   refresh:
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.needed != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
@@ -101,13 +126,21 @@ jobs:
             cp -a data/nba_day_before/. "$day_before_dir/"
           fi
           python -m scripts.run_nba_day_before --output "$day_before_dir"
+      # A failed football step must not hold back basketball. Its ledger returns to the last
+      # published state, so nothing half-written is scored, listed or committed.
+      - name: Restore the published football ledger after a failed football step
+        id: football_restore
+        if: always() && steps.collect.outcome != 'skipped' && steps.football.outcome != 'success'
+        run: |
+          git checkout HEAD -- data/football_ledger
+          git clean -fdq -- data/football_ledger
       - name: Verify original forecasts
         id: originals
         if: always() && steps.collect.outcome != 'skipped'
         run: python scripts/pin_improvement_baseline.py --verify-only
       - name: Update live forecast scorecard
         id: scorecard
-        if: always() && steps.football.outcome == 'success'
+        if: always() && (steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')
         continue-on-error: true
         run: python scripts/live_scorecard.py --output "$RUNNER_TEMP/live-scorecard"
       - name: Count priced games for the model-market blend comparison
@@ -124,12 +157,12 @@ jobs:
           python -m scripts.run_market_comparison --output "$comparison_dir"
       - name: Write the target pick list
         id: target_picks
-        if: always() && steps.football.outcome == 'success'
+        if: always() && (steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')
         continue-on-error: true
         run: python scripts/target_picks.py --output "$RUNNER_TEMP/target-picks"
       - name: Preserve data and earliest forecasts even on partial failure
         id: persist
-        if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && steps.shadow.outcome == 'success' && steps.football.outcome == 'success'
+        if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && steps.shadow.outcome == 'success' && (steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')
         env:
           SCORECARD_OUTCOME: ${{ steps.scorecard.outcome }}
           TARGET_PICKS_OUTCOME: ${{ steps.target_picks.outcome }}
