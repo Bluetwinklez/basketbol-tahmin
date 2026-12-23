@@ -52,6 +52,7 @@ Football (existing same-cohort comparison, 3,973 finals in 2025–26, [details](
 | Carrying last season's scoring form instead of resetting it | Mixed, worse in EuroCup |
 | Resetting teams returning after 2+ seasons; new teams starting below 1500 Elo | Mixed, worse in EuroCup, ECW, Japan |
 | Carrying EuroCup ratings into EuroLeague (and back) | EuroLeague slightly better, EuroCup worse (0.6101 → 0.6144); not adopted to avoid fitting test seasons |
+| Adding the 207 missing TR1 2025–26 scores to the history ([paired test](tr1-history.md), 88 games of 2026–27) | Bar missed: log loss 0.9177 → 0.9181, double chance picks of at least 75% 49/58 → 46/55 |
 
 ## Closing odds (NBA), measured after the first PR
 

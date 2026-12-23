@@ -1,0 +1,180 @@
+{
+ "spec": "tr1-history-result-v1",
+ "protocol": "docs/tr1-history.md",
+ "minimum_probability": 0.75,
+ "resamples": 10000,
+ "seed": 20261222,
+ "added_scores": 207,
+ "scored_games": 138,
+ "games": {
+  "both": 88,
+  "stored_only": 0,
+  "added_only": 19,
+  "neither": 31
+ },
+ "paired": {
+  "stored": {
+   "games": 88,
+   "log_loss": 0.9177389452969716,
+   "one_x_two": {
+    "n": 88,
+    "hits": 55,
+    "hit_rate": 0.625,
+    "ci95": [
+     0.5206224626520304,
+     0.7189207706817466
+    ]
+   },
+   "double_chance": {
+    "n": 58,
+    "hits": 49,
+    "hit_rate": 0.8448275862068966,
+    "ci95": [
+     0.730660191401075,
+     0.9161550804698196
+    ]
+   },
+   "always_12_on_those_picks": {
+    "n": 58,
+    "hits": 47,
+    "hit_rate": 0.8103448275862069,
+    "ci95": [
+     0.6914762612950077,
+     0.8906574833887974
+    ]
+   },
+   "always_12_all_games": {
+    "n": 88,
+    "hits": 72,
+    "hit_rate": 0.8181818181818182,
+    "ci95": [
+     0.7248774097917624,
+     0.8848690023305791
+    ]
+   }
+  },
+  "added": {
+   "games": 88,
+   "log_loss": 0.9181165676668015,
+   "one_x_two": {
+    "n": 88,
+    "hits": 56,
+    "hit_rate": 0.6363636363636364,
+    "ci95": [
+     0.5321128870350564,
+     0.7292070038745184
+    ]
+   },
+   "double_chance": {
+    "n": 55,
+    "hits": 46,
+    "hit_rate": 0.8363636363636363,
+    "ci95": [
+     0.7173625426094283,
+     0.9114457966390772
+    ]
+   },
+   "always_12_on_those_picks": {
+    "n": 55,
+    "hits": 47,
+    "hit_rate": 0.8545454545454545,
+    "ci95": [
+     0.7383908706854773,
+     0.9244071085224069
+    ]
+   },
+   "always_12_all_games": {
+    "n": 88,
+    "hits": 72,
+    "hit_rate": 0.8181818181818182,
+    "ci95": [
+     0.7248774097917624,
+     0.8848690023305791
+    ]
+   }
+  }
+ },
+ "log_loss_difference": {
+  "mean": 0.0003776223698296938,
+  "ci95": [
+   -0.018170254761997327,
+   0.01908121986745781
+  ],
+  "note": "added minus stored; below zero favours the added scores"
+ },
+ "only_one_arm": {
+  "stored": {
+   "games": 0,
+   "log_loss": null,
+   "one_x_two": {
+    "n": 0,
+    "hits": 0,
+    "hit_rate": null,
+    "ci95": null
+   },
+   "double_chance": {
+    "n": 0,
+    "hits": 0,
+    "hit_rate": null,
+    "ci95": null
+   },
+   "always_12_on_those_picks": {
+    "n": 0,
+    "hits": 0,
+    "hit_rate": null,
+    "ci95": null
+   },
+   "always_12_all_games": {
+    "n": 0,
+    "hits": 0,
+    "hit_rate": null,
+    "ci95": null
+   }
+  },
+  "added": {
+   "games": 19,
+   "log_loss": 1.05006018332164,
+   "one_x_two": {
+    "n": 19,
+    "hits": 7,
+    "hit_rate": 0.3684210526315789,
+    "ci95": [
+     0.19149512745135072,
+     0.5896046683519693
+    ]
+   },
+   "double_chance": {
+    "n": 14,
+    "hits": 11,
+    "hit_rate": 0.7857142857142857,
+    "ci95": [
+     0.524107694133997,
+     0.9242861328730683
+    ]
+   },
+   "always_12_on_those_picks": {
+    "n": 14,
+    "hits": 12,
+    "hit_rate": 0.8571428571428571,
+    "ci95": [
+     0.6005862050302965,
+     0.9599060787285351
+    ]
+   },
+   "always_12_all_games": {
+    "n": 19,
+    "hits": 15,
+    "hit_rate": 0.7894736842105263,
+    "ci95": [
+     0.5666572155618583,
+     0.9149232336708375
+    ]
+   }
+  }
+ },
+ "bar": {
+  "log_loss_clearly_lower": false,
+  "double_chance_not_lower": false,
+  "passed": false
+ }
+}

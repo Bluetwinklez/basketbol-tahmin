@@ -30,3 +30,21 @@ As in [target-picks.md](target-picks.md), a forecast with history issues is left
 Also reported: 1X2 hits, double chance picks and always "12" on the same games. No other threshold, subset or model is tried.
 
 **Low power.** 88 games on 44 dates can show only a large, consistent change. The stored history already holds the current season's results from the second month on, and the added games lose weight with age. A missed bar does not show that the scores are useless. Double chance has fewer picks still, so one game moves a rate by several points. The 2026-27 outcomes have been seen in earlier work (live ledger), and the gap in the history was known.
+
+## Result
+
+One run on 22 December 2026. **The bar was missed on both conditions.** Numbers: [result.json](kanit/tr1_history/result.json); per game: [games.json](kanit/tr1_history/games.json). Code: `scripts/evaluate_tr1_history.py`.
+
+| 88 games both arms can forecast | Stored history | With added scores |
+|---|---:|---:|
+| 1X2 log loss | 0.9177 | 0.9181 |
+| 1X2 hits | 55 (62.5%) | 56 (63.6%) |
+| Double chance picks of at least 75% | 49 of 58 (84.5%) | 46 of 55 (83.6%) |
+| Always "12" on the same picks | 47 of 58 (81.0%) | 47 of 55 (85.5%) |
+| Always "12", all 88 games | 72 (81.8%) | 72 (81.8%) |
+
+- Log loss difference (added minus stored): +0.0004, 95% interval -0.0182 to +0.0191. No improvement is shown, and the interval does not rule out a small one in either direction.
+- The double chance rate is 0.9 points lower, far inside the noise of this many picks. It fails the condition as written.
+- With the added scores, the picks did worse than always "12" on the same games (46 against 47 of 55).
+- 19 games could be forecast only with the added scores: 1X2 7 hits, log loss 1.0501, double chance 11 of 14, always "12" 12 of 14. There is no stored forecast to compare them with, so this is not evidence of a gain.
+- Nothing goes live. The scores stay in their evidence file.
