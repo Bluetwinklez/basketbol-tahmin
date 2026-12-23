@@ -1,0 +1,539 @@
+{
+  "base_commit": "03dc8c3848649097898a5d827d3e0f7364685f9a",
+  "blend_changed_picks": 2,
+  "coverage": {
+    "EN1": 7,
+    "EN2": 12
+  },
+  "ledger_sha256": "1ecd9cd9c016879806765ae0cc7168bf933a27adf8619165e48b9fd1d7df3486",
+  "market_changed_picks": 2,
+  "pairs": [
+    {
+      "away": "Leeds United FC",
+      "event_id": "EN1_a44893d450e60fdbfac08131",
+      "fixed_blend": {
+        "away": 0.2969838551054899,
+        "draw": 0.2711306357473975,
+        "home": 0.4318855091471126
+      },
+      "home": "Aston Villa FC",
+      "league": "EN1",
+      "market": {
+        "away": 0.2936129647283127,
+        "draw": 0.2726406101048618,
+        "home": 0.43374642516682554
+      },
+      "observed_at_utc": "2026-12-23T19:54:49+00:00",
+      "provider_event_id": "401878737",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.32828985904599967,
+        "draw": 0.25726288594682156,
+        "home": 0.414447255007179
+      },
+      "reference_payload_sha256": "bb8ef35004075f0fcbcdb3389d108cbfaec05c11e2d405f2588307d6ed159818",
+      "reference_recorded_at_utc": "2026-12-20T10:35:10.157523+00:00",
+      "start_utc": "2026-12-26T12:30:00+00:00"
+    },
+    {
+      "away": "Middlesbrough FC",
+      "event_id": "EN2_0690df393ddbb7daec4ebcd5",
+      "fixed_blend": {
+        "away": 0.4278006687659298,
+        "draw": 0.2654958345843031,
+        "home": 0.30670349664976715
+      },
+      "home": "Sheffield United FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.4350453172205438,
+        "draw": 0.26586102719033233,
+        "home": 0.2990936555891239
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401879681",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.3625195172723191,
+        "draw": 0.2584712828887234,
+        "home": 0.37900919983895753
+      },
+      "reference_payload_sha256": "fa494ad6d7fd4027f61b9e73e418dac7b81f732e588f4c05b30eb1e534316496",
+      "reference_recorded_at_utc": "2026-12-19T12:44:46.572317+00:00",
+      "start_utc": "2026-12-26T12:30:00+00:00"
+    },
+    {
+      "away": "Burnley FC",
+      "event_id": "EN2_84b6316b79d92413bc7a3fd5",
+      "fixed_blend": {
+        "away": 0.3202887240471603,
+        "draw": 0.2551487088154994,
+        "home": 0.4245625671373403
+      },
+      "home": "Bolton Wanderers FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.3246852346432659,
+        "draw": 0.25887066005341475,
+        "home": 0.4164441053033193
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401880075",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.2798325270413972,
+        "draw": 0.22122429664568077,
+        "home": 0.49894317631292195
+      },
+      "reference_payload_sha256": "14db1cfdbb7da4f0e67ae7c0cc76769e43eb91dce4b8dff9a749e2424aa0266a",
+      "reference_recorded_at_utc": "2026-12-19T12:44:46.585884+00:00",
+      "start_utc": "2026-12-26T12:30:00+00:00"
+    },
+    {
+      "away": "AFC Bournemouth",
+      "event_id": "EN1_68cb1a7e23df0f1aeb49ca35",
+      "fixed_blend": {
+        "away": 0.3116568148521661,
+        "draw": 0.26860471397184693,
+        "home": 0.41973847117598695
+      },
+      "home": "Tottenham Hotspur FC",
+      "league": "EN1",
+      "market": {
+        "away": 0.30759603350341774,
+        "draw": 0.2686049870029845,
+        "home": 0.42379897949359774
+      },
+      "observed_at_utc": "2026-12-23T19:54:49+00:00",
+      "provider_event_id": "401878731",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.3492342811206208,
+        "draw": 0.26747723455875744,
+        "home": 0.3832884843206216
+      },
+      "reference_payload_sha256": "061549e27ebca320e5bbcae8d6430f3c16e2b49a346d79239881599acf6ff3a0",
+      "reference_recorded_at_utc": "2026-12-20T10:35:10.119083+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Brighton & Hove Albion FC",
+      "event_id": "EN1_301eede33e608f13fe16a12a",
+      "fixed_blend": {
+        "away": 0.49666362352571125,
+        "draw": 0.26051394490003416,
+        "home": 0.24282243157425462
+      },
+      "home": "Fulham FC",
+      "league": "EN1",
+      "market": {
+        "away": 0.5016949152542373,
+        "draw": 0.2588597842835131,
+        "home": 0.2394453004622496
+      },
+      "observed_at_utc": "2026-12-23T19:54:49+00:00",
+      "provider_event_id": "401878734",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.4513717813950686,
+        "draw": 0.27453433103914854,
+        "home": 0.2740938875657828
+      },
+      "reference_payload_sha256": "44df4ea0ef47e9e5c8dc6b83c1a932e4dcdbeb0573cc200aac12ee8b19010a6f",
+      "reference_recorded_at_utc": "2026-12-20T10:35:10.105287+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Brentford FC",
+      "event_id": "EN1_d7f519919325dcd6dd0e6720",
+      "fixed_blend": {
+        "away": 0.5649702401260295,
+        "draw": 0.22638907322678345,
+        "home": 0.20864068664718705
+      },
+      "home": "Ipswich Town FC",
+      "league": "EN1",
+      "market": {
+        "away": 0.5650946060434906,
+        "draw": 0.2273369104772663,
+        "home": 0.20756848347924317
+      },
+      "observed_at_utc": "2026-12-23T19:54:49+00:00",
+      "provider_event_id": "401879196",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.5636099397214966,
+        "draw": 0.2179407368766249,
+        "home": 0.21844932340187825
+      },
+      "reference_payload_sha256": "993eaf59f7904bd05924d919a769cb83719ffca9144c20818e0d8a76c94d7bb3",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.442305+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Sunderland AFC",
+      "event_id": "EN1_89cd87be7df66fc7f7548d56",
+      "fixed_blend": {
+        "away": 0.22155184479667356,
+        "draw": 0.27324115522348436,
+        "home": 0.5052069999798421
+      },
+      "home": "Everton FC",
+      "league": "EN1",
+      "market": {
+        "away": 0.21689004179276553,
+        "draw": 0.27266176682519094,
+        "home": 0.5104481913820434
+      },
+      "observed_at_utc": "2026-12-23T19:54:49+00:00",
+      "provider_event_id": "401879197",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.26637036931217334,
+        "draw": 0.27652324543800816,
+        "home": 0.4571063852498185
+      },
+      "reference_payload_sha256": "562853924cff89ed0929b93eac1440f8e0efcdea4f21d360933aac4f8b118089",
+      "reference_recorded_at_utc": "2026-12-20T10:35:10.132048+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Swansea City AFC",
+      "event_id": "EN2_538d36cfc8b0d43599190539",
+      "fixed_blend": {
+        "away": 0.17082242911445114,
+        "draw": 0.21864604588964276,
+        "home": 0.6105315249959061
+      },
+      "home": "Wolverhampton Wanderers FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.165582807909418,
+        "draw": 0.2163866239725349,
+        "home": 0.6180305681180471
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401879678",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.2231637523428663,
+        "draw": 0.2369487848434286,
+        "home": 0.5398874628137049
+      },
+      "reference_payload_sha256": "69afa553627ac0fb748a37ee10c1c72af797d14472aedf93bddc6cb5c0243ce4",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.550972+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Norwich City FC",
+      "event_id": "EN2_3a70af371e45bbe301c7937d",
+      "fixed_blend": {
+        "away": 0.22286445702985655,
+        "draw": 0.2320453661330506,
+        "home": 0.5450901768370928
+      },
+      "home": "West Ham United FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.21735207200703827,
+        "draw": 0.23325588215389473,
+        "home": 0.549392045839067
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401879679",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.2768588308513397,
+        "draw": 0.21956336971678567,
+        "home": 0.5035777994318745
+      },
+      "reference_payload_sha256": "e0b4708267ac06a3cc2899f995a851fbbb6f1235f91b8019f60d9e7081b7fea6",
+      "reference_recorded_at_utc": "2026-12-20T10:35:10.218857+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Wrexham AFC",
+      "event_id": "EN2_150b80ecdc6c54101a0f5947",
+      "fixed_blend": {
+        "away": 0.27217940775574634,
+        "draw": 0.30498871356686175,
+        "home": 0.4228318786773919
+      },
+      "home": "Stoke City FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.2686049870029845,
+        "draw": 0.30759603350341774,
+        "home": 0.42379897949359774
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401879680",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.3055623295352352,
+        "draw": 0.2815690483541853,
+        "home": 0.4128686221105797
+      },
+      "reference_payload_sha256": "a2961e8ee0a9977d19a8e420a635d7ca0387d5e5919afc53274f04a0bd64276a",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.490176+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Bristol City FC",
+      "event_id": "EN2_ca2b00e1c42d889d1ddf75bb",
+      "fixed_blend": {
+        "away": 0.20176205267424227,
+        "draw": 0.23445409312395024,
+        "home": 0.5637838542018075
+      },
+      "home": "Queens Park Rangers FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.19953914304443696,
+        "draw": 0.23360680161299935,
+        "home": 0.5668540553425637
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401880069",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.22246579255134385,
+        "draw": 0.24172976495443496,
+        "home": 0.5358044424942214
+      },
+      "reference_payload_sha256": "be3c4b2c199e5e5bb9dfd643f0ac08b55aae7464a23433499d0764c4d6e31153",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.590458+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Derby County FC",
+      "event_id": "EN2_a0bcacf510717e255ba261cd",
+      "fixed_blend": {
+        "away": 0.32466521057825504,
+        "draw": 0.2835195660769922,
+        "home": 0.3918152233447527
+      },
+      "home": "Preston North End FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.3241828774563049,
+        "draw": 0.28547447417794014,
+        "home": 0.39034264836575494
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401880070",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.32875048397110784,
+        "draw": 0.26628354598526843,
+        "home": 0.40496597004362367
+      },
+      "reference_payload_sha256": "c3cbba31927f0bee12b45ee4b38fff4ac511e2cdb7b16efaa00166cb10a0dd3d",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.564228+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Watford FC",
+      "event_id": "EN2_bb8b4a44086f9564f771d3cf",
+      "fixed_blend": {
+        "away": 0.24087554525763344,
+        "draw": 0.2660298657139077,
+        "home": 0.4930945890284589
+      },
+      "home": "Portsmouth FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.2426952990117895,
+        "draw": 0.2662906753046024,
+        "home": 0.49101402568360825
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401880071",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.22487150262668787,
+        "draw": 0.2634267737032864,
+        "home": 0.5117017236700259
+      },
+      "reference_payload_sha256": "ad9cb248a6275e70aa0009b9ecd2ab2a90e53972be4966629997932b13f0a9be",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.577401+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "West Bromwich Albion FC",
+      "event_id": "EN2_369a8af2ed34864bc3d1af3e",
+      "fixed_blend": {
+        "away": 0.48383030847843805,
+        "draw": 0.2752401606693698,
+        "home": 0.24092953085219218
+      },
+      "home": "Lincoln City FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.4868542629147417,
+        "draw": 0.2755144897102058,
+        "home": 0.2376312473750525
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401880072",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.45608610481268547,
+        "draw": 0.2719724809291891,
+        "home": 0.2719414142581256
+      },
+      "reference_payload_sha256": "fa293d3582aebed7f923d435b742c09fb185e4c29d61d1d9ffc811ad74187b2d",
+      "reference_recorded_at_utc": "2026-12-20T10:35:10.205304+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Southampton FC",
+      "event_id": "EN2_f08b184ef9fb5b58205e5618",
+      "fixed_blend": {
+        "away": 0.49774588768964406,
+        "draw": 0.24930337555822615,
+        "home": 0.25295073675212987
+      },
+      "home": "Charlton Athletic FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.5004353504571181,
+        "draw": 0.24814976055724858,
+        "home": 0.2514148889856334
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401880073",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.4735593268335507,
+        "draw": 0.25958898262812585,
+        "home": 0.2668516905383234
+      },
+      "reference_payload_sha256": "5b3f9afbd801c3c177a4fda67b8d25c3787c74078cf6308fa243072a13808a38",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.603164+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Millwall FC",
+      "event_id": "EN2_3ac79138cafde092672283fb",
+      "fixed_blend": {
+        "away": 0.3015465254136779,
+        "draw": 0.23749295917272628,
+        "home": 0.46096051541359584
+      },
+      "home": "Cardiff City FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.29753265602322204,
+        "draw": 0.23802612481857766,
+        "home": 0.4644412191582003
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401880074",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.3389334004068493,
+        "draw": 0.23188282775663532,
+        "home": 0.4291837718365155
+      },
+      "reference_payload_sha256": "7a4f6536adf430c59bb17eade970365961f124da71b415696b4e659a28461135",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.538015+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Birmingham City FC",
+      "event_id": "EN2_2a2829db5a9390a1a65a9c87",
+      "fixed_blend": {
+        "away": 0.45643623494536,
+        "draw": 0.26157269137817,
+        "home": 0.28199107367646997
+      },
+      "home": "Blackburn Rovers FC",
+      "league": "EN2",
+      "market": {
+        "away": 0.46385486693065664,
+        "draw": 0.2605212266322866,
+        "home": 0.27562390643705686
+      },
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "provider_event_id": "401880076",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.38996847224073466,
+        "draw": 0.26791892639462334,
+        "home": 0.34211260136464217
+      },
+      "reference_payload_sha256": "3e12726c536b93c14784a7d1aff3a9d2f5f0f01177a3e2b45f66b3e60a87f9cb",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.503850+00:00",
+      "start_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Liverpool FC",
+      "event_id": "EN1_a38e4d426e2e74b076097c22",
+      "fixed_blend": {
+        "away": 0.596735918784507,
+        "draw": 0.2174041379032394,
+        "home": 0.18585994331225347
+      },
+      "home": "Hull City AFC",
+      "league": "EN1",
+      "market": {
+        "away": 0.6260744985673352,
+        "draw": 0.20773638968481375,
+        "home": 0.166189111747851
+      },
+      "observed_at_utc": "2026-12-23T19:54:49+00:00",
+      "provider_event_id": "401878733",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.3166574207459813,
+        "draw": 0.26758812961718426,
+        "home": 0.4157544496368345
+      },
+      "reference_payload_sha256": "45f0f8f83378110e301504d32edee301e6e7c04aa5175636cd8210680b70c1b0",
+      "reference_recorded_at_utc": "2026-12-20T10:35:10.144864+00:00",
+      "start_utc": "2026-12-26T17:30:00+00:00"
+    },
+    {
+      "away": "Manchester City FC",
+      "event_id": "EN1_b1d558d18f25ea4ec2363a77",
+      "fixed_blend": {
+        "away": 0.5075779781447779,
+        "draw": 0.23685176710413325,
+        "home": 0.25557025475108885
+      },
+      "home": "Newcastle United FC",
+      "league": "EN1",
+      "market": {
+        "away": 0.5152542372881356,
+        "draw": 0.2361581920903955,
+        "home": 0.24858757062146894
+      },
+      "observed_at_utc": "2026-12-23T19:54:49+00:00",
+      "provider_event_id": "401878732",
+      "provider_id": "100",
+      "reference": {
+        "away": 0.43707466928642497,
+        "draw": 0.23969624168630085,
+        "home": 0.32322908902727404
+      },
+      "reference_payload_sha256": "cf29243094354dab1af4f12650d24a3798d7580e80ff3f657328dcb64c8907f8",
+      "reference_recorded_at_utc": "2026-12-20T10:26:45.429066+00:00",
+      "start_utc": "2026-12-26T20:00:00+00:00"
+    }
+  ],
+  "scored": 0,
+  "source_evidence": {
+    "EN1": {
+      "observed_at_utc": "2026-12-23T19:54:49+00:00",
+      "sha256": "51c913d934c5b067a38cd20b435c387b42777f8c83b6016771f702224984002f",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261226"
+    },
+    "EN2": {
+      "observed_at_utc": "2026-12-23T19:54:50+00:00",
+      "sha256": "367703de77bdbc1160ba3553dea97a58b898ebfd3c111b55897edb00ed68f252",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261226"
+    }
+  },
+  "status": "pregame_research_only"
+}
