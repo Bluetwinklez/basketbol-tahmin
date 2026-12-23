@@ -63,10 +63,24 @@ Added on 22 December 2026, before the list took effect. JP_B1 and JP_B2 had pass
 
 Numbers: [japan.json](kanit/target_picks/japan.json).
 
+## Later registration: ES1 double chance
+
+Added on 22 December 2026 as a second registration group, for games from 1 January 2027 00:00 UTC on. No earlier game is listed or counted under it. ES1 double chance was the one pair of 26 that passed a bar fixed before its result ([football-list-extension.md](football-list-extension.md)). Its minimum probability is 75%.
+
+- **In 2025-26 always picking "12" did better.** On the same 190 picks the model hit 151 (79.5%) and "12" hit 82.6%. The model is ahead only over all completed seasons together (+5.0 points). The scorecard therefore keeps "Always 12, same games" next to this rule.
+- **This is a further look at seasons already seen,** among 26 pairs, with no correction for that. The original rules below had rejected this pair. Only games from its registration on are clean evidence.
+- **Existing rules keep priority.** The rule applies only to ES1 games where no existing rule is met, so existing picks, counts and looks do not change. If an existing rule is suspended, it no longer counts as met for new forecasts.
+- **The 151 of 190 shown as its record is the study's own number.** It includes the games that ES1 1X2 would take first, so it is not exactly the record of the games this rule will list. ES1 1X2 had 8 such picks in 2025-26, all hits; without them it is 143 of 182 (78.6%).
+- **It is counted apart:** its own row with its start date, its own settled picks and its own looks. The total, the probability bands and the "last completed season" sentence of the list do not include it.
+- **Its stop rule has the same constants and its own count.** With at most about 190 picks a season, the first look at 200 takes about a season or longer. Until then nothing stops this rule. There is no early warning, because that would need a new rule; the scorecard row shows the running numbers.
+
+In [policy.json](kanit/target_picks/policy.json) each entry of `groups` has its own registration time, minimum, stop rule, rules and evidence hash. The code also refuses a group whose rules differ from the passed pairs in its evidence. The entry was written by `scripts/evaluate_football_list_extension.py register`.
+
 ## Stop rule
 
 Added on 22 December 2026, before the list took effect. It is fixed and not tuned. The constants are `stop_rule` in [policy.json](kanit/target_picks/policy.json).
 
+- Each registration group is counted alone. The text below holds for each of them.
 - Settled listed picks from registration on are ordered by start, then event ID.
 - A look happens only when their count reaches 200, 400, 600 and so on. It uses the first 200, 400, ... picks in that order, cumulatively.
 - A rule (sport, league, market) with at least 30 of those picks and a 95% Wilson upper bound below 75% is suspended.
@@ -92,7 +106,7 @@ The table includes the two Japanese rules added above. The rule is cautious: it 
 
 ## Probability bands
 
-The pick list and the scorecard's "Target picks" section also break listed picks down into three left-closed probability bands: 75%–80%, 80%–90%, and 90%–100% (with 1.0 in the last band). These bands are descriptive only and were fixed on 22 December 2026, before the first listed pick settled. They are never used to choose picks, suspend rules, or change any threshold.
+The pick list and the scorecard's "Target picks" section also break listed picks down into three left-closed probability bands: 75%–80%, 80%–90%, and 90%–100% (with 1.0 in the last band). The scorecard bands cover the first registration only. These bands are descriptive only and were fixed on 22 December 2026, before the first listed pick settled. They are never used to choose picks, suspend rules, or change any threshold.
 
 ## Protocol
 

@@ -1109,5 +1109,63 @@
   "japan": {
     "file": "japan.json",
     "canonical_sha256": "5fcca5c4def224ea322e70b14dcde19411c762961425573d44e71901051e1417"
-  }
+  },
+  "groups": [
+    {
+      "registered_at_utc": "2027-01-01T00:00:00+00:00",
+      "minimum_probability": 0.75,
+      "stop_rule": {
+        "look_every": 200,
+        "min_picks": 30,
+        "upper_bound_below": 0.75
+      },
+      "evidence": {
+        "file": "../football_list_extension/result.json",
+        "canonical_sha256": "f243b6f3b0ad0c534ef21ee612e372b3d389d07847e2a3c24d1df38914d95744"
+      },
+      "rules": [
+        {
+          "sport": "football",
+          "league": "ES1",
+          "market": "double_chance",
+          "threshold": 0.75,
+          "models": [
+            "football-opponent-v1"
+          ],
+          "select": {
+            "n": 2708,
+            "hits": 2256,
+            "hit_rate": 0.8330871491875923,
+            "ci95": [
+              0.8185725913872732,
+              0.846658037834138
+            ],
+            "mean_probability": 0.8125399703732636
+          },
+          "confirm": {
+            "season": "2025-26",
+            "n": 190,
+            "hits": 151,
+            "hit_rate": 0.7947368421052632,
+            "ci95": [
+              0.7317386101296356,
+              0.8460531619783193
+            ],
+            "mean_probability": 0.805134100886965
+          },
+          "history": {
+            "season": "2025-26",
+            "n": 190,
+            "hits": 151,
+            "hit_rate": 0.7947368421052632,
+            "ci95": [
+              0.7317386101296356,
+              0.8460531619783193
+            ],
+            "mean_probability": 0.805134100886965
+          }
+        }
+      ]
+    }
+  ]
 }

@@ -23,7 +23,7 @@ A season the model cannot predict contributes no picks. It is not filled by lowe
 - Rules for newly passed leagues get their own registration time, later than the merge that adds them. No game starting before it is listed or counted under them.
 - They have their own stop rule count: looks at 200, 400, ... settled picks of the new rules only, with the constants of the existing stop rule. Picks of the new rules do not enter the count of the existing rules, so those keep their checkpoints.
 - The existing registration, rules and recorded looks are not changed.
-- The current policy holds one registration time and one stop rule. Supporting a second group is a change to be made and tested before any rule is added.
+- The policy supports later registration groups, each with its own registration time, rules, evidence hash and stop rule count ([target-picks.md](target-picks.md)).
 
 ## Before a league can be listed
 

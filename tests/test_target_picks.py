@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import json
 
@@ -15,6 +16,8 @@ from scripts.target_picks import run
 
 REGISTERED = "2026-12-24T00:00:00+00:00"
 NOW = "2026-12-24T06:00:00+00:00"
+LATER = "2027-01-01T00:00:00+00:00"
+GROUP_EVIDENCE = "football_list_extension/result.json"
 
 
 def rule(market, threshold=.7, league="EN1", low=.72, models=("football-opponent-v1",)):
@@ -248,22 +251,25 @@ def test_published_policy_matches_its_evidence_and_every_rule_passed(tmp_path):
                                                   + sum(leagues[item["league"]][name]["n"] for item in added)
                                                   + sum(rows[item["league"]].get(name, {}).get("n", 0)
                                                         for item in japanese))
-    (tmp_path / "policy.json").write_text(json.dumps(published), encoding="utf-8")
-    (tmp_path / "evidence.json").write_text(json.dumps(evidence), encoding="utf-8")
-    (tmp_path / "extension.json").write_text(json.dumps(extension), encoding="utf-8")
-    (tmp_path / "japan.json").write_text(json.dumps(japan), encoding="utf-8")
-    assert load_policy(tmp_path / "policy.json") == published
-    (tmp_path / "japan.json").write_text("{}", encoding="utf-8")
-    with pytest.raises(ValueError, match="japan"):
-        load_policy(tmp_path / "policy.json")
-    (tmp_path / "japan.json").write_text(json.dumps(japan), encoding="utf-8")
-    (tmp_path / "extension.json").write_text("{}", encoding="utf-8")
-    with pytest.raises(ValueError):
-        load_policy(tmp_path / "policy.json")
-    (tmp_path / "extension.json").write_text(json.dumps(extension), encoding="utf-8")
-    (tmp_path / "evidence.json").write_text("{}", encoding="utf-8")
-    with pytest.raises(ValueError):
-        load_policy(tmp_path / "policy.json")
+    folder = published_copy(tmp_path)
+    assert load_policy(folder / "policy.json") == published
+    for name in ("japan", "extension", "evidence"):
+        original = (folder / f"{name}.json").read_bytes()
+        (folder / f"{name}.json").write_text("{}", encoding="utf-8")
+        with pytest.raises(ValueError, match=name):
+            load_policy(folder / "policy.json")
+        (folder / f"{name}.json").write_bytes(original)
+
+
+def published_copy(tmp_path):
+    """The published policy and everything it hashes, in a scratch folder."""
+    folder = tmp_path / "target_picks"
+    folder.mkdir()
+    for name in ("policy", "evidence", "extension", "japan"):
+        (folder / f"{name}.json").write_bytes((evaluation.OUTPUT / f"{name}.json").read_bytes())
+    (tmp_path / "football_list_extension").mkdir()
+    (tmp_path / GROUP_EVIDENCE).write_bytes((evaluation.OUTPUT.parent / GROUP_EVIDENCE).read_bytes())
+    return folder
 
 
 def test_script_writes_both_files(tmp_path):
@@ -323,7 +329,7 @@ def test_stop_rule_needs_enough_picks_and_a_low_upper_bound():
 def test_late_results_do_not_rewrite_a_recorded_look(tmp_path):
     value = stopping()
     games = [game(str(i), 1, 0) for i in range(4)]
-    write_looks(tmp_path, value, due_looks(value, games, [], LOOKED))
+    write_looks(tmp_path, due_looks(value, games, [], LOOKED))
     saved = read_looks(tmp_path, value)
     # Earlier games whose losses arrive afterwards would have changed the first look.
     late = games + [game(f"late{i}", start="2026-12-24T12:00:00+00:00") for i in range(3)]
@@ -331,10 +337,10 @@ def test_late_results_do_not_rewrite_a_recorded_look(tmp_path):
     second = due_looks(value, late + [game("9", 1, 0)], saved, LOOKED)[0]
     assert (second["settled_picks"], second["rules"][0]["n"], second["rules"][0]["hits"]) == (8, 8, 5)
     with pytest.raises(FileExistsError):
-        write_looks(tmp_path, value, saved)
+        write_looks(tmp_path, saved)
     # A new registration starts with no looks.
     assert read_looks(tmp_path, dict(value, registered_at_utc="2027-02-01T00:00:00+00:00")) == []
-    write_looks(tmp_path, value, [dict(second, settled_picks=12)])
+    write_looks(tmp_path, [dict(second, settled_picks=12)])
     with pytest.raises(ValueError):
         read_looks(tmp_path, value)
 
@@ -527,3 +533,163 @@ def test_probability_bands_leave_existing_tables_and_json_picks_unchanged():
     assert "| Football | 75%–80% | 0 | — | — | — | — |" in lines
     assert "| Football | 80%–90% | 1 | 1 | 100.0% [20.7%, 100.0%] | 80.0% | -20.0 pp |" in lines
     assert "| Football | 90%–100% | 0 | — | — | — | — |" in lines
+
+
+def test_first_registration_is_unchanged_and_es1_double_chance_is_a_later_group():
+    published = load_policy(evaluation.OUTPUT / "policy.json")
+    (group,) = published.pop("groups")
+    # The first registration as published on 22 December 2026. A change needs a new registration.
+    assert (hashlib.sha256(canonical(published)).hexdigest()
+            == "685fee746e28d373c65d297bc4273709efe3c2e729f9183e32511e8cc00a581c")
+    assert group["registered_at_utc"] == LATER and group["minimum_probability"] == .75
+    assert group["stop_rule"] == published["stop_rule"]
+    (added,) = group["rules"]
+    assert (added["sport"], added["league"], added["market"]) == ("football", "ES1", "double_chance")
+    assert added["threshold"] == .75 and added["models"] == ["football-opponent-v1"]
+    assert (added["history"]["season"], added["history"]["hits"], added["history"]["n"]) == ("2025-26", 151, 190)
+
+
+@pytest.mark.parametrize("change", [
+    lambda group: group.update(registered_at_utc="2026-12-24T00:00:00+00:00"),
+    lambda group: group.update(registered_at_utc="2026-12-01T00:00:00+00:00"),
+    lambda group: group.update(minimum_probability=.7),
+    lambda group: group.update(extra=1),
+    lambda group: group.pop("stop_rule"),
+    lambda group: group["stop_rule"].update(min_picks=0),
+    lambda group: group["evidence"].update(canonical_sha256="0" * 64),
+    lambda group: group["rules"][0].update(threshold=.7),
+    lambda group: group["rules"][0].update(league="EN1"),
+    lambda group: group["rules"][0]["history"].update(hits=170),
+    lambda group: group["rules"][0]["confirm"].update(hits=170),
+    lambda group: group["rules"][0]["select"].update(n=1),
+])
+def test_tampered_group_is_refused(tmp_path, change):
+    folder = published_copy(tmp_path)
+    value = load_policy(folder / "policy.json")
+    change(value["groups"][0])
+    (folder / "policy.json").write_text(json.dumps(value), encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_policy(folder / "policy.json")
+
+
+def test_tampered_group_evidence_is_refused(tmp_path):
+    folder = published_copy(tmp_path)
+    evidence = json.loads((tmp_path / GROUP_EVIDENCE).read_text(encoding="utf-8"))
+    evidence["seed"] += 1
+    (tmp_path / GROUP_EVIDENCE).write_text(json.dumps(evidence), encoding="utf-8")
+    with pytest.raises(ValueError, match="group evidence"):
+        load_policy(folder / "policy.json")
+
+
+def grouped(*first, later=("double_chance",), at=LATER):
+    """A first registration and one later group, both with the short stop rule."""
+    rules = [dict(item, history=item["confirm"]) for item in (rule(market, low=.9) for market in later)]
+    return dict(stopping(*(first or [rule("1x2")])), groups=[dict(
+        registered_at_utc=at, minimum_probability=.7, stop_rule=STOP, rules=rules)])
+
+
+# The first group's 1X2 rule needs 70%, so only the later double chance rule is met.
+CLOSE = (.5, .3, .2)
+
+
+def close(event, home=0, away=1, start="2027-01-02T15:00:00+00:00", recorded="2026-12-30T08:00:00+00:00",
+          probabilities=CLOSE):
+    record = football(event, start=start, recorded=recorded, probabilities=probabilities)
+    return "football", pd.Timestamp(start), record["fixture"], record["prediction"], home, away, recorded
+
+
+def test_each_group_starts_at_its_own_registration():
+    value = grouped()
+    early, at = "2026-12-31T23:59:59+00:00", LATER
+    records = [football("before", start=early, probabilities=CLOSE), football("at", start=at, probabilities=CLOSE),
+               football("first", start=early)]
+    result = build_list(value, [], None, records, report(records), NOW)
+    assert [(p["event_id"], p["market"], p.get("registered_at_utc")) for p in result["picks"]] == [
+        ("first", "1x2", None), ("at", "double_chance", LATER)]
+    assert result["in_force"] and [group["in_force"] for group in result["groups"]] == [False]
+    text = list_markdown(result)
+    assert "Double chance: 1X (rule from 01 Jan 2027)" in text and "1X2: Home first |" in text
+    section = score_list(value, [close("before", 1, 0, early), close("at", 1, 0, at), game("first", 1, 0, early)])
+    assert (section["scored_games"], section["total"]["n"]) == (3, 1)
+    (group,) = section["groups"]
+    assert (group["scored_games"], group["total"]["n"], group["total"]["hits"]) == (1, 1, 1)
+
+
+def test_earlier_registration_keeps_priority_and_its_numbers():
+    value = grouped()
+    alone = {key: item for key, item in value.items() if key != "groups"}
+    # Both rules are met by "both"; the later one has the better record but does not take it.
+    records = [football("both", start="2027-01-02T15:00:00+00:00"),
+               football("close", start="2027-01-02T15:00:00+00:00", probabilities=CLOSE)]
+    old, new = (build_list(item, [], None, records, report(records), NOW) for item in (alone, value))
+    assert [p["market"] for p in new["picks"] if p["event_id"] == "both"] == ["1x2"]
+    assert [p for p in new["picks"] if "registered_at_utc" not in p] == old["picks"]
+    assert "groups" not in old
+    games = [game("both", 1, 0, "2027-01-02T15:00:00+00:00"), close("close", 0, 0)]
+    old, new = score_list(alone, games), score_list(value, games)
+    assert {key: item for key, item in new.items() if key != "groups"} == old
+    (row,) = new["groups"][0]["rules"]
+    assert (row["n"], row["hits"], row["always_12_hit_rate"]) == (1, 1, 0.)
+    lines = score_markdown(new)
+    assert "| EN1 | Double chance (from 01 Jan 2027) | 70% | 1 | 100.0% [20.7%, 100.0%] | 80.0% | -20.0 pp | 0.0% | " \
+           "80.0% [90.0%, 87.0%] |" in lines
+    assert [line for line in score_markdown(old) if line.startswith("|")] == [
+        line for line in lines if line.startswith("|") and "(from" not in line]
+
+
+def test_looks_and_suspensions_are_counted_apart(tmp_path):
+    value = grouped()
+    alone = {key: item for key, item in value.items() if key != "groups"}
+    first = [game(str(i), 1, 0, "2027-01-02T15:00:00+00:00") for i in range(4)]
+    # Three later picks and four first ones: seven together, but only the first group is due.
+    three = [close(f"c{i}", 0, 1) for i in range(3)]
+    due = due_looks(value, first + three, [], LOOKED)
+    assert due == due_looks(alone, first + three, [], LOOKED) and len(due) == 1
+    write_looks(tmp_path, due)
+    more = due_looks(value, first + three + [close("c3", 0, 1)], read_looks(tmp_path, value), LOOKED)
+    assert [(look["registered_at_utc"], look["settled_picks"]) for look in more] == [(LATER, 4)]
+    assert [row["market"] for row in more[0]["suspended"]] == ["double_chance"]
+    write_looks(tmp_path, more)
+    assert sorted(path.name for path in tmp_path.iterdir()) == [
+        "20261224T000000Z_000004.json", "20270101T000000Z_000004.json"]
+    looks = read_looks(tmp_path, value)
+    assert looks == due + more and read_looks(tmp_path, alone) == due
+    after = [football("new", start="2027-01-05T15:00:00+00:00", recorded=LOOKED, probabilities=CLOSE),
+             football("still", start="2027-01-05T15:00:00+00:00", recorded=LOOKED)]
+    result = build_list(value, [], None, after, report(after), "2027-01-04T00:00:00+00:00", looks)
+    assert [p["event_id"] for p in result["picks"]] == ["still"]
+    assert result["suspended"] == [] and [row["market"] for row in result["groups"][0]["suspended"]] == ["double_chance"]
+    # A look saved under another registration's name is refused.
+    (tmp_path / "20270101T000000Z_000004.json").write_text(json.dumps(due[0]), encoding="utf-8")
+    with pytest.raises(ValueError):
+        read_looks(tmp_path, value)
+
+
+def test_a_look_of_one_group_does_not_stop_the_same_rule_of_another():
+    value = grouped(rule("1x2", .7), later=("1x2",))
+    games = [game(str(i), 0, 1) for i in range(4)]
+    looks = due_looks(value, games, [], LOOKED)
+    assert [row["market"] for row in looks[0]["suspended"]] == ["1x2"]
+    record = football("new", start="2027-01-05T15:00:00+00:00", recorded=LOOKED)
+    result = build_list(value, [], None, [record], report([record]), "2027-01-04T00:00:00+00:00", looks)
+    assert [(p["market"], p["registered_at_utc"]) for p in result["picks"]] == [("1x2", LATER)]
+
+
+def test_published_es1_double_chance_needs_no_existing_rule_met():
+    published = load_policy(evaluation.OUTPUT / "policy.json")
+
+    def listed(start, probabilities, over=.5):
+        record = football("1", start=start, probabilities=probabilities, over=over)
+        payload = copy.deepcopy(record)
+        payload.pop("payload_sha256")
+        payload["fixture"]["league"] = "ES1"
+        record = dict(payload, payload_sha256=digest(payload))
+        return [p["market"] for p in build_list(published, [], None, [record], report([record]), NOW)["picks"]]
+
+    january = "2027-01-02T15:00:00+00:00"
+    assert listed(january, (.5, .25, .25)) == ["double_chance"]
+    assert listed(january, (.5, .26, .24)) == ["double_chance"]
+    assert listed(january, (.4, .3, .3)) == []
+    assert listed(january, (.8, .1, .1)) == ["1x2"]
+    assert listed(january, (.5, .3, .2), over=.8) == ["over_under_2.5"]
+    assert listed("2026-12-31T23:59:59+00:00", (.5, .3, .2)) == []
