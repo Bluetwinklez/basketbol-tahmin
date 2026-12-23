@@ -1,16 +1,16 @@
 # Günün tahmin listesi
 
-Hazırlanma: 23 Aralık 2026 17:19 (İstanbul)
+Hazırlanma: 23 Aralık 2026 17:28 (İstanbul)
 
 **52 tahmin** · %75–80: 33 · %80–90: 17 · %90–100: 2
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
-Liste başlangıcı: 24 Aralık 2026 03:00 (İstanbul). Daha önce başlayan maçlar listelenmez.
+**Listenin başından beri: henüz sonuç yok**
 
-Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonuçlar: [karne](scorecard.md).
+## Bugün · 23 Aralık Çarşamba
 
-Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya La Liga çifte şans. Ayrı sayılır.
+Bugün listede maç yok.
 
 ## 25 Aralık Cuma
 
@@ -179,3 +179,11 @@ Nagoya Diamond Dolphins kazanır · **%75**
 
 **13:05** · Japonya B.PREMIER · Nagasaki Velca – Akita Northern Happinets\
 Nagasaki Velca kazanır · **%86**
+
+---
+
+Liste başlangıcı: 24 Aralık 2026 03:00 (İstanbul). Daha önce başlayan maçlar listelenmez.
+
+Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonuçlar: [karne](scorecard.md).
+
+Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya La Liga çifte şans. Ayrı sayılır.

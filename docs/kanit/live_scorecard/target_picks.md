@@ -1,6 +1,6 @@
 # Target picks
 
-Generated 23 Dec 2026 17:19 (Istanbul). 217 upcoming frozen forecasts checked, 52 picks.
+Generated 23 Dec 2026 17:28 (Istanbul). 217 upcoming frozen forecasts checked, 52 picks.
 
 By probability band: 75%–80%: 33, 80%–90%: 17, 90%–100%: 2.
 

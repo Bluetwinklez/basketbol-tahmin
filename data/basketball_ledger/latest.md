@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-23T14:18:11.094133+00:00
+Checked: 2026-12-23T14:26:51.043593+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
