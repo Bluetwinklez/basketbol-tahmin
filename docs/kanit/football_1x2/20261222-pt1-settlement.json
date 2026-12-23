@@ -1,0 +1,84 @@
+{
+  "base": "0b6db1f049432a82ce529a53afb8119c38c7645a",
+  "distinct_information_horizons": true,
+  "frozen_published_at": "2026-12-22T13:50:48+00:00",
+  "frozen_sha256": "6d19f775e48685c6d6ed318a805b7030f76947acecacaa2f69bf097f0034c9e9",
+  "frozen_source_captured_at": "2026-12-22T13:48:54.563797+00:00",
+  "published_source_benchmark": {
+    "accuracy": 1.0,
+    "brier": 0.1142747730557228,
+    "correct": 2,
+    "log_loss": 0.31274730853533705,
+    "n": 2
+  },
+  "reference": {
+    "accuracy": 1.0,
+    "brier": 0.23411590502833252,
+    "correct": 2,
+    "log_loss": 0.48915144013640316,
+    "n": 2
+  },
+  "research_only": true,
+  "rows": [
+    {
+      "espn_captured_at": "2026-12-23T01:46:07.065037+00:00",
+      "espn_id": "401885363",
+      "espn_sha256": "2cca56796a82f473a2c315fc0ad840f693b127b9675c1375466130a5029463dd",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/summary?event=401885363",
+      "event_id": "PT1_c0f29609b2bea724601355cd",
+      "lead_seconds": 17765,
+      "league_captured_at": "2026-12-23T01:46:09.078670+00:00",
+      "league_sha256": "fc30e62352bacfe7f597206f346a3bcc183d56bf5648260cb99a11a067ab5eb1",
+      "league_url": "https://www.ligaportugal.pt/match/20262027/ligaportugalbetclic/15/4",
+      "outcome": "home",
+      "provider_event_id": 3392023,
+      "reference_frozen_at_utc": "2026-12-16T02:31:30.954716+00:00",
+      "reference_probabilities": {
+        "away": 0.25374150514388466,
+        "draw": 0.24543272930796406,
+        "home": 0.5008257655481512
+      },
+      "research_probabilities": {
+        "away": 0.13931388910434278,
+        "draw": 0.19567996837414586,
+        "home": 0.6650061425215112
+      },
+      "scheduled_tip_utc": "2026-12-22T18:45:00+00:00",
+      "score": [
+        3,
+        2
+      ],
+      "source_slot_flag": true
+    },
+    {
+      "espn_captured_at": "2026-12-23T01:46:07.062483+00:00",
+      "espn_id": "401885358",
+      "espn_sha256": "b1af3faa700ccee77ac594bf44257450e4e3b4508aaa9408bc069f229c609b0c",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/summary?event=401885358",
+      "event_id": "PT1_7930b1b975f15e91485e220c",
+      "lead_seconds": 24965,
+      "league_captured_at": "2026-12-23T01:46:08.293554+00:00",
+      "league_sha256": "4ba779a167d16200bf59dfeb810ea86be9bf9ad4eb9ae09ae90f08b6f701fa8c",
+      "league_url": "https://www.ligaportugal.pt/match/20262027/ligaportugalbetclic/15/9",
+      "outcome": "home",
+      "provider_event_id": 3392022,
+      "reference_frozen_at_utc": "2026-12-16T02:31:30.941054+00:00",
+      "reference_probabilities": {
+        "away": 0.10040865377013176,
+        "draw": 0.1489339053054655,
+        "home": 0.7506574409244027
+      },
+      "research_probabilities": {
+        "away": 0.07226854989990068,
+        "draw": 0.12323249838422373,
+        "home": 0.8044989517158755
+      },
+      "scheduled_tip_utc": "2026-12-22T20:45:00+00:00",
+      "score": [
+        3,
+        1
+      ],
+      "source_slot_flag": true
+    }
+  ]
+}
