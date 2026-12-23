@@ -18,3 +18,18 @@ jobs:
           python-version: '3.12'
       - name: Check data and scorecard freshness
         run: python scripts/check_freshness.py
+  pick-list-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # The audit reads every published version of the list.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install locked dependencies
+        run: python -m pip install --require-hashes -r requirements-lock.txt
+      - name: Audit every listed pick
+        run: python scripts/audit_target_picks.py
