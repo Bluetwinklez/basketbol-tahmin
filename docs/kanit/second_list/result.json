@@ -1,0 +1,1779 @@
+{
+  "spec": "second-list-v1",
+  "protocol": "docs/second-list.md",
+  "minimum_probability": 0.7,
+  "maximum_probability": 0.75,
+  "pairs_tested": 27,
+  "pairs": [
+    {
+      "sport": "basketball",
+      "league": "ABA",
+      "market": "winner",
+      "all_completed": {
+        "n": 288,
+        "hits": 203,
+        "hit_rate": 0.7048611111111112,
+        "ci95": [
+          0.649766470295125,
+          0.7545626489356646
+        ],
+        "mean_probability": 0.7245581270561199
+      },
+      "select": {
+        "n": 252,
+        "hits": 177,
+        "hit_rate": 0.7023809523809523,
+        "ci95": [
+          0.6432351773298306,
+          0.7554492285134242
+        ],
+        "mean_probability": 0.7248878310323188
+      },
+      "confirm": {
+        "n": 36,
+        "hits": 26,
+        "hit_rate": 0.7222222222222222,
+        "ci95": [
+          0.5600751000260289,
+          0.841516620598654
+        ],
+        "mean_probability": 0.7222501992227275
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.5868055555555556,
+          "gain": 0.11805555555555555,
+          "ci95": [
+            0.06007067137809187,
+            0.17586206896551723
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.4131944444444444,
+          "gain": 0.2916666666666667,
+          "ci95": [
+            0.1972318339100346,
+            0.3824561403508772
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": true,
+        "beats_every_fixed_choice": true
+      },
+      "passed": false,
+      "live": {
+        "n": 8,
+        "hits": 6,
+        "hit_rate": 0.75,
+        "ci95": [
+          0.40927543031016883,
+          0.9285207872478909
+        ],
+        "mean_probability": 0.7269695751192566
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "ARG_LNB",
+      "market": "winner",
+      "all_completed": {
+        "n": 96,
+        "hits": 68,
+        "hit_rate": 0.7083333333333334,
+        "ci95": [
+          0.6108010969781356,
+          0.7898340747478333
+        ],
+        "mean_probability": 0.7225307275370002
+      },
+      "select": {
+        "n": 48,
+        "hits": 34,
+        "hit_rate": 0.7083333333333334,
+        "ci95": [
+          0.5682074019042831,
+          0.8175842107348348
+        ],
+        "mean_probability": 0.7216191970726294
+      },
+      "confirm": {
+        "n": 48,
+        "hits": 34,
+        "hit_rate": 0.7083333333333334,
+        "ci95": [
+          0.5682074019042831,
+          0.8175842107348348
+        ],
+        "mean_probability": 0.7234422580013707
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.6770833333333334,
+          "gain": 0.03125,
+          "ci95": [
+            -0.049517326732673256,
+            0.11224489795918367
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.3229166666666667,
+          "gain": 0.3854166666666667,
+          "ci95": [
+            0.20833333333333334,
+            0.5531914893617021
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 9,
+        "hits": 8,
+        "hit_rate": 0.8888888888888888,
+        "ci95": [
+          0.5650002944233439,
+          0.9801091123614551
+        ],
+        "mean_probability": 0.7295973255142624
+      }
+    },
+    {
+      "sport": "football",
+      "league": "BR1",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 895,
+        "hits": 652,
+        "hit_rate": 0.7284916201117319,
+        "ci95": [
+          0.6984243217381328,
+          0.7566058684987748
+        ],
+        "mean_probability": 0.7261806156057967
+      },
+      "select": {
+        "n": 733,
+        "hits": 532,
+        "hit_rate": 0.7257844474761255,
+        "ci95": [
+          0.6923743406100213,
+          0.7568403392069389
+        ],
+        "mean_probability": 0.7255898927344255
+      },
+      "confirm": {
+        "n": 162,
+        "hits": 120,
+        "hit_rate": 0.7407407407407407,
+        "ci95": [
+          0.6682353386442115,
+          0.8020933750240196
+        ],
+        "mean_probability": 0.7288534542768774
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6972067039106146,
+          "gain": 0.03128491620111732,
+          "ci95": [
+            -0.012746974266630597,
+            0.0754103044496487
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.6167597765363129,
+          "gain": 0.11173184357541899,
+          "ci95": [
+            0.060846918388932726,
+            0.16162151650432893
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.6860335195530727,
+          "gain": 0.042458100558659215,
+          "ci95": [
+            0.011454426069656435,
+            0.07411630558722919
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "DE1",
+      "market": "1x2",
+      "all_completed": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "select": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "confirm": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "against_fixed": {},
+      "checks": {
+        "all_completed": false,
+        "confirm": false,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "DE1",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 959,
+        "hits": 698,
+        "hit_rate": 0.7278415015641293,
+        "ci95": [
+          0.6988052489417851,
+          0.7550597108567321
+        ],
+        "mean_probability": 0.7365654724752868
+      },
+      "select": {
+        "n": 903,
+        "hits": 654,
+        "hit_rate": 0.7242524916943521,
+        "ci95": [
+          0.6942010832896311,
+          0.7524039942138653
+        ],
+        "mean_probability": 0.7365402115576447
+      },
+      "confirm": {
+        "n": 56,
+        "hits": 44,
+        "hit_rate": 0.7857142857142857,
+        "ci95": [
+          0.6618053643659488,
+          0.8729409575090435
+        ],
+        "mean_probability": 0.7369728047722672
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6861313868613139,
+          "gain": 0.04171011470281543,
+          "ci95": [
+            -0.004273618538324421,
+            0.08829936524085458
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.59436913451512,
+          "gain": 0.1334723670490094,
+          "ci95": [
+            0.08422119429582116,
+            0.1827862430971742
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.7194994786235662,
+          "gain": 0.008342022940563087,
+          "ci95": [
+            -0.0042555459783151115,
+            0.021253985122210415
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 2,
+        "hits": 2,
+        "hit_rate": 1.0,
+        "ci95": [
+          0.34238022750665303,
+          1.0
+        ],
+        "mean_probability": 0.7294159826306322
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "E",
+      "market": "winner",
+      "all_completed": {
+        "n": 544,
+        "hits": 395,
+        "hit_rate": 0.7261029411764706,
+        "ci95": [
+          0.6871405066587283,
+          0.7618945125775843
+        ],
+        "mean_probability": 0.7248990868423987
+      },
+      "select": {
+        "n": 490,
+        "hits": 356,
+        "hit_rate": 0.726530612244898,
+        "ci95": [
+          0.685416070025088,
+          0.7641209140307701
+        ],
+        "mean_probability": 0.724729644751787
+      },
+      "confirm": {
+        "n": 54,
+        "hits": 39,
+        "hit_rate": 0.7222222222222222,
+        "ci95": [
+          0.5910955707120475,
+          0.8238317234697763
+        ],
+        "mean_probability": 0.7264366169238741
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.6341911764705882,
+          "gain": 0.09191176470588236,
+          "ci95": [
+            0.05708761577835554,
+            0.12637362637362637
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.36580882352941174,
+          "gain": 0.3602941176470588,
+          "ci95": [
+            0.29120879120879123,
+            0.42936802973977695
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": true
+      },
+      "passed": true,
+      "live": {
+        "n": 18,
+        "hits": 11,
+        "hit_rate": 0.6111111111111112,
+        "ci95": [
+          0.3861904160223791,
+          0.7969475342783638
+        ],
+        "mean_probability": 0.7277443057127418
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "ECW",
+      "market": "winner",
+      "all_completed": {
+        "n": 29,
+        "hits": 24,
+        "hit_rate": 0.8275862068965517,
+        "ci95": [
+          0.6545156010980476,
+          0.9240214274710877
+        ],
+        "mean_probability": 0.7224604740216427
+      },
+      "select": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "confirm": {
+        "n": 29,
+        "hits": 24,
+        "hit_rate": 0.8275862068965517,
+        "ci95": [
+          0.6545156010980476,
+          0.9240214274710877
+        ],
+        "mean_probability": 0.7224604740216427
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.5172413793103449,
+          "gain": 0.3103448275862069,
+          "ci95": [
+            0.0625,
+            0.5294117647058824
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.4827586206896552,
+          "gain": 0.3448275862068966,
+          "ci95": [
+            0.12490530303030312,
+            0.5769230769230769
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": true,
+        "beats_every_fixed_choice": true
+      },
+      "passed": false,
+      "live": {
+        "n": 4,
+        "hits": 3,
+        "hit_rate": 0.75,
+        "ci95": [
+          0.30064184258240184,
+          0.9544127391902995
+        ],
+        "mean_probability": 0.7293203210779418
+      }
+    },
+    {
+      "sport": "football",
+      "league": "EN1",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 1780,
+        "hits": 1288,
+        "hit_rate": 0.7235955056179775,
+        "ci95": [
+          0.7023549563491078,
+          0.7438730400145597
+        ],
+        "mean_probability": 0.733487938135165
+      },
+      "select": {
+        "n": 1666,
+        "hits": 1208,
+        "hit_rate": 0.7250900360144058,
+        "ci95": [
+          0.7031517667350278,
+          0.7459926691263736
+        ],
+        "mean_probability": 0.7332019002516925
+      },
+      "confirm": {
+        "n": 114,
+        "hits": 80,
+        "hit_rate": 0.7017543859649122,
+        "ci95": [
+          0.612316332247667,
+          0.7780386451970109
+        ],
+        "mean_probability": 0.7376681058006483
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6432584269662921,
+          "gain": 0.08033707865168539,
+          "ci95": [
+            0.046153846153846156,
+            0.11477294996436933
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.6275280898876404,
+          "gain": 0.09606741573033707,
+          "ci95": [
+            0.059254438086806846,
+            0.1331151289233206
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.7292134831460674,
+          "gain": -0.0056179775280898875,
+          "ci95": [
+            -0.01740605863243926,
+            0.006239364719228588
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 22,
+        "hits": 13,
+        "hit_rate": 0.5909090909090909,
+        "ci95": [
+          0.3873481847631513,
+          0.7674418380352814
+        ],
+        "mean_probability": 0.7342517159758899
+      }
+    },
+    {
+      "sport": "football",
+      "league": "EN2",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 3415,
+        "hits": 2444,
+        "hit_rate": 0.7156661786237188,
+        "ci95": [
+          0.7003009948370168,
+          0.7305467112476348
+        ],
+        "mean_probability": 0.7307218984946419
+      },
+      "select": {
+        "n": 3083,
+        "hits": 2197,
+        "hit_rate": 0.7126175802789491,
+        "ci95": [
+          0.6963865146572988,
+          0.7283194566370151
+        ],
+        "mean_probability": 0.7307142587245902
+      },
+      "confirm": {
+        "n": 332,
+        "hits": 247,
+        "hit_rate": 0.7439759036144579,
+        "ci95": [
+          0.6944251130188173,
+          0.7879453500230666
+        ],
+        "mean_probability": 0.7307928425038871
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6612005856515374,
+          "gain": 0.05446559297218155,
+          "ci95": [
+            0.030293500382815853,
+            0.0785453899518274
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.6213762811127379,
+          "gain": 0.09428989751098096,
+          "ci95": [
+            0.06812655357984668,
+            0.12018945589686957
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.7174231332357247,
+          "gain": -0.0017569546120058566,
+          "ci95": [
+            -0.011825871280631114,
+            0.008335730796979385
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 33,
+        "hits": 23,
+        "hit_rate": 0.696969696969697,
+        "ci95": [
+          0.5266186485419944,
+          0.8262446857594641
+        ],
+        "mean_probability": 0.7345797746089553
+      }
+    },
+    {
+      "sport": "football",
+      "league": "ES1",
+      "market": "1x2",
+      "all_completed": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "select": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "confirm": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "against_fixed": {},
+      "checks": {
+        "all_completed": false,
+        "confirm": false,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "ES1",
+      "market": "over_under_2.5",
+      "all_completed": {
+        "n": 60,
+        "hits": 43,
+        "hit_rate": 0.7166666666666667,
+        "ci95": [
+          0.5923271483560882,
+          0.8149317157156729
+        ],
+        "mean_probability": 0.718625005398
+      },
+      "select": {
+        "n": 56,
+        "hits": 39,
+        "hit_rate": 0.6964285714285714,
+        "ci95": [
+          0.5666413471427517,
+          0.8009967491463056
+        ],
+        "mean_probability": 0.71847992589851
+      },
+      "confirm": {
+        "n": 4,
+        "hits": 4,
+        "hit_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "mean_probability": 0.7206561183908609
+      },
+      "against_fixed": {
+        "over": {
+          "fixed_hit_rate": 0.2833333333333333,
+          "gain": 0.43333333333333335,
+          "ci95": [
+            0.2,
+            0.6666666666666666
+          ]
+        },
+        "under": {
+          "fixed_hit_rate": 0.7166666666666667,
+          "gain": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": false,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 1,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "mean_probability": 0.7007130092063214
+      }
+    },
+    {
+      "sport": "football",
+      "league": "ES1",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 1814,
+        "hits": 1279,
+        "hit_rate": 0.705071664829107,
+        "ci95": [
+          0.6836712375042706,
+          0.725605378115808
+        ],
+        "mean_probability": 0.7296874699651617
+      },
+      "select": {
+        "n": 1659,
+        "hits": 1174,
+        "hit_rate": 0.707655213984328,
+        "ci95": [
+          0.6853086682458854,
+          0.7290423189424221
+        ],
+        "mean_probability": 0.7297069705043994
+      },
+      "confirm": {
+        "n": 155,
+        "hits": 105,
+        "hit_rate": 0.6774193548387096,
+        "ci95": [
+          0.6003054861223337,
+          0.7459517215886956
+        ],
+        "mean_probability": 0.7294787512903533
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6730981256890849,
+          "gain": 0.03197353914002205,
+          "ci95": [
+            -0.0021633607964056858,
+            0.06599683845725504
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.6312017640573319,
+          "gain": 0.07386990077177508,
+          "ci95": [
+            0.037377329753324855,
+            0.1095587991918887
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.6957001102535832,
+          "gain": 0.009371554575523704,
+          "ci95": [
+            -0.007088331515812432,
+            0.025698996737332308
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 16,
+        "hits": 11,
+        "hit_rate": 0.6875,
+        "ci95": [
+          0.44404355834740666,
+          0.8583535614521796
+        ],
+        "mean_probability": 0.7339927405457369
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "FEC",
+      "market": "winner",
+      "all_completed": {
+        "n": 24,
+        "hits": 17,
+        "hit_rate": 0.7083333333333334,
+        "ci95": [
+          0.5083230633550337,
+          0.8508535180303913
+        ],
+        "mean_probability": 0.7257731856986389
+      },
+      "select": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "confirm": {
+        "n": 24,
+        "hits": 17,
+        "hit_rate": 0.7083333333333334,
+        "ci95": [
+          0.5083230633550337,
+          0.8508535180303913
+        ],
+        "mean_probability": 0.7257731856986389
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.5416666666666666,
+          "gain": 0.16666666666666666,
+          "ci95": [
+            -0.16666666666666666,
+            0.5
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.4583333333333333,
+          "gain": 0.25,
+          "ci95": [
+            0.045454545454545456,
+            0.45454545454545453
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 11,
+        "hits": 9,
+        "hit_rate": 0.8181818181818182,
+        "ci95": [
+          0.523019438039156,
+          0.9486323102539149
+        ],
+        "mean_probability": 0.7210031188185394
+      }
+    },
+    {
+      "sport": "football",
+      "league": "FR1",
+      "market": "1x2",
+      "all_completed": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "select": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "confirm": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "against_fixed": {},
+      "checks": {
+        "all_completed": false,
+        "confirm": false,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "FR1",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 1511,
+        "hits": 1075,
+        "hit_rate": 0.7114493712772998,
+        "ci95": [
+          0.6880904402791839,
+          0.7337358810689671
+        ],
+        "mean_probability": 0.7315424075839785
+      },
+      "select": {
+        "n": 1438,
+        "hits": 1024,
+        "hit_rate": 0.7121001390820584,
+        "ci95": [
+          0.6881570379791887,
+          0.7349130549691226
+        ],
+        "mean_probability": 0.7313145464087423
+      },
+      "confirm": {
+        "n": 73,
+        "hits": 51,
+        "hit_rate": 0.6986301369863014,
+        "ci95": [
+          0.5856263409869292,
+          0.7917740942087393
+        ],
+        "mean_probability": 0.7360309605975378
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6545334215751158,
+          "gain": 0.056915949702183985,
+          "ci95": [
+            0.019193508870812132,
+            0.09504735822645825
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.6300463269358041,
+          "gain": 0.0814030443414957,
+          "ci95": [
+            0.040477575491916745,
+            0.12172406280580737
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.7154202514890801,
+          "gain": -0.003970880211780278,
+          "ci95": [
+            -0.021462105969148222,
+            0.01339652157495605
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 8,
+        "hits": 7,
+        "hit_rate": 0.875,
+        "ci95": [
+          0.5291118177871464,
+          0.9775825085499433
+        ],
+        "mean_probability": 0.7407090380678276
+      }
+    },
+    {
+      "sport": "football",
+      "league": "IT1",
+      "market": "1x2",
+      "all_completed": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "select": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "confirm": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "against_fixed": {},
+      "checks": {
+        "all_completed": false,
+        "confirm": false,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "IT1",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 1587,
+        "hits": 1145,
+        "hit_rate": 0.7214870825456837,
+        "ci95": [
+          0.6989179346042724,
+          0.7429865657481012
+        ],
+        "mean_probability": 0.7327020657933205
+      },
+      "select": {
+        "n": 1421,
+        "hits": 1027,
+        "hit_rate": 0.7227304714989444,
+        "ci95": [
+          0.6988785846741438,
+          0.7453813686570278
+        ],
+        "mean_probability": 0.7331363232926399
+      },
+      "confirm": {
+        "n": 166,
+        "hits": 118,
+        "hit_rate": 0.7108433734939759,
+        "ci95": [
+          0.6377243964163045,
+          0.7744246777028759
+        ],
+        "mean_probability": 0.7289847169587858
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6597353497164461,
+          "gain": 0.06175173282923756,
+          "ci95": [
+            0.02291895565921118,
+            0.1
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.6326402016383113,
+          "gain": 0.0888468809073724,
+          "ci95": [
+            0.05061572218301247,
+            0.1267605633802817
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.7076244486452425,
+          "gain": 0.013862633900441084,
+          "ci95": [
+            0.001869100721725628,
+            0.025658266496902928
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": true
+      },
+      "passed": true,
+      "live": {
+        "n": 16,
+        "hits": 12,
+        "hit_rate": 0.75,
+        "ci95": [
+          0.5050168346449122,
+          0.8981793250878696
+        ],
+        "mean_probability": 0.7344506194924664
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "JP_B1",
+      "market": "winner",
+      "all_completed": {
+        "n": 286,
+        "hits": 201,
+        "hit_rate": 0.7027972027972028,
+        "ci95": [
+          0.6474258246106123,
+          0.7527929724930885
+        ],
+        "mean_probability": 0.7258484394690787
+      },
+      "select": {
+        "n": 177,
+        "hits": 124,
+        "hit_rate": 0.7005649717514124,
+        "ci95": [
+          0.6294151384153839,
+          0.7631939483670729
+        ],
+        "mean_probability": 0.7266189870884097
+      },
+      "confirm": {
+        "n": 109,
+        "hits": 77,
+        "hit_rate": 0.7064220183486238,
+        "ci95": [
+          0.6150766369695372,
+          0.783712961023035
+        ],
+        "mean_probability": 0.7245971832431927
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.47202797202797203,
+          "gain": 0.23076923076923078,
+          "ci95": [
+            0.14893617021276595,
+            0.3109561317465757
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.527972027972028,
+          "gain": 0.17482517482517482,
+          "ci95": [
+            0.08620689655172414,
+            0.2624113475177305
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": true,
+        "beats_every_fixed_choice": true
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "JP_B2",
+      "market": "winner",
+      "all_completed": {
+        "n": 142,
+        "hits": 99,
+        "hit_rate": 0.6971830985915493,
+        "ci95": [
+          0.6172374610449202,
+          0.7667411445781188
+        ],
+        "mean_probability": 0.7225709688969607
+      },
+      "select": {
+        "n": 86,
+        "hits": 60,
+        "hit_rate": 0.6976744186046512,
+        "ci95": [
+          0.5938796504460166,
+          0.7845647831852016
+        ],
+        "mean_probability": 0.7212836255097188
+      },
+      "confirm": {
+        "n": 56,
+        "hits": 39,
+        "hit_rate": 0.6964285714285714,
+        "ci95": [
+          0.5666413471427517,
+          0.8009967491463056
+        ],
+        "mean_probability": 0.7245479605273678
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.5633802816901409,
+          "gain": 0.13380281690140844,
+          "ci95": [
+            0.0425531914893617,
+            0.22556390977443608
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.43661971830985913,
+          "gain": 0.2605633802816901,
+          "ci95": [
+            0.15171392921960072,
+            0.3706293706293706
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": true,
+        "beats_every_fixed_choice": true
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "NBA",
+      "market": "winner",
+      "all_completed": {
+        "n": 1503,
+        "hits": 1099,
+        "hit_rate": 0.7312042581503659,
+        "ci95": [
+          0.7082227107193864,
+          0.7530069667172372
+        ],
+        "mean_probability": 0.7245394895403159
+      },
+      "select": {
+        "n": 1342,
+        "hits": 973,
+        "hit_rate": 0.7250372578241431,
+        "ci95": [
+          0.7005318984676276,
+          0.7482579616168288
+        ],
+        "mean_probability": 0.7245815212120751
+      },
+      "confirm": {
+        "n": 161,
+        "hits": 126,
+        "hit_rate": 0.782608695652174,
+        "ci95": [
+          0.7127129915497117,
+          0.8393325960775189
+        ],
+        "mean_probability": 0.7241891385868948
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.5948103792415169,
+          "gain": 0.13639387890884896,
+          "ci95": [
+            0.11059900204474014,
+            0.1629933823910246
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.405189620758483,
+          "gain": 0.3260146373918829,
+          "ci95": [
+            0.2857142857142857,
+            0.3658055888192612
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": true
+      },
+      "passed": true,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "NL1",
+      "market": "1x2",
+      "all_completed": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "select": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "confirm": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "against_fixed": {},
+      "checks": {
+        "all_completed": false,
+        "confirm": false,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "NL1",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 355,
+        "hits": 244,
+        "hit_rate": 0.6873239436619718,
+        "ci95": [
+          0.6373116650179481,
+          0.7333255529810384
+        ],
+        "mean_probability": 0.737545063374304
+      },
+      "select": {
+        "n": 311,
+        "hits": 210,
+        "hit_rate": 0.6752411575562701,
+        "ci95": [
+          0.6213324449649628,
+          0.7248735483889074
+        ],
+        "mean_probability": 0.7369491417265385
+      },
+      "confirm": {
+        "n": 44,
+        "hits": 34,
+        "hit_rate": 0.7727272727272727,
+        "ci95": [
+          0.6300764193536367,
+          0.8715805240508284
+        ],
+        "mean_probability": 0.7417571459301022
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6619718309859155,
+          "gain": 0.02535211267605634,
+          "ci95": [
+            -0.05650117635761271,
+            0.10482330833118712
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.6422535211267606,
+          "gain": 0.04507042253521127,
+          "ci95": [
+            -0.036619718309859155,
+            0.12771890096618357
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.6957746478873239,
+          "gain": -0.008450704225352112,
+          "ci95": [
+            -0.03133903133903134,
+            0.014084507042253521
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "NL1",
+      "market": "over_under_2.5",
+      "all_completed": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "select": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "confirm": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "against_fixed": {},
+      "checks": {
+        "all_completed": false,
+        "confirm": false,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      }
+    },
+    {
+      "sport": "football",
+      "league": "PT1",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 906,
+        "hits": 647,
+        "hit_rate": 0.7141280353200883,
+        "ci95": [
+          0.6838511936279286,
+          0.7425967289616977
+        ],
+        "mean_probability": 0.7272793060005641
+      },
+      "select": {
+        "n": 805,
+        "hits": 579,
+        "hit_rate": 0.7192546583850932,
+        "ci95": [
+          0.6872277815243578,
+          0.7491989077240896
+        ],
+        "mean_probability": 0.7268196479642444
+      },
+      "confirm": {
+        "n": 101,
+        "hits": 68,
+        "hit_rate": 0.6732673267326733,
+        "ci95": [
+          0.576916160695436,
+          0.7569212390669902
+        ],
+        "mean_probability": 0.7309429170821229
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6754966887417219,
+          "gain": 0.03863134657836645,
+          "ci95": [
+            -0.00884980252648497,
+            0.08615092347371518
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.6181015452538632,
+          "gain": 0.09602649006622517,
+          "ci95": [
+            0.044651842477929436,
+            0.14757800926039105
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.7064017660044151,
+          "gain": 0.00772626931567329,
+          "ci95": [
+            -0.014380929105538077,
+            0.02957906712172924
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 18,
+        "hits": 13,
+        "hit_rate": 0.7222222222222222,
+        "ci95": [
+          0.4912734343970254,
+          0.8750024662044601
+        ],
+        "mean_probability": 0.7307352767371761
+      }
+    },
+    {
+      "sport": "football",
+      "league": "TR1",
+      "market": "double_chance",
+      "all_completed": {
+        "n": 567,
+        "hits": 393,
+        "hit_rate": 0.6931216931216931,
+        "ci95": [
+          0.6539661281173966,
+          0.7296780459628004
+        ],
+        "mean_probability": 0.7343807398697579
+      },
+      "select": {
+        "n": 545,
+        "hits": 377,
+        "hit_rate": 0.691743119266055,
+        "ci95": [
+          0.6517452078915057,
+          0.7290569283922258
+        ],
+        "mean_probability": 0.7342478641158569
+      },
+      "confirm": {
+        "n": 22,
+        "hits": 16,
+        "hit_rate": 0.7272727272727273,
+        "ci95": [
+          0.5184826598759762,
+          0.8684923971201053
+        ],
+        "mean_probability": 0.7376724346823065
+      },
+      "against_fixed": {
+        "1X": {
+          "fixed_hit_rate": 0.6878306878306878,
+          "gain": 0.005291005291005291,
+          "ci95": [
+            -0.061157819453274,
+            0.07014467373469643
+          ]
+        },
+        "X2": {
+          "fixed_hit_rate": 0.6278659611992945,
+          "gain": 0.06525573192239859,
+          "ci95": [
+            -0.0018018831105473705,
+            0.1326375535459305
+          ]
+        },
+        "12": {
+          "fixed_hit_rate": 0.6843033509700176,
+          "gain": 0.008818342151675485,
+          "ci95": [
+            -0.010036845983787764,
+            0.02787578062766415
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": true,
+        "beats_every_fixed_choice": false
+      },
+      "passed": false,
+      "live": {
+        "n": 7,
+        "hits": 6,
+        "hit_rate": 0.8571428571428571,
+        "ci95": [
+          0.4868721707256811,
+          0.9743203756552565
+        ],
+        "mean_probability": 0.733446346519128
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "TR_BSL",
+      "market": "winner",
+      "all_completed": {
+        "n": 398,
+        "hits": 292,
+        "hit_rate": 0.7336683417085427,
+        "ci95": [
+          0.688157143877771,
+          0.7747119700903701
+        ],
+        "mean_probability": 0.7239154853343678
+      },
+      "select": {
+        "n": 365,
+        "hits": 271,
+        "hit_rate": 0.7424657534246575,
+        "ci95": [
+          0.6952435104070227,
+          0.7846374676314181
+        ],
+        "mean_probability": 0.7240003888130833
+      },
+      "confirm": {
+        "n": 33,
+        "hits": 21,
+        "hit_rate": 0.6363636363636364,
+        "ci95": [
+          0.466161783022664,
+          0.7781282176475764
+        ],
+        "mean_probability": 0.722976401403118
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.5904522613065326,
+          "gain": 0.14321608040201006,
+          "ci95": [
+            0.08225789433296243,
+            0.2035623409669211
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.40954773869346733,
+          "gain": 0.3241206030150754,
+          "ci95": [
+            0.2548996040723982,
+            0.3934876923359743
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": true,
+        "confirm": false,
+        "beats_every_fixed_choice": true
+      },
+      "passed": false,
+      "live": {
+        "n": 8,
+        "hits": 7,
+        "hit_rate": 0.875,
+        "ci95": [
+          0.5291118177871464,
+          0.9775825085499433
+        ],
+        "mean_probability": 0.7164803775313071
+      }
+    },
+    {
+      "sport": "basketball",
+      "league": "UKR",
+      "market": "winner",
+      "all_completed": {
+        "n": 142,
+        "hits": 101,
+        "hit_rate": 0.7112676056338029,
+        "ci95": [
+          0.6319444359723534,
+          0.7794612129094742
+        ],
+        "mean_probability": 0.7240133175255048
+      },
+      "select": {
+        "n": 121,
+        "hits": 82,
+        "hit_rate": 0.6776859504132231,
+        "ci95": [
+          0.5900535548732551,
+          0.7543833045338393
+        ],
+        "mean_probability": 0.7244025540768699
+      },
+      "confirm": {
+        "n": 21,
+        "hits": 19,
+        "hit_rate": 0.9047619047619048,
+        "ci95": [
+          0.7108586092608176,
+          0.9734812325619255
+        ],
+        "mean_probability": 0.7217705735866874
+      },
+      "against_fixed": {
+        "home": {
+          "fixed_hit_rate": 0.5070422535211268,
+          "gain": 0.20422535211267606,
+          "ci95": [
+            0.10665957446808512,
+            0.3014705882352941
+          ]
+        },
+        "away": {
+          "fixed_hit_rate": 0.49295774647887325,
+          "gain": 0.21830985915492956,
+          "ci95": [
+            0.09420289855072464,
+            0.3433221821924853
+          ]
+        }
+      },
+      "checks": {
+        "all_completed": false,
+        "confirm": true,
+        "beats_every_fixed_choice": true
+      },
+      "passed": false,
+      "live": {
+        "n": 4,
+        "hits": 4,
+        "hit_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "mean_probability": 0.7182695627242652
+      }
+    }
+  ],
+  "passed_together": {
+    "select": {
+      "n": 3253,
+      "hits": 2356,
+      "hit_rate": 0.7242545342760529,
+      "ci95": [
+        0.70863982393378,
+        0.7393402261999179
+      ],
+      "mean_probability": 0.7283408062692351
+    },
+    "confirm": {
+      "n": 381,
+      "hits": 283,
+      "hit_rate": 0.7427821522309711,
+      "ci95": [
+        0.6966209998483771,
+        0.7840964378385936
+      ],
+      "mean_probability": 0.7265970909226711
+    }
+  }
+}

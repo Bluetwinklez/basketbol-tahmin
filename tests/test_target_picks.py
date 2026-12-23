@@ -18,6 +18,8 @@ REGISTERED = "2026-12-24T00:00:00+00:00"
 NOW = "2026-12-24T06:00:00+00:00"
 LATER = "2027-01-01T00:00:00+00:00"
 GROUP_EVIDENCE = "football_list_extension/result.json"
+SECOND_EVIDENCE = "second_list/result.json"
+SECOND = "2027-01-08T00:00:00+00:00"
 
 
 def rule(market, threshold=.7, league="EN1", low=.72, models=("football-opponent-v1",)):
@@ -267,8 +269,9 @@ def published_copy(tmp_path):
     folder.mkdir()
     for name in ("policy", "evidence", "extension", "japan"):
         (folder / f"{name}.json").write_bytes((evaluation.OUTPUT / f"{name}.json").read_bytes())
-    (tmp_path / "football_list_extension").mkdir()
-    (tmp_path / GROUP_EVIDENCE).write_bytes((evaluation.OUTPUT.parent / GROUP_EVIDENCE).read_bytes())
+    for name in (GROUP_EVIDENCE, SECOND_EVIDENCE):
+        (tmp_path / name).parent.mkdir()
+        (tmp_path / name).write_bytes((evaluation.OUTPUT.parent / name).read_bytes())
     return folder
 
 
@@ -540,7 +543,7 @@ def test_probability_bands_leave_existing_tables_and_json_picks_unchanged():
 
 def test_first_registration_is_unchanged_and_es1_double_chance_is_a_later_group():
     published = load_policy(evaluation.OUTPUT / "policy.json")
-    (group,) = published.pop("groups")
+    group, _ = published.pop("groups")
     # The first registration as published on 22 December 2026. A change needs a new registration.
     assert (hashlib.sha256(canonical(published)).hexdigest()
             == "685fee746e28d373c65d297bc4273709efe3c2e729f9183e32511e8cc00a581c")
@@ -696,6 +699,71 @@ def test_published_es1_double_chance_needs_no_existing_rule_met():
     assert listed(january, (.8, .1, .1)) == ["1x2"]
     assert listed(january, (.5, .3, .2), over=.8) == ["over_under_2.5"]
     assert listed("2026-12-31T23:59:59+00:00", (.5, .3, .2)) == []
+
+
+def test_published_second_list_is_the_passed_pairs_of_its_evidence(tmp_path):
+    group = load_policy(evaluation.OUTPUT / "policy.json")["groups"][1]
+    evidence = json.loads((evaluation.OUTPUT.parent / SECOND_EVIDENCE).read_text(encoding="utf-8"))
+    assert group["registered_at_utc"] == SECOND
+    assert (group["minimum_probability"], group["maximum_probability"]) == (.7, .75)
+    assert group["stop_rule"] == dict(look_every=200, min_picks=30, upper_bound_below=.7)
+    assert ([(row["league"], row["market"]) for row in group["rules"]]
+            == [(pair["league"], pair["market"]) for pair in evidence["pairs"] if pair["passed"]]
+            == [("E", "winner"), ("IT1", "double_chance"), ("NBA", "winner")])
+    folder = published_copy(tmp_path)
+    for change in (lambda item: item.update(maximum_probability=.8), lambda item: item.pop("maximum_probability")):
+        value = load_policy(evaluation.OUTPUT / "policy.json")
+        change(value["groups"][1])
+        (folder / "policy.json").write_text(json.dumps(value), encoding="utf-8")
+        with pytest.raises(ValueError, match="maximum"):
+            load_policy(folder / "policy.json")
+
+
+def banded():
+    """A first list from 75% and a second list from 70% up to it, on the same rule."""
+    value = grouped(rule("1x2"), later=("1x2",))
+    value["minimum_probability"] = .75
+    value["groups"][0]["maximum_probability"] = .75
+    return value
+
+
+def test_second_list_takes_only_its_band_and_leaves_the_first_list_alone():
+    start = "2027-01-02T15:00:00+00:00"
+    records = [football(event, start=start, probabilities=(p, .9 - p, .1))
+               for event, p in (("a", .6999), ("b", .70), ("c", .7499), ("d", .75), ("e", .8))]
+    result = build_list(banded(), [], None, records, report(records), NOW)
+    assert [row["event_id"] for row in result["picks"] if "maximum_probability" in row] == ["b", "c"]
+    first = dict(banded(), groups=[])
+    assert ([row for row in result["picks"] if "maximum_probability" not in row]
+            == build_list(first, [], None, records, report(records), NOW)["picks"])
+    text = list_markdown(result)
+    assert "75%–80%: 1, 80%–90%: 1" in text and text.count("| Kickoff") == 2
+    assert text.index("| 80.0% |") < text.index("## Second list, 70% to 75%") < text.index("| 70.0% |")
+
+    games = [("football", pd.Timestamp(start), record["fixture"], record["prediction"], 1, 0,
+              pd.Timestamp("2026-12-23T08:00:00+00:00")) for record in records]
+    section = score_list(banded(), games)
+    assert section["total"] == score_list(first, games)["total"] and section["total"]["n"] == 2
+    second = section["groups"][0]
+    assert second["total"]["n"] == 2 and second["maximum_probability"] == .75
+    assert [(row["sport"], row["band"], row["n"]) for row in second["probability_bands"]] == [
+        ("basketball", "70%–75%", 0), ("football", "70%–75%", 2)]
+    results = list_results(banded(), games, [], records, dict(forecasts=[]), "2027-01-04T06:00:00+00:00")
+    assert [(row["n"], row.get("maximum_probability")) for row in results["totals"]] == [(2, None), (2, .75)]
+
+
+def test_turkish_second_list_has_its_own_section_and_counts():
+    mark = dict(registered_at_utc=SECOND, maximum_probability=.75)
+    group = dict(mark, rules=[dict(league="NBA", market="winner")], suspended=[])
+    done = dict(state="miss", home_score=90, away_score=99)
+    results = dict(days=7, totals=[dict(registered_at_utc=REGISTERED, n=0, hits=0), dict(mark, n=1, hits=0)],
+                   picks=[turkish_row("x", "2026-12-24T15:00:00+00:00", probability=.71, **mark, **done)])
+    text = turkish_markdown(turkish_report(turkish_row(), turkish_row("y", probability=.72, **mark),
+                                           groups=[group], results=results))
+    assert "**1 tahmin**" in text and "ayrı sayılır" not in text and "## Son 7 gün" not in text
+    order = ["İkinci liste (%70–75): 0/1 tuttu", "## Bugün", "**%88**", "## İkinci liste (%70–75)", "**%72**",
+             "### Biten maçlar · 0/1 tuttu", "❌ tutmadı · 90–99", "İkinci liste (%70–75), 8 Ocak 2027 03:00"]
+    assert [text.index(part) for part in order] == sorted(text.index(part) for part in order)
 
 
 def turkish_row(event="1", start="2026-12-25T15:30:00+00:00", market="winner", pick="home",

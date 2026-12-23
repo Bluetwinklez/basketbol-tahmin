@@ -28,6 +28,8 @@ PROBABILITY_BANDS = (
     ("80%–90%", .80, .90),
     ("90%–100%", .90, 1.0),
 )
+# The second list (docs/second-list.md) has this one band; its group carries a maximum_probability.
+SECOND_BAND = "70%–75%"
 
 
 def _band(probability):
@@ -114,10 +116,13 @@ def _hashed(folder, source, name):
 
 def _check_group(folder, group):
     """A later group must carry a stop rule and only rules that passed in its own evidence."""
-    if set(group) != {"registered_at_utc", "minimum_probability", "stop_rule", "evidence", "rules"}:
+    if set(group) - {"maximum_probability"} != {"registered_at_utc", "minimum_probability", "stop_rule", "evidence",
+                                                "rules"}:
         raise ValueError("Unexpected target pick group schema")
     _check_stop_rule(group["stop_rule"])
     evidence = _hashed(folder, group["evidence"], "group evidence")
+    if group.get("maximum_probability") != evidence.get("maximum_probability"):
+        raise ValueError("Target pick group maximum does not match its evidence")
     passed = {(pair["sport"], pair["league"], pair["market"]): pair for pair in evidence["pairs"] if pair["passed"]}
     for rule in group["rules"]:
         pair = passed.get((rule["sport"], rule["league"], rule["market"]))
@@ -179,7 +184,7 @@ def choose_pick(policy, sport, fixture, prediction, recorded=None, suspended=Non
         if prediction.get("model", "").split("/")[0] not in rule["models"]:
             continue  # The record belongs to another model.
         pick, probability = options[rule["market"]]
-        if probability >= required(policy, rule) - TOLERANCE:
+        if required(policy, rule) - TOLERANCE <= probability < policy.get("maximum_probability", 2) - TOLERANCE:
             met.append(dict(rule=rule, market=rule["market"], pick=pick, probability=probability))
     # Rules are compared by their record on the unseen season, never by today's probability.
     return max(met, key=lambda row: (row["rule"]["confirm"]["ci95"][0], row["market"]), default=None)
@@ -264,11 +269,11 @@ def build_list(policy, basketball_records, basketball_report, football_records, 
                        threshold=required(group, rule), history=rule.get("history", rule["confirm"]),
                        forecast_recorded_at_utc=recorded.isoformat(), forecast_sha256=checksum)
             if number:
-                row["registered_at_utc"] = timestamp(group["registered_at_utc"]).isoformat()
+                row.update(_group_mark(group))
             (picks if key in confirmed else withheld).append(row)
     for rows in (picks, withheld):
         rows.sort(key=lambda row: (row["start_utc"], row["league"], row["event_id"]))
-    later = [dict(registered_at_utc=timestamp(group["registered_at_utc"]).isoformat(),
+    later = [dict(_group_mark(group),
                   in_force=now >= timestamp(group["registered_at_utc"]),
                   rules=[dict(sport=rule["sport"], league=rule["league"], market=rule["market"],
                               threshold=required(group, rule), history=rule["history"]) for rule in group["rules"]],
@@ -284,6 +289,14 @@ def build_list(policy, basketball_records, basketball_report, football_records, 
 def _team(row, name):
     """Display name only: Japanese clubs get their English name, others keep theirs."""
     return english_name(name) if row["league"].startswith("JP_") else name
+
+
+def _group_mark(group):
+    """What marks a pick, a total or a registration of a later group."""
+    mark = dict(registered_at_utc=timestamp(group["registered_at_utc"]).isoformat())
+    if "maximum_probability" in group:
+        mark["maximum_probability"] = group["maximum_probability"]
+    return mark
 
 
 def _day(value):
@@ -317,6 +330,11 @@ def _stop_lines(stop, suspended):
 def _group_lines(group):
     """What a later registration adds, with its own stop rule."""
     rules = ", ".join(f"{row['league']} {MARKET_NAMES[row['market']]}" for row in group["rules"])
+    if "maximum_probability" in group:
+        return [f"Second list, for games from {group['registered_at_utc']}: {rules}, with a model probability of at "
+                f"least {group['rules'][0]['threshold']:.0%} and below {group['maximum_probability']:.0%}. Used only "
+                "where no earlier rule is met, and counted apart with its own stop rule.",
+                *_stop_lines(group["stop_rule"], group["suspended"])]
     return [f"Registered later, for games from {group['registered_at_utc']}: {rules}. Used only where no earlier "
             "rule is met, and counted apart with its own stop rule.",
             *_stop_lines(group["stop_rule"], group["suspended"])]
@@ -326,7 +344,9 @@ def list_markdown(report):
     def cell(value):
         return str(value).replace("|", "/").replace("\n", " ").replace("\r", " ")
     generated = timestamp(report["generated_at_utc"]).tz_convert("Europe/Istanbul")
-    counts = Counter(band for row in report["picks"] if (band := _band(row["model_probability"])) is not None)
+    main = [row for row in report["picks"] if "maximum_probability" not in row]
+    second = [row for row in report["picks"] if "maximum_probability" in row]
+    counts = Counter(band for row in main if (band := _band(row["model_probability"])) is not None)
     band_line = "By probability band: " + ", ".join(
         f"{label}: {counts[label]}" for label, _, _ in PROBABILITY_BANDS) + "."
     lines = ["# Target picks", "", f"Generated {generated:%d %b %Y %H:%M} (Istanbul). "
@@ -343,19 +363,24 @@ def list_markdown(report):
         lines += _stop_lines(report["stop_rule"], report["suspended"])[1:] + [""]
     for group in report.get("groups", []):
         lines += _group_lines(group) + [""]
-    if report["picks"]:
-        lines += ["| Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, "
+
+    def table(rows):
+        lines = ["| Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, "
                   "last completed season (95% CI) | Games |", "|---|---|---|---|---:|---:|---:|"]
-        for row in report["picks"]:
+        for row in rows:
             start = timestamp(row["start_utc"]).tz_convert("Europe/Istanbul")
             lines.append(f"| {start:%a %d %b %H:%M} | {row['league']} | "
                          f"{cell(_team(row, row['home']))} – {cell(_team(row, row['away']))} | "
                          f"{cell(_pick_text(row))} | {row['model_probability']:.1%} | {_rate(row['history'])} | "
                          f"{row['history']['n']} |")
-        lines += ["", "The hit rate is the average over every pick of that rule. A pick with a lower model "
+        return lines
+    if main:
+        lines += [*table(main), "", "The hit rate is the average over every pick of that rule. A pick with a lower model "
                   "probability is weaker than that average."]
     else:
         lines.append("No picks. No upcoming forecast meets a published rule.")
+    if second:
+        lines += ["", "## Second list, 70% to 75%", "", *table(second)]
     if report["withheld"]:
         lines += ["", f"Withheld: {len(report['withheld'])} qualifying forecasts whose fixture the latest "
                   "schedule check does not confirm."]
@@ -507,9 +532,7 @@ def list_results(policy, games, basketball_records, football_records, football_r
                    home=fixture.get("home_name") or fixture["home"], away=fixture.get("away_name") or fixture["away"],
                    market=market, pick=pick, model_probability=probability, state=state,
                    home_score=score[0] if score else None, away_score=score[1] if score else None)
-        if number:
-            row["registered_at_utc"] = timestamp(groups(policy)[number]["registered_at_utc"]).isoformat()
-        return row
+        return dict(row, **_group_mark(groups(policy)[number])) if number else row
 
     rows = [shown(row["key"][0], row["fixture"], row["order"][0], row["group"], row["market"], row["pick"],
                   row["probability"], "hit" if row["hit"] else "miss", row["score"])
@@ -532,8 +555,8 @@ def list_results(policy, games, basketball_records, football_records, football_r
     rows.sort(key=lambda row: (row["start_utc"], row["league"], str(row["event_id"])))
     section = score_list(policy, games, looks)
     return dict(days=RESULT_DAYS, picks=rows, totals=[
-        dict(registered_at_utc=group["registered_at_utc"], n=group["total"]["n"], hits=group["total"]["hits"])
-        for group in (section, *section.get("groups", []))])
+        dict(_group_mark(group), n=result["total"]["n"], hits=result["total"]["hits"])
+        for group, result in zip(groups(policy), (section, *section.get("groups", [])))])
 
 
 def _score_group(policy, games, rows, suspended):
@@ -556,8 +579,9 @@ def _score_group(policy, games, rows, suspended):
     band_counts = Counter()
     band_hits = Counter()
     band_probability_sums = defaultdict(float)
+    second = "maximum_probability" in policy
     for row in rows:
-        band = _band(row["probability"])
+        band = SECOND_BAND if second else _band(row["probability"])
         if band is None:
             continue
         band_key = row["key"][0], band
@@ -569,13 +593,14 @@ def _score_group(policy, games, rows, suspended):
              **_score_row(band_counts[sport, label], band_hits[sport, label],
                           band_probability_sums[sport, label]))
         for sport in MARKETS
-        for label, _, _ in PROBABILITY_BANDS
+        for label in ([SECOND_BAND] if second else [label for label, _, _ in PROBABILITY_BANDS])
     ]
     return dict(registered_at_utc=registered.isoformat(),
                 scored_games=sum(game[1] >= registered for game in games),
                 total=_score_row(len(rows), sum(hits.values()), sum(row["probability"] for row in rows)),
                 rules=rules, probability_bands=probability_bands,
-                stop_rule=policy.get("stop_rule"), suspended=list(suspended.values()))
+                stop_rule=policy.get("stop_rule"), suspended=list(suspended.values()),
+                **({"maximum_probability": policy["maximum_probability"]} if second else {}))
 
 
 def score_markdown(section):

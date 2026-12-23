@@ -1166,6 +1166,153 @@
           }
         }
       ]
+    },
+    {
+      "registered_at_utc": "2027-01-08T00:00:00+00:00",
+      "minimum_probability": 0.7,
+      "maximum_probability": 0.75,
+      "stop_rule": {
+        "look_every": 200,
+        "min_picks": 30,
+        "upper_bound_below": 0.7
+      },
+      "evidence": {
+        "file": "../second_list/result.json",
+        "canonical_sha256": "50db487424fe989f8b986775287fb3fefb2f3359c4bc07eb3e531a17203278f7"
+      },
+      "rules": [
+        {
+          "sport": "basketball",
+          "league": "E",
+          "market": "winner",
+          "threshold": 0.7,
+          "models": [
+            "logistic",
+            "mov_elo",
+            "skor",
+            "topluluk",
+            "hist_gradient_boosting"
+          ],
+          "select": {
+            "n": 490,
+            "hits": 356,
+            "hit_rate": 0.726530612244898,
+            "ci95": [
+              0.685416070025088,
+              0.7641209140307701
+            ],
+            "mean_probability": 0.724729644751787
+          },
+          "confirm": {
+            "season": "2025-26",
+            "n": 54,
+            "hits": 39,
+            "hit_rate": 0.7222222222222222,
+            "ci95": [
+              0.5910955707120475,
+              0.8238317234697763
+            ],
+            "mean_probability": 0.7264366169238741
+          },
+          "history": {
+            "season": "2025-26",
+            "n": 54,
+            "hits": 39,
+            "hit_rate": 0.7222222222222222,
+            "ci95": [
+              0.5910955707120475,
+              0.8238317234697763
+            ],
+            "mean_probability": 0.7264366169238741
+          }
+        },
+        {
+          "sport": "football",
+          "league": "IT1",
+          "market": "double_chance",
+          "threshold": 0.7,
+          "models": [
+            "football-opponent-v1"
+          ],
+          "select": {
+            "n": 1421,
+            "hits": 1027,
+            "hit_rate": 0.7227304714989444,
+            "ci95": [
+              0.6988785846741438,
+              0.7453813686570278
+            ],
+            "mean_probability": 0.7331363232926399
+          },
+          "confirm": {
+            "season": "2025-26",
+            "n": 166,
+            "hits": 118,
+            "hit_rate": 0.7108433734939759,
+            "ci95": [
+              0.6377243964163045,
+              0.7744246777028759
+            ],
+            "mean_probability": 0.7289847169587858
+          },
+          "history": {
+            "season": "2025-26",
+            "n": 166,
+            "hits": 118,
+            "hit_rate": 0.7108433734939759,
+            "ci95": [
+              0.6377243964163045,
+              0.7744246777028759
+            ],
+            "mean_probability": 0.7289847169587858
+          }
+        },
+        {
+          "sport": "basketball",
+          "league": "NBA",
+          "market": "winner",
+          "threshold": 0.7,
+          "models": [
+            "logistic",
+            "mov_elo",
+            "skor",
+            "topluluk",
+            "hist_gradient_boosting"
+          ],
+          "select": {
+            "n": 1342,
+            "hits": 973,
+            "hit_rate": 0.7250372578241431,
+            "ci95": [
+              0.7005318984676276,
+              0.7482579616168288
+            ],
+            "mean_probability": 0.7245815212120751
+          },
+          "confirm": {
+            "season": "2025-26",
+            "n": 161,
+            "hits": 126,
+            "hit_rate": 0.782608695652174,
+            "ci95": [
+              0.7127129915497117,
+              0.8393325960775189
+            ],
+            "mean_probability": 0.7241891385868948
+          },
+          "history": {
+            "season": "2025-26",
+            "n": 161,
+            "hits": 126,
+            "hit_rate": 0.782608695652174,
+            "ci95": [
+              0.7127129915497117,
+              0.8393325960775189
+            ],
+            "mean_probability": 0.7241891385868948
+          }
+        }
+      ]
     }
   ]
 }

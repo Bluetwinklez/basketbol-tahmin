@@ -76,6 +76,10 @@ Added on 22 December 2026 as a second registration group, for games from 1 Janua
 
 In [policy.json](kanit/target_picks/policy.json) each entry of `groups` has its own registration time, minimum, stop rule, rules and evidence hash. The code also refuses a group whose rules differ from the passed pairs in its evidence. The entry was written by `scripts/evaluate_football_list_extension.py register`.
 
+## Later registration: second list, 70% to 75%
+
+Added on 23 December 2026 as a third registration group, for games from 8 January 2027 00:00 UTC on: E winner, NBA winner and IT1 double chance, with a model probability of at least 70% and below 75%. It has its own section, count and stop rule, and is used only where no earlier rule is met. Protocol, results and limits: [second-list.md](second-list.md).
+
 ## Stop rule
 
 Added on 22 December 2026, before the list took effect. It is fixed and not tuned. The constants are `stop_rule` in [policy.json](kanit/target_picks/policy.json).
