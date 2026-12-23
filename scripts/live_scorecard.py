@@ -63,7 +63,7 @@ def run(root, output, record_looks=False, now=None):
         # The odds snapshots are read lazily and the looks do not use them.
         due = due_looks(policy, settled_games(*inputs[:5]), looks,
                         now if now is not None else pd.Timestamp.now(tz="UTC"))
-        write_looks(root / LOOKS, policy, due)
+        write_looks(root / LOOKS, due)
         looks += due
     report = build_scorecard(*inputs, target_policy=policy, target_looks=looks)
     encoded = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"

@@ -1,8 +1,10 @@
 """Test every unlisted pick list pair once, as fixed in docs/football-list-extension.md.
 
-Reads the listed policy and never changes it.
+The test reads the listed policy and never changes it. The separate register step adds the pairs
+that passed to the policy as a later registration group.
 """
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -14,10 +16,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
+from bbtahmin.prospective import canonical  # noqa: E402
 from bbtahmin.target_picks import MARKETS, candidates, hit, load_policy  # noqa: E402
 from scripts.evaluate_target_picks import (BASKETBALL, FOOTBALL, MIN_CONFIRM, MIN_SELECT, TARGET,  # noqa: E402
                                            basketball_rows, confirm_season, football_rows, live_rows,
-                                           models, one_per_game, selected, summary)
+                                           models, one_per_game, save, selected, summary)
 
 MINIMUM, SEED, RESAMPLES = .75, 20261222, 10_000
 CHOICES = {"winner": ("home", "away"), "1x2": ("home", "draw", "away"), "double_chance": ("1X", "X2", "12"),
@@ -152,12 +155,42 @@ def main(cache):
     print(json.dumps(result["listed_comparison"]))
 
 
+def register(registered):
+    """Add the pairs that passed as a new group; the existing registration stays as it is."""
+    policy = load_policy(TARGET_PICKS / "policy.json")
+    file = "../football_list_extension/result.json"
+    if any(group["evidence"]["file"] == file for group in policy.get("groups", [])):
+        raise ValueError("The policy already has this group")
+    result = json.loads((TARGET_PICKS / file).read_text(encoding="utf-8"))
+    rules = []
+    for pair in result["pairs"]:
+        if pair["passed"]:
+            confirmed = dict(season=confirm_season(pair["league"]), **pair["confirm"])
+            rules.append(dict(sport=pair["sport"], league=pair["league"], market=pair["market"],
+                              threshold=result["minimum_probability"], models=models(pair["league"]),
+                              select=pair["select"], confirm=confirmed, history=confirmed))
+    policy.setdefault("groups", []).append(dict(
+        registered_at_utc=pd.Timestamp(registered).tz_convert("UTC").isoformat(),
+        minimum_probability=result["minimum_probability"], stop_rule=policy["stop_rule"],
+        evidence=dict(file=file, canonical_sha256=hashlib.sha256(canonical(result)).hexdigest()), rules=rules))
+    save("policy.json", policy)
+    load_policy(TARGET_PICKS / "policy.json")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("collect", "test"))
+    parser.add_argument("step", choices=("collect", "test", "register"))
     parser.add_argument("--league", choices=(*BASKETBALL, *FOOTBALL), help="One league to collect")
-    parser.add_argument("--cache", type=Path, required=True, help="Folder outside the repository")
+    parser.add_argument("--cache", type=Path, help="Folder outside the repository; not used by register")
+    parser.add_argument("--registered", help="Start of the new group (UTC), later than the merge")
     options = parser.parse_args()
+    if options.step == "register":
+        if not options.registered or pd.Timestamp(options.registered) <= pd.Timestamp.now(tz="UTC"):
+            parser.error("--registered must be a future UTC time")
+        register(options.registered)
+        sys.exit()
+    if not options.cache:
+        parser.error("collect and test need --cache")
     options.cache.mkdir(parents=True, exist_ok=True)
     if options.step == "test":
         main(options.cache)

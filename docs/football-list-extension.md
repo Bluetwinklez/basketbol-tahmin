@@ -39,7 +39,7 @@ A season without a prediction contributes no picks. The live ledger (retrospecti
 
 One run on 22 December 2026. Code: `scripts/evaluate_football_list_extension.py`. Numbers: [result.json](kanit/football_list_extension/result.json). The season table below was added to the script afterwards; the rerun from the same predictions gave the same results.
 
-**One of 26 pairs passed: ES1 double chance. It is not added.**
+**One of 26 pairs passed: ES1 double chance. This study does not add it.** It was added afterwards by a separate decision, for games from 1 January 2027 on: see [target-picks.md](target-picks.md).
 
 "Count bar" is condition 1, "Season bar" condition 2 and "Fixed choices" condition 3. The closest fixed choice is the one with the lowest interval bound. "pp" is percentage points.
 
@@ -119,7 +119,7 @@ At the 75% minimum with one pick per game ([floor.json](kanit/target_picks/floor
 
 ## What adding ES1 double chance would need
 
-Nothing here does this. It needs its own decision and, as in [euro-leagues-daily.md](euro-leagues-daily.md), a second registration group:
+This was written before the decision to add it, and has since been done. It needs its own decision and, as in [euro-leagues-daily.md](euro-leagues-daily.md), a second registration group:
 
 - its own registration time, later than the merge, with no earlier game listed or counted;
 - its own stop rule count: looks at 200, 400, ... settled picks of the new rule only, with the existing constants. The rule had 190 picks in 2025-26, so the first look would take about a season;
