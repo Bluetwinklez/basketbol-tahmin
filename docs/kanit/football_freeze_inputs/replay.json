@@ -1,0 +1,22 @@
+{
+  "spec": "local-football-freeze-manifest-replay-v1",
+  "base": "2d36b17b9ec0c71d4421ffb00c30620a9b90005d",
+  "cutoff": "2026-12-24T07:23:13.405022+00:00",
+  "same_predictions": 44,
+  "same_normalized_archives": 44,
+  "raw_files": 276,
+  "manifest_sha256": "0e10a2a34d9d9b84dec55ab1c23d7282138c219d1c10aa14af530155e271143c",
+  "manifest_file_bytes": 26833,
+  "normalized_sha256": "e327cbf441f263eb984b1ccdae37dee30089d0220cbfb1e51b6d401eefd6c9c8",
+  "raw_archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+  "runtime": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "python": "3.12.16"
+  },
+  "byte_identical_daily_reports": true,
+  "unchanged_existing_records": 730,
+  "legacy_pending": 93,
+  "live_scorecard_markdown_byte_identical": true,
+  "live_scorecard_json_abs_tol": 1e-14
+}

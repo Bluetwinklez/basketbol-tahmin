@@ -14,7 +14,7 @@ def test_new_record_uses_independent_time_and_preserves_corrected_record(tmp_pat
                   home='a' if i%2 else 'b',away='b' if i%2 else 'a',home_goals=i%4,away_goals=i%3)
              for i in range(160)]
     game=row('EN1','2026-27','2026-10-28','A','B',None,'https://example.com','2026-10-25T11:00Z')
-    frame=pd.DataFrame(history+[game]);monkeypatch.setattr(daily,'load',lambda root:frame)
+    frame=pd.DataFrame(history+[game]);monkeypatch.setattr(daily,'load',lambda root,**kwargs:frame)
     write_json(root/'collection.json',dict(checked_at_utc='2026-10-25T11:00Z',errors=[]))
     output=tmp_path/'ledger'
     rejected=daily.run(root=root,output=output,now='2026-10-25T12:00Z')
@@ -49,7 +49,7 @@ def test_final_at_pre_correction_date_stays_pending_without_stopping_the_ledger(
                   home='a' if i%2 else 'b',away='b' if i%2 else 'a',home_goals=i%4,away_goals=i%3)
              for i in range(160)]
     game=row('EN1','2026-27','2026-10-28','A','B',None,'https://example.com','2026-10-25T11:00Z')
-    frame=pd.DataFrame(history+[game]);monkeypatch.setattr(daily,'load',lambda root:frame)
+    frame=pd.DataFrame(history+[game]);monkeypatch.setattr(daily,'load',lambda root,**kwargs:frame)
     write_json(root/'collection.json',dict(checked_at_utc='2026-10-25T11:00Z',errors=[]))
     observation=dict(event_id=game['event_id'],league='EN1',home='a',away='b',status='scheduled',
                      provider_event_id='123',start_utc='2026-10-27T19:00Z',captured_at='2026-10-25T11:30Z',

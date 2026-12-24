@@ -65,7 +65,7 @@ def test_frozen_ledger_reuses_forecast_and_checks_integrity(tmp_path,monkeypatch
     h=history();h['date']=(pd.to_datetime(h.date)+pd.Timedelta(days=480)).dt.strftime('%Y-%m-%d')
     h['event_id']=['h'+str(i) for i in range(len(h))]
     f=pd.concat([h,pd.DataFrame([fixture])],ignore_index=True)
-    monkeypatch.setattr(daily,'load',lambda root:f)
+    monkeypatch.setattr(daily,'load',lambda root,**kwargs:f)
     write_json(tmp_path/'collection.json',dict(checked_at_utc='2026-10-23T12:00Z',errors=[]))
     out=tmp_path/'ledger'
     r=daily.run(require_fixture_confirmation=False, output=out,root=tmp_path,now='2026-10-23T13:00Z')
@@ -81,7 +81,7 @@ def test_frozen_ledger_reuses_forecast_and_checks_integrity(tmp_path,monkeypatch
 def test_stale_future_fixture_is_not_frozen(tmp_path,monkeypatch):
     from bbtahmin.football import daily
     f=pd.DataFrame([row('TR1','2026-27','2026-10-25','A','B',None,'source','2026-10-01T12:00Z')])
-    monkeypatch.setattr(daily,'load',lambda root:f)
+    monkeypatch.setattr(daily,'load',lambda root,**kwargs:f)
     write_json(tmp_path/'collection.json',dict(checked_at_utc='2026-10-01T12:00Z',errors=[]))
     r=daily.run(require_fixture_confirmation=False, output=tmp_path/'ledger',root=tmp_path,now='2026-10-23T13:00Z')
     assert not r['forecasts'] and '72 hours' in r['skipped'][0]['reason']
