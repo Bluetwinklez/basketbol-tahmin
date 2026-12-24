@@ -93,6 +93,25 @@ def test_favourite_listed_at_one_is_archived_but_is_not_a_price():
     assert row['incomplete_price']['listed_odds']=={'1':1.0,'2':2.1}
 
 
+def handicap(line='-14.5',name='Handikaplı Maç Sonucu (Uzt. Dahil) {h}',st=113):
+    event,c,m=payload()
+    event['m'].append(dict(t=2,st=st,s=1,sov=line,o=[dict(n='1',odd=1.66),dict(n='2',odd=1.6)]))
+    m[f'2_{st}']=dict(n=name,st=2)
+    return normalize([event],c,m,'2034-01-01T00:00Z')['events'][0]
+
+
+def test_handicap_line_is_archived_with_its_sign_and_never_as_a_winner_price():
+    row=handicap()
+    assert row['handicaps']==[dict(market_id='2_113',market_name='Handikaplı Maç Sonucu (Uzt. Dahil) {h}',
+        price_field='odd',includes_overtime=True,minimum_combination_count=2,home_line=-14.5,home_odds=1.66,
+        away_odds=1.6,push_possible=False)]
+    assert row['moneyline']['home_odds']==1.8
+    assert handicap('abc')['handicaps']==[] and handicap(st=115)['handicaps']==[]
+    assert handicap(name='Handikaplı 1. Yarı Sonucu {h}')['handicaps']==[]
+    event,c,m=payload()
+    assert normalize([event],c,m,'2034-01-01T00:00Z')['events'][0]['handicaps']==[]
+
+
 def football_payload(league='Portekiz Premier Lig'):
     event=dict(i=5,sid=1,hn='Braga',an='A. de Viseu ',ci=9,d=2051222400,mbc=1,
         m=[dict(t=1,st=1,s=1,o=[dict(n='1',odd=1.5),dict(n='0',odd=4.0),dict(n='2',odd=6.0)])])

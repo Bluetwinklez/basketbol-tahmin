@@ -66,7 +66,7 @@ The real collection smoke run captured **85 injury-report rows**, a public ESPN 
 
 `live_feed.py` supports strict NBA/ESPN score-period-clock parsing. The NBA CDN was unavailable with HTTP 403; the independently accessible ESPN provider is the default, with unverified source freshness when no update timestamp exists. This is observation collection, not a trained NBA in-play model. Manual CBA projections remain a separate experimental feature.
 
-`.github/workflows/observations.yml` schedules captures at **08:15, 15:15, 20:15 and 23:15 UTC**, also allowing manual dispatch. Source failures remain in run reports; total provider failure fails the job. Only observation files are committed; models and frozen forecasts are not rewritten. Runtime provider access and repository write permissions are not guaranteed by an offline test. `bulten --gecmis` reads both manual and scheduled quote archives with cutoff/deduplication/conflict checks. First/last observed quotes are not certified opening/closing prices.
+`.github/workflows/observations.yml` schedules captures at **05:15, 10:15, 15:15, 20:15 and 23:15 UTC** (GitHub starts them late and drops some), also allowing manual dispatch. Source failures remain in run reports; total provider failure fails the job. Only observation files are committed; models and frozen forecasts are not rewritten. Runtime provider access and repository write permissions are not guaranteed by an offline test. `bulten --gecmis` reads both manual and scheduled quote archives with cutoff/deduplication/conflict checks. First/last observed quotes are not certified opening/closing prices.
 
 ## Venue and workload context
 

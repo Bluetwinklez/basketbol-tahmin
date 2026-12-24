@@ -131,3 +131,22 @@ def test_spanish_calendar_keeps_shared_fixture_date_and_scopes_provenance():
     assert licensed_page(source)
     assert not licensed_page(dict(source, season="2025-26"))
     assert not licensed_page(dict(source, league="ES1"))
+
+
+def test_retained_final_is_added_only_for_fixtures_still_without_a_score():
+    import sys
+    sys.path.insert(0, 'scripts')
+    from collect_licensed_football import with_retained_finals
+
+    def fact(event, captured='2026-12-22T22:00:00+00:00', home=3):
+        return dict(provider_event_id=event, league='PT1', event_id=event, start_utc='2026-12-22T20:15:00+00:00',
+                    captured_at=captured, home_name='A', away_name='B', status='final', home_score=home, away_score=1)
+    evidence = dict(spec='football-settlement-evidence-v1', fixtures={
+        'PT1:late': [fact('late')], 'PT1:covered': [fact('covered')], 'PT1:done': [fact('done')],
+        'PT1:future': [fact('future', captured='2026-12-25T00:00:00+00:00')],
+        'PT1:disputed': [fact('disputed'), fact('disputed', captured='2026-12-23T00:00:00+00:00', home=2)]})
+    latest = [dict(status='unconfirmed', event_id='covered')]
+    result = with_retained_finals(latest, evidence, '2026-12-24T00:00:00+00:00', {'done'})
+    assert result[:1] == latest and latest == [dict(status='unconfirmed', event_id='covered')]
+    assert [(row['status'], row['event_id'], row['observation']['home_score']) for row in result[1:]] == [
+        ('confirmed', 'late', 3)]

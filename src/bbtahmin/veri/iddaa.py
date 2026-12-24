@@ -113,6 +113,23 @@ def _total(row,market,market_id,outcomes,label,base):
                                       push_possible=line.is_integer()))
 
 
+def _handicap(row,market,market_id,outcomes,label,base):
+    """Handicap line added to the home score; negative when the home team is the favourite.
+
+    Archived because the winner market shows no price for a heavy favourite, while this
+    market stays priced. Nothing reads it as a winner price.
+    """
+    if market_id=='2_113' and label=='handikapli mac sonucu uzt dahil h' and set(outcomes)=={'1','2'}:
+        try:
+            line=float(market.get('sov'))
+        except (TypeError,ValueError):
+            return
+        home,away=(_price(outcomes[s].get('odd')) for s in ('1','2'))
+        if home and away and math.isfinite(line):
+            row['handicaps'].append(dict(base,home_line=line,home_odds=home,away_odds=away,
+                                         push_possible=line.is_integer()))
+
+
 def _three_way(row,market_id,outcomes,label,base):
     """Football 1X2, settled on 90 minutes plus stoppage time."""
     if market_id=='1_1' and label=='mac sonucu' and set(outcomes)=={'1','0','2'}:
@@ -152,7 +169,7 @@ def normalize(events,competitions,markets,captured_at,sport='basketball'):
                        source='iddaa-web-experimental',captured_at_utc=captured.isoformat(),
                        pre_match=bool(start>captured),minimum_combination_count=int(event.get('mbc',0)),
                        promotion_flag=event.get('kOdd'),incomplete_price=None)
-            row.update(dict(three_way=None) if football else dict(moneyline=None,totals=[]))
+            row.update(dict(three_way=None) if football else dict(moneyline=None,totals=[],handicaps=[]))
             for market in event.get('m',[]):
                 market_id=f"{market.get('t')}_{market.get('st')}"
                 definition=markets.get(market_id,{})
@@ -168,6 +185,7 @@ def normalize(events,competitions,markets,captured_at,sport='basketball'):
                 else:
                     _moneyline(row,market_id,outcomes,label,base)
                     _total(row,market,market_id,outcomes,label,base)
+                    _handicap(row,market,market_id,outcomes,label,base)
             result.append(row)
         except (KeyError,TypeError,ValueError,OverflowError) as error:
             rejected.append(dict(event_id=str(event.get('i')),reason=str(error)))
