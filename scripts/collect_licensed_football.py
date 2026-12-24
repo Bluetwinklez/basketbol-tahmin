@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 
 from bbtahmin.football.data import ROOT,key,load,write_json
+from bbtahmin.football.fixture_confirmation import SETTLEMENT_FILE,read_settlement_evidence,settlement_finals
 from bbtahmin.football.licensed import merge
 from bbtahmin.football.storage import save
 from bbtahmin.quality import timestamp
@@ -87,6 +88,18 @@ def build(frame,source,reviews,now,aliases=None,*,score_reviews=None):
     return rows,skipped
 
 
+def with_retained_finals(reviews,evidence,now,already_final=()):
+    """Add finals that an earlier check saw, for fixtures the latest check no longer covers.
+
+    The licensed page can post a score after the fixture has left the daily lookback window.
+    The retained publisher final is the same independent evidence, only captured earlier.
+    Fixtures that already have a final in the archive are left alone.
+    """
+    seen={review['event_id'] for review in reviews}|set(already_final)
+    return list(reviews)+[dict(status='confirmed',event_id=fact['event_id'],observation=fact)
+                          for fact in settlement_finals(evidence,now=now) if fact['event_id'] not in seen]
+
+
 def main():
     now=pd.Timestamp.now(tz='UTC');frame=load(include_licensed=False)
     before=load();before_final_ids=set(before.loc[before.status=='final','event_id'])
@@ -94,6 +107,8 @@ def main():
     aliases=json.loads(Path('data/football/provider_aliases.json').read_text(encoding='utf8'))['aliases']
     score_reviews = json.loads((ROOT/'licensed_score_reviews.json').read_text(encoding='utf8'))
     if now-timestamp(checks['checked_at_utc'])>pd.Timedelta(hours=24):raise ValueError('Refresh independent fixture checks')
+    reviews=with_retained_finals(checks['reviews'],read_settlement_evidence(
+        Path('data/football_fixture_checks')/SETTLEMENT_FILE),now,before_final_ids)
     reports=[];errors=[]
     refresh_status=ROOT/'licensed_source_refresh.json'
     if refresh_status.exists():
@@ -110,7 +125,7 @@ def main():
             raw=raw_path.read_bytes()
             if hashlib.sha256(raw).hexdigest()!=source['sha256'] or parse(raw)!=source['rows']:
                 raise ValueError('Licensed score extraction no longer matches its captured source')
-            rows,skipped=build(frame,source,checks['reviews'],now,aliases,score_reviews=score_reviews)
+            rows,skipped=build(frame,source,reviews,now,aliases,score_reviews=score_reviews)
             if rows:
                 # Preserve attribution-licensed derivatives apart from CC0 base.
                 save(rows,source['league'],source['season'],ROOT/'licensed_overlays',dict(

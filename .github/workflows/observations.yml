@@ -2,7 +2,8 @@ name: Archive pregame observations
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 20,23 * * *'
+    # GitHub starts scheduled runs hours late and drops some, so several slots are spread over the day.
+    - cron: '15 5,10,15,20,23 * * *'
 permissions:
   contents: read
 concurrency:
