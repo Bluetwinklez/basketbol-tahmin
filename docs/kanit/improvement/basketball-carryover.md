@@ -18,8 +18,8 @@ günün maçlarını puanlarken kullanılmadı.
 
 Son dönemde 3 ek doğru var. Kısmi sezonun %95 gün bloklu isabet farkı
 aralığı [−0,55; +2,25] yüzde puanı. Sezon başında ABA iyileşti, KBL
-geriledi. Antigravity'nin önerisiyle en az bir takımın önceki sezon
-arşivinde görünmediği maçlar ayrıca raporlandı. Son dönemde bu grupta
+geriledi. En az bir takımın önceki sezon arşivinde
+görünmediği maçlar ayrıca raporlandı. Son dönemde bu grupta
 26/40 yerine 29/40 doğru görüldü; tam sezonlarda fark sıfırdı (92/136).
 Yeni takımların 1500'den başladığı ve aynı günkü sonuçları görmediği
 sentetik testle doğrulandı. Bu geçmiş arşiv deneyi üretim değişikliği
@@ -32,8 +32,8 @@ için yeterli kanıt sağlamadı.
 Kısmi 2026–27 sezonunda seçilmiş olan 0,05 oranı sabit tutuldu ve
 2017–18 ila 2025–26 arasındaki dokuz arşiv sezonunda 0,25 ile
 karşılaştırıldı. İlk altı sezon, kısmi 2026–27 seçiminin kullandığı üç
-sezondan ayrı raporlandı. Antigravity'nin önerdiği sezon bazında
-tekrarlanabilirlik kontrolü uygulandı. Maç başına skorlar sadece
+sezondan ayrı raporlandı. Sezon bazında tekrarlanabilirlik
+kontrolü uygulandı. Maç başına skorlar sadece
 önceki UTC günlerindeki sonuçlarla oluşturuldu.
 
 | Dönem | Maç | 0,25 isabeti | 0,05 isabeti | 0,25 / 0,05 log loss |

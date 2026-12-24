@@ -2,7 +2,7 @@
 
 The model gives earlier results exponentially less weight. This replay compares half-lives of 90, 180 and 360 days in nine European leagues. It uses the same opponent-strength algorithm, archive window, team identities and matched seven-day lead with weekly cutoffs for all variants. The 180-day version reproduces the production model at the same cutoff.
 
-For each league and target season, the first date half of the preceding season chooses a half-life by log loss. The second half must show at least one percentage point higher accuracy, at least 0.005 lower log loss and a Brier score no worse than the 180-day reference. Otherwise the fixed policy keeps 180 days. Antigravity's review reinforced that the candidate must be fixed before the target dates. Raw variants are also reported to show their performance under the same fixtures.
+For each league and target season, the first date half of the preceding season chooses a half-life by log loss. The second half must show at least one percentage point higher accuracy, at least 0.005 lower log loss and a Brier score no worse than the 180-day reference. Otherwise the fixed policy keeps 180 days. The candidate must be fixed before the target dates. Raw variants are also reported to show their performance under the same fixtures.
 
 | Archive cohort | Games | Correct, 90 / 180 / 360 days | Log loss, 90 / 180 / 360 days |
 | --- | ---: | --- | --- |
