@@ -2,7 +2,7 @@
 
 This retrospective tests a forecast correction for clubs entering the Premier League from the Championship. A club needs the same archived identity in both divisions, at least 40 Championship appearances before 1 July and no Premier League appearances in the preceding season. The candidate turns off as the club reaches eight completed top-tier matches known at the monthly model fitting cutoff.
 
-The common prior estimates attack and defence factors from the three earlier promotion cohorts' actual-to-expected goals against incumbent clubs, stabilised by 16 pseudo-goals. The club-specific alternative follows Antigravity's suggestion of carrying a team-level estimate across tiers. It adds one regularised slope for each club's prior Championship goal difference per game, shrunk by 16 appearances. The slope and the centering value are learned only from the earlier cohorts. Expected goals use the opponent-adjusted model and only results available before each monthly cutoff.
+The common prior estimates attack and defence factors from the three earlier promotion cohorts' actual-to-expected goals against incumbent clubs, stabilised by 16 pseudo-goals. The club-specific alternative carries a team-level estimate across tiers. It adds one regularised slope for each club's prior Championship goal difference per game, shrunk by 16 appearances. The slope and the centering value are learned only from the earlier cohorts. Expected goals use the opponent-adjusted model and only results available before each monthly cutoff.
 
 | Target archive | Matches affected | Reference correct | Common correct | Club-specific correct | Log loss, reference / common / club-specific |
 | --- | ---: | ---: | ---: | ---: | --- |

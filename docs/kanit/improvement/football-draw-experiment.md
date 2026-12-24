@@ -30,7 +30,7 @@ beraberlik sayılarını ve eşit kapsamdaki sonuçları içerir.
 
 ## Maç dengesine göre değişen düzeltme
 
-Antigravity'nin önerdiği maç dengesi değişkeniyle iki katsayılı bir aday da
+Maç dengesi değişkeniyle iki katsayılı bir aday da
 sınandı. Ev ve deplasman galibiyet olasılıklarının mutlak farkı küçüldükçe
 beraberlik düzeltmesi değişebiliyor. Katsayılar yalnız önceki sezonun ilk
 bölümünde, sabit L2 cezasıyla (0,01) öğrenildi. İkinci bölümde adayın sabit
@@ -68,7 +68,7 @@ karşılaştırmasıdır. Maç öncesi yayımlanmış eşli tahminlerin yerine g
 
 ## Beklenen gol toplamıyla beraberlik düzeltmesi
 
-Antigravity'nin önerisiyle maç öncesi beklenen gol toplamı da modele
+Ayrıca maç öncesi beklenen gol toplamı da modele
 eklendi. Düzeltme önceki sezonun ilk bölümünde öğrenildi ve ikinci bölümde
 Poisson, sıcaklık, sabit çarpan ve maç dengesi adaylarıyla karşılaştırıldı.
 Her iki sezonda da dokuz ligin hiçbiri seçim koşulunu geçmedi.

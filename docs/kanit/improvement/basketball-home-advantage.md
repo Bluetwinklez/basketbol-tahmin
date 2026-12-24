@@ -10,7 +10,7 @@ ve iki sezonun hiçbirinde log loss'u 0,003'ten fazla artırmamalıydı.
 İki ayrı deney, tahmin anındaki avantajı takım reytinglerine etkisinden
 ayırıyor. İlkinde bütün yöntemler aynı tarihsel Elo puanlarını
 kullanıyor; yalnız tahmin formülündeki ev sahibi avantajı değişiyor.
-Antigravity incelemesinde önerilen ikinci deneyde, her adayın Elo
+İnceleme sırasında eklenen ikinci deneyde, her adayın Elo
 puanları o adayın avantajıyla ayrı güncelleniyor. Her iki durumda da
 sonuçlar aynı UTC gününün tahminlerinden sonra reytinge yansıyor.
 

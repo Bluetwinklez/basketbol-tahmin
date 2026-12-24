@@ -2,7 +2,7 @@
 
 This archive replay compares the existing opponent-adjusted goal model with an Elo rating model that assigns an explicit weight to draws. The outcome distribution follows [Davidson's extension of Bradley–Terry](https://doi.org/10.1080/01621459.1970.10481082). The update is Elo-style, with actual draws worth half a point. The fixed home bonus is 60 points and the update rate is 30. The expanding draw rate starts with a 14-in-50 prior.
 
-The two models use identical fixtures and weekly cutoffs at a seven-day simulated forecast lead. Both see matches strictly before their cutoff. Following Antigravity's chronology review, all games from the same archived date update ratings together after the day's predictions have been formed. Archived result publication and live fixture availability are unverified.
+The two models use identical fixtures and weekly cutoffs at a seven-day simulated forecast lead. Both see matches strictly before their cutoff. All games from the same archived date update ratings together after the day's predictions have been formed. Archived result publication and live fixture availability are unverified.
 
 | Archive | Games | Correct, reference / Elo | Log loss, reference / Elo | Highest-confidence quarter, reference / Elo |
 | --- | ---: | --- | --- | --- |

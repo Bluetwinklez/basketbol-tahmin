@@ -16,8 +16,7 @@ logit ortalamasına yaklaştırıyor. Katsayılar yalnız hedef sezondan önceki
 Tam sezonlarda +13, kısmi sezonda +1 doğru. Eşleştirilmiş %95 gün bloklu
 isabet aralığı tam sezonlarda [−0,30; +1,08] ve kısmi sezonda [−2,09; +2,59]
 yüzde puanı. Kısmi dönemde KBL +6,49 puan, EuroLeague −2,94 puan, ABA ve
-BSL eşit. Antigravity incelemesi uyarınca lig ve dönem sonuçları ayrı
-raporlandı. Toplu sonuç canlı değişiklik için yeterli kanıt sağlamadı.
+BSL eşit. Lig ve dönem sonuçları ayrı raporlandı. Toplu sonuç canlı değişiklik için yeterli kanıt sağlamadı.
 
 `python -m scripts.evaluate_basketball_logit_blend --output basketball-logit-blend.json`
 
