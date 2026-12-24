@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.736462+00:00",
+  "event_id": "EN2_2a2369ee837157ac198c67db",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "birmingham city fc",
+  "away": "cardiff city fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T20:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.831849+00:00",
+    "probabilities": {
+      "home": 0.5355844787097416,
+      "draw": 0.21451845689924895,
+      "away": 0.24989706439100978
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": 0.5505184844135025,
+      "elo": 0.24481554646406026,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.5531259212149756,
+      "draw": 0.23481994249528634,
+      "away": 0.21205413628973804
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "b561f5f349c6c99d8ac7ea620a9244141a755b686e70dd71eaeb0a99dfa02cfc"
+  },
+  "sha256": "b02b5dc186866f533e7a8bac301d5753d9886d6375e0277153a46de89d09a3e0"
+}

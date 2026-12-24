@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.201361+00:00",
+  "event_id": "EN1_68cb1a7e23df0f1aeb49ca35",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "tottenham hotspur fc",
+  "away": "afc bournemouth",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:35:10.119083+00:00",
+    "probabilities": {
+      "home": 0.3832884843206216,
+      "draw": 0.26747723455875744,
+      "away": 0.3492342811206208
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": -0.0973534745899356,
+      "elo": -0.2937218742156886,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.35185521181453594,
+      "draw": 0.27686956129034385,
+      "away": 0.3712752268951203
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "061549e27ebca320e5bbcae8d6430f3c16e2b49a346d79239881599acf6ff3a0"
+  },
+  "sha256": "59e87dc796016ce3cb796bae70e4e35317f6459841feda5f1324f69cbfa014af"
+}

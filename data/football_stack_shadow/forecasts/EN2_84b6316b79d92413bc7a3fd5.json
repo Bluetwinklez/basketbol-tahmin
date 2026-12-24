@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.515561+00:00",
+  "event_id": "EN2_84b6316b79d92413bc7a3fd5",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "bolton wanderers fc",
+  "away": "burnley fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T12:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-19T12:44:46.585884+00:00",
+    "probabilities": {
+      "home": 0.49894317631292195,
+      "draw": 0.22122429664568077,
+      "away": 0.2798325270413972
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-19",
+    "features": {
+      "pi": -0.3696650102596435,
+      "elo": -0.2797859297691938,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.3868887771313811,
+      "draw": 0.253396867846242,
+      "away": 0.359714355022377
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "14db1cfdbb7da4f0e67ae7c0cc76769e43eb91dce4b8dff9a749e2424aa0266a"
+  },
+  "sha256": "fd5ee062910a6b0629f8206f056f06b14352ec40a745a7355d57dc5d90b56f0a"
+}

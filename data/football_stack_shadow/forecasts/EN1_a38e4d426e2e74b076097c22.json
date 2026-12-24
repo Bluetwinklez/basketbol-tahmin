@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.204010+00:00",
+  "event_id": "EN1_a38e4d426e2e74b076097c22",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "hull city afc",
+  "away": "liverpool fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T17:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:35:10.144864+00:00",
+    "probabilities": {
+      "home": 0.4157544496368345,
+      "draw": 0.26758812961718426,
+      "away": 0.3166574207459813
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": -0.33171811167916276,
+      "elo": -0.38154220848843784,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.34418106066886395,
+      "draw": 0.2768467185538978,
+      "away": 0.37897222077723836
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "45f0f8f83378110e301504d32edee301e6e7c04aa5175636cd8210680b70c1b0"
+  },
+  "sha256": "7a343a225c22f9977bd5ba2fea45e13abd1c2d5e0cd597be8477238d519718c1"
+}

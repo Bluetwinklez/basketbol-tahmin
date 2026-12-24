@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.513955+00:00",
+  "event_id": "EN2_0690df393ddbb7daec4ebcd5",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "sheffield united fc",
+  "away": "middlesbrough fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T12:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-19T12:44:46.572317+00:00",
+    "probabilities": {
+      "home": 0.37900919983895753,
+      "draw": 0.2584712828887234,
+      "away": 0.3625195172723191
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-19",
+    "features": {
+      "pi": 0.03671917680036185,
+      "elo": -0.2059791597625359,
+      "rest_home": 8.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.3540107446063459,
+      "draw": 0.2780981980581409,
+      "away": 0.3678910573355132
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "fa494ad6d7fd4027f61b9e73e418dac7b81f732e588f4c05b30eb1e534316496"
+  },
+  "sha256": "9ea81cd5443e299e6b245b5f2fca4f281ad96677b1e789a9e1773f278da1403a"
+}

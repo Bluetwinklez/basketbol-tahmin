@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.815747+00:00",
+  "event_id": "PT1_a3cb75ce2277bdb2eca69ecd",
+  "league": "PT1",
+  "season": "2026-27",
+  "home": "cs maritimo",
+  "away": "sporting clube de braga",
+  "match_date": "2026-12-28",
+  "kickoff_utc": "2026-12-28T18:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T14:28:59.541147+00:00",
+    "probabilities": {
+      "home": 0.21575820020355116,
+      "draw": 0.22200333910723397,
+      "away": 0.5622384606892146
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": -0.849830692708164,
+      "elo": -0.7474009543096648,
+      "rest_home": 8.0,
+      "rest_away": 14.0,
+      "stage": 0.3684210526315789
+    },
+    "probabilities": {
+      "home": 0.16314757920128756,
+      "draw": 0.21696385397493267,
+      "away": 0.6198885668237797
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "240ae62a94bd79f6bf7db065c7efc25b3f03e9f06acf0f625093e2cb87914675"
+  },
+  "sha256": "ae4b5f0881ce4e7148ee21bdac6c89a56c9b812203fc9abdf49a194ff12aef63"
+}

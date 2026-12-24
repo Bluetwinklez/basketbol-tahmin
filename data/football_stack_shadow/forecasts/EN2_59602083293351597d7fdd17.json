@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.741000+00:00",
+  "event_id": "EN2_59602083293351597d7fdd17",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "swansea city afc",
+  "away": "queens park rangers fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.876855+00:00",
+    "probabilities": {
+      "home": 0.4720650927261328,
+      "draw": 0.24825246935508152,
+      "away": 0.2796824379187857
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": 0.37493493953056367,
+      "elo": 0.07153944393369815,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.4810081321486005,
+      "draw": 0.26599964024009204,
+      "away": 0.25299222761130735
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "cfbcfe10540352a4bab4bd2af8f5463e29f15f682ae0eecc75721b144ddb47a9"
+  },
+  "sha256": "b13fa2206cb2f33ebeb86577c9f1d6878acbf2b2e17d42f3a51bc4472d454e4a"
+}

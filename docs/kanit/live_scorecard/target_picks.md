@@ -1,10 +1,8 @@
 # Target picks
 
-Generated 23 Dec 2026 17:28 (Istanbul). 217 upcoming frozen forecasts checked, 52 picks.
+Generated 24 Dec 2026 10:23 (Istanbul). 198 upcoming frozen forecasts checked, 58 picks.
 
-By probability band: 75%–80%: 33, 80%–90%: 17, 90%–100%: 2.
-
-The policy takes effect at 2026-12-24T00:00:00+00:00. Earlier games are not listed.
+By probability band: 75%–80%: 38, 80%–90%: 17, 90%–100%: 3.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -13,6 +11,10 @@ Stop rule: at every 200 settled listed picks, a rule with at least 30 of them an
 Registered later, for games from 2027-01-01T00:00:00+00:00: ES1 Double chance. Used only where no earlier rule is met, and counted apart with its own stop rule.
 
 Stop rule: at every 200 settled listed picks, a rule with at least 30 of them and a 95% upper bound below 75% is suspended until a new registration. No rule is suspended.
+
+Second list, for games from 2027-01-08T00:00:00+00:00: E Winner, IT1 Double chance, NBA Winner, with a model probability of at least 70% and below 75%. Used only where no earlier rule is met, and counted apart with its own stop rule.
+
+Stop rule: at every 200 settled listed picks, a rule with at least 30 of them and a 95% upper bound below 70% is suspended until a new registration. No rule is suspended.
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
@@ -68,6 +70,12 @@ Stop rule: at every 200 settled listed picks, a rule with at least 30 of them an
 | Wed 30 Dec 04:00 | NBA | Oklahoma City Thunder – Milwaukee Bucks | Winner: Oklahoma City Thunder | 79.5% | 82.7% [77.5%, 86.8%] | 254 |
 | Wed 30 Dec 08:05 | JP_B1 | Nagoya Diamond Dolphins – Shimane Susanoo Magic | Winner: Nagoya Diamond Dolphins | 75.2% | 80.3% [75.0%, 84.7%] | 254 |
 | Wed 30 Dec 13:05 | JP_B1 | Nagasaki Velca – Akita Northern Happinets | Winner: Nagasaki Velca | 86.4% | 80.3% [75.0%, 84.7%] | 254 |
+| Wed 30 Dec 22:00 | E | LDLC ASVEL Villeurbanne – Olympiacos Piraeus | Winner: Olympiacos Piraeus | 91.6% | 79.0% [68.9%, 86.5%] | 81 |
+| Wed 30 Dec 22:30 | EN1 | Fulham FC – Arsenal FC | Double chance: X2 | 77.9% | 78.2% [72.7%, 82.9%] | 248 |
+| Wed 30 Dec 22:30 | EN1 | Crystal Palace FC – AFC Bournemouth | Double chance: 12 | 75.9% | 78.2% [72.7%, 82.9%] | 248 |
+| Wed 30 Dec 22:30 | EN1 | Coventry City FC – Brentford FC | Double chance: 12 | 77.9% | 78.2% [72.7%, 82.9%] | 248 |
+| Wed 30 Dec 22:30 | EN1 | Manchester United FC – Sunderland AFC | Double chance: 12 | 75.8% | 78.2% [72.7%, 82.9%] | 248 |
+| Thu 31 Dec 03:00 | NBA | Detroit Pistons – New Orleans Pelicans | Winner: Detroit Pistons | 75.5% | 82.7% [77.5%, 86.8%] | 254 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
 

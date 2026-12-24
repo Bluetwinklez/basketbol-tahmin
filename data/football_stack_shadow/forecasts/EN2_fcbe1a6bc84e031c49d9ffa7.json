@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.746551+00:00",
+  "event_id": "EN2_fcbe1a6bc84e031c49d9ffa7",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "west bromwich albion fc",
+  "away": "preston north end fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.949594+00:00",
+    "probabilities": {
+      "home": 0.5694892682363213,
+      "draw": 0.2450334874422663,
+      "away": 0.1854772443214127
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": 0.8408778046245453,
+      "elo": 0.48575707349969377,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.6194304771281663,
+      "draw": 0.2404413068743964,
+      "away": 0.14012821599743724
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "ba8f389efb3608d0b3f5a87d8d1e775b471d97cc54c83fedc1705e846585fdb8"
+  },
+  "sha256": "12bbc4c6e4524e45d73d2dc429c6a2db52d8a9dd9cb16bc32fe16238f9da9c45"
+}

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.202778+00:00",
+  "event_id": "EN1_89cd87be7df66fc7f7548d56",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "everton fc",
+  "away": "sunderland afc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:35:10.132048+00:00",
+    "probabilities": {
+      "home": 0.4571063852498185,
+      "draw": 0.27652324543800816,
+      "away": 0.26637036931217334
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": 0.5987123670221397,
+      "elo": 0.19231096457427135,
+      "rest_home": 6.0,
+      "rest_away": 6.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.5096947446573687,
+      "draw": 0.272040414020778,
+      "away": 0.21826484132185314
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "562853924cff89ed0929b93eac1440f8e0efcdea4f21d360933aac4f8b118089"
+  },
+  "sha256": "b935c6d26674f7cedecae98d36bd07ea1f3b58efca88b2cd805e74c8aa5d06a8"
+}

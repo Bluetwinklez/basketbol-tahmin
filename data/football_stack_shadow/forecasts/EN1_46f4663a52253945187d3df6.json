@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.278000+00:00",
+  "event_id": "EN1_46f4663a52253945187d3df6",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "coventry city fc",
+  "away": "chelsea fc",
+  "match_date": "2026-12-27",
+  "kickoff_utc": "2026-12-27T14:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-21T16:03:40.636573+00:00",
+    "probabilities": {
+      "home": 0.2829781100088411,
+      "draw": 0.2152932322694145,
+      "away": 0.501728657721744
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-21",
+    "features": {
+      "pi": -0.5546582413443142,
+      "elo": -0.40202950869003473,
+      "rest_home": 8.0,
+      "rest_away": 14.0,
+      "stage": 0.40789473684210525
+    },
+    "probabilities": {
+      "home": 0.2521125976120572,
+      "draw": 0.22901047362821403,
+      "away": 0.5188769287597289
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "944180428b14578509cde0631b9bf17d26fd63c766fa1e9406d7158fb626038d"
+  },
+  "sha256": "16020ed07bd4430ea7b97cd022be6fe903e79675e77aa4f23f1cb4609aa27026"
+}

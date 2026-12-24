@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.818284+00:00",
+  "event_id": "PT1_f35d26e7377899eee178f648",
+  "league": "PT1",
+  "season": "2026-27",
+  "home": "casa pia ac",
+  "away": "fc famalicao",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T18:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.678572+00:00",
+    "probabilities": {
+      "home": 0.25681686789267955,
+      "draw": 0.2616629352521589,
+      "away": 0.48152019685516156
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": -0.5573983337387747,
+      "elo": -0.4481651651795369,
+      "rest_home": 10.0,
+      "rest_away": 8.0,
+      "stage": 0.39473684210526316
+    },
+    "probabilities": {
+      "home": 0.2249366460951776,
+      "draw": 0.26168419791812014,
+      "away": 0.5133791559867023
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "fa142fae2ed8e4970c82696dec9226c4a96253539c861f217156fc3a668b1354"
+  },
+  "sha256": "9f20772abcaf23d7c597e7a196d538876d9cfeb22691d868f3c6d1ae9b3e62c8"
+}

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.735291+00:00",
+  "event_id": "EN2_2708d89b447a152219ee2b74",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "southampton fc",
+  "away": "west ham united fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T20:15:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.816760+00:00",
+    "probabilities": {
+      "home": 0.4701917756499253,
+      "draw": 0.23056410688171455,
+      "away": 0.2992441174683603
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": 0.6859092873045254,
+      "elo": 0.20759455679735297,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.5189216884658192,
+      "draw": 0.24789636433397888,
+      "away": 0.23318194720020202
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "81d7d25a7e1c9f42ce3c3f1c912204e527a44b4cc9ab4d6d55dd0c031e6e56fe"
+  },
+  "sha256": "a5db70ad9dc963f2a0c200fd27e5e11059cb70f2d26082a5289a825a38124107"
+}

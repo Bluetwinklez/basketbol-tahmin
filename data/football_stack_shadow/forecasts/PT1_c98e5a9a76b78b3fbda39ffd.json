@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.817051+00:00",
+  "event_id": "PT1_c98e5a9a76b78b3fbda39ffd",
+  "league": "PT1",
+  "season": "2026-27",
+  "home": "gil vicente fc",
+  "away": "fc arouca",
+  "match_date": "2026-12-28",
+  "kickoff_utc": "2026-12-28T18:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T14:28:59.554706+00:00",
+    "probabilities": {
+      "home": 0.403332387546106,
+      "draw": 0.28614320507895763,
+      "away": 0.3105244073749365
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": 0.1772757062024395,
+      "elo": 0.06329880712277268,
+      "rest_home": 9.0,
+      "rest_away": 9.0,
+      "stage": 0.39473684210526316
+    },
+    "probabilities": {
+      "home": 0.42231344203355964,
+      "draw": 0.28593527670310454,
+      "away": 0.2917512812633358
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "59889ff5b2024e4353f63c9aad655840264e449a7cdea1088fb3cff32979e66c"
+  },
+  "sha256": "73db19e5f33628292ebca768d686d97491a817efa39ddd87e6d9a086634776c1"
+}

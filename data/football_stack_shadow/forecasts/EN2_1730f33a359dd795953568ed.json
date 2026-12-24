@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.733666+00:00",
+  "event_id": "EN2_1730f33a359dd795953568ed",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "bristol city fc",
+  "away": "stoke city fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.802099+00:00",
+    "probabilities": {
+      "home": 0.32337864651122383,
+      "draw": 0.2726734028303046,
+      "away": 0.40394795065847167
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": -0.05755908596452142,
+      "elo": -0.3409044246373422,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.3112762213796018,
+      "draw": 0.28877219516639496,
+      "away": 0.39995158345400317
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "e66483855383a603e5e067982f04304e7a5471bac25db955e40fb93f75d02383"
+  },
+  "sha256": "570079aefd8a6cbbfdc4cbbb9db6b11492d61819cb0f59c9eed88d1fa732cf18"
+}

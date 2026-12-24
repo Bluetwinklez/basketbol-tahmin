@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.207570+00:00",
+  "event_id": "EN1_d7f519919325dcd6dd0e6720",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "ipswich town fc",
+  "away": "brentford fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:26:45.442305+00:00",
+    "probabilities": {
+      "home": 0.21844932340187825,
+      "draw": 0.2179407368766249,
+      "away": 0.5636099397214966
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": -1.0251018131760852,
+      "elo": -0.7406153248367505,
+      "rest_home": 6.0,
+      "rest_away": 7.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.1638276668953801,
+      "draw": 0.21650162321051383,
+      "away": 0.6196707098941061
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "993eaf59f7904bd05924d919a769cb83719ffca9144c20818e0d8a76c94d7bb3"
+  },
+  "sha256": "7f402b24a81feaae1a3ef25fa1438c537622b32a9bae35a15049be775792de45"
+}

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.431927+00:00",
+  "event_id": "EN1_d72db0e4cf37fbc787bad554",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "manchester united fc",
+  "away": "sunderland afc",
+  "match_date": "2026-12-30",
+  "kickoff_utc": "2026-12-30T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-24T07:16:06.446788+00:00",
+    "probabilities": {
+      "home": 0.4931644142370425,
+      "draw": 0.24182626105776273,
+      "away": 0.26500932470519484
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-24",
+    "features": {
+      "pi": 0.6619911216327772,
+      "elo": 0.23983808634917228,
+      "rest_home": 3.0,
+      "rest_away": 4.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.5489271321799442,
+      "draw": 0.24435441463876528,
+      "away": 0.20671845318129053
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "a010788587eb6c4850fc2399765df858ec37fc676a8dac65d16c85f0e7023414"
+  },
+  "sha256": "ffcd87eeea14619c5f80a6f8774f3dc676e5926debe95b87f92a6aab1f7067b0"
+}

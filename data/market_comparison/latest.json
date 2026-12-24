@@ -1,16 +1,47 @@
 {
   "spec": "market-comparison-report-v1",
-  "checked_at_utc": "2026-12-23T14:28:24.786475+00:00",
+  "checked_at_utc": "2026-12-24T07:23:29.575814+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model_weight": 0.1,
   "primary_games": 500,
   "sports": {
     "basketball": {
-      "settled": 0,
+      "settled": 15,
       "priced": {
-        "games": 0
+        "games": 9,
+        "dates": 1,
+        "prices_captured_after_forecast": 9,
+        "leagues": {
+          "NBA": 9
+        },
+        "log_loss": {
+          "model": 0.8814686447303233,
+          "blend": 0.7792320915134581
+        },
+        "blend_minus_model": {
+          "delta": -0.10223655321686514,
+          "ci95": [
+            -0.10223655321686513,
+            -0.10223655321686513
+          ]
+        }
       },
-      "coverage": {},
+      "coverage": {
+        "NBA": {
+          "games": 15,
+          "in_bulletin": 12,
+          "matched": 9,
+          "recent": {
+            "games": 15,
+            "in_bulletin": 12,
+            "matched": 9
+          },
+          "reasons": {
+            "incomplete_price": 3,
+            "no_bulletin_event": 3
+          }
+        }
+      },
       "skipped_snapshots": 0,
       "primary_read": null
     },

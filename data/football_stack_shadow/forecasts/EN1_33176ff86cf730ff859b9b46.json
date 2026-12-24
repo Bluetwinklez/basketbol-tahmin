@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.425650+00:00",
+  "event_id": "EN1_33176ff86cf730ff859b9b46",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "fulham fc",
+  "away": "arsenal fc",
+  "match_date": "2026-12-30",
+  "kickoff_utc": "2026-12-30T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-24T07:16:06.362281+00:00",
+    "probabilities": {
+      "home": 0.22072323379423067,
+      "draw": 0.2608034748745303,
+      "away": 0.518473291331239
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-24",
+    "features": {
+      "pi": -0.8215089368865389,
+      "elo": -0.8655368880030363,
+      "rest_home": 4.0,
+      "rest_away": 3.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.16694346885787645,
+      "draw": 0.24927217139199084,
+      "away": 0.5837843597501327
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "a8e9b8ed09d30c8c5bdd01e5d982274412da8209695c34b03f8bf57c01766587"
+  },
+  "sha256": "05146acdd67fcee510f9e3738e68da735cf8d69a63b055150fe663acae795166"
+}

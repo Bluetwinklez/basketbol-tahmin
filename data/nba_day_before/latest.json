@@ -1,6 +1,6 @@
 {
   "spec": "nba-day-before-report-v1",
-  "checked_at_utc": "2026-12-23T14:28:09.716689+00:00",
+  "checked_at_utc": "2026-12-24T07:23:20.232864+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "end_utc": "2027-07-01T00:00:00+00:00",
   "primary_pairs": 650,
@@ -8,99 +8,8 @@
   "new_records": 0,
   "new_event_ids": [],
   "settled_pairs": 0,
-  "started_without_record": 0,
-  "refused": [
-    {
-      "event_id": "401910172",
-      "game": "DET at ATL",
-      "start_utc": "2026-12-24T00:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910173",
-      "game": "CHO at ORL",
-      "start_utc": "2026-12-24T00:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910174",
-      "game": "CLE at WAS",
-      "start_utc": "2026-12-24T00:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910175",
-      "game": "POR at BOS",
-      "start_utc": "2026-12-24T00:30:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910176",
-      "game": "SAS at BRK",
-      "start_utc": "2026-12-24T00:30:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910177",
-      "game": "CHI at MIA",
-      "start_utc": "2026-12-24T00:30:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910178",
-      "game": "UTA at NYK",
-      "start_utc": "2026-12-24T00:30:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910179",
-      "game": "HOU at PHI",
-      "start_utc": "2026-12-24T00:30:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910180",
-      "game": "TOR at MEM",
-      "start_utc": "2026-12-24T01:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910181",
-      "game": "MIN at MIL",
-      "start_utc": "2026-12-24T01:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910182",
-      "game": "OKC at NOP",
-      "start_utc": "2026-12-24T01:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910183",
-      "game": "IND at PHO",
-      "start_utc": "2026-12-24T02:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910184",
-      "game": "DEN at LAL",
-      "start_utc": "2026-12-24T03:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910185",
-      "game": "DAL at SAC",
-      "start_utc": "2026-12-24T03:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
-    {
-      "event_id": "401910186",
-      "game": "GSW at LAC",
-      "start_utc": "2026-12-24T03:30:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    }
-  ],
+  "started_without_record": 15,
+  "refused": [],
   "settlement_problems": [],
   "primary_read": null,
   "production_default_changed": false

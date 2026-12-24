@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.349717+00:00",
+  "event_id": "EN1_7a40a9dd5786539688798839",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "everton fc",
+  "away": "manchester city fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T20:15:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.723571+00:00",
+    "probabilities": {
+      "home": 0.27691292487567565,
+      "draw": 0.24614279351952278,
+      "away": 0.4769442816048016
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": -0.6079620156802643,
+      "elo": -0.7008380099076706,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.22154177888833285,
+      "draw": 0.24966845087256276,
+      "away": 0.5287897702391043
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "fbc8091080358e40ed07825596df511731645d69ef43b2300d9a89afd02d267f"
+  },
+  "sha256": "fe34232b5962b10270bd67da7f0074cbec593d237489d58dadd4d94e983c08a8"
+}

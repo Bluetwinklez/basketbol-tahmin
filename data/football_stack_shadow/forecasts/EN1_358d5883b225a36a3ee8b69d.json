@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.427177+00:00",
+  "event_id": "EN1_358d5883b225a36a3ee8b69d",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "crystal palace fc",
+  "away": "afc bournemouth",
+  "match_date": "2026-12-30",
+  "kickoff_utc": "2026-12-30T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-24T07:16:06.381063+00:00",
+    "probabilities": {
+      "home": 0.3369571625885152,
+      "draw": 0.24088280160502093,
+      "away": 0.422160035806464
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-24",
+    "features": {
+      "pi": -0.27682257742592986,
+      "elo": -0.405369109968564,
+      "rest_home": 3.0,
+      "rest_away": 4.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.30807716393103446,
+      "draw": 0.2561171910571339,
+      "away": 0.43580564501183167
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "720e75545667b4bbcccdb23e231c924f7f5a5ac9f7f52eacec8dbf6b7cf5334b"
+  },
+  "sha256": "118a20352062355d8052744ff5b8b6732ff23ee434576840feb7eda64b30d402"
+}

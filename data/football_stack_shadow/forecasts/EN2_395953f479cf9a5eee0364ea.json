@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.737621+00:00",
+  "event_id": "EN2_395953f479cf9a5eee0364ea",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "millwall fc",
+  "away": "portsmouth fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.847032+00:00",
+    "probabilities": {
+      "home": 0.44622921853107694,
+      "draw": 0.2756035804828203,
+      "away": 0.2781672009861026
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": 0.46140029671139904,
+      "elo": 0.05804915898080355,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.4694040462554815,
+      "draw": 0.28503736765952814,
+      "away": 0.24555858608499037
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "7d53a0d3939645b8970d72e0d8826eb09bc7aae85683f2a0e3e99f839b0819a2"
+  },
+  "sha256": "b9c1da1246508ce107e6ce0fcb9b8e8ccc396a775a4414e72a9560a1b4b66939"
+}

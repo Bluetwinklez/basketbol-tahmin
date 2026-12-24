@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.814128+00:00",
+  "event_id": "PT1_19b66040aa3d6f52f6c66e1b",
+  "league": "PT1",
+  "season": "2026-27",
+  "home": "fc porto",
+  "away": "cd nacional",
+  "match_date": "2026-12-28",
+  "kickoff_utc": "2026-12-28T20:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T14:35:44.295854+00:00",
+    "probabilities": {
+      "home": 0.7075640243435569,
+      "draw": 0.18181356962636064,
+      "away": 0.11062240603008236
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": 2.1140594620944304,
+      "elo": 1.1819031578481003,
+      "rest_home": 7.0,
+      "rest_away": 8.0,
+      "stage": 0.39473684210526316
+    },
+    "probabilities": {
+      "home": 0.8123666676504341,
+      "draw": 0.13998506492178292,
+      "away": 0.04764826742778294
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "c900c5101ffea325a90104d77585d0de87bf6c2d906192f67d48bed585bbb0aa"
+  },
+  "sha256": "ccb311fa586f4e77b6af8149876418ba473138e23ac31605002bef575ad81018"
+}

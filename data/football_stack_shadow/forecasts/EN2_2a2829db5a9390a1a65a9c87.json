@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.622079+00:00",
+  "event_id": "EN2_2a2829db5a9390a1a65a9c87",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "blackburn rovers fc",
+  "away": "birmingham city fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:26:45.503850+00:00",
+    "probabilities": {
+      "home": 0.34211260136464217,
+      "draw": 0.26791892639462334,
+      "away": 0.38996847224073466
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": 0.03176763242240854,
+      "elo": -0.2071912691648827,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.3356971341862313,
+      "draw": 0.28494421687144716,
+      "away": 0.3793586489423216
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "3e12726c536b93c14784a7d1aff3a9d2f5f0f01177a3e2b45f66b3e60a87f9cb"
+  },
+  "sha256": "3173c9bfd2ee3a4cebc1c93c5c611a838290c9b334f1bb1cfe248c32254ad0c2"
+}

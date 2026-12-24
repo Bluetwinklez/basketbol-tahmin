@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.628950+00:00",
+  "event_id": "EN2_bb8b4a44086f9564f771d3cf",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "portsmouth fc",
+  "away": "watford fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:26:45.577401+00:00",
+    "probabilities": {
+      "home": 0.5117017236700259,
+      "draw": 0.2634267737032864,
+      "away": 0.22487150262668787
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": 0.6967625318173938,
+      "elo": 0.2480130431270655,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.538207255884463,
+      "draw": 0.2682970094064899,
+      "away": 0.193495734709047
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "ad9cb248a6275e70aa0009b9ecd2ab2a90e53972be4966629997932b13f0a9be"
+  },
+  "sha256": "6d1d40880773a30cd2e8a2bca79ee12c12387ece47224caa2d5026375a6d55aa"
+}

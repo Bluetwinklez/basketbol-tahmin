@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.279201+00:00",
+  "event_id": "EN1_9bb2c2bed3fb834a8d6c60b1",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "crystal palace fc",
+  "away": "arsenal fc",
+  "match_date": "2026-12-27",
+  "kickoff_utc": "2026-12-27T19:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-21T16:03:40.659288+00:00",
+    "probabilities": {
+      "home": 0.19306480557302522,
+      "draw": 0.2177784600722496,
+      "away": 0.5891567343547252
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-21",
+    "features": {
+      "pi": -1.0297934678053289,
+      "elo": -0.9725840577791424,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.1308284226465038,
+      "draw": 0.206620250916895,
+      "away": 0.6625513264366012
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "b28a28887c58bc962d73e9ffa2a500b8cab8aa837846b49de2b369b1e67b6548"
+  },
+  "sha256": "11d71cf08549061dc65ee573e6f584f10c09cabae9228130abe25557dae49a18"
+}

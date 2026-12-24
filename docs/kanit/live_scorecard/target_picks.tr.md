@@ -1,14 +1,14 @@
 # Günün tahmin listesi
 
-Hazırlanma: 23 Aralık 2026 17:28 (İstanbul)
+Hazırlanma: 24 Aralık 2026 10:23 (İstanbul)
 
-**52 tahmin** · %75–80: 33 · %80–90: 17 · %90–100: 2
+**58 tahmin** · %75–80: 38 · %80–90: 17 · %90–100: 3
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
 **Listenin başından beri: henüz sonuç yok**
 
-## Bugün · 23 Aralık Çarşamba
+## Bugün · 24 Aralık Perşembe
 
 Bugün listede maç yok.
 
@@ -180,10 +180,30 @@ Nagoya Diamond Dolphins kazanır · **%75**
 **13:05** · Japonya B.PREMIER · Nagasaki Velca – Akita Northern Happinets\
 Nagasaki Velca kazanır · **%86**
 
----
+**22:00** · EuroLeague · LDLC ASVEL Villeurbanne – Olympiacos Piraeus\
+Olympiacos Piraeus kazanır · **%91**
 
-Liste başlangıcı: 24 Aralık 2026 03:00 (İstanbul). Daha önce başlayan maçlar listelenmez.
+**22:30** · İngiltere Premier Lig · Fulham FC – Arsenal FC\
+Arsenal FC kaybetmez · **%77**
+
+**22:30** · İngiltere Premier Lig · Crystal Palace FC – AFC Bournemouth\
+beraberlik olmaz · **%75**
+
+**22:30** · İngiltere Premier Lig · Coventry City FC – Brentford FC\
+beraberlik olmaz · **%77**
+
+**22:30** · İngiltere Premier Lig · Manchester United FC – Sunderland AFC\
+beraberlik olmaz · **%75**
+
+## 31 Aralık Perşembe
+
+**03:00** · NBA · Detroit Pistons – New Orleans Pelicans\
+Detroit Pistons kazanır · **%75**
+
+---
 
 Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonuçlar: [karne](scorecard.md).
 
 Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya La Liga çifte şans. Ayrı sayılır.
+
+İkinci liste (%70–75), 8 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: EuroLeague maç kazananı, İtalya Serie A çifte şans, NBA maç kazananı. Ayrı sayılır.

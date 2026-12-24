@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.739911+00:00",
+  "event_id": "EN2_4e872004a5fd78131db0aeec",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "wrexham afc",
+  "away": "blackburn rovers fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T18:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T18:12:06.642930+00:00",
+    "probabilities": {
+      "home": 0.4898528972481971,
+      "draw": 0.2600960543558504,
+      "away": 0.2500510483959525
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": 0.37123668744696414,
+      "elo": 0.21434378853520586,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.5118346224989083,
+      "draw": 0.2694894890618245,
+      "away": 0.21867588843926725
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "81feb0c576ff784651c6e7077f47d74365672f5bd5f131e8c8a2631b923a11e3"
+  },
+  "sha256": "fa625d09c0e686a958ba553429b2e0b0bd42116dda7118ea8f2992f2492df225"
+}
