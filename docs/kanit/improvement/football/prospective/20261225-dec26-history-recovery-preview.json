@@ -1,0 +1,139 @@
+{
+  "after": {
+    "blocking_issues": [],
+    "calendar_completeness_verified": false,
+    "checked_at_utc": "2026-12-25T19:48:57.238895+00:00",
+    "diagnostic_gate_passed": true,
+    "information_cutoff_exclusive": "2026-12-25",
+    "max_history_age_days": 30,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current.",
+    "spec": "football-history-health-v1",
+    "teams": {
+      "aston villa fc": {
+        "active_season_finals": 16,
+        "days_since_last_final": 4,
+        "last_final_date": "2026-12-21",
+        "prior_finals": 244,
+        "unresolved_past_fixture_ids": []
+      },
+      "leeds united fc": {
+        "active_season_finals": 16,
+        "days_since_last_final": 6,
+        "last_final_date": "2026-12-19",
+        "prior_finals": 168,
+        "unresolved_past_fixture_ids": []
+      }
+    }
+  },
+  "approved_for_production": false,
+  "before": {
+    "blocking_issues": [
+      "aston villa fc: 1 unresolved past fixtures; refresh/review required"
+    ],
+    "calendar_completeness_verified": false,
+    "checked_at_utc": "2026-12-25T19:48:57.238895+00:00",
+    "diagnostic_gate_passed": false,
+    "information_cutoff_exclusive": "2026-12-25",
+    "max_history_age_days": 30,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current.",
+    "spec": "football-history-health-v1",
+    "teams": {
+      "aston villa fc": {
+        "active_season_finals": 15,
+        "days_since_last_final": 12,
+        "last_final_date": "2026-12-13",
+        "prior_finals": 243,
+        "unresolved_past_fixture_ids": [
+          "EN1_5c2b6049f5d5a12a6bab3930"
+        ]
+      },
+      "leeds united fc": {
+        "active_season_finals": 16,
+        "days_since_last_final": 6,
+        "last_final_date": "2026-12-19",
+        "prior_finals": 168,
+        "unresolved_past_fixture_ids": []
+      }
+    }
+  },
+  "checks": [
+    {
+      "event_id": "EN1_5c2b6049f5d5a12a6bab3930",
+      "observation": {
+        "away": "aston villa fc",
+        "away_name": "Aston Villa",
+        "away_score": 2,
+        "captured_at": "2026-12-25T19:47:40.693822033+00:00",
+        "event_id": "EN1_5c2b6049f5d5a12a6bab3930",
+        "home": "chelsea fc",
+        "home_name": "Chelsea",
+        "home_score": 0,
+        "league": "EN1",
+        "provider_away_id": "362",
+        "provider_event_id": "401879202",
+        "provider_home_id": "363",
+        "season_year": 2026,
+        "source_url": "https://www.espn.com/soccer/game/_/gameId/401879202",
+        "start_utc": "2026-12-21T20:00:00+00:00",
+        "status": "final"
+      },
+      "status": "date_conflict"
+    }
+  ],
+  "licensed_row": {
+    "actual_start_utc": "2026-12-21T20:00:00+00:00",
+    "attribution": "Wikipedia contributors; extracted and matched by bbtahmin",
+    "away": "aston villa fc",
+    "away_goals": 2,
+    "away_name": "Aston Villa FC",
+    "captured_at_utc": "2026-12-25T19:47:42.442808015+00:00",
+    "date": "2026-12-21",
+    "date_correction_verified": true,
+    "date_precision": "day",
+    "event_id": "EN1_5c2b6049f5d5a12a6bab3930",
+    "fixture_verification_url": "https://www.espn.com/soccer/game/_/gameId/401879202",
+    "home": "chelsea fc",
+    "home_goals": 0,
+    "home_name": "Chelsea FC",
+    "league": "EN1",
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "original_date": "2026-12-19",
+    "publisher_url": null,
+    "season": "2026-27",
+    "source_away_ident": null,
+    "source_home_ident": null,
+    "source_kind": "wikipedia_CC_BY_SA_independently_checked",
+    "source_sha256": "7f7ffbda8ae692cd2c44b10524fd9b354d95972eb44b41db043357106ea7a31f",
+    "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League",
+    "status": "final"
+  },
+  "official_sources": [
+    "https://www.premierleague.com/en/match/2645349/chelsea-vs-aston-villa/overview",
+    "https://www.chelseafc.com/en/match/chelsea-vs-aston-villa-english-premier-league-2026-12-21",
+    "https://www.avfc.co.uk/news/2026/december/21/report-chelsea-0-2-aston-villa"
+  ],
+  "sources": {
+    "20261217": {
+      "captured_at": "2026-12-25T19:48:28.525839941+00:00",
+      "sha256": "707e19744ba71aa76a7c04aaa79d93a2ffe8cd7c4337a8cdefa0268aa72c397b"
+    },
+    "20261218": {
+      "captured_at": "2026-12-25T19:48:30.568655213+00:00",
+      "sha256": "707e19744ba71aa76a7c04aaa79d93a2ffe8cd7c4337a8cdefa0268aa72c397b"
+    },
+    "20261219": {
+      "captured_at": "2026-12-25T19:48:33.311930928+00:00",
+      "sha256": "9a07afe360e8d677f02a3b46722c682d6c5bae5a61351d1540c0d14466b617ea"
+    },
+    "20261220": {
+      "captured_at": "2026-12-25T19:48:35.449268772+00:00",
+      "sha256": "415945f95d024be722e7a1fc16a342cf72b8e6497ccc2293da2dc70cc072d036"
+    },
+    "20261221": {
+      "captured_at": "2026-12-25T19:47:40.693822033+00:00",
+      "sha256": "c9bbc51fd71a8cd16a594f7c17afd0891ec368ddf998891cf2e25bd6fd6befb3"
+    }
+  },
+  "status": "local_validation_only"
+}
