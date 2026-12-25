@@ -1,0 +1,373 @@
+{
+  "research_only": true,
+  "interpretation": "Coverage change only; no model improvement",
+  "cutoff": "2026-12-23T00:35:44.232085+00:00",
+  "published_cohort": {
+    "n": 507,
+    "correct": 259,
+    "accuracy": 0.5108481262327417,
+    "log_loss": 1.0127158343776255,
+    "brier": 0.6058761433787438
+  },
+  "additions": {
+    "n": 8,
+    "correct": 5,
+    "accuracy": 0.625,
+    "log_loss": 0.9844020625819045,
+    "brier": 0.588298555836382
+  },
+  "combined": {
+    "n": 515,
+    "correct": 264,
+    "accuracy": 0.512621359223301,
+    "log_loss": 1.0122760087963325,
+    "brier": 0.6056030934751732
+  },
+  "leagues": {
+    "DE1": {
+      "published_cohort": {
+        "n": 48,
+        "correct": 28,
+        "accuracy": 0.5833333333333334,
+        "log_loss": 0.9773348911847886,
+        "brier": 0.5818211775541929
+      },
+      "additions": {
+        "n": 0,
+        "correct": 0,
+        "accuracy": null,
+        "brier": null,
+        "log_loss": null
+      },
+      "combined": {
+        "n": 48,
+        "correct": 28,
+        "accuracy": 0.5833333333333334,
+        "log_loss": 0.9773348911847886,
+        "brier": 0.5818211775541929
+      }
+    },
+    "EN1": {
+      "published_cohort": {
+        "n": 67,
+        "correct": 32,
+        "accuracy": 0.47761194029850745,
+        "log_loss": 1.033731013134857,
+        "brier": 0.6203104159266467
+      },
+      "additions": {
+        "n": 0,
+        "correct": 0,
+        "accuracy": null,
+        "brier": null,
+        "log_loss": null
+      },
+      "combined": {
+        "n": 67,
+        "correct": 32,
+        "accuracy": 0.47761194029850745,
+        "log_loss": 1.033731013134857,
+        "brier": 0.6203104159266467
+      }
+    },
+    "EN2": {
+      "published_cohort": {
+        "n": 112,
+        "correct": 54,
+        "accuracy": 0.48214285714285715,
+        "log_loss": 1.0678265575704604,
+        "brier": 0.6456761273233157
+      },
+      "additions": {
+        "n": 0,
+        "correct": 0,
+        "accuracy": null,
+        "brier": null,
+        "log_loss": null
+      },
+      "combined": {
+        "n": 112,
+        "correct": 54,
+        "accuracy": 0.48214285714285715,
+        "log_loss": 1.0678265575704604,
+        "brier": 0.6456761273233157
+      }
+    },
+    "ES1": {
+      "published_cohort": {
+        "n": 57,
+        "correct": 31,
+        "accuracy": 0.543859649122807,
+        "log_loss": 0.9714478603180398,
+        "brier": 0.5756102133511305
+      },
+      "additions": {
+        "n": 0,
+        "correct": 0,
+        "accuracy": null,
+        "brier": null,
+        "log_loss": null
+      },
+      "combined": {
+        "n": 57,
+        "correct": 31,
+        "accuracy": 0.543859649122807,
+        "log_loss": 0.9714478603180398,
+        "brier": 0.5756102133511305
+      }
+    },
+    "FR1": {
+      "published_cohort": {
+        "n": 42,
+        "correct": 21,
+        "accuracy": 0.5,
+        "log_loss": 1.0335855744854432,
+        "brier": 0.6232244440589214
+      },
+      "additions": {
+        "n": 0,
+        "correct": 0,
+        "accuracy": null,
+        "brier": null,
+        "log_loss": null
+      },
+      "combined": {
+        "n": 42,
+        "correct": 21,
+        "accuracy": 0.5,
+        "log_loss": 1.0335855744854432,
+        "brier": 0.6232244440589214
+      }
+    },
+    "IT1": {
+      "published_cohort": {
+        "n": 61,
+        "correct": 30,
+        "accuracy": 0.4918032786885246,
+        "log_loss": 1.0151865206471165,
+        "brier": 0.605630769628712
+      },
+      "additions": {
+        "n": 0,
+        "correct": 0,
+        "accuracy": null,
+        "brier": null,
+        "log_loss": null
+      },
+      "combined": {
+        "n": 61,
+        "correct": 30,
+        "accuracy": 0.4918032786885246,
+        "log_loss": 1.0151865206471165,
+        "brier": 0.605630769628712
+      }
+    },
+    "NL1": {
+      "published_cohort": {
+        "n": 52,
+        "correct": 25,
+        "accuracy": 0.4807692307692308,
+        "log_loss": 1.024433082612307,
+        "brier": 0.6128794501906606
+      },
+      "additions": {
+        "n": 0,
+        "correct": 0,
+        "accuracy": null,
+        "brier": null,
+        "log_loss": null
+      },
+      "combined": {
+        "n": 52,
+        "correct": 25,
+        "accuracy": 0.4807692307692308,
+        "log_loss": 1.024433082612307,
+        "brier": 0.6128794501906606
+      }
+    },
+    "PT1": {
+      "published_cohort": {
+        "n": 38,
+        "correct": 20,
+        "accuracy": 0.5263157894736842,
+        "log_loss": 0.957869224876264,
+        "brier": 0.5676213651346325
+      },
+      "additions": {
+        "n": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "log_loss": 0.48915144013640316,
+        "brier": 0.23411590502833252
+      },
+      "combined": {
+        "n": 40,
+        "correct": 22,
+        "accuracy": 0.55,
+        "log_loss": 0.934433335639271,
+        "brier": 0.5509460921293174
+      }
+    },
+    "TR1": {
+      "published_cohort": {
+        "n": 30,
+        "correct": 18,
+        "accuracy": 0.6,
+        "log_loss": 0.9099750052510075,
+        "brier": 0.5335744999751402
+      },
+      "additions": {
+        "n": 6,
+        "correct": 3,
+        "accuracy": 0.5,
+        "log_loss": 1.1494856033970715,
+        "brier": 0.7063594394390654
+      },
+      "combined": {
+        "n": 36,
+        "correct": 21,
+        "accuracy": 0.5833333333333334,
+        "log_loss": 0.9498934382753514,
+        "brier": 0.5623719898857943
+      }
+    }
+  },
+  "rows": [
+    {
+      "league": "PT1",
+      "event_id": "PT1_7930b1b975f15e91485e220c",
+      "provider_event_id": "401885358",
+      "frozen_at": "2026-12-16T02:31:30.941054+00:00",
+      "captured_at": "2026-12-22T23:10:13.739329+00:00",
+      "forecast_sha256": "be7b1bbfb65f58416bd3f4fe99e1f813823e4c12d71955e5925a58bac6ef66a8",
+      "score": [
+        3,
+        1
+      ],
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "log_loss": 0.28680586853137213,
+      "brier": 0.0944349176678353
+    },
+    {
+      "league": "PT1",
+      "event_id": "PT1_c0f29609b2bea724601355cd",
+      "provider_event_id": "401885363",
+      "frozen_at": "2026-12-16T02:31:30.954716+00:00",
+      "captured_at": "2026-12-22T21:11:15.959879+00:00",
+      "forecast_sha256": "f98153f7af7bc9d2e930b27aebc47def51a6cff906b1246a2dfa1ef96386f5b5",
+      "score": [
+        3,
+        2
+      ],
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "log_loss": 0.6914970117414342,
+      "brier": 0.37379689238882974
+    },
+    {
+      "league": "TR1",
+      "event_id": "TR1_03d2d34d8f6437ce7f2355d3",
+      "provider_event_id": "401888218",
+      "frozen_at": "2026-12-13T19:42:50.282852+00:00",
+      "captured_at": "2026-12-20T10:34:32.056571+00:00",
+      "forecast_sha256": "5654b8f0f4a39e888b2cc1c898461c386e1f6b14e15d7558bb6da2d64052bc69",
+      "score": [
+        1,
+        1
+      ],
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "log_loss": 1.6066995162006454,
+      "brier": 1.0725150253672158
+    },
+    {
+      "league": "TR1",
+      "event_id": "TR1_15937b93752e218bb0608b18",
+      "provider_event_id": "401888220",
+      "frozen_at": "2026-12-15T02:32:38.243190+00:00",
+      "captured_at": "2026-12-22T14:35:02.557503+00:00",
+      "forecast_sha256": "06b052238c6b2827bf2bd7d33faf4bef4fd406b6abf8ce60ba03a9d10e8d8a3c",
+      "score": [
+        0,
+        1
+      ],
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "log_loss": 1.5996230951762225,
+      "brier": 0.9966600592367103
+    },
+    {
+      "league": "TR1",
+      "event_id": "TR1_595328dedfeea8b1cb00e96b",
+      "provider_event_id": "401888215",
+      "frozen_at": "2026-12-13T19:42:50.324457+00:00",
+      "captured_at": "2026-12-21T16:02:58.035209+00:00",
+      "forecast_sha256": "9e437519022f57c3ed3b44ab3974e45d468403623758347a1d0f8fd6d9a44a7e",
+      "score": [
+        3,
+        0
+      ],
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "log_loss": 0.5150494449403009,
+      "brier": 0.24304460558217467
+    },
+    {
+      "league": "TR1",
+      "event_id": "TR1_7815a70771daf93af297e0f3",
+      "provider_event_id": "401888214",
+      "frozen_at": "2026-12-13T19:42:50.344588+00:00",
+      "captured_at": "2026-12-21T16:02:58.035209+00:00",
+      "forecast_sha256": "25d2f88d427a20d18c78cc698a4be9830b18b87e7978a4d964c72e11cc37bddc",
+      "score": [
+        1,
+        1
+      ],
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "log_loss": 1.4311002984298615,
+      "brier": 0.8935676540195148
+    },
+    {
+      "league": "TR1",
+      "event_id": "TR1_80ea4f17c4a8aadfab88bde5",
+      "provider_event_id": "401888362",
+      "frozen_at": "2026-12-13T19:42:50.364690+00:00",
+      "captured_at": "2026-12-20T12:51:22.892998+00:00",
+      "forecast_sha256": "9cf023695432f0c459b70794cf4abec7330efe744421240d2035666e4cff9f24",
+      "score": [
+        2,
+        1
+      ],
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "log_loss": 0.9417553990218599,
+      "brier": 0.5667826080017838
+    },
+    {
+      "league": "TR1",
+      "event_id": "TR1_fde46b9b776b05aa972c7e86",
+      "provider_event_id": "401888364",
+      "frozen_at": "2026-12-06T14:07:32.529749+00:00",
+      "captured_at": "2026-12-11T23:55:00.370174+00:00",
+      "forecast_sha256": "aa541615140844324afffe1a06fac0f4c61d7b68943f6f0ad7c0b76f4fdfefda",
+      "score": [
+        0,
+        4
+      ],
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "log_loss": 0.8026858666135399,
+      "brier": 0.4655866844269922
+    }
+  ]
+}
