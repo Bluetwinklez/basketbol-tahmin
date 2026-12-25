@@ -1,0 +1,171 @@
+{
+  "all_five_metrics": null,
+  "board_captured_utc": "2026-12-25T22:44:31.866441852+00:00",
+  "board_sha256": "723c7212f4a92d8c63a44563bac347d1e63f9f66e0dfd12ead6dc0bc0a5f7703",
+  "model_changed": false,
+  "receipt_sha256": "41f4ceed0c31e5034e2481d8f7c74d121ad99931ac0ff18033b063690bccd69b",
+  "rows": [
+    {
+      "away": "SAS",
+      "corroboration": [
+        {
+          "absolute_difference_seconds": 27.0,
+          "espn_wallclock": "2026-12-25T17:10:33+00:00",
+          "nba_minute": "2026-12-25T17:11:00+00:00"
+        },
+        {
+          "absolute_difference_seconds": 40.0,
+          "espn_wallclock": "2026-12-25T17:37:20+00:00",
+          "nba_minute": "2026-12-25T17:38:00+00:00"
+        },
+        {
+          "absolute_difference_seconds": 6.0,
+          "espn_wallclock": "2026-12-25T18:12:54+00:00",
+          "nba_minute": "2026-12-25T18:13:00+00:00"
+        },
+        {
+          "absolute_difference_seconds": 19.0,
+          "espn_wallclock": "2026-12-25T19:02:41+00:00",
+          "nba_minute": "2026-12-25T19:03:00+00:00"
+        },
+        {
+          "absolute_difference_seconds": 24.0,
+          "espn_wallclock": "2026-12-25T19:49:36+00:00",
+          "nba_minute": "2026-12-25T19:50:00+00:00"
+        }
+      ],
+      "event_id": "401909097",
+      "home": "NYK",
+      "home_win_probabilities": {
+        "base": 0.41666669823080876,
+        "rotation": 0.41302306890580653
+      },
+      "independent_exact_seconds": false,
+      "nba_id": "0022600010",
+      "official_duration": "2:39",
+      "period_scores": {
+        "away": [
+          21,
+          54,
+          68,
+          93
+        ],
+        "home": [
+          18,
+          42,
+          61,
+          91
+        ]
+      },
+      "score": {
+        "away": 93,
+        "home": 91
+      },
+      "source_captured_utc": [
+        "2026-12-25T22:45:00.197306565+00:00",
+        "2026-12-25T22:44:35.045934661+00:00"
+      ],
+      "source_sha256": [
+        "63880f64b4ca33dd9abfc800ae7ef6c8ab57c74d5f4d6cb71b886979c64a5c90",
+        "19d14c367d3dc394b16ee77543d17360026f96b214109866f23bda7d3f9c6654"
+      ],
+      "start_utc": "2026-12-25T17:00:00+00:00",
+      "status": "verified_official_minute"
+    },
+    {
+      "away": "MIA",
+      "corroboration": [
+        {
+          "absolute_difference_seconds": 40.0,
+          "espn_wallclock": "2026-12-25T19:49:20+00:00",
+          "nba_minute": "2026-12-25T19:50:00+00:00"
+        },
+        {
+          "absolute_difference_seconds": 2.0,
+          "espn_wallclock": "2026-12-25T20:13:58+00:00",
+          "nba_minute": "2026-12-25T20:14:00+00:00"
+        },
+        {
+          "absolute_difference_seconds": 38.0,
+          "espn_wallclock": "2026-12-25T20:48:22+00:00",
+          "nba_minute": "2026-12-25T20:49:00+00:00"
+        },
+        {
+          "absolute_difference_seconds": 18.0,
+          "espn_wallclock": "2026-12-25T21:32:42+00:00",
+          "nba_minute": "2026-12-25T21:33:00+00:00"
+        },
+        {
+          "absolute_difference_seconds": 9.0,
+          "espn_wallclock": "2026-12-25T22:01:51+00:00",
+          "nba_minute": "2026-12-25T22:02:00+00:00"
+        }
+      ],
+      "event_id": "401909098",
+      "home": "BOS",
+      "home_win_probabilities": {
+        "base": 0.7184979114273937,
+        "rotation": 0.6952239480006316
+      },
+      "independent_exact_seconds": false,
+      "nba_id": "0022600011",
+      "official_duration": "2:13",
+      "period_scores": {
+        "away": [
+          24,
+          41,
+          59,
+          85
+        ],
+        "home": [
+          33,
+          60,
+          93,
+          131
+        ]
+      },
+      "score": {
+        "away": 85,
+        "home": 131
+      },
+      "source_captured_utc": [
+        "2026-12-25T22:45:07.195227102+00:00",
+        "2026-12-25T22:44:41.902294361+00:00"
+      ],
+      "source_sha256": [
+        "e8fe473ab620c5d11e3ab4c71bd3569fb66a7bde4a4dad6bb2b188641f823991",
+        "75a26848024ce9700627d66c5c292a333a01efec1240fcbdcc11fad22734589d"
+      ],
+      "start_utc": "2026-12-25T19:30:00+00:00",
+      "status": "verified_official_minute"
+    },
+    {
+      "away": "PHI",
+      "event_id": "401909099",
+      "home": "LAL",
+      "source_status": "STATUS_IN_PROGRESS",
+      "start_utc": "2026-12-25T22:00:00+00:00",
+      "status": "not_final"
+    },
+    {
+      "away": "OKC",
+      "event_id": "401909100",
+      "home": "MIN",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-26T01:00:00+00:00",
+      "status": "not_final"
+    },
+    {
+      "away": "DEN",
+      "event_id": "401909101",
+      "home": "GSW",
+      "source_status": "STATUS_SCHEDULED",
+      "start_utc": "2026-12-26T03:30:00+00:00",
+      "status": "not_final"
+    }
+  ],
+  "spec": "nba-christmas-official-minute-v1",
+  "strict_second_cohort_changed": false,
+  "total": 5,
+  "verified": 2
+}
