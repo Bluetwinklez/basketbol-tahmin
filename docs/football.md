@@ -370,3 +370,21 @@ Games played in July 2020 were stored as July 2019, so earlier 2019-20 forecasts
 | TR1 | 45 | our year rule read an undated July as the first year | `europe` turkey/2019-20_tr1.txt: opens Fri Aug 16 2019, July weekdays fit 2020 only |
 
 The 66 EN1 copies are dropped, so 134 games change date. No other season had this fault. A test checks that dates lie inside their season and that once-a-season pairings are not repeated.
+
+## Timing review of date-conflict forecasts
+
+A forecast whose archive date turned out wrong is held in `data/football/fixture_reviews.json` with status `quarantined_date_conflict`. This section is the timing review that the hold was waiting for. It was written on 25 December 2026, before the code and before the effect of this rule was computed. Stored scores were already visible during the diagnosis, and the roadmap of 24 December had already reported a count over these games. The rule therefore uses only identity, time and status evidence, never the forecast's probabilities or whether it was right.
+
+The daily ledger applies the rule on every run. A held forecast is scored only when all of these hold:
+
+1. **Identity.** The retained settlement evidence has exactly one undisputed publisher final for this league and archive event ID. Its home and away clubs equal the frozen forecast's. A publisher event ID stored in the frozen forecast or in the review must equal it.
+2. **Kickoff.** That final's kickoff equals the one the review recorded (`observed_start_utc`).
+3. **Recorded in time.** The forecast was recorded before that kickoff, and the existing freeze checks still pass (before the frozen verified kickoff, or for date-only records before the frozen date).
+4. **Second source.** The archive, including the licensed supplement, holds a final for the same event ID and clubs, dated on the kickoff's UTC day, from a source other than the publisher.
+5. **Score agreement.** Both sources give the same score.
+
+The row then has status `publisher_final`, and `review_settlement` keeps the review and both sources. Otherwise it stays `fixture_review_required` and `review_exclusion` names the first failed condition. The registry, the frozen forecasts and the evidence are not edited. Postponed and interrupted holds (`postponed_pending_review`, `interrupted_pending_review`) are not covered and stay held.
+
+The kickoff comes from one publisher, as for every verified kickoff in this ledger. When a game moved later, condition 3 also holds against the originally listed date.
+
+The live scorecard keeps its own rule: a forecast frozen without a verified kickoff is not scored there, and is counted as `no_verified_kickoff`. For a settled review it checks the publisher final against the reviewed kickoff instead of the frozen one.

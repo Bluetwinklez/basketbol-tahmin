@@ -7,6 +7,7 @@ import pandas as pd
 
 from ..atomic import create_exclusive
 from .data import ROOT, load, write_json
+from .fixture_confirmation import SETTLEMENT_FILE, read_settlement_evidence, settlement_finals
 from .model import GoalModel, metrics, score
 from .health import assess as assess_history
 from .health import defer_held_history, held_fixture_reviews
@@ -14,6 +15,31 @@ from .health import defer_held_history, held_fixture_reviews
 
 def digest(payload):
     return hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+
+
+def timing_review(record, review, fact, game):
+    """First condition of the timing review (docs/football.md) that fails, or None if the game is scored.
+
+    Only identity, time and status evidence is read; the prediction never is.
+    """
+    fixture=record['fixture']
+    if review.get('status')!='quarantined_date_conflict': return 'postponed_or_interrupted_hold'
+    if fact is None: return 'no_single_undisputed_publisher_final'
+    providers=(fixture.get('independent_fixture',{}).get('provider_event_id'),review.get('provider_event_id'))
+    if (any(fact[k]!=fixture[k] for k in ('league','home','away'))
+            or any(value and str(value)!=str(fact['provider_event_id']) for value in providers)):
+        return 'identity_mismatch'
+    start=pd.Timestamp(fact['start_utc'])
+    if pd.Timestamp(review['observed_start_utc'])!=start: return 'kickoff_disagreement'
+    if pd.Timestamp(record['recorded_at_utc'])>=start: return 'not_recorded_before_kickoff'
+    if (not game or game['status']!='final' or any(game[k]!=fixture[k] for k in ('league','home','away'))
+            or game['date']!=start.tz_convert('UTC').strftime('%Y-%m-%d')
+            or str(game.get('source_url')).startswith('https://www.espn.com/')
+            or not str(game.get('source_url')).startswith('https://')):
+        return 'no_second_source_final'
+    if (int(game['home_goals']),int(game['away_goals']))!=(fact['home_score'],fact['away_score']):
+        return 'score_disagreement'
+    return None
 
 
 def run(days=7, output='rapor/football', root=ROOT, now=None, model_variant=None,require_fixture_confirmation=True):
@@ -73,6 +99,11 @@ def run(days=7, output='rapor/football', root=ROOT, now=None, model_variant=None
                     provider_bindings[identity]=obs['event_id']
     elif require_fixture_confirmation:
         confirmation_errors=[dict(source='independent_fixture_confirmation',error='No independent fixture snapshot; refresh required')]
+    publisher_finals={}
+    settlement_path=confirmation_path.parent/SETTLEMENT_FILE
+    if settlement_path.exists():
+        publisher_finals={(f['league'],f['event_id']):f for f in settlement_finals(
+            read_settlement_evidence(settlement_path),held_ids=held_fixtures,now=now)}
     known_future={identity for identity,check in confirmations.items() if check['status'] in ('confirmed','date_conflict') and
                   check['observation']['status']=='scheduled' and pd.Timestamp(check['observation']['start_utc'])>now and
                   pd.Timestamp(check['observation']['captured_at'])<=now and now-pd.Timestamp(check['observation']['captured_at'])<=pd.Timedelta(hours=24)}
@@ -150,7 +181,18 @@ def run(days=7, output='rapor/football', root=ROOT, now=None, model_variant=None
         review=hold or reviews.get(fixture['event_id'])
         if review and not hold and fixture.get('verified_start_utc') and pd.Timestamp(fixture['verified_start_utc'])==pd.Timestamp(review['observed_start_utc']) and fixture['date']==review['observed_start_utc'][:10]:
             review=None  # This new immutable record already used the checked time.
-        if g and g['status']=='final' and g['date']<today and not review:
+        settled_review=None; exclusion=None
+        if review:
+            fact=publisher_finals.get((fixture['league'],fixture['event_id']))
+            exclusion='postponed_or_interrupted_hold' if hold else timing_review(record,review,fact,g)
+            if exclusion is None:
+                result=score(record['prediction'],int(g['home_goals']),int(g['away_goals']))
+                result.update(verification='community_source_final_not_official',source_url=g['source_url'])
+                settled.append(result)
+                settled_review=dict(review=review,actual_start_utc=fact['start_utc'],
+                                    publisher_source_url=fact['source_url'],second_source_url=g['source_url'])
+                review=None
+        if g and g['status']=='final' and g['date']<today and not review and not settled_review:
             stale_date=g['date']!=fixture['date'] and g['date']==fixture.get('source_original_date')
             if any(g[k]!=fixture[k] for k in ('home','away','league')) or (g['date']!=fixture['date'] and not stale_date):
                 raise ValueError('Result identity mismatch')
@@ -166,6 +208,8 @@ def run(days=7, output='rapor/football', root=ROOT, now=None, model_variant=None
         forecasts.append(dict(fixture=fixture,prediction=record['prediction'],recorded_at_utc=record['recorded_at_utc'],
                               status='fixture_review_required' if review else 'publisher_final' if result else 'pending',result=result,
                               fixture_review=review))
+        if settled_review: forecasts[-1]['review_settlement']=settled_review
+        if exclusion: forecasts[-1]['review_exclusion']=exclusion
     report=dict(spec='football-daily-v1',checked_at_utc=now.isoformat(),collection_checked_at_utc=collection['checked_at_utc'],
                 source_errors=collection['errors']+confirmation_errors,forecasts=forecasts,skipped=skipped,pending=pending,
                 requested_model_variant=model_variant,
