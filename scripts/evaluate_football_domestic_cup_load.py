@@ -151,7 +151,7 @@ def evaluate(data):
         for arm in ("base","control","cup"):
             sample=[g for g in part if g["variant"]==arm]
             m=metrics([g["y"] for g in sample],[g["p"] for g in sample])["all"]
-            result[arm]=dict(m,correct=round(m["n"]*m["accuracy"]) if "n" in m else sum(np.argmax(g["p"])==g["y"] for g in sample))
+            result[arm]=dict(m,correct=int(sum(int(np.argmax(g["p"]))==g["y"] for g in sample)))
         result["cup_vs_control"]=paired(part,"control","cup",replicates=5000)["changes"]
         result["cup_vs_base"]=paired(part,"base","cup",replicates=5000)["changes"]
         return result
@@ -167,7 +167,8 @@ def main():
     result.update(spec="football-domestic-cup-workload-research-v1",sources=sources,
         input_archive_sha256=hashlib.sha256(frame.to_json(orient="records").encode()).hexdigest(),model_changed=False,
         feature_nonzero={c:int((data[c]>0).sum()) for c in CUP_COLUMNS})
-    with args.output.open("x",encoding="utf8") as f:json.dump(result,f,indent=2,allow_nan=False)
+    from bbtahmin.atomic import create_exclusive
+    create_exclusive(args.output,json.dumps(result,indent=2,allow_nan=False))
 
 
 if __name__=="__main__":

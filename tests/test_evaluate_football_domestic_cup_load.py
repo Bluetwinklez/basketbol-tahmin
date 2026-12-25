@@ -24,3 +24,19 @@ def test_same_day_future_cups_do_not_affect_features():
     assert f.loc["a","cup_week_home"]==0
     assert f.loc["b","cup_three_home"]==f.loc["b","cup_week_home"]==1
     assert f.loc["b","league_rest_home"]==3
+
+
+def test_full_report_serializes_without_numpy_scalars():
+    import json
+    from scripts.evaluate_football_domestic_cup_load import BASE_COLUMNS, CUP_COLUMNS, SEASONS, evaluate
+    rows=[]
+    for s in SEASONS:
+        for i in range(12):
+            row=dict(event_id=f"{s}-{i}",day=f"{s[:4]}-09-{i+1:02d}",league="EN1" if i<6 else "EN2",
+                     season=s,y=i%3,base=[.42,.28,.30])
+            row.update({k:float(i%4) for k in BASE_COLUMNS+CUP_COLUMNS})
+            rows.append(row)
+    report=evaluate(pd.DataFrame(rows))
+    assert report["pooled"]["base"]["games"]==24
+    assert isinstance(report["pooled"]["cup"]["correct"],int)
+    json.dumps(report,allow_nan=False)
