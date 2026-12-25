@@ -1,18 +1,14 @@
 # Günün tahmin listesi
 
-Hazırlanma: 24 Aralık 2026 10:23 (İstanbul)
+Hazırlanma: 25 Aralık 2026 17:20 (İstanbul)
 
-**58 tahmin** · %75–80: 38 · %80–90: 17 · %90–100: 3
+**59 tahmin** · %75–80: 39 · %80–90: 17 · %90–100: 3
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
 **Listenin başından beri: henüz sonuç yok**
 
-## Bugün · 24 Aralık Perşembe
-
-Bugün listede maç yok.
-
-## 25 Aralık Cuma
+## Bugün · 25 Aralık Cuma
 
 **18:30** · Adriyatik Ligi (ABA) · Dubai Basketball – Bosna BH Telecom\
 Dubai Basketball kazanır · **%88**
@@ -200,6 +196,9 @@ beraberlik olmaz · **%75**
 **03:00** · NBA · Detroit Pistons – New Orleans Pelicans\
 Detroit Pistons kazanır · **%75**
 
+**23:00** · NBA · Atlanta Hawks – Milwaukee Bucks\
+Atlanta Hawks kazanır · **%79**
+
 ---
 
 Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonuçlar: [karne](scorecard.md).
@@ -207,3 +206,9 @@ Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonu
 Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya La Liga çifte şans. Ayrı sayılır.
 
 İkinci liste (%70–75), 8 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: EuroLeague maç kazananı, İtalya Serie A çifte şans, NBA maç kazananı. Ayrı sayılır.
+
+---
+
+**Bekletilen: 1 maç.** Kurala uyuyorlar, ama son program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). Bu yüzden tahmin listede değil.
+
+- 29 Aralık 23:45 · Portekiz Ligi · Sport Lisboa e Benfica – Sporting Clube de Portugal

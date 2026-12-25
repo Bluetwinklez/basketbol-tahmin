@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-24T07:23:13.405022+00:00",
-  "collection_checked_at_utc": "2026-12-24T07:16:01.622974+00:00",
+  "checked_at_utc": "2026-12-25T14:19:45.976800+00:00",
+  "collection_checked_at_utc": "2026-12-25T14:11:12.068139+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -77750,8 +77750,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-16T02:31:30.941054+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.017214489441369107
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.09771709990820696
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2776722057671401
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.2060226404021629
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.33965584733099075,
+        "away_absolute_error": 0.11530614159847308,
+        "total_absolute_error": 0.4549619889294636,
+        "margin_absolute_error": 0.22434970573251767,
+        "total_in_80": true,
+        "log_loss": 0.28680586853137213,
+        "brier": 0.0944349176678353,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -80113,8 +80149,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-16T02:31:30.954716+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 2,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.05877311830208875
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.23538204693297546
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.4990390358637968
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.2150556467309672
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.3597482607410794,
+        "away_absolute_error": 0.9055478549551836,
+        "total_absolute_error": 2.265296115696263,
+        "margin_absolute_error": 0.4542004057858957,
+        "total_in_80": true,
+        "log_loss": 0.6914970117414342,
+        "brier": 0.37379689238882974,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -87972,10 +88044,6 @@
   ],
   "skipped": [
     {
-      "event_id": "PT1_23192fa6c3ac3024e6d8a09e",
-      "reason": "Insufficient history (current coverage): sporting clube de portugal: 1 unresolved past fixtures; refresh/review required"
-    },
-    {
       "event_id": "PT1_36931ea4f343630596651eb1",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
@@ -87997,55 +88065,51 @@
     },
     {
       "event_id": "EN1_d57850a97bb64e018378bcb4",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_0858c003059b3ec3de543d98",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_095a6507ae59b053488cf59c",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN2_3dcf3d5cf7c273b3175e1cb5",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_3f3c2e04749b04d4b6bb23e9",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_5b6577862deaeae89595e6b7",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_65e50ae85c7f5f48b6ac5f75",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_6fd4a4f07d03efded6838f79",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_8d1655b4e38dd753bdc11470",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_a044187ea90f4fe68724bf65",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_a1792a01c80ea400df8124c7",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_d26b04ee856074437f828e56",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN2_f7e7f5bf00ccd02556f411a8",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_1e10d4ff74a58c2f9da05d6e",
@@ -88106,38 +88170,138 @@
     {
       "event_id": "FR1_f6806ffbcf452fcae81573af",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_1cf524d2433be99859affabd",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_6a2ef09d9165e2cf035be2b8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_101cb8da3e0a5c0ec255288a",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_2ac573d5e1aeac5aa2948a02",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_2f51ba2672e2e21dac6ceab8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_5c381e63d5cc89dafdf1161b",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_64992330ac8ea752fc352926",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_694e043f1de97dbee3660f33",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_a2a39b57042537dc19910e12",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_bc70c124fe940afd0cd87326",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_dad704d06fc591ebde12fac8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "ES1_fc375ceaf6ba9f031de2e0db",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "FR1_3671d9bd194e9e8a7f0af22c",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_2e0e96d92d76cb31f0438e0d",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_2e2c28bcdb11dc661ff167c8",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_373c6cec790304e177c90cb0",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_4ff301366a3015a695d3e270",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_7118a31a71e65134e0f62a97",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_8a2295e2eab85592544c5548",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_ceeb9208434336c0b743c89b",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_e7681504f66a9ee96933fa33",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_eae8129a6aabfeeddef6432d",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_f6f2b189a8796a024f1993a3",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN2_3dcf3d5cf7c273b3175e1cb5.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/PT1_23192fa6c3ac3024e6d8a09e.json",
+      "reason": "Forecast was recorded after requested clock"
     }
   ],
-  "pending": 93,
+  "pending": 91,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 637,
-    "winner_accuracy": 0.5321821036106751,
-    "log_loss": 1.0028537308336432,
-    "brier": 0.5987917898335052,
-    "total_mae": 1.4095804196536978,
-    "margin_mae": 1.375416501046679,
-    "total_in_80": 0.8791208791208791,
-    "team_score_games": 637,
-    "home_score_mae": 0.9922527386811496,
-    "away_score_mae": 0.9714504386690263,
-    "team_score_mae": 0.9818515886750881,
+    "games": 639,
+    "winner_accuracy": 0.5336463223787168,
+    "log_loss": 1.0012458989378772,
+    "brier": 0.5976503942629101,
+    "total_mae": 1.4094256422911289,
+    "margin_mae": 1.372173491828252,
+    "total_in_80": 0.8794992175273866,
+    "team_score_games": 639,
+    "home_score_mae": 0.9918065706540914,
+    "away_score_mae": 0.9700074858039488,
+    "team_score_mae": 0.9809070282290202,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.8069073783359497,
-        "brier": 0.1565516553391373
+        "accuracy": 0.8075117370892019,
+        "brier": 0.15618058225160236
       },
       "over_2.5": {
-        "accuracy": 0.5620094191522763,
-        "brier": 0.24284782332288818
+        "accuracy": 0.5633802816901409,
+        "brier": 0.24260901815887476
       },
       "over_3.5": {
-        "accuracy": 0.6609105180533752,
-        "brier": 0.22254396176522148
+        "accuracy": 0.6588419405320813,
+        "brier": 0.22306293409401728
       },
       "both_teams_score": {
-        "accuracy": 0.5620094191522763,
-        "brier": 0.24313458077178307
+        "accuracy": 0.5633802816901409,
+        "brier": 0.2430325606240359
       }
     }
   },

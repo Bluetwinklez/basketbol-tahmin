@@ -1,6 +1,6 @@
 {
   "spec": "target-picks-v1",
-  "generated_at_utc": "2026-12-24T07:23:31.816781+00:00",
+  "generated_at_utc": "2026-12-25T14:20:15.276408+00:00",
   "registered_at_utc": "2026-12-24T00:00:00+00:00",
   "in_force": true,
   "minimum_probability": 0.75,
@@ -36,7 +36,7 @@
       "mean_probability": 0.8087543092808045
     }
   },
-  "upcoming_forecasts": 198,
+  "upcoming_forecasts": 207,
   "picks": [
     {
       "sport": "basketball",
@@ -1545,9 +1545,62 @@
       },
       "forecast_recorded_at_utc": "2026-12-24T07:22:05.306136+00:00",
       "forecast_sha256": "cba8b447b0e719530477109dc0430573690aab3ace98944cdbb836f36ddfa4c7"
+    },
+    {
+      "sport": "basketball",
+      "league": "NBA",
+      "event_id": "401910227",
+      "start_utc": "2026-12-31T20:00:00+00:00",
+      "start_istanbul": "2026-12-31T23:00:00+03:00",
+      "home": "Atlanta Hawks",
+      "away": "Milwaukee Bucks",
+      "market": "winner",
+      "pick": "home",
+      "model_probability": 0.7984671420682179,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 254,
+        "hits": 210,
+        "hit_rate": 0.8267716535433071,
+        "ci95": [
+          0.7754546270532428,
+          0.8683518451845609
+        ],
+        "mean_probability": 0.811076981328936
+      },
+      "forecast_recorded_at_utc": "2026-12-25T14:17:53.520789+00:00",
+      "forecast_sha256": "2ae7de6ca48153258b0cc7a315fc8f68bde5b2d8b69b954d394fa235f7a4e223"
     }
   ],
-  "withheld": [],
+  "withheld": [
+    {
+      "sport": "football",
+      "league": "PT1",
+      "event_id": "PT1_23192fa6c3ac3024e6d8a09e",
+      "start_utc": "2026-12-29T20:45:00+00:00",
+      "start_istanbul": "2026-12-29T23:45:00+03:00",
+      "home": "Sport Lisboa e Benfica",
+      "away": "Sporting Clube de Portugal",
+      "market": "double_chance",
+      "pick": "12",
+      "model_probability": 0.778778316080357,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 178,
+        "hits": 157,
+        "hit_rate": 0.8820224719101124,
+        "ci95": [
+          0.8263768535009196,
+          0.9215273971689105
+        ],
+        "mean_probability": 0.8278205925981892
+      },
+      "forecast_recorded_at_utc": "2026-12-25T14:19:48.282064+00:00",
+      "forecast_sha256": "923f169220ca384a30bd0feeac242210df14c3821180f18f5b3326d9f33ebb2d"
+    }
+  ],
   "stop_rule": {
     "look_every": 200,
     "min_picks": 30,

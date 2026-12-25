@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 24 Dec 2026 10:23 (Istanbul). 198 upcoming frozen forecasts checked, 58 picks.
+Generated 25 Dec 2026 17:20 (Istanbul). 207 upcoming frozen forecasts checked, 59 picks.
 
-By probability band: 75%–80%: 38, 80%–90%: 17, 90%–100%: 3.
+By probability band: 75%–80%: 39, 80%–90%: 17, 90%–100%: 3.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -76,7 +76,11 @@ Stop rule: at every 200 settled listed picks, a rule with at least 30 of them an
 | Wed 30 Dec 22:30 | EN1 | Coventry City FC – Brentford FC | Double chance: 12 | 77.9% | 78.2% [72.7%, 82.9%] | 248 |
 | Wed 30 Dec 22:30 | EN1 | Manchester United FC – Sunderland AFC | Double chance: 12 | 75.8% | 78.2% [72.7%, 82.9%] | 248 |
 | Thu 31 Dec 03:00 | NBA | Detroit Pistons – New Orleans Pelicans | Winner: Detroit Pistons | 75.5% | 82.7% [77.5%, 86.8%] | 254 |
+| Thu 31 Dec 23:00 | NBA | Atlanta Hawks – Milwaukee Bucks | Winner: Atlanta Hawks | 79.8% | 82.7% [77.5%, 86.8%] | 254 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
+
+Withheld: 1 qualifying forecasts whose fixture the latest schedule check does not confirm.
+- PT1: Sport Lisboa e Benfica – Sporting Clube de Portugal
 
 Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.
