@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-25T18:38:45.125251+00:00",
+  "fixture": {
+    "event_id": "EN2_5b6577862deaeae89595e6b7",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2027-01-01",
+    "home": "west bromwich albion fc",
+    "away": "stoke city fc",
+    "home_name": "West Bromwich Albion FC",
+    "away_name": "Stoke City FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-25T18:38:40.847462+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-01",
+    "verified_start_utc": "2027-01-01T15:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401880563",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2027-01-01T15:00:00+00:00",
+      "captured_at": "2026-12-25T14:18:44.151505+00:00",
+      "home_name": "West Bromwich Albion",
+      "away_name": "Stoke City",
+      "provider_home_id": "383",
+      "provider_away_id": "336",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401880563",
+      "status": "scheduled",
+      "event_id": "EN2_5b6577862deaeae89595e6b7",
+      "home": "west bromwich albion fc",
+      "away": "stoke city fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "west bromwich albion fc",
+    "away": "stoke city fc",
+    "expected_home_goals": 1.3694194705289213,
+    "expected_away_goals": 0.9048400147911447,
+    "probabilities": {
+      "home": 0.47631448454576214,
+      "draw": 0.27571020295089466,
+      "away": 0.24797531250334315
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.6631669099767754,
+      "2.5": 0.39712400038741874,
+      "3.5": 0.1954404635088377
+    },
+    "both_teams_score": 0.44401192928972427,
+    "total_goals_80": [
+      0,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-25",
+    "training_games": 1659,
+    "prior_team_games": {
+      "west bromwich albion fc": 139,
+      "stoke city fc": 137
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "1e009b9c8b811e912f387703e0ed4137d7825b663a87efa47fa78df6ce875634",
+  "source_code_sha256": "74c623d099d457d8c525c89aa3bbd4f503985bd20f4c1e199a73dd6ca84f1a01",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-25T18:38:43.492859+00:00",
+    "information_cutoff_exclusive": "2026-12-25",
+    "teams": {
+      "west bromwich albion fc": {
+        "prior_finals": 254,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-18",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      },
+      "stoke city fc": {
+        "prior_finals": 298,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "2b7d8a63b2f0b513055c226442caa379337cff14cf9e738e93bb9356dea88288"
+}

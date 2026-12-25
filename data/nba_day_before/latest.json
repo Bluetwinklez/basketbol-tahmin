@@ -1,6 +1,6 @@
 {
   "spec": "nba-day-before-report-v1",
-  "checked_at_utc": "2026-12-25T14:19:55.829185+00:00",
+  "checked_at_utc": "2026-12-25T18:44:41.006085+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "end_utc": "2027-07-01T00:00:00+00:00",
   "primary_pairs": 650,
@@ -8,14 +8,8 @@
   "new_records": 0,
   "new_event_ids": [],
   "settled_pairs": 0,
-  "started_without_record": 15,
+  "started_without_record": 16,
   "refused": [
-    {
-      "event_id": "401909097",
-      "game": "SAS at NYK",
-      "start_utc": "2026-12-25T17:00:00+00:00",
-      "reason": "First forecast did not pass the data gate"
-    },
     {
       "event_id": "401909098",
       "game": "MIA at BOS",
@@ -38,6 +32,12 @@
       "event_id": "401909101",
       "game": "DEN at GSW",
       "start_utc": "2026-12-26T03:30:00+00:00",
+      "reason": "First forecast did not pass the data gate"
+    },
+    {
+      "event_id": "401910187",
+      "game": "POR at WAS",
+      "start_utc": "2026-12-26T18:00:00+00:00",
       "reason": "First forecast did not pass the data gate"
     }
   ],

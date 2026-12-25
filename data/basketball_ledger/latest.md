@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-25T14:17:36.968773+00:00
+Checked: 2026-12-25T18:43:48.051064+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -81,7 +81,6 @@ Checked: 2026-12-25T14:17:36.968773+00:00
 | 27 Dec 08:05 | JP_B2 | 香川 – 愛媛 | 76.0–77.1 | 42.4% | not selected |
 | 27 Dec 09:05 | JP_B2 | 青森 – 岐阜 | 79.8–80.8 | 45.6% | not selected |
 | 27 Dec 09:05 | JP_B2 | 東京Z – 東京U | 70.8–80.6 | 23.8% | passed |
-| 25 Dec 18:30 | ABA | Dubai Basketball – Bosna BH Telecom | 93.2–78.4 | 88.4% | passed |
 | 26 Dec 18:00 | ABA | U-BT Cluj-Napoca – Partizan Mozzart Bet | 80.1–90.6 | 20.1% | passed |
 | 26 Dec 20:30 | ABA | Budućnost VOLI – FMP MrBit | 89.4–73.7 | 89.1% | passed |
 | 27 Dec 15:00 | ABA | Krka – Cibona | 84.6–79.4 | 67.0% | passed |
@@ -91,7 +90,6 @@ Checked: 2026-12-25T14:17:36.968773+00:00
 | 27 Dec 21:00 | ABA | Cedevita Olimpija – HKK Široki TT Kabeli | 89.2–79.1 | 80.5% | passed |
 | 27 Dec 22:00 | ABA | Borac Mozzart – Igokea m:tel | 82.2–86.8 | 38.7% | not selected |
 | 28 Dec 20:00 | ABA | SC Derby – Zadar | 78.7–79.3 | 48.6% | not selected |
-| 25 Dec 19:00 | TR_BSL | Bahçeşehir Koleji – Trabzonspor | 93.8–78.4 | 76.7% | passed |
 | 26 Dec 13:00 | TR_BSL | Yukatel Denizli Basket – Fenerbahçe Tarfin | 79.6–88.0 | 22.6% | passed |
 | 26 Dec 15:30 | TR_BSL | Galatasaray MCT Technic – Türk Telekom | 81.1–80.9 | 48.7% | not selected |
 | 26 Dec 18:00 | TR_BSL | Beşiktaş Fuzul – Biotekno Körfez Basket | 89.1–80.2 | 76.2% | passed |
@@ -108,7 +106,6 @@ Checked: 2026-12-25T14:17:36.968773+00:00
 | 30 Dec 03:00 | ARG_LNB | INSTITUTO – INDEPENDIENTE (O) | 84.7–79.6 | 67.4% | passed |
 | 30 Dec 03:00 | ARG_LNB | OBERÁ – LA UNION FSA | 84.8–77.8 | 71.4% | passed |
 | 30 Dec 04:05 | ARG_LNB | SAN MARTÍN (C) – REGATAS (C) | 79.5–78.8 | 50.2% | not selected |
-| 25 Dec 20:00 | NBA | New York Knicks – San Antonio Spurs | 110.2–107.1 | 58.3% | not selected |
 | 25 Dec 22:30 | NBA | Boston Celtics – Miami Heat | 115.9–112.1 | 60.2% | not selected |
 | 26 Dec 01:00 | NBA | Los Angeles Lakers – Philadelphia 76ers | 110.8–107.9 | 57.8% | not selected |
 | 26 Dec 04:00 | NBA | Minnesota Timberwolves – Oklahoma City Thunder | 109.8–113.4 | 40.2% | not selected |
@@ -162,7 +159,7 @@ Checked: 2026-12-25T14:17:36.968773+00:00
 | 01 Jan 04:00 | NBA | Oklahoma City Thunder – Miami Heat | 117.9–114.1 | 60.3% | not selected |
 | 01 Jan 05:00 | NBA | Phoenix Suns – New York Knicks | 107.7–108.9 | 46.8% | not selected |
 
-Settled: 826; pending: 202; winner accuracy: 66.5%.
+Settled: 827; pending: 201; winner accuracy: 66.5%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -1097,7 +1094,7 @@ Settled: 826; pending: 202; winner accuracy: 66.5%.
 | FEC_F135817 | final | 83–97 | False | 10.30 | 13.75 | 20.60 | True / True |
 | FEC_F135811 | final | 72–97 | True | 3.00 | 6.00 | 5.70 | True / True |
 | ARG_LNB_46e9cec1fbabd3d2216ba58c | pending | — | — | — | — | — | — |
-| TR_BSL_BID2026_1518218 | pending | — | — | — | — | — | — |
+| TR_BSL_BID2026_1518218 | final | 101–79 | True | 3.91 | 7.81 | 6.63 | True / True |
 | FEC_F135678 | final | 112–92 | True | 18.66 | 37.31 | 12.02 | False / True |
 | KBL_S49G01N96 | final | 69–64 | False | 9.99 | 19.99 | 3.99 | True / True |
 | FEC_F135794 | final | 91–62 | False | 18.18 | 10.59 | 36.36 | True / False |

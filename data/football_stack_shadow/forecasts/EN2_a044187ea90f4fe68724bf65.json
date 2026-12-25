@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-25T18:44:39.345247+00:00",
+  "event_id": "EN2_a044187ea90f4fe68724bf65",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "burnley fc",
+  "away": "sheffield united fc",
+  "match_date": "2027-01-01",
+  "kickoff_utc": "2027-01-01T17:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-25T18:38:45.178581+00:00",
+    "probabilities": {
+      "home": 0.3586415421018935,
+      "draw": 0.24247030134307557,
+      "away": 0.39888815655503096
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-25",
+    "features": {
+      "pi": 0.29172261617271267,
+      "elo": 0.1302285863222261,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.631578947368421
+    },
+    "probabilities": {
+      "home": 0.41932613707625793,
+      "draw": 0.26514493743019146,
+      "away": 0.31552892549355055
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "70302bf326652f965160581eee626b1c584063f5d34ad7c4d3d727e544019ef3",
+    "base_payload_sha256": "e835104e92f94f2fc3bc6a926d70aab4c8300c84fc2f5698e768590638554fe7"
+  },
+  "sha256": "2c9221b9cd503dc4974a02062ff6054dbcd65155c64eaa14c98389c19d37fee7"
+}

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-25T18:44:39.341207+00:00",
+  "event_id": "EN2_65e50ae85c7f5f48b6ac5f75",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "southampton fc",
+  "away": "cardiff city fc",
+  "match_date": "2027-01-01",
+  "kickoff_utc": "2027-01-01T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-25T18:38:45.138919+00:00",
+    "probabilities": {
+      "home": 0.6092018414859216,
+      "draw": 0.1900984529392463,
+      "away": 0.20069970557483183
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-25",
+    "features": {
+      "pi": 1.1998256900162998,
+      "elo": 0.5150667106842032,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.631578947368421
+    },
+    "probabilities": {
+      "home": 0.6660315589033032,
+      "draw": 0.1972865540904931,
+      "away": 0.1366818870062038
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "70302bf326652f965160581eee626b1c584063f5d34ad7c4d3d727e544019ef3",
+    "base_payload_sha256": "51937201d713637648c8cde42b412c017f7c21cc7aa062247714a4f49a4353dd"
+  },
+  "sha256": "36665821d8c27dad2ac95981353f8d51bfa8deed67321bd28bae97d6a95dab02"
+}

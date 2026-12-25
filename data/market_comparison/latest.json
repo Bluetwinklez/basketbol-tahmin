@@ -1,12 +1,12 @@
 {
   "spec": "market-comparison-report-v1",
-  "checked_at_utc": "2026-12-25T14:20:11.799075+00:00",
+  "checked_at_utc": "2026-12-25T18:44:50.588179+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model_weight": 0.1,
   "primary_games": 500,
   "sports": {
     "basketball": {
-      "settled": 23,
+      "settled": 24,
       "priced": {
         "games": 14,
         "dates": 2,
@@ -77,6 +77,19 @@
           "reasons": {
             "incomplete_price": 3,
             "no_bulletin_event": 3
+          }
+        },
+        "TR_BSL": {
+          "games": 1,
+          "in_bulletin": 1,
+          "matched": 0,
+          "recent": {
+            "games": 1,
+            "in_bulletin": 1,
+            "matched": 0
+          },
+          "reasons": {
+            "incomplete_price": 1
           }
         }
       },

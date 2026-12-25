@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-25T18:44:39.332638+00:00",
+  "event_id": "EN2_0858c003059b3ec3de543d98",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "middlesbrough fc",
+  "away": "preston north end fc",
+  "match_date": "2027-01-01",
+  "kickoff_utc": "2027-01-01T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-25T18:38:45.083566+00:00",
+    "probabilities": {
+      "home": 0.6345182885649663,
+      "draw": 0.2123717701518907,
+      "away": 0.1531099412831429
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-25",
+    "features": {
+      "pi": 1.1087699740173464,
+      "elo": 0.6443403539366243,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.631578947368421
+    },
+    "probabilities": {
+      "home": 0.6875803646737765,
+      "draw": 0.20573480779472475,
+      "away": 0.10668482753149877
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "70302bf326652f965160581eee626b1c584063f5d34ad7c4d3d727e544019ef3",
+    "base_payload_sha256": "a02db2d4adf339d317c09ec5e045a60e43e93dc42ff3120ededf656bdec19cba"
+  },
+  "sha256": "5effaa7e11e7735d7096ac7d19a1729dcc12916e09702c2272e6b625d64c61ed"
+}
