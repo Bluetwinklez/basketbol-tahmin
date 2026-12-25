@@ -339,7 +339,10 @@ def _football_games(records, report, evidence, book=None):
         if not fixture.get("verified_start_utc"):
             counts["no_verified_kickoff"] += 1
             continue
-        start = timestamp(fixture["verified_start_utc"])
+        # A settled timing review (docs/football.md) carries the kickoff the match really had.
+        start = timestamp(row.get("review_settlement", {}).get("actual_start_utc") or fixture["verified_start_utc"])
+        if frozen[0] >= start:
+            raise ValueError(f"Football forecast was not frozen before kickoff for {key}")
         if start >= checked_at:
             raise ValueError(f"Football kickoff does not precede the final report for {key}")
 
