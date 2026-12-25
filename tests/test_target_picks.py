@@ -10,8 +10,10 @@ from bbtahmin.prospective import canonical
 from bbtahmin.target_picks import (LOOKS, _band, _rate, build_list, candidates, choose_pick, due_looks, hit,
                                    list_markdown, list_results, load_policy, read_looks, score_list, score_markdown, suspensions,
                                    wilson, write_looks)
+from scripts import evaluate_core_tier as core_tier
 from scripts import evaluate_target_picks as evaluation
 from scripts import live_scorecard
+from scripts import simulate_target_stop_rule as simulation
 from scripts.target_picks import LEAGUE_NAMES, run, turkish_markdown, turkish_or_notice
 
 REGISTERED = "2026-12-24T00:00:00+00:00"
@@ -267,7 +269,7 @@ def published_copy(tmp_path):
     """The published policy and everything it hashes, in a scratch folder."""
     folder = tmp_path / "target_picks"
     folder.mkdir()
-    for name in ("policy", "evidence", "extension", "japan"):
+    for name in ("policy", "evidence", "extension", "japan", "tiers"):
         (folder / f"{name}.json").write_bytes((evaluation.OUTPUT / f"{name}.json").read_bytes())
     for name in (GROUP_EVIDENCE, SECOND_EVIDENCE):
         (tmp_path / name).parent.mkdir()
@@ -544,6 +546,7 @@ def test_probability_bands_leave_existing_tables_and_json_picks_unchanged():
 def test_first_registration_is_unchanged_and_es1_double_chance_is_a_later_group():
     published = load_policy(evaluation.OUTPUT / "policy.json")
     group, _ = published.pop("groups")
+    published.pop("core")
     # The first registration as published on 22 December 2026. A change needs a new registration.
     assert (hashlib.sha256(canonical(published)).hexdigest()
             == "685fee746e28d373c65d297bc4273709efe3c2e729f9183e32511e8cc00a581c")
@@ -916,3 +919,214 @@ def test_workflow_lists_basketball_when_football_fails_and_skips_only_the_daily_
     assert "(steps.shadow.outcome == 'success' || steps.shadow_restore.outcome == 'success')" in steps["persist"]
     assert "github.event.schedule == '30 6 * * *'" in steps["recent"] and "|| recent=0" in steps["recent"]
     assert "needs.gate.outputs.needed != 'false'" in text
+
+
+CORE_START = "2026-12-28T00:00:00+00:00"
+CORE_GAME = "2026-12-29T15:00:00+00:00"
+
+
+def cored(value=None, look_every=4):
+    """A main list from 75% with a core tier on it."""
+    past = dict(n=10, hits=9, hit_rate=.9, ci95=wilson(.9, 10), mean_probability=.88, picks_per_week=2.)
+    both = dict(confirm=past, select=past)
+    return dict(value or dict(policy(rule("1x2")), minimum_probability=.75), core=dict(
+        registered_at_utc=CORE_START, minimum_probability=.8, marked_probability=.85,
+        stop_rule=dict(look_every=look_every, upper_bound_below=.8), evidence={}, record=dict(core=both, marked=both)))
+
+
+def without_core(value):
+    return {key: item for key, item in value.items() if key != "core"}
+
+
+def core_records(start=CORE_GAME):
+    return [football(event, start=start, probabilities=(p, .95 - p, .05)) for event, p in (
+        ("a", .75), ("b", .7999), ("c", .80), ("d", .8499), ("e", .85))]
+
+
+def core_game(event, won, start=CORE_GAME, recorded="2026-12-23T08:00:00+00:00", probability=.8):
+    record = football(event, start=start, recorded=recorded, probabilities=(probability, .95 - probability, .05))
+    return ("football", pd.Timestamp(start), record["fixture"], record["prediction"], int(won), int(not won),
+            recorded)
+
+
+def test_core_tier_edges_and_marks():
+    records = core_records()
+    core = build_list(cored(), [], None, records, report(records), NOW)["core"]
+    assert [(row["event_id"], row["marked"]) for row in core["picks"]] == [("c", False), ("d", False), ("e", True)]
+    assert not core["in_force"] and core["withdrawn"] is None
+
+
+def test_core_tier_is_a_view_that_changes_no_other_output():
+    value = cored(dict(banded(), stop_rule=STOP))
+    start = "2027-01-02T15:00:00+00:00"
+    records = [*core_records(start), football("second", start=start, probabilities=(.72, .2, .08))]
+    new, old = (build_list(item, [], None, records, report(records), NOW) for item in (value, without_core(value)))
+    assert [row["event_id"] for row in old["picks"]] == ["a", "b", "c", "d", "e", "second"]
+    core = new.pop("core")
+    assert json.dumps(new) == json.dumps(old)
+    assert [{key: item for key, item in row.items() if key != "marked"} for row in core["picks"]] == old["picks"][2:5]
+    english = list_markdown(dict(new, core=core))
+    table = "| Kickoff (Istanbul)"
+    assert english.endswith(list_markdown(old)[list_markdown(old).index(table):])
+    turkish = turkish_markdown(dict(new, core=core))
+    assert turkish.index("## Çekirdek liste (%80 ve üzeri)") < turkish.index("## Bugün")
+    today = turkish_markdown(old).index("\n## Bugün")
+    assert turkish.startswith(turkish_markdown(old)[:today]) and turkish.endswith(turkish_markdown(old)[today:])
+
+    games = [core_game(str(i), i % 2, start) for i in range(9)]
+    old_looks, looks = due_looks(without_core(value), games, [], LOOKED), due_looks(value, games, [], LOOKED)
+    assert looks[:len(old_looks)] == old_looks and len(old_looks) == 2 and len(looks) > 2
+    scored, before = score_list(value, games, looks), score_list(without_core(value), games, old_looks)
+    assert scored.pop("core")["total"]["n"] > 0 and json.dumps(scored) == json.dumps(before)
+    check = dict(forecasts=[])
+    shown = list_results(value, games, [], records, check, "2027-01-04T06:00:00+00:00", looks)
+    assert shown.pop("core")["n"] > 0
+    assert shown == list_results(without_core(value), games, [], records, check, "2027-01-04T06:00:00+00:00", old_looks)
+
+
+def test_core_tier_counts_only_games_from_its_registration():
+    early = "2026-12-27T23:59:59+00:00"
+    records = [football("before", start=early, probabilities=(.9, .05, .05)),
+               football("at", start=CORE_START, probabilities=(.9, .05, .05))]
+    result = build_list(cored(), [], None, records, report(records), NOW)
+    assert len(result["picks"]) == 2 and [row["event_id"] for row in result["core"]["picks"]] == ["at"]
+    games = [core_game("before", True, early), core_game("at", True, CORE_START), core_game("low", True, probability=.79),
+             core_game("lost", False, probability=.9)]
+    section = score_list(cored(), games)
+    assert section["total"]["n"] == 4
+    core = section["core"]
+    assert (core["total"]["n"], core["total"]["hits"], core["marked"]["n"]) == (2, 1, 1)
+    assert [(row["league"], row["n"]) for row in core["leagues"]] == [("EN1", 2)]
+    text = "\n".join(score_markdown(section))
+    assert "### Core list" in text and "| All core picks | 2 | 1 |" in text and "| ★ at least 85% | 1 | 0 |" in text
+
+
+def test_core_looks_are_append_only_and_can_withdraw_the_tier(tmp_path):
+    value = cored()
+    bad = [core_game(str(i), i == 0) for i in range(4)]
+    assert due_looks(value, bad[:3], [], LOOKED) == []
+    due = due_looks(value, bad, [], LOOKED)
+    assert [(look["settled_picks"], look["total"]["hits"], look["withdrawn"]) for look in due] == [(4, 1, True)]
+    write_looks(tmp_path, due)
+    (path,) = tmp_path.iterdir()
+    assert path.name == "core_20261228T000000Z_000004.json"
+    saved = path.read_bytes()
+    looks = read_looks(tmp_path, value)
+    assert looks == due
+    with pytest.raises(FileExistsError):
+        write_looks(tmp_path, due)
+    # Late wins do not rewrite it, no further look follows, and the main list has no such look.
+    late = bad + [core_game(f"late{i}", True, CORE_START) for i in range(8)]
+    assert due_looks(value, late, looks, LOOKED) == [] and path.read_bytes() == saved
+    assert read_looks(tmp_path, without_core(value)) == []
+
+    records = [football("old", start=CORE_GAME), football("new", start=CORE_GAME, recorded=LOOKED)]
+    result = build_list(dict(value, minimum_probability=.5), [], None, records, report(records), CORE_START, looks)
+    assert len(result["picks"]) == 2 and result["core"]["picks"] == [] and result["core"]["withdrawn"] == due[0]
+    assert "**Withdrawn** at the 4-pick look: 1 of 4 hit" in list_markdown(result)
+    assert "Geri çekildi" in turkish_markdown(dict(result, picks=[]))
+    # Forecasts frozen before the withdrawal stay counted, later ones do not.
+    after = bad + [core_game("frozen before", True), core_game("frozen after", True, recorded=LOOKED)]
+    assert score_list(value, after, looks)["core"]["total"]["n"] == 5
+    # A new registration starts with no looks; a wrong file is refused.
+    moved = copy.deepcopy(value)
+    moved["core"]["registered_at_utc"] = "2027-03-01T00:00:00+00:00"
+    assert read_looks(tmp_path, moved) == []
+    path.write_text(json.dumps(dict(due[0], settled_picks=8)), encoding="utf-8")
+    with pytest.raises(ValueError, match="core_"):
+        read_looks(tmp_path, value)
+
+
+def test_good_core_looks_follow_each_other():
+    games = [core_game(str(i), True) for i in range(9)]
+    assert [(look["settled_picks"], look["withdrawn"]) for look in due_looks(cored(), games, [], LOOKED)] == [
+        (4, False), (8, False)]
+
+
+@pytest.mark.parametrize("now", [NOW, "2026-12-28T06:00:00+00:00"])
+def test_pages_render_with_zero_core_picks(now):
+    result = build_list(cored(), [], None, [], None, now)
+    result["results"] = list_results(cored(), [], [], [], None, now)
+    assert result["results"]["core"] == dict(n=0, hits=0)
+    text = turkish_markdown(result)
+    assert "## Çekirdek liste (%80 ve üzeri)" in text and "Şu anda çekirdek tahmin yok." in text
+    assert ("Başlangıç: 28 Aralık 2026 03:00" in text) == (now == NOW)
+    assert ("sonrasındaki maçlar: henüz sonuç yok" in text) == (now != NOW)
+    assert "No core picks now." in list_markdown(result)
+
+
+def test_turkish_core_picks_are_marked():
+    records = core_records()
+    text = turkish_markdown(build_list(cored(), [], None, records, report(records), NOW))
+    section = text[text.index("## Çekirdek"):text.index("## Bugün")]
+    assert section.count("**%84**\n") == 1 and section.count("**%85** ★") == 1 and "%79" not in section
+    assert "★" not in text[text.index("## Bugün"):] and "söz değildir" in section
+
+
+def test_double_chance_types_are_split_and_descriptive():
+    value = policy(rule("double_chance"))
+    games = [close("x", 1, 0), close("y", 0, 0), close("z", 0, 0, probabilities=(.45, .1, .45))]
+    rows = score_list(value, games)["double_chance_types"]
+    assert [(row["type"], row["n"], row["hits"]) for row in rows] == [("12", 1, 0), ("1X or X2", 2, 2)]
+    assert "| 12 | 1 | 0 |" in "\n".join(score_markdown(score_list(value, games)))
+
+
+def test_published_core_tier_matches_its_evidence(tmp_path):
+    published = load_policy(evaluation.OUTPUT / "policy.json")
+    result = json.loads((evaluation.OUTPUT / "tiers.json").read_text(encoding="utf-8"))
+    core_tier.check(result, published)
+    core = published["core"]
+    assert (core["minimum_probability"], core["marked_probability"]) == (.8, .85)
+    assert core["stop_rule"] == dict(look_every=200, upper_bound_below=.8)
+    assert core["record"] == core_tier.record(result)
+    assert (core["record"]["core"]["select"]["n"], core["record"]["marked"]["select"]["n"]) == (11541, 5575)
+    assert core["evidence"]["canonical_sha256"] == core_tier.digest(result)
+    assert core_tier.digest(result) == hashlib.sha256(canonical(result)).hexdigest()
+    assert core_tier.wilson(.87, 1363) == wilson(.87, 1363)
+    folder = published_copy(tmp_path)
+    before = json.loads((folder / "policy.json").read_text(encoding="utf-8"))
+    core_tier.register(folder, pd.Timestamp("2027-02-01T00:00:00+00:00").to_pydatetime())
+    after = load_policy(folder / "policy.json")
+    assert after["core"].pop("registered_at_utc") == "2027-02-01T00:00:00+00:00"
+    before["core"].pop("registered_at_utc")
+    assert after == before
+
+
+@pytest.mark.parametrize("change", [
+    lambda value: value["core"].update(minimum_probability=.79),
+    lambda value: value["core"].update(marked_probability=.9),
+    lambda value: value["core"].update(extra=1),
+    lambda value: value["core"].update(registered_at_utc=REGISTERED),
+    lambda value: value["core"]["stop_rule"].update(look_every=0),
+    lambda value: value["core"]["stop_rule"].update(min_picks=30),
+    lambda value: value["core"]["record"]["core"]["confirm"].update(hits=1300),
+    lambda value: value["core"]["record"].pop("marked"),
+    lambda value: value["core"]["evidence"].update(canonical_sha256="0" * 64),
+    lambda value: value["rules"][0].update(threshold=.6),
+    lambda value: value["rules"].pop(),
+])
+def test_core_tier_that_differs_from_its_evidence_is_refused(tmp_path, change):
+    folder = published_copy(tmp_path)
+    value = load_policy(folder / "policy.json")
+    change(value)
+    (folder / "policy.json").write_text(json.dumps(value), encoding="utf-8")
+    with pytest.raises(ValueError, match="[Cc]ore tier"):
+        load_policy(folder / "policy.json")
+
+
+def test_core_evaluation_takes_the_main_pick_before_the_floor():
+    rules = {("ES1", item["market"]): item for item in (rule("1x2", low=.67), rule("over_under_2.5", low=.55))}
+    rows = [dict(league="ES1", event_id="1", market="1x2", probability="0.7529"),
+            dict(league="ES1", event_id="1", market="over_under_2.5", probability="0.8266"),
+            dict(league="ES1", event_id="2", market="over_under_2.5", probability="0.8266"),
+            dict(league="ES1", event_id="3", market="double_chance", probability="0.9")]
+    assert [(row["event_id"], row["market"]) for row in core_tier.main_picks(rows, rules, .75)] == [
+        ("1", "1x2"), ("2", "over_under_2.5")]
+
+
+def test_core_withdrawal_simulation(monkeypatch):
+    monkeypatch.setattr(simulation, "RUNS", 200)
+    stop = dict(look_every=200, upper_bound_below=.8)
+    assert simulation.simulate_core(stop, .87, wilson) == [0.] * 5
+    bad = simulation.simulate_core(stop, .7, wilson)
+    assert bad == sorted(bad) and bad[-1] > .95

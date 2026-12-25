@@ -30,6 +30,8 @@ PROBABILITY_BANDS = (
 )
 # The second list (docs/second-list.md) has this one band; its group carries a maximum_probability.
 SECOND_BAND = "70%–75%"
+# The core tier is a view of the first group's picks, with its own start, count and looks.
+CORE_LOOK_SPEC = "target-picks-core-look-v1"
 
 
 def _band(probability):
@@ -132,6 +134,31 @@ def _check_group(folder, group):
             raise ValueError("Target pick group rule does not match its evidence")
 
 
+def _check_core(folder, policy):
+    """The core tier must repeat its evidence, which must belong to the main list's present rules."""
+    core = policy["core"]
+    if set(core) != {"registered_at_utc", "minimum_probability", "marked_probability", "stop_rule", "evidence",
+                     "record"}:
+        raise ValueError("Unexpected core tier schema")
+    stop = core["stop_rule"]
+    if (not isinstance(stop, dict) or set(stop) != {"look_every", "upper_bound_below"}
+            or type(stop["look_every"]) is not int or stop["look_every"] < 1
+            or type(stop["upper_bound_below"]) is not float or not 0 < stop["upper_bound_below"] < 1):
+        raise ValueError("Invalid core tier stop rule")
+    if timestamp(core["registered_at_utc"]) <= timestamp(policy["registered_at_utc"]):
+        raise ValueError("The core tier must be registered after the main list")
+    evidence = _hashed(folder, core["evidence"], "core tier evidence")
+    rules = [dict(sport=rule["sport"], league=rule["league"], market=rule["market"], threshold=rule["threshold"],
+                  rank=rule["confirm"]["ci95"][0]) for rule in policy["rules"]]
+    if evidence["rules"] != rules or evidence["main_minimum_probability"] != policy.get("minimum_probability"):
+        raise ValueError("The core tier evidence was measured with other main list rules")
+    for name, field in (("core", "minimum_probability"), ("marked", "marked_probability")):
+        measured = {period: evidence["periods"][period]["floors"][f"{evidence[field]:.2f}"]["all"]
+                    for period in ("confirm", "select")}
+        if core[field] != evidence[field] or core["record"].get(name) != measured:
+            raise ValueError("The core tier does not match its evidence")
+
+
 def load_policy(path):
     """Read the policy and check that every group still belongs to its evidence."""
     policy = json.loads(path.read_text(encoding="utf-8"))
@@ -145,6 +172,8 @@ def load_policy(path):
             _hashed(path.parent, policy[name], name)
     for group in policy.get("groups", []):
         _check_group(path.parent, group)
+    if "core" in policy:
+        _check_core(path.parent, policy)
     # Priority follows registration, and look files are named by it, so no two may share a start.
     starts = [_look_prefix(group) for group in groups(policy)]
     if any(later <= earlier for earlier, later in zip(starts, starts[1:])):
@@ -192,8 +221,39 @@ def choose_pick(policy, sport, fixture, prediction, recorded=None, suspended=Non
 
 def _group_suspensions(policy, looks):
     """One suspension map per group: a look only ever stops rules of its own registration."""
-    return [suspensions(look for look in looks if _look_prefix(look) == _look_prefix(group))
-            for group in groups(policy)]
+    return [suspensions(look for look in looks if _of_group(look, group)) for group in groups(policy)]
+
+
+def _of_group(look, group):
+    """Was this look recorded for this group? Looks of the core tier belong to no group."""
+    return look["spec"] == LOOK_SPEC and _look_prefix(look) == _look_prefix(group)
+
+
+def _core_looks(core, looks):
+    return [look for look in looks if look["spec"] == CORE_LOOK_SPEC and _look_prefix(look) == _look_prefix(core)]
+
+
+def _withdrawn(core, looks):
+    """The look that withdrew the core heading, or None. Only a new registration brings it back."""
+    return next((look for look in _core_looks(core, looks) if look["withdrawn"]), None)
+
+
+def in_core(core, group, start, probability):
+    """Is this pick of the given group number in the core tier? A view: it never chooses a pick."""
+    return (group == 0 and start >= timestamp(core["registered_at_utc"])
+            and probability >= core["minimum_probability"] - TOLERANCE)
+
+
+def _marked(core, probability):
+    return probability >= core["marked_probability"] - TOLERANCE
+
+
+def _core_settled(core, rows, looks):
+    """Settled core picks among the rows of _listed. As with a suspended rule, forecasts recorded
+    before a withdrawal stay counted and later ones do not count."""
+    look = _withdrawn(core, looks)
+    return [row for row in rows if in_core(core, row["group"], row["order"][0], row["probability"])
+            and (look is None or timestamp(row["recorded"]) < timestamp(look["recorded_at_utc"]))]
 
 
 def _choose(policy, sport, fixture, prediction, start, recorded, suspended):
@@ -279,11 +339,25 @@ def build_list(policy, basketball_records, basketball_report, football_records, 
                               threshold=required(group, rule), history=rule["history"]) for rule in group["rules"]],
                   stop_rule=group["stop_rule"], suspended=list(stopped.values()))
              for group, stopped in zip(groups(policy)[1:], suspended[1:])]
+    core = policy.get("core")
+    if core:
+        withdrawn = _withdrawn(core, looks)
+        shown = [] if withdrawn else [
+            dict(row, marked=_marked(core, row["model_probability"])) for row in picks
+            if in_core(core, 1 if "registered_at_utc" in row else 0, timestamp(row["start_utc"]),
+                       row["model_probability"])]
+        core = dict(_core_head(core, withdrawn), in_force=now >= timestamp(core["registered_at_utc"]), picks=shown)
     return dict(spec="target-picks-v1", generated_at_utc=now.isoformat(), registered_at_utc=registered.isoformat(),
                 in_force=now >= registered, minimum_probability=policy.get("minimum_probability"),
                 record=policy.get("record"), upcoming_forecasts=upcoming, picks=picks, withheld=withheld,
                 stop_rule=policy.get("stop_rule"), suspended=list(suspended[0].values()), note=NOTE,
-                **(dict(groups=later) if later else {}))
+                **(dict(groups=later) if later else {}), **(dict(core=core) if core else {}))
+
+
+def _core_head(core, withdrawn):
+    return dict(registered_at_utc=timestamp(core["registered_at_utc"]).isoformat(),
+                minimum_probability=core["minimum_probability"], marked_probability=core["marked_probability"],
+                record=core["record"], stop_rule=core["stop_rule"], withdrawn=withdrawn)
 
 
 def _team(row, name):
@@ -340,6 +414,26 @@ def _group_lines(group):
             *_stop_lines(group["stop_rule"], group["suspended"])]
 
 
+def _core_lines(core):
+    """What the core tier is, its past record and its state."""
+    stop, look = core["stop_rule"], core["withdrawn"]
+    past, marked = core["record"]["core"], core["record"]["marked"]
+    lines = [f"The main list's picks with a model probability of at least {core['minimum_probability']:.0%}, for games "
+             f"from {core['registered_at_utc']}. They are also in the main list and its count; this tier has its own "
+             f"count. ★ marks at least {core['marked_probability']:.0%}.", "",
+             f"Retrospective: {_rate(past['confirm'])} of {past['confirm']['n']} such picks hit in the last completed "
+             f"season and {_rate(past['select'])} of {past['select']['n']} in earlier seasons; for ★ "
+             f"{_rate(marked['confirm'])} of {marked['confirm']['n']} and {_rate(marked['select'])} of "
+             f"{marked['select']['n']}. The tier was chosen after these results were seen. Only games from its start "
+             "on are clean evidence.", "",
+             f"Withdrawal rule: at every {stop['look_every']} settled core picks, a 95% upper bound below "
+             f"{stop['upper_bound_below']:.0%} withdraws the tier until a new registration."]
+    if look:
+        lines += ["", f"**Withdrawn** at the {look['settled_picks']}-pick look: {look['total']['hits']} of "
+                  f"{look['total']['n']} hit, {_rate(look['total'])}. No core picks from {look['recorded_at_utc']}."]
+    return lines
+
+
 def list_markdown(report):
     def cell(value):
         return str(value).replace("|", "/").replace("\n", " ").replace("\r", " ")
@@ -371,9 +465,16 @@ def list_markdown(report):
             start = timestamp(row["start_utc"]).tz_convert("Europe/Istanbul")
             lines.append(f"| {start:%a %d %b %H:%M} | {row['league']} | "
                          f"{cell(_team(row, row['home']))} – {cell(_team(row, row['away']))} | "
-                         f"{cell(_pick_text(row))} | {row['model_probability']:.1%} | {_rate(row['history'])} | "
+                         f"{cell(_pick_text(row))}{' ★' if row.get('marked') else ''} | {row['model_probability']:.1%} | {_rate(row['history'])} | "
                          f"{row['history']['n']} |")
         return lines
+    if "core" in report:
+        core = report["core"]
+        lines += [f"## Core list, {core['minimum_probability']:.0%} and above", "", *_core_lines(core), ""]
+        if core["picks"]:
+            lines += [*table(core["picks"]), "", "## Main list", ""]
+        else:
+            lines += [*([] if core["withdrawn"] else ["No core picks now.", ""]), "## Main list", ""]
     if main:
         lines += [*table(main), "", "The hit rate is the average over every pick of that rule. A pick with a lower model "
                   "probability is weaker than that average."]
@@ -425,20 +526,20 @@ def _listed(policy, games, looks):
                          probability=chosen["probability"], fixture=fixture, market=chosen["market"],
                          pick=chosen["pick"], score=(home, away),
                          hit=hit(chosen["market"], chosen["pick"], home, away),
-                         always_12=home != away))
+                         always_12=home != away, recorded=recorded))
     return sorted(rows, key=lambda row: row["order"])
 
 
 def due_looks(policy, games, looks, now):
     """Looks that are due but not recorded yet, by group, oldest first.
 
-    Each group counts only its own picks. Recorded looks are never recomputed.
+    Each group counts only its own picks, and the core tier its own. Recorded looks are never recomputed.
     """
     games, looks, due = list(games), list(looks), []
     for number, group in enumerate(groups(policy)):
         stop = group.get("stop_rule")
         while stop:
-            recorded = sum(_look_prefix(look) == _look_prefix(group) for look in looks)
+            recorded = sum(_of_group(look, group) for look in looks)
             size = (recorded + 1) * stop["look_every"]
             rows = [row for row in _listed(policy, games, looks) if row["group"] == number]
             if len(rows) < size:
@@ -456,6 +557,19 @@ def due_looks(policy, games, looks, now):
                                    and row["ci95"][1] < stop["upper_bound_below"]])
             looks.append(look)
             due.append(look)
+    core = policy.get("core")
+    while core and not _withdrawn(core, looks):
+        stop = core["stop_rule"]
+        size = (len(_core_looks(core, looks)) + 1) * stop["look_every"]
+        rows = _core_settled(core, _listed(policy, games, looks), looks)
+        if len(rows) < size:
+            break
+        total = _row(size, sum(row["hit"] for row in rows[:size]))
+        look = dict(spec=CORE_LOOK_SPEC, registered_at_utc=timestamp(core["registered_at_utc"]).isoformat(),
+                    recorded_at_utc=timestamp(now).isoformat(), settled_picks=size, stop_rule=stop, total=total,
+                    withdrawn=total["ci95"][1] < stop["upper_bound_below"])
+        looks.append(look)
+        due.append(look)
     return due
 
 
@@ -464,21 +578,24 @@ def _look_prefix(registration):
     return f"{timestamp(registration['registered_at_utc']):%Y%m%dT%H%M%SZ}"
 
 
-def _look_name(registration, size):
-    return f"{_look_prefix(registration)}_{size:06d}.json"
+def _look_name(registration, size, core=False):
+    return f"{'core_' if core else ''}{_look_prefix(registration)}_{size:06d}.json"
 
 
 def read_looks(folder, policy):
-    """The recorded looks of every group, each checked to be complete."""
-    looks = []
-    for group in groups(policy):
-        if not group.get("stop_rule"):
+    """The recorded looks of every group and of the core tier, each checked to be complete."""
+    looks, core = [], policy.get("core")
+    owners = [(group, LOOK_SPEC) for group in groups(policy)] + ([(core, CORE_LOOK_SPEC)] if core else [])
+    for owner, spec in owners:
+        if not owner.get("stop_rule"):
             continue
-        for number, path in enumerate(sorted(folder.glob(f"{_look_prefix(group)}_*.json")), 1):
+        prefix = _look_name(owner, 0, spec == CORE_LOOK_SPEC).removesuffix("000000.json")
+        for number, path in enumerate(sorted(folder.glob(f"{prefix}*.json")), 1):
             look = json.loads(path.read_text(encoding="utf-8"))
-            size = number * group["stop_rule"]["look_every"]
-            if (look.get("spec") != LOOK_SPEC or look.get("settled_picks") != size
-                    or path.name != _look_name(group, size) or _look_prefix(look) != _look_prefix(group)):
+            size = number * owner["stop_rule"]["look_every"]
+            if (look.get("spec") != spec or look.get("settled_picks") != size
+                    or path.name != _look_name(owner, size, spec == CORE_LOOK_SPEC)
+                    or _look_prefix(look) != _look_prefix(owner)):
                 raise ValueError(f"Unexpected target pick look {path.name}")
             looks.append(look)
     return looks
@@ -489,21 +606,50 @@ def write_looks(folder, looks):
     if looks:
         folder.mkdir(parents=True, exist_ok=True)
     for look in looks:
-        with open(folder / _look_name(look, look["settled_picks"]), "x", encoding="utf-8", newline="\n") as file:
+        name = _look_name(look, look["settled_picks"], look["spec"] == CORE_LOOK_SPEC)
+        with open(folder / name, "x", encoding="utf-8", newline="\n") as file:
             file.write(json.dumps(look, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
 
 
 def score_list(policy, games, looks=()):
     """Hit rate of the policy's picks for scored games that started at or after registration.
 
-    games has the same shape as for _listed. Later groups are scored apart, under "groups".
+    games has the same shape as for _listed. Later groups are scored apart, under "groups", and the
+    core tier's picks a second time under "core".
     """
     games, looks = list(games), list(looks)
     rows = _listed(policy, games, looks)
     first, *later = [_score_group(group, games, [row for row in rows if row["group"] == number], suspended)
                      for number, (group, suspended)
                      in enumerate(zip(groups(policy), _group_suspensions(policy, looks)))]
-    return dict(first, groups=later) if later else first
+    first["double_chance_types"] = _double_chance_types([row for row in rows if row["group"] == 0])
+    if later:
+        first["groups"] = later
+    if "core" in policy:
+        first["core"] = _score_core(policy, rows, looks)
+    return first
+
+
+def _tally(rows):
+    return _score_row(len(rows), sum(row["hit"] for row in rows), sum(row["probability"] for row in rows))
+
+
+def _double_chance_types(rows):
+    """Descriptive only, used by no rule: "12" (no draw) against 1X and X2."""
+    chosen = [row for row in rows if row["market"] == "double_chance"]
+    return [dict(type=name, **_tally([row for row in chosen if row["pick"] in picks]))
+            for name, picks in (("12", ("12",)), ("1X or X2", ("1X", "X2")))]
+
+
+def _score_core(policy, rows, looks):
+    core = policy["core"]
+    settled = _core_settled(core, rows, looks)
+    leagues = {(rule["sport"], rule["league"]): None for rule in policy["rules"]}  # Policy order, once each.
+    return dict(_core_head(core, _withdrawn(core, looks)), total=_tally(settled),
+                marked=_tally([row for row in settled if _marked(core, row["probability"])]),
+                leagues=[dict(sport=sport, league=league,
+                              **_tally([row for row in settled if row["key"][:2] == (sport, league)]))
+                         for sport, league in leagues])
 
 
 RESULT_DAYS = 7
@@ -556,7 +702,8 @@ def list_results(policy, games, basketball_records, football_records, football_r
     section = score_list(policy, games, looks)
     return dict(days=RESULT_DAYS, picks=rows, totals=[
         dict(_group_mark(group), n=result["total"]["n"], hits=result["total"]["hits"])
-        for group, result in zip(groups(policy), (section, *section.get("groups", [])))])
+        for group, result in zip(groups(policy), (section, *section.get("groups", [])))],
+        **(dict(core={name: section["core"]["total"][name] for name in ("n", "hits")}) if "core" in section else {}))
 
 
 def _score_group(policy, games, rows, suspended):
@@ -639,4 +786,19 @@ def score_markdown(section):
             lines.append(f"| {row['sport'].capitalize()} | {row['band']} | {row['n']} | "
                          f"{row['hits'] if row['n'] else '—'} | {_rate(row)} | "
                          f"{_percent(row['mean_probability'])} | {_gap_text(row['gap'])} |")
+
+    def table(first, rows):
+        return [f"| {first} | n | Hits | Hit rate (95% CI) | Mean probability | Gap |",
+                "|---|---:|---:|---:|---:|---:|",
+                *(f"| {name} | {row['n']} | {row['hits'] if row['n'] else '—'} | {_rate(row)} | "
+                  f"{_percent(row['mean_probability'])} | {_gap_text(row['gap'])} |" for name, row in rows)]
+    lines += ["", "### Double chance picks by type", "",
+              "First registration only. Descriptive only; no rule uses this split.", "",
+              *table("Pick", [(row["type"], row) for row in section["double_chance_types"]])]
+    if "core" in section:
+        core = section["core"]
+        lines += ["", "### Core list", "", *_core_lines(core), "",
+                  *table("Picks", [("All core picks", core["total"]),
+                                   (f"★ at least {core['marked_probability']:.0%}", core["marked"]),
+                                   *((row["league"], row) for row in core["leagues"])])]
     return lines
