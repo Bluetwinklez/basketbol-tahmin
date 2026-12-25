@@ -1,7 +1,8 @@
 """How often the pick list's stop rule suspends a rule whose true hit rate is known.
 
 A fixed-seed simulation. League shares are the listed pick counts of the last completed season,
-one rule per league. No outcomes are read.
+one rule per league. No outcomes are read. The core tier's withdrawal rule is simulated the same way,
+on its total.
 """
 import json
 import random
@@ -10,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 SEED, RUNS, LOOKS = 20261222, 20000, 2
+CORE_LOOKS = 5
 
 
 def shares(folder, policy):
@@ -44,6 +46,20 @@ def simulate(stop, counts, rate, wilson):
     return {name: stopped[name] / RUNS for name in names}, any_stopped / RUNS
 
 
+def simulate_core(stop, rate, wilson, looks=CORE_LOOKS):
+    """Share of runs in which the core tier is withdrawn at or before each look."""
+    rng, withdrawn = random.Random(SEED), Counter()
+    for _ in range(RUNS):
+        hits = 0
+        for number in range(1, looks + 1):
+            hits += sum(rng.random() < rate for _ in range(stop["look_every"]))
+            n = number * stop["look_every"]
+            if wilson(hits / n, n)[1] < stop["upper_bound_below"]:
+                withdrawn[number] += 1
+                break
+    return [sum(withdrawn[k] for k in range(1, number + 1)) / RUNS for number in range(1, looks + 1)]
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root / "src"))
@@ -57,3 +73,8 @@ if __name__ == "__main__":
         print(f"True hit rate {rate:.0%}: at least one rule suspended in {any_rule:.1%} of runs")
         for name, value in by_rule.items():
             print(f"  {name}: share {counts[name] / sum(counts.values()):.1%}, suspended {value:.1%}")
+    if "core" in policy:
+        for rate in (.87, .84, .80, .75, .70):
+            by_look = simulate_core(policy["core"]["stop_rule"], rate, wilson)
+            print(f"Core tier, true hit rate {rate:.0%}: withdrawn by look 1 to {CORE_LOOKS}: "
+                  + ", ".join(f"{value:.2%}" for value in by_look))

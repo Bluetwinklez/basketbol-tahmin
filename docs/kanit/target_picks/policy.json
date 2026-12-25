@@ -1314,5 +1314,68 @@
         }
       ]
     }
-  ]
+  ],
+  "core": {
+    "registered_at_utc": "2026-12-27T00:00:00+00:00",
+    "minimum_probability": 0.8,
+    "marked_probability": 0.85,
+    "stop_rule": {
+      "look_every": 200,
+      "upper_bound_below": 0.8
+    },
+    "evidence": {
+      "file": "tiers.json",
+      "canonical_sha256": "2f7f6ab0c99eddde2b6798594a90f576e9ffe37b2711698060311e2c6a7e24fb"
+    },
+    "record": {
+      "core": {
+        "confirm": {
+          "n": 1363,
+          "hits": 1187,
+          "hit_rate": 0.8708730741012473,
+          "ci95": [
+            0.8520225478081334,
+            0.8876389494896493
+          ],
+          "mean_probability": 0.8547880506482323,
+          "picks_per_week": 22.34426229508197
+        },
+        "select": {
+          "n": 11541,
+          "hits": 10067,
+          "hit_rate": 0.8722814314184213,
+          "ci95": [
+            0.8660678097810086,
+            0.8782473053853954
+          ],
+          "mean_probability": 0.8570113354213036,
+          "picks_per_week": 16.16386554621849
+        }
+      },
+      "marked": {
+        "confirm": {
+          "n": 634,
+          "hits": 580,
+          "hit_rate": 0.9148264984227129,
+          "ci95": [
+            0.8905218417057426,
+            0.9341344936985474
+          ],
+          "mean_probability": 0.8912684882123562,
+          "picks_per_week": 10.39344262295082
+        },
+        "select": {
+          "n": 5575,
+          "hits": 5076,
+          "hit_rate": 0.9104932735426009,
+          "ci95": [
+            0.9027142437950106,
+            0.9177069912919473
+          ],
+          "mean_probability": 0.8936781383690464,
+          "picks_per_week": 7.80812324929972
+        }
+      }
+    }
+  }
 }

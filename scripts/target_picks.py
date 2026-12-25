@@ -34,6 +34,7 @@ PICK_TEXTS = {
 STATE_TEXTS = {"hit": "✅ tuttu", "miss": "❌ tutmadı", "pending": "⏳ sonuç bekliyor",
                "excluded": "➖ sayılmadı (sonuç doğrulanamadı ya da maç incelemede)"}
 SECOND_LIST = "İkinci liste (%70–75)"
+CORE_LIST = "Çekirdek liste"
 # A football report older than this no longer confirms a fixture; same limit as check_freshness.py.
 FOOTBALL_REPORT_HOURS = 36
 MARKET_TEXTS = {"winner": "maç kazananı", "1x2": "maç sonucu", "double_chance": "çifte şans",
@@ -115,13 +116,33 @@ def turkish_markdown(report):
         text = text.format(home=team(row, "home"), away=team(row, "away"))
         apart = " · ayrı sayılır" if "registered_at_utc" in row and "maximum_probability" not in row else ""
         # The trailing backslash is a Markdown line break.
+        star = " ★" if row.get("marked") else ""
         lines = [f"**{start:%H:%M}** · {league(row['league'])} · {match(row)}\\",
-                 f"{text} · **{percent(row['model_probability'])}**{apart}"]
+                 f"{text} · **{percent(row['model_probability'])}**{star}{apart}"]
         if "state" in row:
             score = "" if row["home_score"] is None else f" · {row['home_score']}–{row['away_score']}"
             lines[-1] += "\\"
             lines.append(f"{_known(STATE_TEXTS, row['state'], 'state')}{score}")
         return lines
+
+    def core_lines(core, total):
+        """The core tier: a second view of main list picks, so nothing below it changes."""
+        lower, marked = percent(core["minimum_probability"]), percent(core["marked_probability"])
+        lines = ["", f"## {CORE_LIST} ({lower} ve üzeri)"]
+        if core["withdrawn"]:
+            seen = core["withdrawn"]["total"]
+            return [*lines, "", f"Geri çekildi: {seen['n']} sonuçta {record(seen)}, isabet beklenenin altında kaldı. "
+                    "Yeni bir kayda kadar çekirdek tahmin gösterilmez. Ana liste aşağıda sürüyor."]
+        past, start = core["record"]["core"]["confirm"], moment(core["registered_at_utc"])
+        lines += ["", f"Ana listenin model olasılığı en az {lower} olan tahminleri; ★ en az {marked}. "
+                  "Aynı tahminler aşağıdaki ana listede de yer alır, burada ayrıca sayılır.", "",
+                  f"Geriye dönük ölçüm: son tamamlanan sezonda {record(past)}. Bu seviye sonuçlar görüldükten sonra "
+                  "seçildi; gelecek için söz değildir."]
+        if not core["in_force"]:
+            lines += ["", f"Başlangıç: {start} (İstanbul). Daha önce başlayan maçlar bu bölüme girmez ve sayılmaz."]
+        elif total:
+            lines += ["", f"**{start} sonrasındaki maçlar: {record(total)}**"]
+        return lines + (by_day(core["picks"], "###") if core["picks"] else ["", "Şu anda çekirdek tahmin yok."])
 
     # The second list has its own section below, so every count above it is the first list's.
     picks = [row for row in report["picks"] if "maximum_probability" not in row]
@@ -145,6 +166,8 @@ def turkish_markdown(report):
                 lines += ["", f"{name}: {record(total)}"]
     elif "results" in report:
         lines += ["", "Biten maçların sonuçları bu kez hazırlanamadı. Sayılar için: [karne](scorecard.md)."]
+    if "core" in report:
+        lines += core_lines(report["core"], (results or {}).get("core"))
     # The day the list was written, not the day it is read, so the heading always carries its date.
     today = local(report["generated_at_utc"]).date()
     finished = [row for row in (results["picks"] if results else []) if "maximum_probability" not in row]

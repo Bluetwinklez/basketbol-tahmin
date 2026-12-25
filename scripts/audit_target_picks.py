@@ -29,8 +29,8 @@ from bbtahmin.daily import KNOWN_OVERDUE, OVERDUE_DAYS, source_facts  # noqa: E4
 from bbtahmin.football.data import load as load_football  # noqa: E402
 from bbtahmin.live_scorecard import _basketball_games, _football_games, _target_games  # noqa: E402
 from bbtahmin.quality import timestamp  # noqa: E402
-from bbtahmin.target_picks import (LOOKS, _choose, _earliest, _group_suspensions, _listed,  # noqa: E402
-                                   groups, hit, load_policy, read_looks, score_list)
+from bbtahmin.target_picks import (LOOKS, _choose, _core_settled, _earliest, _group_suspensions,  # noqa: E402
+                                   _listed, groups, hit, load_policy, read_looks, score_list)
 from scripts.live_scorecard import POLICY, load_inputs  # noqa: E402
 
 LIST = "docs/kanit/live_scorecard/target_picks.json"
@@ -199,6 +199,25 @@ def _page_failures(page, counted):
     return failures
 
 
+def _core_failures(section, rows, policy, looks, page):
+    """The core tier may only be a view of the main list, counted from its own start."""
+    core = policy["core"]
+    settled, total = _core_settled(core, rows, looks), section["core"]["total"]
+    failures = []
+    if (len(settled), sum(row["hit"] for row in settled)) != (total["n"], total["hits"]):
+        failures.append("Core tier: counted picks do not match its scorecard total")
+    for field in ("n", "hits"):
+        if sum(row[field] for row in section["core"]["leagues"]) != total[field]:
+            failures.append(f"Core tier: league {field} do not add up to its total")
+    if any(row["group"] or row["order"][0] < timestamp(core["registered_at_utc"]) for row in settled):
+        failures.append("Core tier counts a pick of another group or from before its registration")
+    main = [row for row in page["picks"] if "registered_at_utc" not in row]
+    for row in page.get("core", {}).get("picks", []):
+        if {name: value for name, value in row.items() if name != "marked"} not in main:
+            failures.append(f"{row['league']} {row['event_id']} is on the core list but not on the main list")
+    return failures
+
+
 def audit(root, now=None):
     root = Path(root).resolve()
     now = timestamp(now if now is not None else pd.Timestamp.now(tz="UTC"))
@@ -287,6 +306,11 @@ def audit(root, now=None):
         totals.append(dict(group=number, registered_at_utc=timestamp(group["registered_at_utc"]).isoformat(),
                            n=result["total"]["n"], hits=result["total"]["hits"]))
     failures += _sum_failures("Computed scorecard", section)
+    core = None
+    if "core" in section:
+        failures += _core_failures(section, list(counted.values()), policy, looks, history[-1][2])
+        core = dict(registered_at_utc=section["core"]["registered_at_utc"], n=section["core"]["total"]["n"],
+                    hits=section["core"]["total"]["hits"], withdrawn=bool(section["core"]["withdrawn"]))
 
     notes = []
     path = root / SCORECARD
@@ -316,7 +340,7 @@ def audit(root, now=None):
     return dict(spec="target-picks-audit-v1", checked_at_utc=now.isoformat(), head=history[-1][0],
                 registered_at_utc=timestamp(policy["registered_at_utc"]).isoformat(), versions=len(history),
                 listed=len(picks), states={name: states[name] for name in ("counted", "pending", "excluded", "overdue")},
-                picks=picks, changed=changed, totals=totals, never_shown=never_shown,
+                picks=picks, changed=changed, totals=totals, core=core, never_shown=never_shown,
                 readiness=readiness(root, {(row["sport"], row["league"]) for row in picks}, now),
                 notes=notes, failures=failures)
 
@@ -339,6 +363,10 @@ def text(report):
     for total in report["totals"]:
         label = "Main total" if not total["group"] else f"Group from {total['registered_at_utc']} (apart)"
         lines.append(f"{label}: n={total['n']}, hits={total['hits']}.")
+    if report["core"]:
+        lines.append(f"Core tier from {report['core']['registered_at_utc']} (also in the main total): "
+                     f"n={report['core']['n']}, hits={report['core']['hits']}"
+                     + (", withdrawn." if report["core"]["withdrawn"] else "."))
     lines.append(f"Counted but never shown: {len(report['never_shown'])}.")
     lines += [f"  {row['start_utc']} {row['league']} {row['event_id']}" for row in report["never_shown"]]
     ready = report["readiness"]

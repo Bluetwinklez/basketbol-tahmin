@@ -193,3 +193,23 @@ def test_page_results_must_match_the_counting(repo):
     assert published() == []
     assert any("shown differently" in item for item in published(state="miss"))
     assert any("not counted" in item for item in published(event_id="open"))
+
+
+def test_core_tier_is_audited_as_a_view_of_the_main_list(repo, monkeypatch):
+    root, records = repo
+    core = dict(registered_at_utc="2026-12-25T00:00:00+00:00", minimum_probability=.8, marked_probability=.85,
+                stop_rule=dict(look_every=200, upper_bound_below=.8), record={})
+    load = audit.load_policy
+    monkeypatch.setattr(audit, "load_policy", lambda path: dict(load(path), core=core))
+
+    def failures(picks):
+        _write(root, LIST, dict(generated_at_utc="2026-12-24T10:00:00+00:00", picks=[shown(records[0])],
+                                core=dict(picks=picks)))
+        _git(root, "add", LIST)
+        _git(root, "commit", "-m", "list", date="2026-12-24T10:00:00+00:00")
+        report = audit.audit(root, NOW)
+        assert report["core"] == dict(registered_at_utc=core["registered_at_utc"], n=1, hits=1, withdrawn=False)
+        assert "Core tier from 2026-12-25" in audit.text(report)
+        return report["failures"]
+    assert failures([dict(shown(records[0]), marked=False)]) == []
+    assert failures([dict(shown(records[1]), marked=False)]) == ["EN1 open is on the core list but not on the main list"]
