@@ -244,15 +244,24 @@ def collect(first=2010, last=None, json_dir=None, europe_dir=None, root=ROOT, cu
     return report
 
 
-def load(root=ROOT,include_licensed=True):
+def load(root=ROOT,include_licensed=True,*,raw_inputs=None):
+    """Optionally record SHA-256 of the exact bytes consumed, not a later reread."""
+    root=Path(root)
+
+    def read(path):
+        raw=path.read_bytes()
+        if raw_inputs is not None:
+            raw_inputs[path.relative_to(root).as_posix()]=hashlib.sha256(raw).hexdigest()
+        return raw
+
     rows=[]
     for path in sorted(Path(root).glob('*_20*.json.gz')):
-        rows.extend(json.loads(gzip.decompress(path.read_bytes()).decode('utf8'))['rows'])
+        rows.extend(json.loads(gzip.decompress(read(path)).decode('utf8'))['rows'])
     rows=correct_dates(rows)
     if include_licensed:
         overlays=[]
         for path in sorted((Path(root)/'licensed_overlays').glob('*.json.gz')):
-            overlays.extend(json.loads(gzip.decompress(path.read_bytes()))['rows'])
+            overlays.extend(json.loads(gzip.decompress(read(path)))['rows'])
         if overlays:
             from .licensed import merge
             rows=merge(rows,overlays)
@@ -260,7 +269,7 @@ def load(root=ROOT,include_licensed=True):
     review_path=Path(root)/'fixture_reviews.json'
     if len(frame) and include_licensed and review_path.exists():
         from .health import held_fixture_reviews
-        review_file=json.loads(review_path.read_text(encoding='utf8'))
+        review_file=json.loads(read(review_path).decode('utf8'))
         if review_file.get('spec')!='football-fixture-reviews-v1' or not isinstance(review_file.get('reviews'),dict):
             raise ValueError('Invalid fixture review registry')
         held_fixtures=held_fixture_reviews(review_file['reviews'])

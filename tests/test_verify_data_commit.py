@@ -29,6 +29,7 @@ def repo(tmp_path):
     git(tmp_path, 'init', '-q')
     write(tmp_path, 'src/app.py')
     write(tmp_path, 'data/football_ledger/forecasts/a.json', '{"p": 0.5}\n')
+    write(tmp_path, 'data/football_ledger/archive_manifests/a.json', '{}\n')
     write(tmp_path, 'data/improvement_shadow/experiments/abc/forecasts/f.json', '{"p": 0.4}\n')
     write(tmp_path, 'data/improvement_shadow/experiments/abc/protocol.json', '{}\n')
     write(tmp_path, 'data/basketball_ledger/check_1.json', '{}\n')
@@ -55,6 +56,7 @@ def change(repo, profile='sports'):
 
 def test_new_forecasts_and_ordinary_data_updates_pass(repo):
     write(repo, 'data/football_ledger/forecasts/b.json')
+    write(repo, 'data/football_ledger/archive_manifests/b.json')
     write(repo, 'data/improvement_shadow/experiments/abc/forecasts/g.json')
     write(repo, 'data/basketball_ledger/check_2.json')
     write(repo, 'data/football_stack_shadow/forecasts/b.json')
@@ -69,6 +71,7 @@ def test_new_forecasts_and_ordinary_data_updates_pass(repo):
 
 @pytest.mark.parametrize('rel', [
     'data/football_ledger/forecasts/a.json',
+    'data/football_ledger/archive_manifests/a.json',
     'data/improvement_shadow/experiments/abc/forecasts/f.json',
     'data/improvement_shadow/experiments/abc/protocol.json',
     'data/basketball_ledger/check_1.json',
