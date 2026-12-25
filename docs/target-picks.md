@@ -80,6 +80,47 @@ In [policy.json](kanit/target_picks/policy.json) each entry of `groups` has its 
 
 Added on 23 December 2026 as a third registration group, for games from 8 January 2027 00:00 UTC on: E winner, NBA winner and IT1 double chance, with a model probability of at least 70% and below 75%. It has its own section, count and stop rule, and is used only where no earlier rule is met. Protocol, results and limits: [second-list.md](second-list.md).
 
+## Core list, 80% and above
+
+Added on 25 December 2026. The core list is a view of the main list: the pick the main list shows for a game, kept when its model probability is at least 80%. ★ marks at least 85%. Rules, one-pick-per-game order and data gate are those of the main list. The Turkish page shows it first. It has its own registration time, `core.registered_at_utc` in [policy.json](kanit/target_picks/policy.json); no earlier game is shown or counted in it.
+
+| Model probability | Earlier seasons | 2025-26 | Picks per week, 2025-26 |
+|---|---|---|---:|
+| At least 75% (main list) | 81.4% [80.9%, 81.8%] (25,577) | 80.9% [79.5%, 82.3%] (2,900) | 47.5 |
+| **At least 80% (core)** | **87.2%** [86.6%, 87.8%] (11,541) | **87.1%** [85.2%, 88.8%] (1,363) | 22.3 |
+| At least 85% (★) | 91.0% [90.3%, 91.8%] (5,575) | 91.5% [89.1%, 93.4%] (634) | 10.4 |
+
+- **These rates are retrospective.** Neither value was tuned: 80% was already a band edge of this list, and 85% one of the fixed steps of `scripts/confidence_report.py` (it is not a band edge here). But making a tier of them was decided after these results were seen. Only games from the registration on are clean evidence. The rates are not a promise.
+- **Volume falls** from about 47 to about 22 picks a week, and to about 10 for ★. That is the average over the 61 calendar weeks of 2025-26 with any game; some weeks have none.
+- **ECW and FEC ran lower than stated at this level.** In 2025-26 ECW hit 80.6% of 62 against a mean model probability of 88.0%, FEC 81.8% of 66 against 88.1%. They stay in, because dropping them would use their outcomes. ARG_LNB (75.0% of 20) is too small to judge. The scorecard has a row per league.
+- Basketball hit 85.1% (753) and football 89.5% (610) in 2025-26. The football picks are almost all double chance, an easier target than 1X2.
+- JP_B1 often lists the same pairing on two days in a row, so picks are not fully independent and the intervals are somewhat too narrow.
+- As for the main list, the evaluated games had no data gate.
+
+**The main list comes first.** The tier is applied after the main list has chosen its pick. In one ES1 game of 2018-19 the main list takes 1X2 at 75.3% although over 2.5 goals had 82.7%, so the game is not a core pick. Applying the 80% floor before the choice would count it and give 11,542.
+
+**Nothing else changes.** Core picks stay in the main list, its counts, its looks and its stop rule. The core count is a second count of the same picks and must not be added to the main total.
+
+**Withdrawal.** At every 200 settled core picks a look is written once to `data/target_pick_looks/core_*.json`, with the same ordering and append-only rules as the looks below. If the 95% Wilson upper bound over all core picks so far is below 80% (at the first look: 148 hits or fewer of 200), the core heading is withdrawn until a new registration. The main list goes on. Forecasts recorded before the withdrawal stay in the core count, later ones do not. At 22 picks a week a look takes about nine weeks.
+
+`scripts/simulate_target_stop_rule.py` gives the share of 20,000 runs withdrawn by each look (independent games, constant hit rate):
+
+| True hit rate | Look 1 (200) | Look 2 (400) | Look 5 (1,000) |
+|---|---:|---:|---:|
+| 87% | 0.00% | 0.00% | 0.00% |
+| 84% (seasons starting in 2020, the lowest with 300 picks or more) | 0.02% | 0.02% | 0.02% |
+| 80% | 2.46% | 4.56% | 7.40% |
+| 75% | 40.28% | 72.02% | 97.82% |
+| 70% | 90.48% | 99.72% | 100.00% |
+
+So a tier that truly hits 80% or more is withdrawn wrongly in at most 7.4% of runs over five looks. A tier that hits 80% instead of the measured 87% is usually not withdrawn: the rule only catches a clear failure.
+
+Numbers: [tiers.json](kanit/target_picks/tiers.json), with the SHA-256 of every cached prediction file, written by `scripts/evaluate_core_tier.py evaluate`. The code refuses a core entry that differs from this file, or whose file was measured with other main list rules. `scripts/evaluate_core_tier.py register --registered <UTC time>` writes the entry and can move its start.
+
+## Double chance picks by type
+
+Added on 25 December 2026. The scorecard splits the settled double chance picks of the first registration into "12" (no draw) and 1X or X2. In past seasons the "12" picks were the weaker ones. The split is descriptive and no rule uses it.
+
 ## Stop rule
 
 Added on 22 December 2026, before the list took effect. It is fixed and not tuned. The constants are `stop_rule` in [policy.json](kanit/target_picks/policy.json).
