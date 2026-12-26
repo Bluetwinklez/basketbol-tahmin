@@ -151,11 +151,34 @@ def parse_spanish_primeira_liga(raw, season_year, round_number):
     return scores
 
 
+
+ITALIAN_TR1_FORMAT = "italian-first-leg-v1"
+
+
+def italian_tr1_url(year):
+    return "https://it.wikipedia.org/wiki/" + quote(f"Süper_Lig_{year}-{year+1}")
+
+
+def parse_italian_tr1_available(raw, year):
+    """Read each complete first-leg round independently, never guess a broken date."""
+    rows, rounds, rejected = [], [], []
+    for number in range(1, 18):
+        try:
+            part = parse_italian_super_lig(raw, year, (number,))
+        except ValueError as exc:
+            rejected.append(dict(round=number, reason=str(exc)))
+            continue
+        rounds.append(number)
+        rows.extend(part)
+    if not rows:
+        raise ValueError("No usable dated Italian first-leg scores")
+    return rows, rounds, rejected
+
 def main():
     clock=pd.Timestamp.now(tz='UTC');year=clock.year if clock.month>=7 else clock.year-1
     season=f'{year}–{str(year+1)[-2:]}'
     output=Path('.runtime/wiki_football');output.mkdir(parents=True,exist_ok=True)
-    reports=[]
+    reports=[];optional_reports=[]
     for code,page in PAGES.items():
         url='https://en.wikipedia.org/wiki/'+quote(season+'_'+page)
         try:
@@ -168,8 +191,24 @@ def main():
             (output/(code+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
             reports.append(dict(league=code,dated=False,score_pairs=len(rows)))
         except Exception as exc:reports.append(dict(league=code,error=f'{type(exc).__name__}: {exc}'))
+    # The English matrix may lag even when dated, attribution-licensed
+    # first-leg results exist. This optional source cannot stop the normal feed.
+    try:
+        url=italian_tr1_url(year)
+        raw=fetch_bytes(url,refresh=True)
+        rows,rounds,rejected=parse_italian_tr1_available(raw,year)
+        report=dict(league="TR1",season=season.replace("–","-"),format=ITALIAN_TR1_FORMAT,
+                    source_url=url,captured_at_utc=pd.Timestamp.now(tz="UTC").isoformat(),
+                    sha256=hashlib.sha256(raw).hexdigest(),license="CC-BY-SA-4.0",
+                    attribution="Wikipedia contributors",license_url="https://creativecommons.org/licenses/by-sa/4.0/",
+                    rows=rows,rounds=rounds,rejected_rounds=rejected,training_imported=False)
+        (output/"TR1_italian.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf8")
+        optional_reports.append(dict(league="TR1",format=ITALIAN_TR1_FORMAT,dated=True,score_pairs=len(rows),
+                            rejected_rounds=rejected))
+    except Exception as exc:
+        optional_reports.append(dict(league="TR1",format=ITALIAN_TR1_FORMAT,optional_error=f"{type(exc).__name__}: {exc}"))
     (output/'report.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2),encoding='utf8')
-    write_json('data/football/licensed_source_refresh.json',dict(checked_at_utc=pd.Timestamp.now(tz='UTC').isoformat(),results=reports))
+    write_json('data/football/licensed_source_refresh.json',dict(checked_at_utc=pd.Timestamp.now(tz='UTC').isoformat(),results=reports,optional_results=optional_reports))
     print(json.dumps(reports,ensure_ascii=False))
     return 1 if any('error' in r for r in reports) else 0
 
