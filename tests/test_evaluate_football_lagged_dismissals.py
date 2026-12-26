@@ -3,8 +3,8 @@ import pandas as pd
 
 
 def test_dismissal_exposure_only_entered_players():
-    f=dict(lineup=[dict(playerId=i,redCards=30 if i==1 else 0) for i in range(1,12)],
-           bench=[dict(playerId=12,redCards=70),dict(playerId=13,redCards=20)],
+    f=dict(lineup=[dict(playerId=i,redCards='30' if i==1 else '0') for i in range(1,12)],
+           bench=[dict(playerId=12,redCards='70'),dict(playerId=13,redCards='20')],
            substitutions=[dict(playerIn=12,playerOut=2,minute=60)])
     assert dismissal_exposure(f)==80/90
     f['substitutions'][0]['minute']=80

@@ -113,6 +113,9 @@ def dismissal_exposure(formation):
     for player in lineup+bench:
         pid=player.get('playerId')
         red=player.get('redCards')
+        # Actual Wyscout JSON stores the minute as a decimal string.
+        if isinstance(red,str) and re.fullmatch(r'[0-9]{1,3}',red):
+            red=int(red)
         if type(pid) is not int or pid<=0 or pid in players or type(red) is not int or not 0<=red<=120:
             return None
         players[pid]=red
