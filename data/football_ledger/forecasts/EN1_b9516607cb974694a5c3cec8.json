@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-12T22:41:41.634437+00:00",
+  "fixture": {
+    "event_id": "EN1_b9516607cb974694a5c3cec8",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "brentford fc",
+    "away": "newcastle united fc",
+    "home_name": "Brentford FC",
+    "away_name": "Newcastle United FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-12T22:35:40.895488+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-19",
+    "verified_start_utc": "2026-12-19T12:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879203",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-19T12:30:00+00:00",
+      "captured_at": "2026-12-12T22:40:56.854898+00:00",
+      "home_name": "Brentford",
+      "away_name": "Newcastle United",
+      "provider_home_id": "337",
+      "provider_away_id": "361",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879203",
+      "status": "scheduled",
+      "event_id": "EN1_b9516607cb974694a5c3cec8",
+      "home": "brentford fc",
+      "away": "newcastle united fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "brentford fc",
+    "away": "newcastle united fc",
+    "expected_home_goals": 1.8539505755496748,
+    "expected_away_goals": 1.0924889742432706,
+    "probabilities": {
+      "home": 0.5517205212307563,
+      "draw": 0.22657414792109648,
+      "away": 0.22170533084814734
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7927077731120955,
+      "2.5": 0.5647036832176946,
+      "3.5": 0.34077026055789134
+    },
+    "both_teams_score": 0.5605284765312852,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-12",
+    "training_games": 1120,
+    "prior_team_games": {
+      "brentford fc": 112,
+      "newcastle united fc": 112
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "0b1b93609e40d06ab46bd181dc5f3ed1f16c55f322c27e24c5575dd2a76c05ab",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-12T22:41:40.022072+00:00",
+    "information_cutoff_exclusive": "2026-12-12",
+    "teams": {
+      "brentford fc": {
+        "prior_finals": 204,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      },
+      "newcastle united fc": {
+        "prior_finals": 242,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-06",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "251306fac90d3ffe0e55c567cbfe679e4ff497498f9401fb104a31e320526ef0"
+}

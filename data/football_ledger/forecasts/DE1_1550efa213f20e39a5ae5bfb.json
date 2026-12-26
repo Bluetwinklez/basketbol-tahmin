@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-12T22:41:41.483495+00:00",
+  "fixture": {
+    "event_id": "DE1_1550efa213f20e39a5ae5bfb",
+    "league": "DE1",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "rb leipzig",
+    "away": "borussia dortmund",
+    "home_name": "RB Leipzig",
+    "away_name": "Borussia Dortmund",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2026-27/de.1.json",
+    "captured_at_utc": "2026-12-12T22:35:40.895488+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-19",
+    "verified_start_utc": "2026-12-19T17:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401884699",
+      "league": "DE1",
+      "season_year": 2026,
+      "start_utc": "2026-12-19T17:30:00+00:00",
+      "captured_at": "2026-12-12T22:40:57.571392+00:00",
+      "home_name": "RB Leipzig",
+      "away_name": "Borussia Dortmund",
+      "provider_home_id": "11420",
+      "provider_away_id": "124",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401884699",
+      "status": "scheduled",
+      "event_id": "DE1_1550efa213f20e39a5ae5bfb",
+      "home": "rb leipzig",
+      "away": "borussia dortmund"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "DE1",
+    "home": "rb leipzig",
+    "away": "borussia dortmund",
+    "expected_home_goals": 1.6738242897463507,
+    "expected_away_goals": 1.4422962657081988,
+    "probabilities": {
+      "home": 0.4318822708909784,
+      "draw": 0.23614310102788033,
+      "away": 0.33197462808114125
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8175372886931944,
+      "2.5": 0.6023163384827189,
+      "3.5": 0.37876486284427796
+    },
+    "both_teams_score": 0.6204159435258598,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-12",
+    "training_games": 902,
+    "prior_team_games": {
+      "rb leipzig": 100,
+      "borussia dortmund": 100
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "0b1b93609e40d06ab46bd181dc5f3ed1f16c55f322c27e24c5575dd2a76c05ab",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-12T22:41:40.022072+00:00",
+    "information_cutoff_exclusive": "2026-12-12",
+    "teams": {
+      "rb leipzig": {
+        "prior_finals": 352,
+        "active_season_finals": 12,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      },
+      "borussia dortmund": {
+        "prior_finals": 556,
+        "active_season_finals": 12,
+        "last_final_date": "2026-12-06",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "5c95c706777c418ec24da2b86694fc4d45cae04ac3da824d8bdfaf4a0686ddba"
+}

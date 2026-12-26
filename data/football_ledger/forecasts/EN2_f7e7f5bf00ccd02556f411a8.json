@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-25T18:38:45.218977+00:00",
+  "fixture": {
+    "event_id": "EN2_f7e7f5bf00ccd02556f411a8",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2027-01-01",
+    "home": "wrexham afc",
+    "away": "bolton wanderers fc",
+    "home_name": "Wrexham AFC",
+    "away_name": "Bolton Wanderers FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-25T18:38:40.847462+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-01",
+    "verified_start_utc": "2027-01-01T15:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401880564",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2027-01-01T15:00:00+00:00",
+      "captured_at": "2026-12-25T14:18:44.151505+00:00",
+      "home_name": "Wrexham",
+      "away_name": "Bolton Wanderers",
+      "provider_home_id": "352",
+      "provider_away_id": "358",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401880564",
+      "status": "scheduled",
+      "event_id": "EN2_f7e7f5bf00ccd02556f411a8",
+      "home": "wrexham afc",
+      "away": "bolton wanderers fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "wrexham afc",
+    "away": "bolton wanderers fc",
+    "expected_home_goals": 1.820402688189196,
+    "expected_away_goals": 1.241860648413799,
+    "probabilities": {
+      "home": 0.509627830762725,
+      "draw": 0.22965201433638754,
+      "away": 0.2607201549008873
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8099604453745733,
+      "2.5": 0.5906137960762655,
+      "3.5": 0.3667147286919576
+    },
+    "both_teams_score": 0.5959748981071791,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-25",
+    "training_games": 1659,
+    "prior_team_games": {
+      "wrexham afc": 68,
+      "bolton wanderers fc": 22
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "1e009b9c8b811e912f387703e0ed4137d7825b663a87efa47fa78df6ce875634",
+  "source_code_sha256": "74c623d099d457d8c525c89aa3bbd4f503985bd20f4c1e199a73dd6ca84f1a01",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-25T18:38:43.492859+00:00",
+    "information_cutoff_exclusive": "2026-12-25",
+    "teams": {
+      "wrexham afc": {
+        "prior_finals": 68,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      },
+      "bolton wanderers fc": {
+        "prior_finals": 22,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "1bd9191f1a0f45dd229d68d357ed3e11423a34e241d08001f14a25db1c025617"
+}

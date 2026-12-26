@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-25T18:44:39.347780+00:00",
+  "event_id": "EN2_d26b04ee856074437f828e56",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "watford fc",
+  "away": "queens park rangers fc",
+  "match_date": "2027-01-01",
+  "kickoff_utc": "2027-01-01T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-25T18:38:45.205816+00:00",
+    "probabilities": {
+      "home": 0.33957010608808,
+      "draw": 0.26160540574470037,
+      "away": 0.39882448816721955
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-25",
+    "features": {
+      "pi": 0.013052173353848007,
+      "elo": -0.3277443843676025,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.631578947368421
+    },
+    "probabilities": {
+      "home": 0.32588622497972497,
+      "draw": 0.28064830914442307,
+      "away": 0.393465465875852
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "70302bf326652f965160581eee626b1c584063f5d34ad7c4d3d727e544019ef3",
+    "base_payload_sha256": "d3a0345513abd85130f8c1bc92acd4d5a970e77cd765f540d9f6b611489839d0"
+  },
+  "sha256": "163492915e9b9bb2bba521200683d2cdd6dacae8979a42a4468482f8f8c66005"
+}

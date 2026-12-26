@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-06T13:59:06.685131+00:00",
+  "fixture": {
+    "event_id": "FR1_87f493741eca96d76e1cea48",
+    "league": "FR1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "stade brestois 29",
+    "away": "es troyes ac",
+    "home_name": "Stade Brestois 29",
+    "away_name": "ES Troyes AC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/fr.1.json",
+    "captured_at_utc": "2026-12-06T13:58:58.650366+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-12T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401876374",
+      "league": "FR1",
+      "season_year": 2026,
+      "start_utc": "2026-12-12T19:45:00+00:00",
+      "captured_at": "2026-12-05T15:55:50.539258+00:00",
+      "home_name": "Brest",
+      "away_name": "Troyes",
+      "provider_home_id": "6997",
+      "provider_away_id": "170",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401876374",
+      "status": "scheduled",
+      "event_id": "FR1_87f493741eca96d76e1cea48",
+      "home": "stade brestois 29",
+      "away": "es troyes ac"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "FR1",
+    "home": "stade brestois 29",
+    "away": "es troyes ac",
+    "expected_home_goals": 1.785395621455342,
+    "expected_away_goals": 1.021793708094223,
+    "probabilities": {
+      "home": 0.5528399950406581,
+      "draw": 0.2321812448663378,
+      "away": 0.21497876009300387
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7701430503116269,
+      "2.5": 0.5322583135047219,
+      "3.5": 0.30966248189570494
+    },
+    "both_teams_score": 0.5326950389511801,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-06",
+    "training_games": 900,
+    "prior_team_games": {
+      "stade brestois 29": 101,
+      "es troyes ac": 12
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "d9eae3a2175c0faa1fd24e3c00c0662c06db0fcfd91870f408edf00f8ca47565",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-06T13:59:04.656401+00:00",
+    "information_cutoff_exclusive": "2026-12-06",
+    "teams": {
+      "stade brestois 29": {
+        "prior_finals": 256,
+        "active_season_finals": 12,
+        "last_final_date": "2026-11-27",
+        "days_since_last_final": 9,
+        "unresolved_past_fixture_ids": []
+      },
+      "es troyes ac": {
+        "prior_finals": 12,
+        "active_season_finals": 12,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "73a588c5455ad20422f8bddc47f82482108332e1cc2881f705ed3a752b91aab7"
+}

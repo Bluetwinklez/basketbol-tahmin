@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.778314+00:00",
+  "event_id": "PT1_52ed4f8a40eb5f789504e10f",
+  "league": "PT1",
+  "season": "2026-27",
+  "home": "cd santa clara",
+  "away": "cf estrela da amadora",
+  "match_date": "2026-12-27",
+  "kickoff_utc": "2026-12-27T15:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-21T16:03:40.709640+00:00",
+    "probabilities": {
+      "home": 0.5009241155063053,
+      "draw": 0.2563722898421397,
+      "away": 0.24270359465155503
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-21",
+    "features": {
+      "pi": 0.600160363049024,
+      "elo": 0.36342885423570975,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.39473684210526316
+    },
+    "probabilities": {
+      "home": 0.551960992390676,
+      "draw": 0.25214518731106017,
+      "away": 0.19589382029826385
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "c91edd385c3beef6ebe9e25f71a142530d682c766257f2c150d001ed0ba51c3c"
+  },
+  "sha256": "3bda725e7cd1586afe2cab917a7c0757e83bd15b27632e8f6e8309c95365756c"
+}

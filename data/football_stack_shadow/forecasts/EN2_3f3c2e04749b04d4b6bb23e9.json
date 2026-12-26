@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-25T18:44:39.338523+00:00",
+  "event_id": "EN2_3f3c2e04749b04d4b6bb23e9",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "norwich city fc",
+  "away": "lincoln city fc",
+  "match_date": "2027-01-01",
+  "kickoff_utc": "2027-01-01T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-25T18:38:45.111584+00:00",
+    "probabilities": {
+      "home": 0.6361360370201684,
+      "draw": 0.19761277756847187,
+      "away": 0.1662511854113599
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-25",
+    "features": {
+      "pi": 0.4934068799620479,
+      "elo": 0.4196623038986669,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.631578947368421
+    },
+    "probabilities": {
+      "home": 0.6313122195241737,
+      "draw": 0.21583804315216462,
+      "away": 0.15284973732366175
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "70302bf326652f965160581eee626b1c584063f5d34ad7c4d3d727e544019ef3",
+    "base_payload_sha256": "0e462a6fd654af86d32d982853ffee5f3001795e0dcc8f946c4f43774dd39fa3"
+  },
+  "sha256": "4bbd52e11f96cd0377bf52094d580757432d8e87b8579b51dd470e687eee2af0"
+}

@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-11-28T15:49:22.793991+00:00",
+  "fixture": {
+    "event_id": "EN2_86c911a4455c7692a935f650",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "charlton athletic fc",
+    "away": "birmingham city fc",
+    "home_name": "Charlton Athletic FC",
+    "away_name": "Birmingham City FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.2.json",
+    "captured_at_utc": "2026-11-28T15:45:04.902195+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-05",
+    "verified_start_utc": "2026-12-05T15:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401880120",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2026-12-05T15:00:00+00:00",
+      "captured_at": "2026-11-28T15:48:40.124744+00:00",
+      "home_name": "Charlton Athletic",
+      "away_name": "Birmingham City",
+      "provider_home_id": "372",
+      "provider_away_id": "392",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401880120",
+      "status": "scheduled",
+      "event_id": "EN2_86c911a4455c7692a935f650",
+      "home": "charlton athletic fc",
+      "away": "birmingham city fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "charlton athletic fc",
+    "away": "birmingham city fc",
+    "expected_home_goals": 0.9694061234145975,
+    "expected_away_goals": 1.3331233642690565,
+    "probabilities": {
+      "home": 0.2719865634957403,
+      "draw": 0.2775083855434953,
+      "away": 0.45050505096076443
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      0,
+      1
+    ],
+    "over": {
+      "1.5": 0.6697286869033384,
+      "2.5": 0.4046318444383173,
+      "3.5": 0.20116741214913744
+    },
+    "both_teams_score": 0.4570448360082939,
+    "total_goals_80": [
+      0,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-11-28",
+    "training_games": 1666,
+    "prior_team_games": {
+      "charlton athletic fc": 63,
+      "birmingham city fc": 92
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "2d0bc73f7966cd59dc09240f5314dd6389a82aee424d29600248d03961ba2da2",
+  "source_code_sha256": "e22140e4ea93345fa34a25c3f6276a265066c7b94469e20fc25bd05eeff3201d",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-11-28T15:49:21.078183+00:00",
+    "information_cutoff_exclusive": "2026-11-28",
+    "teams": {
+      "charlton athletic fc": {
+        "prior_finals": 63,
+        "active_season_finals": 17,
+        "last_final_date": "2026-11-24",
+        "days_since_last_final": 4,
+        "unresolved_past_fixture_ids": []
+      },
+      "birmingham city fc": {
+        "prior_finals": 247,
+        "active_season_finals": 17,
+        "last_final_date": "2026-11-25",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "b18daa8b42134517fad7bf839aec45330f0969ae988c15ab2d0672f55f8c206b"
+}

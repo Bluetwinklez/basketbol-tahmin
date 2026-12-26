@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-07T20:06:53.096206+00:00",
+  "fixture": {
+    "event_id": "FR1_d4074782c9894d7b133f5249",
+    "league": "FR1",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "olympique lyonnais",
+    "away": "olympique de marseille",
+    "home_name": "Olympique Lyonnais",
+    "away_name": "Olympique de Marseille",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/fr.1.json",
+    "captured_at_utc": "2026-12-07T20:01:54.875269+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-13",
+    "verified_start_utc": "2026-12-13T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401876368",
+      "league": "FR1",
+      "season_year": 2026,
+      "start_utc": "2026-12-13T19:45:00+00:00",
+      "captured_at": "2026-12-07T20:06:17.755142+00:00",
+      "home_name": "Lyon",
+      "away_name": "Marseille",
+      "provider_home_id": "167",
+      "provider_away_id": "176",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401876368",
+      "status": "scheduled",
+      "event_id": "FR1_d4074782c9894d7b133f5249",
+      "home": "olympique lyonnais",
+      "away": "olympique de marseille"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "FR1",
+    "home": "olympique lyonnais",
+    "away": "olympique de marseille",
+    "expected_home_goals": 1.571439400190847,
+    "expected_away_goals": 1.4059185864876818,
+    "probabilities": {
+      "home": 0.4149115002976229,
+      "draw": 0.2431462915733626,
+      "away": 0.3419422081290144
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7974442679400374,
+      "2.5": 0.5717180673530111,
+      "3.5": 0.3476954986462167
+    },
+    "both_teams_score": 0.5980395000585639,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-07",
+    "training_games": 908,
+    "prior_team_games": {
+      "olympique lyonnais": 101,
+      "olympique de marseille": 101
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "5d0133ea794a8cb1b1cd4d346e96aa51201d34fe9b4fa5ed6face29993640a00",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-07T20:06:51.406185+00:00",
+    "information_cutoff_exclusive": "2026-12-07",
+    "teams": {
+      "olympique lyonnais": {
+        "prior_finals": 447,
+        "active_season_finals": 13,
+        "last_final_date": "2026-12-06",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "olympique de marseille": {
+        "prior_finals": 115,
+        "active_season_finals": 13,
+        "last_final_date": "2026-12-06",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "46dbb96170cfd970df3755bb0852c4e27e5520d5f930e05419c9255df2cef59d"
+}

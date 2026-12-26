@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-13T19:42:49.905817+00:00",
+  "fixture": {
+    "event_id": "IT1_d624010c2f586474e65b362b",
+    "league": "IT1",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "torino fc",
+    "away": "cagliari calcio",
+    "home_name": "Torino FC",
+    "away_name": "Cagliari Calcio",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2026-27/it.1.json",
+    "captured_at_utc": "2026-12-13T19:33:18.246090+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-20",
+    "verified_start_utc": "2026-12-20T14:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401874785",
+      "league": "IT1",
+      "season_year": 2026,
+      "start_utc": "2026-12-20T14:00:00+00:00",
+      "captured_at": "2026-12-13T19:41:44.215001+00:00",
+      "home_name": "Torino",
+      "away_name": "Cagliari",
+      "provider_home_id": "239",
+      "provider_away_id": "2925",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401874785",
+      "status": "scheduled",
+      "event_id": "IT1_d624010c2f586474e65b362b",
+      "home": "torino fc",
+      "away": "cagliari calcio"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "IT1",
+    "home": "torino fc",
+    "away": "cagliari calcio",
+    "expected_home_goals": 1.3734555809994802,
+    "expected_away_goals": 1.0383876715898859,
+    "probabilities": {
+      "home": 0.44519628730150296,
+      "draw": 0.2709994207369461,
+      "away": 0.28380429196155094
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.6941286113940897,
+      "2.5": 0.43338243592159814,
+      "3.5": 0.2237561346043275
+    },
+    "both_teams_score": 0.48239448035329163,
+    "total_goals_80": [
+      1,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-13",
+    "training_games": 1124,
+    "prior_team_games": {
+      "torino fc": 112,
+      "cagliari calcio": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "eadf5734dc8e899d06541805407440f8713f43cfcd9171c46e12b69865f321a7",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-13T19:42:47.383673+00:00",
+    "information_cutoff_exclusive": "2026-12-13",
+    "teams": {
+      "torino fc": {
+        "prior_finals": 507,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-06",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      },
+      "cagliari calcio": {
+        "prior_finals": 432,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "a1d0656bc18a6d25b7244d1fe6316ee72da55426a73da39076f4e1eb9d463606"
+}

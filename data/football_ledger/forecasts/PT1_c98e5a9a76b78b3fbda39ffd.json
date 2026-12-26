@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-22T14:28:59.554706+00:00",
+  "fixture": {
+    "event_id": "PT1_c98e5a9a76b78b3fbda39ffd",
+    "league": "PT1",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "gil vicente fc",
+    "away": "fc arouca",
+    "home_name": "Gil Vicente FC",
+    "away_name": "FC Arouca",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2026-27/pt.1.json",
+    "captured_at_utc": "2026-12-22T14:28:55.033435+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-27",
+    "verified_start_utc": "2026-12-28T18:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401885355",
+      "league": "PT1",
+      "season_year": 2026,
+      "start_utc": "2026-12-28T18:45:00+00:00",
+      "captured_at": "2026-12-21T16:02:57.849153+00:00",
+      "home_name": "Gil Vicente",
+      "away_name": "Arouca",
+      "provider_home_id": "3699",
+      "provider_away_id": "15784",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401885355",
+      "status": "scheduled",
+      "event_id": "PT1_c98e5a9a76b78b3fbda39ffd",
+      "home": "gil vicente fc",
+      "away": "fc arouca"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "PT1",
+    "home": "gil vicente fc",
+    "away": "fc arouca",
+    "expected_home_goals": 1.2159003604609924,
+    "expected_away_goals": 1.0296392153620872,
+    "probabilities": {
+      "home": 0.403332387546106,
+      "draw": 0.28614320507895763,
+      "away": 0.3105244073749365
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.6563934273754627,
+      "2.5": 0.38947043509158347,
+      "3.5": 0.18967505413472693
+    },
+    "both_teams_score": 0.4522916248604813,
+    "total_goals_80": [
+      0,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-22",
+    "training_games": 922,
+    "prior_team_games": {
+      "gil vicente fc": 103,
+      "fc arouca": 103
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "cfff33404f8311cea9d1e2a1e5ed3ee9423abf04d69be3039bc7a996d76d5404",
+  "source_code_sha256": "0c006318a06af2fb9225b7efae03e8c4e54625646b720efe9baaf0763035609f",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-22T14:28:57.815040+00:00",
+    "information_cutoff_exclusive": "2026-12-22",
+    "teams": {
+      "gil vicente fc": {
+        "prior_finals": 117,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      },
+      "fc arouca": {
+        "prior_finals": 185,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "59889ff5b2024e4353f63c9aad655840264e449a7cdea1088fb3cff32979e66c"
+}

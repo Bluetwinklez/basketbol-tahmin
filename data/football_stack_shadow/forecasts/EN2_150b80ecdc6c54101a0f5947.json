@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.620523+00:00",
+  "event_id": "EN2_150b80ecdc6c54101a0f5947",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "stoke city fc",
+  "away": "wrexham afc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:26:45.490176+00:00",
+    "probabilities": {
+      "home": 0.4128686221105797,
+      "draw": 0.2815690483541853,
+      "away": 0.3055623295352352
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": -0.029325517030700743,
+      "elo": -0.07219066267059775,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.39259928438501085,
+      "draw": 0.29370968213149473,
+      "away": 0.31369103348349453
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "a2961e8ee0a9977d19a8e420a635d7ca0387d5e5919afc53274f04a0bd64276a"
+  },
+  "sha256": "a91bf8edc60314c82d67717af9ed128ac6f77f4ebf21d14e296e577f4ad98e5f"
+}

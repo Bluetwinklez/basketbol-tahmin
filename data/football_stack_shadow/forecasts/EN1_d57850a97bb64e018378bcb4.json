@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-26T13:42:41.126661+00:00",
+  "event_id": "EN1_d57850a97bb64e018378bcb4",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "leeds united fc",
+  "away": "everton fc",
+  "match_date": "2027-01-01",
+  "kickoff_utc": "2027-01-01T20:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-26T13:36:28.121529+00:00",
+    "probabilities": {
+      "home": 0.5136372576518667,
+      "draw": 0.26371638048179263,
+      "away": 0.22264636186634063
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-26",
+    "features": {
+      "pi": 0.34057930557639127,
+      "elo": 0.13986747343720918,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.5271194474064913,
+      "draw": 0.26546105666608355,
+      "away": 0.2074194959274251
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "48b165602d8dad337fb06d44773ee0a7b5d8165f66b4a4a5f272a59dac045702",
+    "base_payload_sha256": "f5dfee65fb1ba3bf596e2f6daecd3d9c4e3569af73fb723b7d0aa15b1c873136"
+  },
+  "sha256": "8bc6cdc9bd1e63d697d952d5b4c8b5bb8f9bb818b1e776dad9bb2c25a2aa4187"
+}

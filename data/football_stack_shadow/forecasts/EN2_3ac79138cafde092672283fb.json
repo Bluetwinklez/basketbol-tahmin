@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.625619+00:00",
+  "event_id": "EN2_3ac79138cafde092672283fb",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "cardiff city fc",
+  "away": "millwall fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:26:45.538015+00:00",
+    "probabilities": {
+      "home": 0.4291837718365155,
+      "draw": 0.23188282775663532,
+      "away": 0.3389334004068493
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": -0.14707401192539837,
+      "elo": -0.14403808385177524,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.3817817113538996,
+      "draw": 0.2580106287871761,
+      "away": 0.36020765985892433
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "7a4f6536adf430c59bb17eade970365961f124da71b415696b4e659a28461135"
+  },
+  "sha256": "0ca5c65b01af599f06c71e4456ec09b8057588c0ca6bc0b003569c909e8739f0"
+}

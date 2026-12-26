@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-20T10:35:10.132048+00:00",
+  "fixture": {
+    "event_id": "EN1_89cd87be7df66fc7f7548d56",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "everton fc",
+    "away": "sunderland afc",
+    "home_name": "Everton FC",
+    "away_name": "Sunderland AFC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-20T10:26:39.342900+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-26",
+    "verified_start_utc": "2026-12-26T15:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879197",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "captured_at": "2026-12-20T10:34:28.953400+00:00",
+      "home_name": "Everton",
+      "away_name": "Sunderland",
+      "provider_home_id": "368",
+      "provider_away_id": "366",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879197",
+      "status": "scheduled",
+      "event_id": "EN1_89cd87be7df66fc7f7548d56",
+      "home": "everton fc",
+      "away": "sunderland afc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "everton fc",
+    "away": "sunderland afc",
+    "expected_home_goals": 1.3467096896598498,
+    "expected_away_goals": 0.9576329806289743,
+    "probabilities": {
+      "home": 0.4571063852498185,
+      "draw": 0.27652324543800816,
+      "away": 0.26637036931217334
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.6701459866665336,
+      "2.5": 0.40511245607111834,
+      "3.5": 0.20153643153501383
+    },
+    "both_teams_score": 0.4559294759190955,
+    "total_goals_80": [
+      1,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-20",
+    "training_games": 1126,
+    "prior_team_games": {
+      "everton fc": 112,
+      "sunderland afc": 53
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "e6a274e7514966450adc9d3a0523e9ef59ade7d529e340304c1e3ff21120514c",
+  "source_code_sha256": "0c006318a06af2fb9225b7efae03e8c4e54625646b720efe9baaf0763035609f",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-20T10:35:08.606592+00:00",
+    "information_cutoff_exclusive": "2026-12-20",
+    "teams": {
+      "everton fc": {
+        "prior_finals": 630,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-13",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      },
+      "sunderland afc": {
+        "prior_finals": 319,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-13",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "562853924cff89ed0929b93eac1440f8e0efcdea4f21d360933aac4f8b118089"
+}

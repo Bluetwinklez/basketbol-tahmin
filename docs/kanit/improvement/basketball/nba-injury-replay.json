@@ -1,0 +1,671 @@
+{
+  "season": "2026-27",
+  "reports": 68,
+  "coverage": {
+    "finished_games": 435,
+    "covered": 402,
+    "lead_hours": {
+      "min": 0.027731957222222225,
+      "p10": 0.42778031805555555,
+      "p25": 1.2856070866666667,
+      "median": 15.624701763472222,
+      "p75": 22.555831746944442,
+      "p90": 24.02773195722222,
+      "max": 26.121469888055557
+    },
+    "lead_at_most_6h": 153,
+    "games_with_a_team_missing_from_report": 74,
+    "unmatched_out_names": [
+      "Ajayi,Michael",
+      "Biberovic,Tarik",
+      "Boswell,Kylan",
+      "Castro,Rafael",
+      "Copeland,Quadir",
+      "Jr.,Ernest",
+      "Nelson,Izaiyah",
+      "Onyenso,Ugonna",
+      "Oweh,Otega",
+      "Quaintance,Jayden",
+      "Saunders,Richie",
+      "Sorber,Thomas",
+      "Veesaar,Henri"
+    ],
+    "uncovered": [
+      "NBA_202610200DET",
+      "NBA_202610200NYK",
+      "NBA_202610200SAS",
+      "NBA_202610210ORL",
+      "NBA_202610210WAS",
+      "NBA_202610210BRK",
+      "NBA_202610210MIA",
+      "NBA_202610210TOR",
+      "NBA_202610210MEM",
+      "NBA_202610210NOP",
+      "NBA_202610210HOU",
+      "NBA_202610210LAL",
+      "NBA_202610210POR",
+      "NBA_202610210LAC",
+      "NBA_202610240CHO",
+      "NBA_202610310CHO",
+      "NBA_202611020DEN",
+      "NBA_202611090PHO",
+      "NBA_202611150PHO",
+      "NBA_202611150LAC",
+      "NBA_202611150UTA",
+      "NBA_202611160DEN",
+      "NBA_202611170MIN",
+      "NBA_202611190MEM",
+      "NBA_202611230IND",
+      "NBA_202611230LAL",
+      "NBA_202611300DET",
+      "NBA_202611300SAC",
+      "NBA_202612020ATL",
+      "NBA_202612020LAC",
+      "NBA_202612140DET",
+      "NBA_202612210NOP",
+      "NBA_202612210SAS"
+    ]
+  },
+  "players_new_to_archive": 64,
+  "names_missed_by_current_helper": [
+    "Demin,Egor",
+    "Doncic,Luka",
+    "Jakucionis,Kasparas",
+    "Krejci,Vit",
+    "Matkovic,Karlo",
+    "Niederhauser,YanicKonan",
+    "Nurkic,Jusuf",
+    "Porzingis,Kristaps",
+    "Schroder,Dennis",
+    "Topic,Nikola",
+    "Yang,Hansen"
+  ],
+  "agreement": {
+    "all": {
+      "player_games": 7479,
+      "out": 394,
+      "absent": 749,
+      "both": 394,
+      "precision": 1.0,
+      "recall": 0.5260347129506008
+    },
+    "lead_at_most_6h": {
+      "player_games": 2863,
+      "out": 237,
+      "absent": 313,
+      "both": 237,
+      "precision": 1.0,
+      "recall": 0.7571884984025559
+    },
+    "lead_over_6h": {
+      "player_games": 4616,
+      "out": 157,
+      "absent": 436,
+      "both": 157,
+      "precision": 1.0,
+      "recall": 0.36009174311926606
+    },
+    "absent_rate_by_status": {
+      "Available": {
+        "player_games": 136,
+        "absent_rate": 0.007352941176470588
+      },
+      "Doubtful": {
+        "player_games": 23,
+        "absent_rate": 1.0
+      },
+      "Not listed": {
+        "player_games": 6614,
+        "absent_rate": 0.03401874811006955
+      },
+      "Out": {
+        "player_games": 394,
+        "absent_rate": 1.0
+      },
+      "Probable": {
+        "player_games": 69,
+        "absent_rate": 0.08695652173913043
+      },
+      "Questionable": {
+        "player_games": 243,
+        "absent_rate": 0.411522633744856
+      }
+    },
+    "out_without_a_game_this_season": {
+      "player_games": 211,
+      "mean_carried_minutes": 24.607103721772205
+    }
+  },
+  "models": {
+    "base": {
+      "columns": [
+        "elo_diff",
+        "home",
+        "points_for_diff",
+        "points_against_diff",
+        "margin_diff",
+        "total_mean",
+        "rest_diff",
+        "back_to_back_diff",
+        "load7_diff",
+        "road_streak_diff",
+        "games_diff",
+        "europe_load_diff",
+        "rmarj_04",
+        "rtop_04",
+        "rmarj_12",
+        "rtop_12"
+      ],
+      "alpha": 0.1,
+      "residual_sigma": 14.57408017741429
+    },
+    "report": {
+      "columns": [
+        "elo_diff",
+        "home",
+        "points_for_diff",
+        "points_against_diff",
+        "margin_diff",
+        "total_mean",
+        "rest_diff",
+        "back_to_back_diff",
+        "load7_diff",
+        "road_streak_diff",
+        "games_diff",
+        "europe_load_diff",
+        "rmarj_04",
+        "rtop_04",
+        "rmarj_12",
+        "rtop_12",
+        "eksik_dk_diff",
+        "eksik_deger_diff",
+        "eksik_dk_top"
+      ],
+      "alpha": 0.1,
+      "residual_sigma": 14.349759787686397
+    },
+    "oracle": {
+      "columns": [
+        "elo_diff",
+        "home",
+        "points_for_diff",
+        "points_against_diff",
+        "margin_diff",
+        "total_mean",
+        "rest_diff",
+        "back_to_back_diff",
+        "load7_diff",
+        "road_streak_diff",
+        "games_diff",
+        "europe_load_diff",
+        "rmarj_04",
+        "rtop_04",
+        "rmarj_12",
+        "rtop_12",
+        "eksik_dk_diff",
+        "eksik_deger_diff",
+        "eksik_dk_top"
+      ],
+      "alpha": 0.1,
+      "residual_sigma": 14.349759787686397
+    }
+  },
+  "primary": {
+    "arms": {
+      "base": {
+        "games": 402,
+        "accuracy": 0.6517412935323383,
+        "log_loss": 0.6354481608322616,
+        "brier": 0.4451475007288792,
+        "correct": 262
+      },
+      "report": {
+        "games": 402,
+        "accuracy": 0.6293532338308457,
+        "log_loss": 0.6350482676250004,
+        "brier": 0.4446674533138787,
+        "correct": 253
+      },
+      "oracle": {
+        "games": 402,
+        "accuracy": 0.6417910447761194,
+        "log_loss": 0.6394461976463964,
+        "brier": 0.4485564396050046,
+        "correct": 258
+      }
+    },
+    "comparisons": {
+      "report_minus_base": {
+        "changes": {
+          "accuracy": {
+            "delta": -0.022388059701492536,
+            "day_block_95_interval": [
+              -0.04834708199950751,
+              0.00273224043715847
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0003998932072613946,
+            "day_block_95_interval": [
+              -0.007831673727567781,
+              0.007405940887005228
+            ]
+          },
+          "brier": {
+            "delta": -0.0004800474150007295,
+            "day_block_95_interval": [
+              -0.0072124455222840255,
+              0.006370627405687139
+            ]
+          }
+        },
+        "day_blocks": 58,
+        "changed_picks": 25,
+        "changed_picks_candidate_correct": 8
+      },
+      "oracle_minus_base": {
+        "changes": {
+          "accuracy": {
+            "delta": -0.009950248756218905,
+            "day_block_95_interval": [
+              -0.03022684669908031,
+              0.010283438899636912
+            ]
+          },
+          "log_loss": {
+            "delta": 0.00399803681413428,
+            "day_block_95_interval": [
+              -0.004583683071025461,
+              0.013319754785267547
+            ]
+          },
+          "brier": {
+            "delta": 0.0034089388761250846,
+            "day_block_95_interval": [
+              -0.004040091512552916,
+              0.011422176564696523
+            ]
+          }
+        },
+        "day_blocks": 58,
+        "changed_picks": 22,
+        "changed_picks_candidate_correct": 9
+      },
+      "report_minus_oracle": {
+        "changes": {
+          "accuracy": {
+            "delta": -0.012437810945273632,
+            "day_block_95_interval": [
+              -0.03368016105874275,
+              0.00787505453638874
+            ]
+          },
+          "log_loss": {
+            "delta": -0.004397930021395674,
+            "day_block_95_interval": [
+              -0.015001152518272857,
+              0.005597210847176972
+            ]
+          },
+          "brier": {
+            "delta": -0.003888986291125814,
+            "day_block_95_interval": [
+              -0.013139117865502217,
+              0.0050110288261012255
+            ]
+          }
+        },
+        "day_blocks": 58,
+        "changed_picks": 21,
+        "changed_picks_candidate_correct": 8
+      }
+    }
+  },
+  "descriptive": {
+    "lead_at_most_6h": {
+      "arms": {
+        "base": {
+          "games": 153,
+          "accuracy": 0.6928104575163399,
+          "log_loss": 0.6083860457820359,
+          "brier": 0.4172938304709277,
+          "correct": 106
+        },
+        "report": {
+          "games": 153,
+          "accuracy": 0.673202614379085,
+          "log_loss": 0.5944192982780456,
+          "brier": 0.4050938098836463,
+          "correct": 103
+        },
+        "oracle": {
+          "games": 153,
+          "accuracy": 0.6993464052287581,
+          "log_loss": 0.6070381732447719,
+          "brier": 0.4169056181807472,
+          "correct": 107
+        }
+      },
+      "comparisons": {
+        "report_minus_base": {
+          "changes": {
+            "accuracy": {
+              "delta": -0.0196078431372549,
+              "day_block_95_interval": [
+                -0.06666666666666667,
+                0.027213672354187535
+              ]
+            },
+            "log_loss": {
+              "delta": -0.013966747503990124,
+              "day_block_95_interval": [
+                -0.03245489775744454,
+                0.004618149661736913
+              ]
+            },
+            "brier": {
+              "delta": -0.012200020587281485,
+              "day_block_95_interval": [
+                -0.02852356109275711,
+                0.0038891853771098692
+              ]
+            }
+          },
+          "day_blocks": 42,
+          "changed_picks": 13,
+          "changed_picks_candidate_correct": 5
+        },
+        "oracle_minus_base": {
+          "changes": {
+            "accuracy": {
+              "delta": 0.006535947712418301,
+              "day_block_95_interval": [
+                -0.03508771929824561,
+                0.05195532079860428
+              ]
+            },
+            "log_loss": {
+              "delta": -0.0013478725372636248,
+              "day_block_95_interval": [
+                -0.017953965823249235,
+                0.0157415552073463
+              ]
+            },
+            "brier": {
+              "delta": -0.0003882122901804871,
+              "day_block_95_interval": [
+                -0.014778322003821027,
+                0.014080070890437333
+              ]
+            }
+          },
+          "day_blocks": 42,
+          "changed_picks": 9,
+          "changed_picks_candidate_correct": 5
+        },
+        "report_minus_oracle": {
+          "changes": {
+            "accuracy": {
+              "delta": -0.026143790849673203,
+              "day_block_95_interval": [
+                -0.057692307692307696,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": -0.0126188749667265,
+              "day_block_95_interval": [
+                -0.026480766661044906,
+                -0.00012738790762747092
+              ]
+            },
+            "brier": {
+              "delta": -0.011811808297100997,
+              "day_block_95_interval": [
+                -0.024582273947193495,
+                -0.00028200314462208017
+              ]
+            }
+          },
+          "day_blocks": 42,
+          "changed_picks": 6,
+          "changed_picks_candidate_correct": 1
+        }
+      }
+    },
+    "lead_over_6h": {
+      "arms": {
+        "base": {
+          "games": 249,
+          "accuracy": 0.6265060240963856,
+          "log_loss": 0.6520766893571003,
+          "brier": 0.46226240655003015,
+          "correct": 156
+        },
+        "report": {
+          "games": 249,
+          "accuracy": 0.6024096385542169,
+          "log_loss": 0.6600130560189119,
+          "brier": 0.4689837884336595,
+          "correct": 150
+        },
+        "oracle": {
+          "games": 249,
+          "accuracy": 0.606425702811245,
+          "log_loss": 0.6593595620377558,
+          "brier": 0.46800453469701764,
+          "correct": 151
+        }
+      },
+      "comparisons": {
+        "report_minus_base": {
+          "changes": {
+            "accuracy": {
+              "delta": -0.024096385542168676,
+              "day_block_95_interval": [
+                -0.049107142857142856,
+                0.003745670355664437
+              ]
+            },
+            "log_loss": {
+              "delta": 0.007936366661812884,
+              "day_block_95_interval": [
+                0.001558075924357264,
+                0.014290120416178907
+              ]
+            },
+            "brier": {
+              "delta": 0.006721381883629615,
+              "day_block_95_interval": [
+                0.0008966271489196725,
+                0.01226998586959346
+              ]
+            }
+          },
+          "day_blocks": 51,
+          "changed_picks": 12,
+          "changed_picks_candidate_correct": 3
+        },
+        "oracle_minus_base": {
+          "changes": {
+            "accuracy": {
+              "delta": -0.020080321285140562,
+              "day_block_95_interval": [
+                -0.041666666666666664,
+                0.003875968992248062
+              ]
+            },
+            "log_loss": {
+              "delta": 0.007282872680655884,
+              "day_block_95_interval": [
+                -0.003040371228350132,
+                0.017366626776269302
+              ]
+            },
+            "brier": {
+              "delta": 0.005742128146987545,
+              "day_block_95_interval": [
+                -0.003473363064192451,
+                0.014466110129577237
+              ]
+            }
+          },
+          "day_blocks": 51,
+          "changed_picks": 13,
+          "changed_picks_candidate_correct": 4
+        },
+        "report_minus_oracle": {
+          "changes": {
+            "accuracy": {
+              "delta": -0.004016064257028112,
+              "day_block_95_interval": [
+                -0.03292181069958848,
+                0.02362271227920833
+              ]
+            },
+            "log_loss": {
+              "delta": 0.0006534939811570007,
+              "day_block_95_interval": [
+                -0.012365425443200266,
+                0.01351992290021889
+              ]
+            },
+            "brier": {
+              "delta": 0.000979253736642069,
+              "day_block_95_interval": [
+                -0.010127894098780788,
+                0.011982157525192182
+              ]
+            }
+          },
+          "day_blocks": 51,
+          "changed_picks": 15,
+          "changed_picks_candidate_correct": 7
+        }
+      }
+    },
+    "both_teams_listed": {
+      "arms": {
+        "base": {
+          "games": 328,
+          "accuracy": 0.6524390243902439,
+          "log_loss": 0.6290218169570353,
+          "brier": 0.4390380323523707,
+          "correct": 214
+        },
+        "report": {
+          "games": 328,
+          "accuracy": 0.625,
+          "log_loss": 0.6277591106378682,
+          "brier": 0.4380072037296812,
+          "correct": 205
+        },
+        "oracle": {
+          "games": 328,
+          "accuracy": 0.649390243902439,
+          "log_loss": 0.6309544619622364,
+          "brier": 0.4411052197641098,
+          "correct": 213
+        }
+      },
+      "comparisons": {
+        "report_minus_base": {
+          "changes": {
+            "accuracy": {
+              "delta": -0.027439024390243903,
+              "day_block_95_interval": [
+                -0.054878048780487805,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": -0.0012627063191671141,
+              "day_block_95_interval": [
+                -0.010041440872808985,
+                0.008234452124876975
+              ]
+            },
+            "brier": {
+              "delta": -0.001030828622689322,
+              "day_block_95_interval": [
+                -0.009040428645179227,
+                0.007247561169979893
+              ]
+            }
+          },
+          "day_blocks": 57,
+          "changed_picks": 21,
+          "changed_picks_candidate_correct": 6
+        },
+        "oracle_minus_base": {
+          "changes": {
+            "accuracy": {
+              "delta": -0.003048780487804878,
+              "day_block_95_interval": [
+                -0.024097424179476527,
+                0.01801937479648321
+              ]
+            },
+            "log_loss": {
+              "delta": 0.001932645005201119,
+              "day_block_95_interval": [
+                -0.007700977323831438,
+                0.012260704740694338
+              ]
+            },
+            "brier": {
+              "delta": 0.002067187411738881,
+              "day_block_95_interval": [
+                -0.006417840340100335,
+                0.010997428154619772
+              ]
+            }
+          },
+          "day_blocks": 57,
+          "changed_picks": 17,
+          "changed_picks_candidate_correct": 8
+        },
+        "report_minus_oracle": {
+          "changes": {
+            "accuracy": {
+              "delta": -0.024390243902439025,
+              "day_block_95_interval": [
+                -0.04966887417218543,
+                0.0
+              ]
+            },
+            "log_loss": {
+              "delta": -0.0031953513243682323,
+              "day_block_95_interval": [
+                -0.013685104818040573,
+                0.0064556435652514225
+              ]
+            },
+            "brier": {
+              "delta": -0.0030980160344282032,
+              "day_block_95_interval": [
+                -0.012644522544926453,
+                0.005719296001822665
+              ]
+            }
+          },
+          "day_blocks": 57,
+          "changed_picks": 18,
+          "changed_picks_candidate_correct": 5
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "replicates": 5000,
+    "block": "New York game day"
+  },
+  "inputs": {
+    "reports_sha256": "cb2284efecbca41c0cb330efec08566676e71acc07be5aef77414c1f8b99f76a",
+    "games_sha256": "e90ae8268f7ca8cbc48464d907231600a0d8f57739a6a56aa8907397cc2c2c07",
+    "players_sha256": "9384c4875caedf53b9c91c127ef2ba38bc18b16f282f1eedecadddf10f46f66a",
+    "current_player_box_sha256": "242294fb2fcf4a908755e5a2e675aac25e8a072b2644cf00c168e705dc78981c",
+    "current_games_sha256": "b2a66558d79ecc2aa4fe313343af2944a0166a12d2fcba03457b33581fccfb93"
+  },
+  "note": "Oracle uses the actual participant list and is leaky. Research only; production is unchanged."
+}

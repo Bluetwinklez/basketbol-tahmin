@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-13T22:04:18.214083+00:00",
+  "fixture": {
+    "event_id": "PT1_3ca24ff283b262ae7fc93e36",
+    "league": "PT1",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "cd santa clara",
+    "away": "vitoria guimaraes",
+    "home_name": "CD Santa Clara",
+    "away_name": "Vitória Guimarães",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2026-27/pt.1.json",
+    "captured_at_utc": "2026-12-13T22:04:12.136899+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-20",
+    "verified_start_utc": "2026-12-20T20:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401885359",
+      "league": "PT1",
+      "season_year": 2026,
+      "start_utc": "2026-12-20T20:30:00+00:00",
+      "captured_at": "2026-12-13T19:41:46.271612+00:00",
+      "home_name": "Santa Clara",
+      "away_name": "Vitória de Guimaraes",
+      "provider_home_id": "12215",
+      "provider_away_id": "5309",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401885359",
+      "status": "scheduled",
+      "event_id": "PT1_3ca24ff283b262ae7fc93e36",
+      "home": "cd santa clara",
+      "away": "vitoria guimaraes"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "PT1",
+    "home": "cd santa clara",
+    "away": "vitoria guimaraes",
+    "expected_home_goals": 1.1994472460853833,
+    "expected_away_goals": 0.8946037183893149,
+    "probabilities": {
+      "home": 0.43030728194759243,
+      "draw": 0.2953534505208524,
+      "away": 0.2743392675315553
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.618852843321569,
+      "2.5": 0.3487620875723652,
+      "3.5": 0.160234151714925
+    },
+    "both_teams_score": 0.413056798508132,
+    "total_goals_80": [
+      0,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-13",
+    "training_games": 921,
+    "prior_team_games": {
+      "cd santa clara": 82,
+      "vitoria guimaraes": 102
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "1ca202d213e78b25f14fa8dd8d19fdc502e285dde9306ac79a9cbfb85b78d307",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-13T22:04:16.051094+00:00",
+    "information_cutoff_exclusive": "2026-12-13",
+    "teams": {
+      "cd santa clara": {
+        "prior_finals": 252,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "vitoria guimaraes": {
+        "prior_finals": 285,
+        "active_season_finals": 13,
+        "last_final_date": "2026-12-06",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "de4f10583dc7d0c07edba9360a37b9840384b82cb5c82690ae5b222424456390"
+}

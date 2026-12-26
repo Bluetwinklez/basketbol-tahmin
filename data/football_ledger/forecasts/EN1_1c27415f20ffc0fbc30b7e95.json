@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-21T16:03:40.613148+00:00",
+  "fixture": {
+    "event_id": "EN1_1c27415f20ffc0fbc30b7e95",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "manchester united fc",
+    "away": "nottingham forest fc",
+    "home_name": "Manchester United FC",
+    "away_name": "Nottingham Forest FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-21T15:56:40.044143+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-27",
+    "verified_start_utc": "2026-12-27T16:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879195",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-27T16:30:00+00:00",
+      "captured_at": "2026-12-21T16:02:55.865711+00:00",
+      "home_name": "Manchester United",
+      "away_name": "Nottingham Forest",
+      "provider_home_id": "360",
+      "provider_away_id": "393",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879195",
+      "status": "scheduled",
+      "event_id": "EN1_1c27415f20ffc0fbc30b7e95",
+      "home": "manchester united fc",
+      "away": "nottingham forest fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "manchester united fc",
+    "away": "nottingham forest fc",
+    "expected_home_goals": 1.5555902640236616,
+    "expected_away_goals": 1.3754121642852988,
+    "probabilities": {
+      "home": 0.41740847516003327,
+      "draw": 0.24515549168236636,
+      "away": 0.3374360331576004
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.790306421557783,
+      "2.5": 0.5611752478404625,
+      "3.5": 0.3373139056515463
+    },
+    "both_teams_score": 0.5895433705059107,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-21",
+    "training_games": 1129,
+    "prior_team_games": {
+      "manchester united fc": 113,
+      "nottingham forest fc": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "01c98592ed5d05e84956310f7d7880bd8309879830eec3e20e210635b51c78ed",
+  "source_code_sha256": "0c006318a06af2fb9225b7efae03e8c4e54625646b720efe9baaf0763035609f",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-21T16:03:39.049915+00:00",
+    "information_cutoff_exclusive": "2026-12-21",
+    "teams": {
+      "manchester united fc": {
+        "prior_finals": 244,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "nottingham forest fc": {
+        "prior_finals": 168,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "f0ef1850c6afc466dd1e811272ea97a4de1d627024b6d138444b72ac026911d1"
+}

@@ -1,0 +1,26 @@
+{
+  "spec": "paired-forward-policy-v4",
+  "policy": {
+    "version": "bsl-calibration-forward-v1",
+    "league": "TR_BSL",
+    "reference": "existing regional selected learner",
+    "candidate": "regularized sigmoid of ensemble, first half of preceding validation season",
+    "minimum_review_games": 100,
+    "minimum_review_days": 20,
+    "cohort_rule": "fresh public fixtures within seven days, frozen once before start",
+    "final_rule": "same publisher event ID, matchEnded, timestamped start, positive non-tied score",
+    "promotion_allowed": true,
+    "production_default_changed": false,
+    "capture_script_sha256": "597e273e3dec53389b09bffda7277888eeeacf62af2829ec1d283c42d9155a75"
+  },
+  "prediction_code_sha256": "a32bc253e8e1e788f7835c1d56a98ff3855796715b303cf3552eac7a655f33da",
+  "runtime": {
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "sha256": "568d849aae72a53875822225019e1a951195a08be08bed7bcceec7040ad4012c"
+}

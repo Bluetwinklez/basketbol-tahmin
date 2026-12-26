@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.624473+00:00",
+  "event_id": "EN2_3a70af371e45bbe301c7937d",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "west ham united fc",
+  "away": "norwich city fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:35:10.218857+00:00",
+    "probabilities": {
+      "home": 0.5035777994318745,
+      "draw": 0.21956336971678567,
+      "away": 0.2768588308513397
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": -0.007938922834288098,
+      "elo": -0.06451948446596127,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.4443411452021183,
+      "draw": 0.2502454291876503,
+      "away": 0.3054134256102314
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "e0b4708267ac06a3cc2899f995a851fbbb6f1235f91b8019f60d9e7081b7fea6"
+  },
+  "sha256": "e0db91dcfbb1fc538784ad6e7ba350259310d15734f4d0a17bd5fc941291b08f"
+}

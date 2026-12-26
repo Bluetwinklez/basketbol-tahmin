@@ -1,0 +1,411 @@
+{
+  "spec": "paired-forward-report-v1",
+  "checked_at_utc": "2026-12-12T19:44:44+00:00",
+  "pending": 3,
+  "settled_games": 5,
+  "rejected": [],
+  "leagues": [
+    {
+      "league": "TR_BSL",
+      "summary": {
+        "reference": {
+          "all": {
+            "games": 5,
+            "accuracy": 0.8,
+            "log_loss": 0.5133596402946535,
+            "brier": 0.33387999962990744
+          },
+          "selected": {
+            "games": 2,
+            "accuracy": 1.0,
+            "log_loss": 0.2869369878965505,
+            "brier": 0.1274643405950045
+          },
+          "coverage": 0.4,
+          "confusion_actual_by_predicted": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "confidence_bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "games": 3,
+              "mean_confidence": 0.5700630228508041,
+              "accuracy": 0.6666666666666666
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "games": 2,
+              "mean_confidence": 0.7520625074037655,
+              "accuracy": 1.0
+            }
+          ],
+          "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier.",
+          "score_errors": {
+            "team_mae": 9.568522898409777,
+            "total_mae": 17.200655148008458,
+            "margin_mae": 11.313838480542728
+          }
+        },
+        "candidate": {
+          "all": {
+            "games": 5,
+            "accuracy": 0.6,
+            "log_loss": 0.5445772978925895,
+            "brier": 0.3826121250894583
+          },
+          "selected": {
+            "games": 4,
+            "accuracy": 0.75,
+            "log_loss": 0.48236751979624065,
+            "brier": 0.3282758249075845
+          },
+          "coverage": 0.8,
+          "confusion_actual_by_predicted": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "confidence_bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "games": 1,
+              "mean_confidence": 0.5477030791482523,
+              "accuracy": 0.0
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "games": 3,
+              "mean_confidence": 0.722695259198574,
+              "accuracy": 0.6666666666666666
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "games": 1,
+              "mean_confidence": 0.9485781921724903,
+              "accuracy": 1.0
+            }
+          ],
+          "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier.",
+          "score_errors": {
+            "team_mae": 9.568522898409777,
+            "total_mae": 17.200655148008458,
+            "margin_mae": 11.313838480542728
+          }
+        }
+      },
+      "paired": {
+        "games": 5,
+        "day_blocks": 2,
+        "changes": {
+          "accuracy": {
+            "delta": -0.2,
+            "day_block_95_interval": [
+              -0.25,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.031217657597935922,
+            "day_block_95_interval": [
+              -0.1797220101282161,
+              0.08395257452947393
+            ]
+          },
+          "brier": {
+            "delta": 0.04873212545955084,
+            "day_block_95_interval": [
+              -0.16176138851424063,
+              0.10135550395299871
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "reference",
+            "requested_coverage": 0.25,
+            "coverage": 0.4,
+            "games": 2,
+            "accuracy": 1.0,
+            "log_loss": 0.2869369878965505,
+            "brier": 0.1274643405950045
+          },
+          {
+            "variant": "reference",
+            "requested_coverage": 0.5,
+            "coverage": 0.6,
+            "games": 3,
+            "accuracy": 1.0,
+            "log_loss": 0.363051255798388,
+            "brier": 0.19306979816065326
+          },
+          {
+            "variant": "reference",
+            "requested_coverage": 0.75,
+            "coverage": 0.8,
+            "games": 4,
+            "accuracy": 0.75,
+            "log_loss": 0.48645819901914533,
+            "brier": 0.3103623478537888
+          },
+          {
+            "variant": "reference",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 5,
+            "accuracy": 0.8,
+            "log_loss": 0.5133596402946535,
+            "brier": 0.33387999962990744
+          },
+          {
+            "variant": "candidate",
+            "requested_coverage": 0.25,
+            "coverage": 0.4,
+            "games": 2,
+            "accuracy": 1.0,
+            "log_loss": 0.17572171933217642,
+            "brier": 0.06930254369022949
+          },
+          {
+            "variant": "candidate",
+            "requested_coverage": 0.5,
+            "coverage": 0.6,
+            "games": 3,
+            "accuracy": 1.0,
+            "log_loss": 0.22900040671273322,
+            "brier": 0.10037480405272303
+          },
+          {
+            "variant": "candidate",
+            "requested_coverage": 0.75,
+            "coverage": 0.8,
+            "games": 4,
+            "accuracy": 0.75,
+            "log_loss": 0.48236751979624065,
+            "brier": 0.3282758249075845
+          },
+          {
+            "variant": "candidate",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 5,
+            "accuracy": 0.6,
+            "log_loss": 0.5445772978925895,
+            "brier": 0.3826121250894583
+          }
+        ],
+        "replicates": 1000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      },
+      "temporal_stability": [
+        {
+          "period": "earlier",
+          "games": 1,
+          "accuracy_delta": 0.0,
+          "log_loss_delta": -0.1797220101282161
+        },
+        {
+          "period": "later",
+          "games": 4,
+          "accuracy_delta": -0.25,
+          "log_loss_delta": 0.08395257452947393
+        }
+      ],
+      "promotion_review_eligible": false,
+      "production_promoted": false,
+      "reason": "Sample checkpoints plus paired uncertainty, losses and coverage; independent temporal stability review still required. No automatic promotion."
+    }
+  ],
+  "rows": [
+    {
+      "event_id": "TR_BSL_BID2026_1518202",
+      "league": "TR_BSL",
+      "day": "2026-12-12",
+      "variant": "reference",
+      "y": 0,
+      "p": [
+        0.7995932349659901,
+        0.2004067650340099
+      ],
+      "selected": true,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "19b9114a5b43eca53588136fbd41b84f8af8779b63857c0700dadcaa349bca00",
+      "team_mae": 10.563615198464774,
+      "total_mae": 21.127230396929548,
+      "margin_mae": 10.017016984670931
+    },
+    {
+      "event_id": "TR_BSL_BID2026_1518202",
+      "league": "TR_BSL",
+      "day": "2026-12-12",
+      "variant": "candidate",
+      "y": 0,
+      "p": [
+        0.9485781921724903,
+        0.05142180782750971
+      ],
+      "selected": true,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "19b9114a5b43eca53588136fbd41b84f8af8779b63857c0700dadcaa349bca00",
+      "team_mae": 10.563615198464774,
+      "total_mae": 21.127230396929548,
+      "margin_mae": 10.017016984670931
+    },
+    {
+      "event_id": "TR_BSL_BID2026_1518198",
+      "league": "TR_BSL",
+      "day": "2026-12-12",
+      "variant": "reference",
+      "y": 1,
+      "p": [
+        0.5754302724627874,
+        0.42456972753721256
+      ],
+      "selected": false,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "8d0c3acdcf73012adb2c13f6a160081b681eefd8df6df31f0a7c81a45a0a14d3",
+      "team_mae": 11.647983374911334,
+      "total_mae": 23.295966749822668,
+      "margin_mae": 17.102061326200584
+    },
+    {
+      "event_id": "TR_BSL_BID2026_1518198",
+      "league": "TR_BSL",
+      "day": "2026-12-12",
+      "variant": "candidate",
+      "y": 1,
+      "p": [
+        0.7113293496939969,
+        0.28867065030600314
+      ],
+      "selected": true,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "8d0c3acdcf73012adb2c13f6a160081b681eefd8df6df31f0a7c81a45a0a14d3",
+      "team_mae": 11.647983374911334,
+      "total_mae": 23.295966749822668,
+      "margin_mae": 17.102061326200584
+    },
+    {
+      "event_id": "TR_BSL_BID2026_1518195",
+      "league": "TR_BSL",
+      "day": "2026-12-12",
+      "variant": "reference",
+      "y": 1,
+      "p": [
+        0.2954682201584591,
+        0.7045317798415409
+      ],
+      "selected": true,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "b239aa32bff0fe38a56077d478d6314d137e2069a5b4876a9a71ee367d4756f1",
+      "team_mae": 12.98510208191496,
+      "total_mae": 25.97020416382992,
+      "margin_mae": 4.158286418326497
+    },
+    {
+      "event_id": "TR_BSL_BID2026_1518195",
+      "league": "TR_BSL",
+      "day": "2026-12-12",
+      "variant": "candidate",
+      "y": 1,
+      "p": [
+        0.25818276737609763,
+        0.7418172326239023
+      ],
+      "selected": true,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "b239aa32bff0fe38a56077d478d6314d137e2069a5b4876a9a71ee367d4756f1",
+      "team_mae": 12.98510208191496,
+      "total_mae": 25.97020416382992,
+      "margin_mae": 4.158286418326497
+    },
+    {
+      "event_id": "TR_BSL_BID2026_1518199",
+      "league": "TR_BSL",
+      "day": "2026-12-11",
+      "variant": "reference",
+      "y": 0,
+      "p": [
+        0.5973334423546259,
+        0.40266655764537407
+      ],
+      "selected": false,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "639d2be6923bf782940de5076671d72d3801b8d5595b3ed7c131a677ad60c96d",
+      "team_mae": 1.7078348190493813,
+      "total_mae": 0.6725095676228534,
+      "margin_mae": 3.4156696380987626
+    },
+    {
+      "event_id": "TR_BSL_BID2026_1518199",
+      "league": "TR_BSL",
+      "day": "2026-12-11",
+      "variant": "candidate",
+      "y": 0,
+      "p": [
+        0.7149391952778231,
+        0.2850608047221769
+      ],
+      "selected": true,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "639d2be6923bf782940de5076671d72d3801b8d5595b3ed7c131a677ad60c96d",
+      "team_mae": 1.7078348190493813,
+      "total_mae": 0.6725095676228534,
+      "margin_mae": 3.4156696380987626
+    },
+    {
+      "event_id": "TR_BSL_BID2026_1518201",
+      "league": "TR_BSL",
+      "day": "2026-12-12",
+      "variant": "reference",
+      "y": 1,
+      "p": [
+        0.4625746462650012,
+        0.5374253537349988
+      ],
+      "selected": false,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "d257c4d87de69952eab4c4380ac5bb20adef4b1d83a828a671db7df66483733d",
+      "team_mae": 10.938079017708432,
+      "total_mae": 14.937364861837295,
+      "margin_mae": 21.876158035416864
+    },
+    {
+      "event_id": "TR_BSL_BID2026_1518201",
+      "league": "TR_BSL",
+      "day": "2026-12-12",
+      "variant": "candidate",
+      "y": 1,
+      "p": [
+        0.5477030791482523,
+        0.45229692085174766
+      ],
+      "selected": false,
+      "source_url": "https://beinsports.com.tr/api/fixture?a=l&o=393&s=3986&r=11&st=0",
+      "record_sha256": "d257c4d87de69952eab4c4380ac5bb20adef4b1d83a828a671db7df66483733d",
+      "team_mae": 10.938079017708432,
+      "total_mae": 14.937364861837295,
+      "margin_mae": 21.876158035416864
+    }
+  ],
+  "source_snapshot_verified": true,
+  "active_experiment": false,
+  "production_default_changed": false
+}

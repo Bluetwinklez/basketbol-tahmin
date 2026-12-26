@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.745434+00:00",
+  "event_id": "EN2_a2ce4855d1b30fc886ef18fb",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "derby county fc",
+  "away": "sheffield united fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.934925+00:00",
+    "probabilities": {
+      "home": 0.336499137791255,
+      "draw": 0.2628343645806716,
+      "away": 0.4006664976280734
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": -0.23336424359913877,
+      "elo": -0.28573847199438673,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.3158992471860874,
+      "draw": 0.280383351271684,
+      "away": 0.4037174015422286
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "643ce65cdb087c9c0e9d58093eeb939f1c16d751657a04348fdf428b071c51b0"
+  },
+  "sha256": "daad0e90407773fe337743b6cbc10b951dc6d31f72c54df4b8b9b6a390828f6a"
+}

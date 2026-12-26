@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-06T14:07:32.515579+00:00",
+  "fixture": {
+    "event_id": "TR1_bfcda5c8047bf02f8da6c10c",
+    "league": "TR1",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "caykur rizespor",
+    "away": "istanbul basaksehir",
+    "home_name": "Çaykur Rizespor",
+    "away_name": "İstanbul Başakşehir",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/turkey/2026-27_tr1.txt",
+    "captured_at_utc": "2026-12-06T13:58:58.650366+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-13",
+    "verified_start_utc": "2026-12-13T13:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401888225",
+      "league": "TR1",
+      "season_year": 2026,
+      "start_utc": "2026-12-13T13:00:00+00:00",
+      "captured_at": "2026-12-06T14:06:38.558401+00:00",
+      "home_name": "Caykur Rizespor",
+      "away_name": "Istanbul Basaksehir",
+      "provider_home_id": "7656",
+      "provider_away_id": "7914",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401888225",
+      "status": "scheduled",
+      "event_id": "TR1_bfcda5c8047bf02f8da6c10c",
+      "home": "caykur rizespor",
+      "away": "istanbul basaksehir"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "TR1",
+    "home": "caykur rizespor",
+    "away": "istanbul basaksehir",
+    "expected_home_goals": 1.5759244174993459,
+    "expected_away_goals": 1.6384537297876416,
+    "probabilities": {
+      "home": 0.3698910934804627,
+      "draw": 0.23356026685470635,
+      "away": 0.39654863966483106
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8306649699230535,
+      "2.5": 0.623088918690484,
+      "3.5": 0.40067961102978544
+    },
+    "both_teams_score": 0.6390838127238454,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-06",
+    "training_games": 796,
+    "prior_team_games": {
+      "caykur rizespor": 84,
+      "istanbul basaksehir": 85
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "203a48e414745446c397e03efbc038fbc3246fd4e0436129f3b451b8eef317d4",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-06T14:07:29.879421+00:00",
+    "information_cutoff_exclusive": "2026-12-06",
+    "teams": {
+      "caykur rizespor": {
+        "prior_finals": 206,
+        "active_season_finals": 13,
+        "last_final_date": "2026-11-27",
+        "days_since_last_final": 9,
+        "unresolved_past_fixture_ids": []
+      },
+      "istanbul basaksehir": {
+        "prior_finals": 207,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "fcbfbced4b330122470005c6d96f44a0bc33b08611e78cbd5a62b0f766c1ca46"
+}

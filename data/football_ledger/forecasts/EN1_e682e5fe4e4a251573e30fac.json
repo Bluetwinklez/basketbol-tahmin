@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-22T20:15:38.751749+00:00",
+  "fixture": {
+    "event_id": "EN1_e682e5fe4e4a251573e30fac",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "tottenham hotspur fc",
+    "away": "brighton & hove albion fc",
+    "home_name": "Tottenham Hotspur FC",
+    "away_name": "Brighton & Hove Albion FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-22T20:15:34.063620+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-29",
+    "verified_start_utc": "2026-12-29T19:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879186",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-29T19:30:00+00:00",
+      "captured_at": "2026-12-22T18:18:05.022113+00:00",
+      "home_name": "Tottenham Hotspur",
+      "away_name": "Brighton & Hove Albion",
+      "provider_home_id": "367",
+      "provider_away_id": "331",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879186",
+      "status": "scheduled",
+      "event_id": "EN1_e682e5fe4e4a251573e30fac",
+      "home": "tottenham hotspur fc",
+      "away": "brighton & hove albion fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "tottenham hotspur fc",
+    "away": "brighton & hove albion fc",
+    "expected_home_goals": 1.036810290565247,
+    "expected_away_goals": 1.3510140647193796,
+    "probabilities": {
+      "home": 0.2873772673119336,
+      "draw": 0.27316303979534584,
+      "away": 0.4394596928927208
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.6888986149630835,
+      "2.5": 0.4271069481377242,
+      "3.5": 0.218736108785674
+    },
+    "both_teams_score": 0.4782678473697391,
+    "total_goals_80": [
+      1,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-22",
+    "training_games": 1128,
+    "prior_team_games": {
+      "tottenham hotspur fc": 113,
+      "brighton & hove albion fc": 112
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "788a4b17346a3faf215c42a86060ebaf25edb5ee55c00a4e202615ffe6e2becf",
+  "source_code_sha256": "d31edd6d93620711b64ef8e7100b885ea934e457aa778514e83baea065f35d8d",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-22T20:15:37.076785+00:00",
+    "information_cutoff_exclusive": "2026-12-22",
+    "teams": {
+      "tottenham hotspur fc": {
+        "prior_finals": 244,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      },
+      "brighton & hove albion fc": {
+        "prior_finals": 244,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "d873e1da571bbf94aeef72c5fd4d9d162420bfeff8ed6cdbad11d07fb3208b81"
+}

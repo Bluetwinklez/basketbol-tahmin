@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.428620+00:00",
+  "event_id": "EN1_5960cdfcc70a42ebb776b7bc",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "coventry city fc",
+  "away": "brentford fc",
+  "match_date": "2026-12-30",
+  "kickoff_utc": "2026-12-30T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-24T07:16:06.397388+00:00",
+    "probabilities": {
+      "home": 0.23762353117204074,
+      "draw": 0.22054998211536264,
+      "away": 0.5418264867125963
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-24",
+    "features": {
+      "pi": -0.5878997089443962,
+      "elo": -0.4985358693345785,
+      "rest_home": 3.0,
+      "rest_away": 4.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.2239818105742043,
+      "draw": 0.23639641798574432,
+      "away": 0.5396217714400513
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "6d60134611b22aa76f4ea9fff9b96f3857b5253333fed17c523024e9474d444a"
+  },
+  "sha256": "6b6e1086f4443945a3f94fbb2e237121e6c55ad955db0cc9db4880b3e7a35d0d"
+}

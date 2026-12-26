@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.627859+00:00",
+  "event_id": "EN2_a0bcacf510717e255ba261cd",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "preston north end fc",
+  "away": "derby county fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:26:45.564228+00:00",
+    "probabilities": {
+      "home": 0.40496597004362367,
+      "draw": 0.26628354598526843,
+      "away": 0.32875048397110784
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": -0.005444551244652374,
+      "elo": -0.13820424839631015,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.3792080078753067,
+      "draw": 0.28335420986110765,
+      "away": 0.3374377822635856
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "c3cbba31927f0bee12b45ee4b38fff4ac511e2cdb7b16efaa00166cb10a0dd3d"
+  },
+  "sha256": "f09625e56c3d052a4d29a29fa5878fccb0b641dc7a04559188d8cdc105586b0e"
+}

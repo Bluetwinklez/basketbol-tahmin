@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-24T07:16:06.381063+00:00",
+  "fixture": {
+    "event_id": "EN1_358d5883b225a36a3ee8b69d",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-30",
+    "home": "crystal palace fc",
+    "away": "afc bournemouth",
+    "home_name": "Crystal Palace FC",
+    "away_name": "AFC Bournemouth",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-24T07:16:01.622974+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-30",
+    "verified_start_utc": "2026-12-30T19:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879193",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-30T19:30:00+00:00",
+      "captured_at": "2026-12-23T14:27:01.838081+00:00",
+      "home_name": "Crystal Palace",
+      "away_name": "AFC Bournemouth",
+      "provider_home_id": "384",
+      "provider_away_id": "349",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879193",
+      "status": "scheduled",
+      "event_id": "EN1_358d5883b225a36a3ee8b69d",
+      "home": "crystal palace fc",
+      "away": "afc bournemouth"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "crystal palace fc",
+    "away": "afc bournemouth",
+    "expected_home_goals": 1.412391035921338,
+    "expected_away_goals": 1.6069540024289601,
+    "probabilities": {
+      "home": 0.3369571625885152,
+      "draw": 0.24088280160502093,
+      "away": 0.422160035806464
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.803722553000554,
+      "2.5": 0.5811300127523411,
+      "3.5": 0.3571021187615978
+    },
+    "both_teams_score": 0.6047755671373646,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-24",
+    "training_games": 1121,
+    "prior_team_games": {
+      "crystal palace fc": 112,
+      "afc bournemouth": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "e327cbf441f263eb984b1ccdae37dee30089d0220cbfb1e51b6d401eefd6c9c8",
+  "source_code_sha256": "0d98f15d6de950bc9fdc9ab70d7bb92a00cea0e89d46b0557c069de6c3607172",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-24T07:16:04.835709+00:00",
+    "information_cutoff_exclusive": "2026-12-24",
+    "teams": {
+      "crystal palace fc": {
+        "prior_finals": 244,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 4,
+        "unresolved_past_fixture_ids": []
+      },
+      "afc bournemouth": {
+        "prior_finals": 358,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 5,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "720e75545667b4bbcccdb23e231c924f7f5a5ac9f7f52eacec8dbf6b7cf5334b"
+}

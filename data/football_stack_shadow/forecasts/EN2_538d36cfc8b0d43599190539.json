@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.626745+00:00",
+  "event_id": "EN2_538d36cfc8b0d43599190539",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "wolverhampton wanderers fc",
+  "away": "swansea city afc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:26:45.550972+00:00",
+    "probabilities": {
+      "home": 0.5398874628137049,
+      "draw": 0.2369487848434286,
+      "away": 0.2231637523428663
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": 0.19591279649334825,
+      "elo": 0.10029266656387206,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.5039332166579721,
+      "draw": 0.259854486788968,
+      "away": 0.23621229655306006
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "69afa553627ac0fb748a37ee10c1c72af797d14472aedf93bddc6cb5c0243ce4"
+  },
+  "sha256": "72706a4a8b2e8378f2ebd90484e3a6c258c7c8cfcb9f3fa702b71a75363d3a04"
+}

@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-19T12:44:46.585884+00:00",
+  "fixture": {
+    "event_id": "EN2_84b6316b79d92413bc7a3fd5",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "bolton wanderers fc",
+    "away": "burnley fc",
+    "home_name": "Bolton Wanderers FC",
+    "away_name": "Burnley FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-19T12:38:33.585376+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-26",
+    "verified_start_utc": "2026-12-26T12:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401880075",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2026-12-26T12:30:00+00:00",
+      "captured_at": "2026-12-19T12:44:10.392092+00:00",
+      "home_name": "Bolton Wanderers",
+      "away_name": "Burnley",
+      "provider_home_id": "358",
+      "provider_away_id": "379",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401880075",
+      "status": "scheduled",
+      "event_id": "EN2_84b6316b79d92413bc7a3fd5",
+      "home": "bolton wanderers fc",
+      "away": "burnley fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "bolton wanderers fc",
+    "away": "burnley fc",
+    "expected_home_goals": 1.928707699254773,
+    "expected_away_goals": 1.4012311378761415,
+    "probabilities": {
+      "home": 0.49894317631292195,
+      "draw": 0.22122429664568077,
+      "away": 0.2798325270413972
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8450085648350911,
+      "2.5": 0.6465506355565988,
+      "3.5": 0.4262663801429217
+    },
+    "both_teams_score": 0.6441658435948954,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-19",
+    "training_games": 1659,
+    "prior_team_games": {
+      "bolton wanderers fc": 21,
+      "burnley fc": 67
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "6e25ce72c6149b029de256d0a9e4bb2a9b6698e5799e5685fdc0bbf0d3a4b7b2",
+  "source_code_sha256": "0c006318a06af2fb9225b7efae03e8c4e54625646b720efe9baaf0763035609f",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-19T12:44:45.101253+00:00",
+    "information_cutoff_exclusive": "2026-12-19",
+    "teams": {
+      "bolton wanderers fc": {
+        "prior_finals": 21,
+        "active_season_finals": 21,
+        "last_final_date": "2026-12-11",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "burnley fc": {
+        "prior_finals": 343,
+        "active_season_finals": 21,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "14db1cfdbb7da4f0e67ae7c0cc76769e43eb91dce4b8dff9a749e2424aa0266a"
+}

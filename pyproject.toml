@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "bbtahmin"
+version = "0.1.0"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+[project.optional-dependencies]
+mcp = ["mcp==2.3.0"]
+dev = ["pytest==9.0.3"]
+[project.scripts]
+bbtahmin = "bbtahmin.__main__:main"
+bbtahmin-mcp = "bbtahmin.mcp_server:main"
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+bbtahmin = ["ui/*.html", "ui/*.css", "ui/*.js"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+# Only rules that indicate real defects: syntax errors, invalid comparisons,
+# misplaced statements and undefined names. Style rules are deliberately off.
+select = ["E9", "F63", "F7", "F82"]

@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-06T14:07:32.062117+00:00",
+  "fixture": {
+    "event_id": "ES1_9e1dd05d8b73539429d41046",
+    "league": "ES1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "levante ud",
+    "away": "deportivo alaves",
+    "home_name": "Levante UD",
+    "away_name": "Deportivo Alavés",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/es.1.json",
+    "captured_at_utc": "2026-12-06T13:58:58.650366+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-13",
+    "verified_start_utc": "2026-12-12T13:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401882771",
+      "league": "ES1",
+      "season_year": 2026,
+      "start_utc": "2026-12-12T13:00:00+00:00",
+      "captured_at": "2026-12-06T14:06:28.488451+00:00",
+      "home_name": "Levante",
+      "away_name": "Alavés",
+      "provider_home_id": "1538",
+      "provider_away_id": "96",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401882771",
+      "status": "scheduled",
+      "event_id": "ES1_9e1dd05d8b73539429d41046",
+      "home": "levante ud",
+      "away": "deportivo alaves"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "ES1",
+    "home": "levante ud",
+    "away": "deportivo alaves",
+    "expected_home_goals": 1.458830574264823,
+    "expected_away_goals": 1.3554495815316414,
+    "probabilities": {
+      "home": 0.3975385452173429,
+      "draw": 0.2516848504377381,
+      "away": 0.350776604344919
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7713420812218701,
+      "2.5": 0.5339433908049442,
+      "3.5": 0.3112412496541367
+    },
+    "both_teams_score": 0.569608487486054,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-06",
+    "training_games": 1125,
+    "prior_team_games": {
+      "levante ud": 53,
+      "deportivo alaves": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "203a48e414745446c397e03efbc038fbc3246fd4e0436129f3b451b8eef317d4",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-06T14:07:29.879421+00:00",
+    "information_cutoff_exclusive": "2026-12-06",
+    "teams": {
+      "levante ud": {
+        "prior_finals": 395,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "deportivo alaves": {
+        "prior_finals": 204,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-04",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "edd943b99e2621c9222d24b9217ccc59d1dbed20c5a9667ac072e1160ab927d9"
+}

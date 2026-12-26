@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-22T20:15:38.949594+00:00",
+  "fixture": {
+    "event_id": "EN2_fcbe1a6bc84e031c49d9ffa7",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "west bromwich albion fc",
+    "away": "preston north end fc",
+    "home_name": "West Bromwich Albion FC",
+    "away_name": "Preston North End FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-22T20:15:34.063620+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-29",
+    "verified_start_utc": "2026-12-29T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879667",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2026-12-29T19:45:00+00:00",
+      "captured_at": "2026-12-22T18:18:05.533253+00:00",
+      "home_name": "West Bromwich Albion",
+      "away_name": "Preston North End",
+      "provider_home_id": "383",
+      "provider_away_id": "394",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879667",
+      "status": "scheduled",
+      "event_id": "EN2_fcbe1a6bc84e031c49d9ffa7",
+      "home": "west bromwich albion fc",
+      "away": "preston north end fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "west bromwich albion fc",
+    "away": "preston north end fc",
+    "expected_home_goals": 1.6414770079650896,
+    "expected_away_goals": 0.8174130555148514,
+    "probabilities": {
+      "home": 0.5694892682363213,
+      "draw": 0.2450334874422663,
+      "away": 0.1854772443214127
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.7041617174743563,
+      "2.5": 0.4455990365949662,
+      "3.5": 0.23367330099461037
+    },
+    "both_teams_score": 0.45026358551336565,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-22",
+    "training_games": 1669,
+    "prior_team_games": {
+      "west bromwich albion fc": 140,
+      "preston north end fc": 137
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "788a4b17346a3faf215c42a86060ebaf25edb5ee55c00a4e202615ffe6e2becf",
+  "source_code_sha256": "d31edd6d93620711b64ef8e7100b885ea934e457aa778514e83baea065f35d8d",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-22T20:15:37.076785+00:00",
+    "information_cutoff_exclusive": "2026-12-22",
+    "teams": {
+      "west bromwich albion fc": {
+        "prior_finals": 254,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-18",
+        "days_since_last_final": 4,
+        "unresolved_past_fixture_ids": []
+      },
+      "preston north end fc": {
+        "prior_finals": 298,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "ba8f389efb3608d0b3f5a87d8d1e775b471d97cc54c83fedc1705e846585fdb8"
+}

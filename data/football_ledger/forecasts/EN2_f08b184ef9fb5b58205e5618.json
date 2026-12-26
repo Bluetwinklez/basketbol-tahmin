@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-20T10:26:45.603164+00:00",
+  "fixture": {
+    "event_id": "EN2_f08b184ef9fb5b58205e5618",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "charlton athletic fc",
+    "away": "southampton fc",
+    "home_name": "Charlton Athletic FC",
+    "away_name": "Southampton FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/254520874b77d916d77ce64888e7889963b4efc6/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-20T10:26:39.342900+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-26",
+    "verified_start_utc": "2026-12-26T15:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401880073",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "captured_at": "2026-12-19T12:44:10.392092+00:00",
+      "home_name": "Charlton Athletic",
+      "away_name": "Southampton",
+      "provider_home_id": "372",
+      "provider_away_id": "376",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401880073",
+      "status": "scheduled",
+      "event_id": "EN2_f08b184ef9fb5b58205e5618",
+      "home": "charlton athletic fc",
+      "away": "southampton fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "charlton athletic fc",
+    "away": "southampton fc",
+    "expected_home_goals": 1.0511562421653504,
+    "expected_away_goals": 1.4917229778189636,
+    "probabilities": {
+      "home": 0.2668516905383234,
+      "draw": 0.25958898262812585,
+      "away": 0.4735593268335507
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7213892087227416,
+      "2.5": 0.4671379822300153,
+      "3.5": 0.25162792872872225
+    },
+    "both_teams_score": 0.5041216047174931,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-20",
+    "training_games": 1659,
+    "prior_team_games": {
+      "charlton athletic fc": 67,
+      "southampton fc": 96
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "d11eb71833fe4158e24ba9fc2242a8a17ab38cd2a727cd09f6131930c56f32a1",
+  "source_code_sha256": "0c006318a06af2fb9225b7efae03e8c4e54625646b720efe9baaf0763035609f",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-20T10:26:43.911338+00:00",
+    "information_cutoff_exclusive": "2026-12-20",
+    "teams": {
+      "charlton athletic fc": {
+        "prior_finals": 67,
+        "active_season_finals": 21,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "southampton fc": {
+        "prior_finals": 164,
+        "active_season_finals": 21,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "5b3f9afbd801c3c177a4fda67b8d25c3787c74078cf6308fa243072a13808a38"
+}

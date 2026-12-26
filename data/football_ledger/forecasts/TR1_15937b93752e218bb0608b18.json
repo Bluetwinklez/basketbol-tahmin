@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-15T02:32:38.243190+00:00",
+  "fixture": {
+    "event_id": "TR1_15937b93752e218bb0608b18",
+    "league": "TR1",
+    "season": "2026-27",
+    "date": "2026-12-21",
+    "home": "trabzonspor",
+    "away": "kocaelispor",
+    "home_name": "Trabzonspor",
+    "away_name": "Kocaelispor",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/turkey/2026-27_tr1.txt",
+    "captured_at_utc": "2026-12-15T02:25:57.669105+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-20",
+    "verified_start_utc": "2026-12-21T17:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401888220",
+      "league": "TR1",
+      "season_year": 2026,
+      "start_utc": "2026-12-21T17:00:00+00:00",
+      "captured_at": "2026-12-15T02:32:04.126017+00:00",
+      "home_name": "Trabzonspor",
+      "away_name": "Kocaelispor",
+      "provider_home_id": "997",
+      "provider_away_id": "995",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401888220",
+      "status": "scheduled",
+      "event_id": "TR1_15937b93752e218bb0608b18",
+      "home": "trabzonspor",
+      "away": "kocaelispor"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "TR1",
+    "home": "trabzonspor",
+    "away": "kocaelispor",
+    "expected_home_goals": 1.5560152031960204,
+    "expected_away_goals": 0.8377670926640458,
+    "probabilities": {
+      "home": 0.5428686994219415,
+      "draw": 0.2551586724696336,
+      "away": 0.20197262810842498
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.6902027646212843,
+      "2.5": 0.4286659296855635,
+      "3.5": 0.21997851462409523
+    },
+    "both_teams_score": 0.4476331065436836,
+    "total_goals_80": [
+      1,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-15",
+    "training_games": 800,
+    "prior_team_games": {
+      "trabzonspor": 85,
+      "kocaelispor": 26
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "376b15af4bbc9f1af778f123c98e603167de4262435779ce2a963157c020a54d",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-15T02:32:36.748611+00:00",
+    "information_cutoff_exclusive": "2026-12-15",
+    "teams": {
+      "trabzonspor": {
+        "prior_finals": 208,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-13",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      },
+      "kocaelispor": {
+        "prior_finals": 26,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-13",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "06b052238c6b2827bf2bd7d33faf4bef4fd406b6abf8ce60ba03a9d10e8d8a3c"
+}

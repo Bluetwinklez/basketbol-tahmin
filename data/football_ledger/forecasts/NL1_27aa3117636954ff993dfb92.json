@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-06T13:59:06.759797+00:00",
+  "fixture": {
+    "event_id": "NL1_27aa3117636954ff993dfb92",
+    "league": "NL1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "sc heerenveen",
+    "away": "go ahead eagles",
+    "home_name": "SC Heerenveen",
+    "away_name": "Go Ahead Eagles",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/nl.1.json",
+    "captured_at_utc": "2026-12-06T13:58:58.650366+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-12T17:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401875513",
+      "league": "NL1",
+      "season_year": 2026,
+      "start_utc": "2026-12-12T17:45:00+00:00",
+      "captured_at": "2026-12-05T15:55:50.795630+00:00",
+      "home_name": "Heerenveen",
+      "away_name": "Go Ahead Eagles",
+      "provider_home_id": "146",
+      "provider_away_id": "3706",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401875513",
+      "status": "scheduled",
+      "event_id": "NL1_27aa3117636954ff993dfb92",
+      "home": "sc heerenveen",
+      "away": "go ahead eagles"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "NL1",
+    "home": "sc heerenveen",
+    "away": "go ahead eagles",
+    "expected_home_goals": 2.061531119670915,
+    "expected_away_goals": 1.3377415295840271,
+    "probabilities": {
+      "home": 0.5415402820476726,
+      "draw": 0.2122137475777574,
+      "away": 0.24624597037457002
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      2,
+      1
+    ],
+    "over": {
+      "1.5": 0.8530750591372306,
+      "2.5": 0.6601197866529493,
+      "3.5": 0.4414839265578318
+    },
+    "both_teams_score": 0.6437008733520473,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-06",
+    "training_games": 918,
+    "prior_team_games": {
+      "sc heerenveen": 101,
+      "go ahead eagles": 102
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "d9eae3a2175c0faa1fd24e3c00c0662c06db0fcfd91870f408edf00f8ca47565",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-06T13:59:04.656401+00:00",
+    "information_cutoff_exclusive": "2026-12-06",
+    "teams": {
+      "sc heerenveen": {
+        "prior_finals": 277,
+        "active_season_finals": 14,
+        "last_final_date": "2026-11-29",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      },
+      "go ahead eagles": {
+        "prior_finals": 184,
+        "active_season_finals": 14,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "4d77ed2a41bbfbb90a89ffda71cf3e465b4484d5a933978d98c15af7232d961c"
+}

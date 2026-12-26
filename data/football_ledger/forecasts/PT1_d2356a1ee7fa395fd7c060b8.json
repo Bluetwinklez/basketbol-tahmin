@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-15T02:32:38.207697+00:00",
+  "fixture": {
+    "event_id": "PT1_d2356a1ee7fa395fd7c060b8",
+    "league": "PT1",
+    "season": "2026-27",
+    "date": "2026-12-21",
+    "home": "rio ave fc",
+    "away": "sport lisboa e benfica",
+    "home_name": "Rio Ave FC",
+    "away_name": "Sport Lisboa e Benfica",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2026-27/pt.1.json",
+    "captured_at_utc": "2026-12-15T02:25:57.669105+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-20",
+    "verified_start_utc": "2026-12-21T18:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401885360",
+      "league": "PT1",
+      "season_year": 2026,
+      "start_utc": "2026-12-21T18:45:00+00:00",
+      "captured_at": "2026-12-15T02:32:03.541925+00:00",
+      "home_name": "Rio Ave",
+      "away_name": "Benfica",
+      "provider_home_id": "3822",
+      "provider_away_id": "1929",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401885360",
+      "status": "scheduled",
+      "event_id": "PT1_d2356a1ee7fa395fd7c060b8",
+      "home": "rio ave fc",
+      "away": "sport lisboa e benfica"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "PT1",
+    "home": "rio ave fc",
+    "away": "sport lisboa e benfica",
+    "expected_home_goals": 0.8588644792252388,
+    "expected_away_goals": 2.6014979475956537,
+    "probabilities": {
+      "home": 0.10066126615681414,
+      "draw": 0.15205318558883837,
+      "away": 0.7472855482543476
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      0,
+      2
+    ],
+    "over": {
+      "1.5": 0.8598626691415172,
+      "2.5": 0.6717591708751334,
+      "3.5": 0.454790411623612
+    },
+    "both_teams_score": 0.5336131049487111,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-15",
+    "training_games": 925,
+    "prior_team_games": {
+      "rio ave fc": 103,
+      "sport lisboa e benfica": 103
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "376b15af4bbc9f1af778f123c98e603167de4262435779ce2a963157c020a54d",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-15T02:32:36.748611+00:00",
+    "information_cutoff_exclusive": "2026-12-15",
+    "teams": {
+      "rio ave fc": {
+        "prior_finals": 252,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      },
+      "sport lisboa e benfica": {
+        "prior_finals": 116,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-14",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "b348801911e0b8c3c8534c9867dcf55f8d59bf871c5213c4998eb8407eaf797b"
+}

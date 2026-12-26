@@ -1,0 +1,107 @@
+name: Archive pregame observations
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub starts scheduled runs hours late and drops some, so several slots are spread over the day.
+    - cron: '15 5,10,15,20,23 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: archive-pregame-observations
+  cancel-in-progress: false
+jobs:
+  # Collection parses untrusted public pages without a write token; publish only pushes.
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      has_commit: ${{ steps.persist.outputs.has_commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          # No pip cache: this job parses untrusted responses, and a cache it saved would be
+          # restored by later scheduled runs before anything is verified.
+      - run: python -m pip install --require-hashes -r requirements-lock.txt
+      - run: python -m pip install --no-deps --no-build-isolation -e .
+      - name: Collect actual published reports and scoreboard observations
+        id: collect
+        continue-on-error: true
+        run: python scripts/collect_observations.py
+      - name: Persist observations without changing models or forecasts
+        id: persist
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/observations/
+          if git diff --cached --quiet; then exit 0; fi
+          base=$(git rev-parse HEAD)
+          git commit -m 'Archive timestamped pregame observations'
+          mkdir -p "$RUNNER_TEMP/data-commit"
+          git branch -f data-refresh HEAD
+          git bundle create "$RUNNER_TEMP/data-commit/commit.bundle" "$base..data-refresh"
+          echo "$base" > "$RUNNER_TEMP/data-commit/base.txt"
+          echo has_commit=true >> "$GITHUB_OUTPUT"
+      - name: Hand the observation commit to the publish job
+        if: steps.persist.outputs.has_commit == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: observations-commit
+          path: ${{ runner.temp }}/data-commit/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Surface total collection failure
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
+
+  publish:
+    needs: archive
+    if: always() && needs.archive.outputs.has_commit == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: observations-commit
+          path: ${{ runner.temp }}/data-commit
+      - name: Verify and publish the observation commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/data-commit"
+          # Copy the checker from main before any bundle content reaches the working tree.
+          verify="$RUNNER_TEMP/verify-data-commit.sh"
+          cp .github/scripts/verify-data-commit.sh "$verify"
+          base=$(tr -d '[:space:]' < "$dir/base.txt")
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::Invalid base commit'; exit 1; }
+          git fetch --no-tags --depth=1 origin "$base"
+          git bundle verify "$dir/commit.bundle"
+          git fetch --no-tags "$dir/commit.bundle" data-refresh:refs/data-refresh
+          commit=$(git rev-parse refs/data-refresh)
+          [ "$(git rev-parse "$commit^")" = "$base" ] || { echo '::error::Bundle must hold exactly one commit on its base'; exit 1; }
+          bash "$verify" observations "$base" "$commit"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin main
+            git reset --hard origin/main
+            git -c core.hooksPath=/dev/null cherry-pick --no-commit -X no-renames "$commit"
+            if git diff --cached --quiet; then echo 'Nothing new to publish on the latest main.'; exit 0; fi
+            # Fixed message: the bundle's own message and author are not trusted.
+            git -c core.hooksPath=/dev/null commit --no-verify -q -m 'Archive timestamped pregame observations'
+            # The base is chosen by the collect job, so check exactly what lands on main.
+            bash "$verify" observations origin/main HEAD
+            if git -c core.hooksPath=/dev/null push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 15))
+          done
+          echo '::error::Could not push the observation commit; the observations-commit artifact holds it for recovery.'
+          exit 1

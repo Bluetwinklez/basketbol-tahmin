@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.205206+00:00",
+  "event_id": "EN1_a44893d450e60fdbfac08131",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "aston villa fc",
+  "away": "leeds united fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T12:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:35:10.157523+00:00",
+    "probabilities": {
+      "home": 0.414447255007179,
+      "draw": 0.25726288594682156,
+      "away": 0.32828985904599967
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": 0.46089338081615416,
+      "elo": 0.1637938369969253,
+      "rest_home": 13.0,
+      "rest_away": 7.0,
+      "stage": 0.40789473684210525
+    },
+    "probabilities": {
+      "home": 0.4528706312463292,
+      "draw": 0.2669664589336205,
+      "away": 0.28016290982005027
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "bb8ef35004075f0fcbcdb3389d108cbfaec05c11e2d405f2588307d6ed159818"
+  },
+  "sha256": "6887b6bd83a4d910e49cabf5054f205a73bb494a7f3f8836736b270f2d456627"
+}

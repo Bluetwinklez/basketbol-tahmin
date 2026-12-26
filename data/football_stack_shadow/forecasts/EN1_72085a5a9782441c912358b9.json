@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.430251+00:00",
+  "event_id": "EN1_72085a5a9782441c912358b9",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "newcastle united fc",
+  "away": "nottingham forest fc",
+  "match_date": "2026-12-30",
+  "kickoff_utc": "2026-12-30T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-24T07:16:06.413991+00:00",
+    "probabilities": {
+      "home": 0.4743975461356104,
+      "draw": 0.2503359510148792,
+      "away": 0.27526650284951043
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-24",
+    "features": {
+      "pi": 0.5789366254995365,
+      "elo": 0.0972415318470594,
+      "rest_home": 4.0,
+      "rest_away": 3.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.5093050024580417,
+      "draw": 0.2573126630992766,
+      "away": 0.23338233444268178
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "662292d9859b01aad1bdbb2b7191489f66d43c0a4c002a02e9f5a8bb572966d6"
+  },
+  "sha256": "d76dbae8c7f5b1e97d6f990f9f37f1a23bf3ada9768f36b4dc7b21b7ea53e112"
+}

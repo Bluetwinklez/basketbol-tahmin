@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-11-29T15:47:09.407228+00:00",
+  "fixture": {
+    "event_id": "FR1_fe8dbd67926eb4b567b3b03c",
+    "league": "FR1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "es troyes ac",
+    "away": "olympique lyonnais",
+    "home_name": "ES Troyes AC",
+    "away_name": "Olympique Lyonnais",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/fr.1.json",
+    "captured_at_utc": "2026-11-29T15:47:04.807883+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-05",
+    "verified_start_utc": "2026-12-06T14:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401876377",
+      "league": "FR1",
+      "season_year": 2026,
+      "start_utc": "2026-12-06T14:00:00+00:00",
+      "captured_at": "2026-11-29T13:55:49.614104+00:00",
+      "home_name": "Troyes",
+      "away_name": "Lyon",
+      "provider_home_id": "170",
+      "provider_away_id": "167",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401876377",
+      "status": "scheduled",
+      "event_id": "FR1_fe8dbd67926eb4b567b3b03c",
+      "home": "es troyes ac",
+      "away": "olympique lyonnais"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "FR1",
+    "home": "es troyes ac",
+    "away": "olympique lyonnais",
+    "expected_home_goals": 1.0501405236602366,
+    "expected_away_goals": 1.5647566626927443,
+    "probabilities": {
+      "home": 0.2546647617142379,
+      "draw": 0.25282288155734867,
+      "away": 0.49251235672841337
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7354787715170422,
+      "2.5": 0.48530382184820553,
+      "3.5": 0.2672432311865257
+    },
+    "both_teams_score": 0.5141478354189258,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-11-29",
+    "training_games": 906,
+    "prior_team_games": {
+      "es troyes ac": 12,
+      "olympique lyonnais": 101
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "01c98dd528d59a14fa6a38bb8b707036e5fa7e0a514008d1ecbd1de3225ce15b",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-11-29T15:47:06.965473+00:00",
+    "information_cutoff_exclusive": "2026-11-29",
+    "teams": {
+      "es troyes ac": {
+        "prior_finals": 12,
+        "active_season_finals": 12,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "olympique lyonnais": {
+        "prior_finals": 445,
+        "active_season_finals": 11,
+        "last_final_date": "2026-11-21",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "94fab723492a0200a92646539200b91beafc7f746f031afbb9c20f54805b7cf2"
+}

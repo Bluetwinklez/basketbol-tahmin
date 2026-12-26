@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-11-30T19:42:32.964776+00:00",
+  "fixture": {
+    "event_id": "ES1_37faaae1960700e3313fb88a",
+    "league": "ES1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "getafe cf",
+    "away": "valencia cf",
+    "home_name": "Getafe CF",
+    "away_name": "Valencia CF",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json",
+    "captured_at_utc": "2026-11-30T19:37:14.295008+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-06",
+    "verified_start_utc": "2026-12-06T17:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401882782",
+      "league": "ES1",
+      "season_year": 2026,
+      "start_utc": "2026-12-06T17:30:00+00:00",
+      "captured_at": "2026-11-30T19:41:34.242426+00:00",
+      "home_name": "Getafe",
+      "away_name": "Valencia",
+      "provider_home_id": "2922",
+      "provider_away_id": "94",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401882782",
+      "status": "scheduled",
+      "event_id": "ES1_37faaae1960700e3313fb88a",
+      "home": "getafe cf",
+      "away": "valencia cf"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "ES1",
+    "home": "getafe cf",
+    "away": "valencia cf",
+    "expected_home_goals": 1.006640784564667,
+    "expected_away_goals": 0.9044955720556337,
+    "probabilities": {
+      "home": 0.36897439424174144,
+      "draw": 0.3165263026591269,
+      "away": 0.31449930309913177
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.5694073877639556,
+      "2.5": 0.2992869907936786,
+      "3.5": 0.1272080203554771
+    },
+    "both_teams_score": 0.3777216843538585,
+    "total_goals_80": [
+      0,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-11-30",
+    "training_games": 1129,
+    "prior_team_games": {
+      "getafe cf": 112,
+      "valencia cf": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "36d60c14d129652a2d21ada05a7dafc05d1b5f2ec993fde37fc2417e92b83d11",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-11-30T19:42:30.525827+00:00",
+    "information_cutoff_exclusive": "2026-11-30",
+    "teams": {
+      "getafe cf": {
+        "prior_finals": 506,
+        "active_season_finals": 13,
+        "last_final_date": "2026-11-22",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "valencia cf": {
+        "prior_finals": 545,
+        "active_season_finals": 14,
+        "last_final_date": "2026-11-29",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "5e7a6023bea5029a5e6d4b0ee88af8f5204f32ca235ae3e2a4ac4b10cbcc6465"
+}

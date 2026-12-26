@@ -1,0 +1,46 @@
+{
+  "timestamp_utc": "2026-12-26T13:39:10.907852+00:00",
+  "league": "UKR",
+  "games": 1483,
+  "teams": 23,
+  "seasons": {
+    "2016-17": 160,
+    "2017-18": 133,
+    "2018-19": 140,
+    "2020-21": 246,
+    "2021-22": 176,
+    "2022-23": 142,
+    "2023-24": 153,
+    "2024-25": 132,
+    "2025-26": 127,
+    "2026-27": 74
+  },
+  "sources": [
+    "https://widgets.baskethotel.com/widget-service/export/view/schedule_and_results?api=aaed6059969d182ff2a08e7d61458ce2d1a372c1&season_id=133338&lang=en&type=results_only",
+    "https://widgets.baskethotel.com/widget-service/export/view/schedule_and_results?api=aaed6059969d182ff2a08e7d61458ce2d1a372c1&season_id=133338&lang=en&type=schedule_only"
+  ],
+  "errors": [],
+  "gender": "Men",
+  "coverage": "Finished non-tied games with positive scores from public pages; not a completeness guarantee. Aggregate-leg ties and unplayed games excluded.",
+  "note": "Normalized numeric facts from public pages; no supported developer API contract. Nominal home/away, neutral venues not independently verified.",
+  "counts": [
+    {
+      "year": 2026,
+      "provider_season": "133338",
+      "export_type": "results_only",
+      "finals": 62,
+      "fixtures": 0
+    },
+    {
+      "year": 2026,
+      "provider_season": "133338",
+      "export_type": "schedule_only",
+      "finals": 0,
+      "fixtures": 28,
+      "undated_placeholders": 1
+    }
+  ],
+  "source": "https://fbu.ua/statistics/league-224/calendar",
+  "timezone": "Europe/Kyiv",
+  "limitations": "Only published result-only exports, no same-day finals. Wartime interruptions, neutral/bubble venues and historical publication times are not independently certified."
+}

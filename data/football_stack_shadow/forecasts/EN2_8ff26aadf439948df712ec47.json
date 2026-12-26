@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.744319+00:00",
+  "event_id": "EN2_8ff26aadf439948df712ec47",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "watford fc",
+  "away": "wolverhampton wanderers fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.920261+00:00",
+    "probabilities": {
+      "home": 0.24865084951983635,
+      "draw": 0.24926174180885047,
+      "away": 0.5020874086713132
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": -0.27181589891000724,
+      "elo": -0.4995764948651727,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.23708871256621078,
+      "draw": 0.2679573017207041,
+      "away": 0.4949539857130851
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "70372f8d419ce33a164d62d6c1e2462ce5f4a003876db0e046cf6a1e2639ca0d"
+  },
+  "sha256": "c348b5314fdb6ba6954167432de7fc750dab4240c1c528e021520410693100eb"
+}

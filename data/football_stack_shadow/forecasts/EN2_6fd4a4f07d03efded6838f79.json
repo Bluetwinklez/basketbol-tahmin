@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-25T18:44:39.342588+00:00",
+  "event_id": "EN2_6fd4a4f07d03efded6838f79",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "swansea city afc",
+  "away": "charlton athletic fc",
+  "match_date": "2027-01-01",
+  "kickoff_utc": "2027-01-01T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-25T18:38:45.152076+00:00",
+    "probabilities": {
+      "home": 0.5273118511591879,
+      "draw": 0.25203457088436754,
+      "away": 0.22065357795644475
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-25",
+    "features": {
+      "pi": 0.5455752051039238,
+      "elo": 0.2987833743554213,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.631578947368421
+    },
+    "probabilities": {
+      "home": 0.5554198353760442,
+      "draw": 0.2578719872231463,
+      "away": 0.18670817740080942
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "70302bf326652f965160581eee626b1c584063f5d34ad7c4d3d727e544019ef3",
+    "base_payload_sha256": "18e095baf894187d9a8e71222551bd82c33a3ef4d1fea53e20b665687d58ee4e"
+  },
+  "sha256": "b93d6eaf275f92aaf082301d3ad8ce9a2bdf469799a8085d4c89c86dfc56179b"
+}

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.630375+00:00",
+  "event_id": "EN2_ca2b00e1c42d889d1ddf75bb",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "queens park rangers fc",
+  "away": "bristol city fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:26:45.590458+00:00",
+    "probabilities": {
+      "home": 0.5358044424942214,
+      "draw": 0.24172976495443496,
+      "away": 0.22246579255134385
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": 0.36663630791311386,
+      "elo": 0.3268472875850652,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.5789473684210527
+    },
+    "probabilities": {
+      "home": 0.5444180978713749,
+      "draw": 0.2540316124630919,
+      "away": 0.2015502896655332
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "be3c4b2c199e5e5bb9dfd643f0ac08b55aae7464a23433499d0764c4d6e31153"
+  },
+  "sha256": "edd604174d2efc6f4c940f9ab34cbe821839a31c36a2e26aecf179d186dcd18f"
+}

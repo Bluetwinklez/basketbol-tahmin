@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-10-29T09:02:45.932261+00:00",
+  "first_test": 2021,
+  "python": "3.13.17 (main, Oct 22 2026, 14:06:04) [GCC 13.3.0]",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1"
+  },
+  "prediction_sha256": "97f226965c602469239838969297f7bf2429918fc4054f3566e40044b0d7fe21",
+  "dataset_sha256": "b47d00dbc49469d0511f23e1f2282a123e40302cca080aa3e6dcd85e619262b4",
+  "absence_leagues": [],
+  "box_leagues": [],
+  "base_features": [
+    "elo_diff",
+    "home",
+    "points_for_diff",
+    "points_against_diff",
+    "margin_diff",
+    "total_mean",
+    "rest_diff",
+    "back_to_back_diff",
+    "load7_diff",
+    "road_streak_diff",
+    "games_diff",
+    "europe_load_diff",
+    "rmarj_04",
+    "rtop_04",
+    "rmarj_12",
+    "rtop_12"
+  ],
+  "files": {
+    "parametreler.json": "e5ba16babfcbf1996e3eea7104fba9741c9758645b9688d98cbbc1c672fafc93",
+    "metrikler.csv": "b602613db75060222b1fa4b8404ed3ee8a61816e278d82a5c1a6e8da330f4529"
+  }
+}

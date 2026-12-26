@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.206364+00:00",
+  "event_id": "EN1_b1d558d18f25ea4ec2363a77",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "newcastle united fc",
+  "away": "manchester city fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T20:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:26:45.429066+00:00",
+    "probabilities": {
+      "home": 0.32322908902727404,
+      "draw": 0.23969624168630085,
+      "away": 0.43707466928642497
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": -0.27591604502258504,
+      "elo": -0.5218890488487368,
+      "rest_home": 7.0,
+      "rest_away": 7.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.27538688521229737,
+      "draw": 0.25201861820483407,
+      "away": 0.47259449658286845
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "cf29243094354dab1af4f12650d24a3798d7580e80ff3f657328dcb64c8907f8"
+  },
+  "sha256": "05ae5e4493ebfc9766c99aa2a432cbd7cbfbd36182ebec7aa514cf8e8a522447"
+}

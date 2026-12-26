@@ -1,0 +1,363 @@
+{
+  "spec": "asia-fixed-ensemble-research-v1",
+  "reference": "selected_policy",
+  "candidate": "ensemble",
+  "pooled": {
+    "reference": {
+      "n": 5486,
+      "accuracy": 0.6662413415967918,
+      "log_loss": 0.6086088266016515,
+      "brier": 0.21114187105863608
+    },
+    "candidate": {
+      "n": 5486,
+      "accuracy": 0.6620488516223113,
+      "log_loss": 0.6052954207586279,
+      "brier": 0.20961401947390537
+    },
+    "paired": {
+      "n": 5486,
+      "day_blocks": 1165,
+      "replicates": 1000,
+      "seed": 20261022,
+      "changes": {
+        "accuracy": {
+          "delta": -0.004192489974480496,
+          "day_block_95_interval": [
+            -0.010065863746802088,
+            0.0020541860895121494
+          ]
+        },
+        "log_loss": {
+          "delta": -0.0033134058430236034,
+          "day_block_95_interval": [
+            -0.005815233868957166,
+            -0.0009112052900420777
+          ]
+        },
+        "brier": {
+          "delta": -0.0015278515847307577,
+          "day_block_95_interval": [
+            -0.002608845096162812,
+            -0.00045107908783705106
+          ]
+        }
+      },
+      "interpretation": "Candidate minus reference. Higher accuracy / lower losses are better. Exploratory day-block percentile intervals; few blocks and repeated model searches limit inference."
+    },
+    "seasons": [
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25",
+      "2025-26",
+      "2026-27"
+    ]
+  },
+  "leagues": {
+    "KBL": {
+      "reference": {
+        "n": 1933,
+        "accuracy": 0.6166580444904294,
+        "log_loss": 0.6609941018800775,
+        "brier": 0.23418057361153238
+      },
+      "candidate": {
+        "n": 1933,
+        "accuracy": 0.6026901189860321,
+        "log_loss": 0.6576572411157036,
+        "brier": 0.2326039635626436
+      },
+      "paired": {
+        "n": 1933,
+        "day_blocks": 1028,
+        "replicates": 1000,
+        "seed": 20261022,
+        "changes": {
+          "accuracy": {
+            "delta": -0.01396792550439731,
+            "day_block_95_interval": [
+              -0.02665368222319059,
+              -0.0010506988855486959
+            ]
+          },
+          "log_loss": {
+            "delta": -0.0033368607643738117,
+            "day_block_95_interval": [
+              -0.008277277264422369,
+              0.0008568446657477565
+            ]
+          },
+          "brier": {
+            "delta": -0.0015766100488887964,
+            "day_block_95_interval": [
+              -0.0038161167578904553,
+              0.00030717655376340914
+            ]
+          }
+        },
+        "interpretation": "Candidate minus reference. Higher accuracy / lower losses are better. Exploratory day-block percentile intervals; few blocks and repeated model searches limit inference."
+      },
+      "seasons": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
+        "2025-26",
+        "2026-27"
+      ],
+      "selected": [
+        [
+          "2019-20",
+          "elo"
+        ],
+        [
+          "2020-21",
+          "score"
+        ],
+        [
+          "2021-22",
+          "elo"
+        ],
+        [
+          "2022-23",
+          "elo"
+        ],
+        [
+          "2023-24",
+          "elo"
+        ],
+        [
+          "2024-25",
+          "score"
+        ],
+        [
+          "2025-26",
+          "ensemble"
+        ],
+        [
+          "2026-27",
+          "elo"
+        ]
+      ]
+    },
+    "JP_B1": {
+      "reference": {
+        "n": 2219,
+        "accuracy": 0.6908517350157729,
+        "log_loss": 0.5833626572781285,
+        "brier": 0.1997140362233836
+      },
+      "candidate": {
+        "n": 2219,
+        "accuracy": 0.6872465074357819,
+        "log_loss": 0.5837465996534122,
+        "brier": 0.19978848694617501
+      },
+      "paired": {
+        "n": 2219,
+        "day_blocks": 220,
+        "replicates": 1000,
+        "seed": 20261022,
+        "changes": {
+          "accuracy": {
+            "delta": -0.003605227579990987,
+            "day_block_95_interval": [
+              -0.010177313940000082,
+              0.0030762528200525985
+            ]
+          },
+          "log_loss": {
+            "delta": 0.00038394237528370083,
+            "day_block_95_interval": [
+              -0.00240268922293681,
+              0.003094603556955146
+            ]
+          },
+          "brier": {
+            "delta": 7.445072279140612e-05,
+            "day_block_95_interval": [
+              -0.0010555524089429656,
+              0.001164275476167758
+            ]
+          }
+        },
+        "interpretation": "Candidate minus reference. Higher accuracy / lower losses are better. Exploratory day-block percentile intervals; few blocks and repeated model searches limit inference."
+      },
+      "seasons": [
+        "2023-24",
+        "2024-25",
+        "2025-26"
+      ],
+      "selected": [
+        [
+          "2023-24",
+          "score"
+        ],
+        [
+          "2024-25",
+          "logistic"
+        ],
+        [
+          "2025-26",
+          "ensemble"
+        ]
+      ]
+    },
+    "JP_B2": {
+      "reference": {
+        "n": 1260,
+        "accuracy": 0.7031746031746032,
+        "log_loss": 0.5699422756032104,
+        "brier": 0.19471558963191324
+      },
+      "candidate": {
+        "n": 1260,
+        "accuracy": 0.7095238095238096,
+        "log_loss": 0.5616965797653382,
+        "brier": 0.19104547607621822
+      },
+      "paired": {
+        "n": 1260,
+        "day_blocks": 262,
+        "replicates": 1000,
+        "seed": 20261022,
+        "changes": {
+          "accuracy": {
+            "delta": 0.006349206349206349,
+            "day_block_95_interval": [
+              -0.006261764990364798,
+              0.019683553507759993
+            ]
+          },
+          "log_loss": {
+            "delta": -0.00824569583787231,
+            "day_block_95_interval": [
+              -0.01331368330826336,
+              -0.0032717604065771386
+            ]
+          },
+          "brier": {
+            "delta": -0.0036701135556950174,
+            "day_block_95_interval": [
+              -0.005996579498870974,
+              -0.0015373187517129516
+            ]
+          }
+        },
+        "interpretation": "Candidate minus reference. Higher accuracy / lower losses are better. Exploratory day-block percentile intervals; few blocks and repeated model searches limit inference."
+      },
+      "seasons": [
+        "2023-24",
+        "2024-25",
+        "2025-26"
+      ],
+      "selected": [
+        [
+          "2023-24",
+          "elo"
+        ],
+        [
+          "2024-25",
+          "ensemble"
+        ],
+        [
+          "2025-26",
+          "elo"
+        ]
+      ]
+    },
+    "PBA_GOV": {
+      "reference": {
+        "n": 74,
+        "accuracy": 0.5945945945945946,
+        "log_loss": 0.6556408113818637,
+        "brier": 0.23170495298225113
+      },
+      "candidate": {
+        "n": 74,
+        "accuracy": 0.6486486486486487,
+        "log_loss": 0.6260518387828321,
+        "brier": 0.21987968753590925
+      },
+      "paired": {
+        "n": 74,
+        "day_blocks": 38,
+        "replicates": 1000,
+        "seed": 20261022,
+        "changes": {
+          "accuracy": {
+            "delta": 0.05405405405405406,
+            "day_block_95_interval": [
+              -0.0704476861167002,
+              0.17567567567567569
+            ]
+          },
+          "log_loss": {
+            "delta": -0.029588972599031482,
+            "day_block_95_interval": [
+              -0.09404884949087135,
+              0.040695851865359775
+            ]
+          },
+          "brier": {
+            "delta": -0.01182526544634192,
+            "day_block_95_interval": [
+              -0.042153812468862774,
+              0.020438432933822193
+            ]
+          }
+        },
+        "interpretation": "Candidate minus reference. Higher accuracy / lower losses are better. Exploratory day-block percentile intervals; few blocks and repeated model searches limit inference."
+      },
+      "seasons": [
+        "2024-25",
+        "2025-26"
+      ],
+      "selected": [
+        [
+          "2024-25",
+          "elo"
+        ],
+        [
+          "2025-26",
+          "elo"
+        ]
+      ]
+    }
+  },
+  "skipped": {
+    "PBA_COM": [
+      {
+        "season": "2025-26",
+        "reason": "Need 150 training and 50 previous-season calibration games"
+      }
+    ],
+    "PBA_PHI": [
+      {
+        "season": "2025-26",
+        "reason": "Need 150 training and 50 previous-season calibration games"
+      }
+    ]
+  },
+  "inputs": {
+    "data/asia/KBL.parquet": "85f3d053bf909dfbe6d5209d6cf03358a03ade7d92749c3465c1f1caa5f9e56a",
+    "data/asia/JP_B1.parquet": "f097b1d107a1b7a48445b030ba3164ea2fbf56562e9111d2779e3bda31e49cb7",
+    "data/asia/JP_B2.parquet": "95b727531f5f82cbf4537782a86fd8234db8862dd0ad0d054c9434b0901ac487",
+    "data/asia/PBA_GOV.parquet": "ce9bf13d723707cd24349ede41a443e2746fc8ef96f560093446c68e7ac8bdce",
+    "data/asia/PBA_COM.parquet": "e69325ce46706aaf79ed34327e525eb39769858e0a76c32e2a70314a4340c21c",
+    "data/asia/PBA_PHI.parquet": "6b86ee459c474989e9a4059650ed1aed201ada33e533a6dd2d9a0a4b8cad0ad9"
+  },
+  "prediction_code_sha256": "f2160ab43a90d5e0e223602694e8ced826d19d643709c44c9ac0b26ffb340531",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "note": "Research only, not a promotion. Retrospective walk-forward folds; historical publication times are unknown. Candidate minus reference; lower log loss and Brier are better. Day-block intervals are exploratory."
+}

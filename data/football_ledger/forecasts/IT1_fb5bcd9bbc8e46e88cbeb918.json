@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-11-30T19:42:33.094940+00:00",
+  "fixture": {
+    "event_id": "IT1_fb5bcd9bbc8e46e88cbeb918",
+    "league": "IT1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "ac milan",
+    "away": "parma calcio 1913",
+    "home_name": "AC Milan",
+    "away_name": "Parma Calcio 1913",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/it.1.json",
+    "captured_at_utc": "2026-11-30T19:37:14.295008+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-06",
+    "verified_start_utc": "2026-12-06T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401874995",
+      "league": "IT1",
+      "season_year": 2026,
+      "start_utc": "2026-12-06T19:45:00+00:00",
+      "captured_at": "2026-11-30T19:41:34.630300+00:00",
+      "home_name": "AC Milan",
+      "away_name": "Parma",
+      "provider_home_id": "103",
+      "provider_away_id": "115",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401874995",
+      "status": "scheduled",
+      "event_id": "IT1_fb5bcd9bbc8e46e88cbeb918",
+      "home": "ac milan",
+      "away": "parma calcio 1913"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "IT1",
+    "home": "ac milan",
+    "away": "parma calcio 1913",
+    "expected_home_goals": 1.9239620222411915,
+    "expected_away_goals": 0.759722148295422,
+    "probabilities": {
+      "home": 0.6487444361097232,
+      "draw": 0.2111462868845574,
+      "away": 0.14010927700571926
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.7483637749685702,
+      "2.5": 0.5023703002897413,
+      "3.5": 0.28231403560611695
+    },
+    "both_teams_score": 0.4544873823031584,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-11-30",
+    "training_games": 1128,
+    "prior_team_games": {
+      "ac milan": 112,
+      "parma calcio 1913": 88
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "36d60c14d129652a2d21ada05a7dafc05d1b5f2ec993fde37fc2417e92b83d11",
+  "source_code_sha256": "afbd65634ac2378b268dfb551a6dc0bc9f8f6383ad7bc5f641bd93dfc1093505",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-11-30T19:42:30.525827+00:00",
+    "information_cutoff_exclusive": "2026-11-30",
+    "teams": {
+      "ac milan": {
+        "prior_finals": 505,
+        "active_season_finals": 12,
+        "last_final_date": "2026-11-22",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "parma calcio 1913": {
+        "prior_finals": 202,
+        "active_season_finals": 13,
+        "last_final_date": "2026-11-28",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "d9d2d98eaee16285ac8fac2956ffd9993e4be2657f3096b84ee1c25da55a70aa"
+}

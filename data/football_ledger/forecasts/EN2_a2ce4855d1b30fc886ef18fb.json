@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-22T20:15:38.934925+00:00",
+  "fixture": {
+    "event_id": "EN2_a2ce4855d1b30fc886ef18fb",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "derby county fc",
+    "away": "sheffield united fc",
+    "home_name": "Derby County FC",
+    "away_name": "Sheffield United FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-22T20:15:34.063620+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-29",
+    "verified_start_utc": "2026-12-29T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879674",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2026-12-29T19:45:00+00:00",
+      "captured_at": "2026-12-22T18:18:05.533253+00:00",
+      "home_name": "Derby County",
+      "away_name": "Sheffield United",
+      "provider_home_id": "374",
+      "provider_away_id": "398",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879674",
+      "status": "scheduled",
+      "event_id": "EN2_a2ce4855d1b30fc886ef18fb",
+      "home": "derby county fc",
+      "away": "sheffield united fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "derby county fc",
+    "away": "sheffield united fc",
+    "expected_home_goals": 1.2342951359519632,
+    "expected_away_goals": 1.3714817246744333,
+    "probabilities": {
+      "home": 0.336499137791255,
+      "draw": 0.2628343645806716,
+      "away": 0.4006664976280734
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7337287140132044,
+      "2.5": 0.48301970564226077,
+      "3.5": 0.26525579472106264
+    },
+    "both_teams_score": 0.5290751916440188,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-22",
+    "training_games": 1669,
+    "prior_team_games": {
+      "derby county fc": 114,
+      "sheffield united fc": 117
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "788a4b17346a3faf215c42a86060ebaf25edb5ee55c00a4e202615ffe6e2becf",
+  "source_code_sha256": "d31edd6d93620711b64ef8e7100b885ea934e457aa778514e83baea065f35d8d",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-22T20:15:37.076785+00:00",
+    "information_cutoff_exclusive": "2026-12-22",
+    "teams": {
+      "derby county fc": {
+        "prior_finals": 206,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      },
+      "sheffield united fc": {
+        "prior_finals": 211,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-18",
+        "days_since_last_final": 4,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "643ce65cdb087c9c0e9d58093eeb939f1c16d751657a04348fdf428b071c51b0"
+}

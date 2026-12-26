@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-22T20:15:38.723571+00:00",
+  "fixture": {
+    "event_id": "EN1_7a40a9dd5786539688798839",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "everton fc",
+    "away": "manchester city fc",
+    "home_name": "Everton FC",
+    "away_name": "Manchester City FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-22T20:15:34.063620+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-29",
+    "verified_start_utc": "2026-12-29T20:15:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879192",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-29T20:15:00+00:00",
+      "captured_at": "2026-12-22T18:18:05.022113+00:00",
+      "home_name": "Everton",
+      "away_name": "Manchester City",
+      "provider_home_id": "368",
+      "provider_away_id": "382",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879192",
+      "status": "scheduled",
+      "event_id": "EN1_7a40a9dd5786539688798839",
+      "home": "everton fc",
+      "away": "manchester city fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "everton fc",
+    "away": "manchester city fc",
+    "expected_home_goals": 1.174477646904231,
+    "expected_away_goals": 1.6185880406992725,
+    "probabilities": {
+      "home": 0.27691292487567565,
+      "draw": 0.24614279351952278,
+      "away": 0.4769442816048016
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7677384349731806,
+      "2.5": 0.5288917115748435,
+      "3.5": 0.30652018233470324
+    },
+    "both_teams_score": 0.5540745482679462,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-22",
+    "training_games": 1128,
+    "prior_team_games": {
+      "everton fc": 113,
+      "manchester city fc": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "788a4b17346a3faf215c42a86060ebaf25edb5ee55c00a4e202615ffe6e2becf",
+  "source_code_sha256": "d31edd6d93620711b64ef8e7100b885ea934e457aa778514e83baea065f35d8d",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-22T20:15:37.076785+00:00",
+    "information_cutoff_exclusive": "2026-12-22",
+    "teams": {
+      "everton fc": {
+        "prior_finals": 631,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      },
+      "manchester city fc": {
+        "prior_finals": 244,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "fbc8091080358e40ed07825596df511731645d69ef43b2300d9a89afd02d267f"
+}

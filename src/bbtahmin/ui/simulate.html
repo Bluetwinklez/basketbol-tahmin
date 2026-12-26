@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="app-token" content="__CSRF_TOKEN__" />
+    <title>CourtSignal · Matchup Simulator</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/simulate.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/"
+        ><span class="brand-mark">◉</span
+        ><span>CourtSignal<small>SPORTS RESEARCH</small></span></a
+      >
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav" href="/"><span>▦</span> Basketball</a>
+      <a class="nav" href="/football"><span>⚽</span> Football</a>
+      <a class="nav" href="/performance"><span>◔</span> Live performance</a>
+      <a class="nav active" href="/simulate"><span>⚡</span> Simulator</a>
+      <div class="sidebar-bottom">
+        <span class="connection-dot"></span> Local workspace<small
+          >On-demand local simulations never write to ledgers.</small
+        >
+      </div>
+    </aside>
+    <main>
+      <nav class="sport-switch" aria-label="Sport">
+        <a href="/">Basketball</a>
+        <a href="/football">Football</a>
+        <a href="/performance">Performance</a>
+        <a href="/simulate" aria-current="page">Simulator</a>
+      </nav>
+      <header class="topbar">
+        <span>Research workspace <span class="slash">/</span> Matchup simulator</span>
+        <span>Read-only · Zero network</span>
+      </header>
+      <section class="heading">
+        <div>
+          <div class="eyebrow">ON-DEMAND · LOCAL ARCHIVE · READ-ONLY</div>
+          <h1>Matchup simulator.</h1>
+          <p>
+            Run the production model on any local-archive pairing without touching immutable forecast ledgers.
+          </p>
+        </div>
+      </section>
+      <p class="notice" id="sim-notice">
+        Simulations use local archives only and are never recorded as prospective forecasts.
+      </p>
+      <div id="sim-error" class="notice error" role="status" aria-live="polite" hidden></div>
+      <div class="sport-tabs" role="tablist" aria-label="Simulator sport">
+        <button id="sim-tab-basketball" type="button" class="sport-tab active" role="tab" data-sport="basketball" aria-selected="true">Basketball</button>
+        <button id="sim-tab-football" type="button" class="sport-tab" role="tab" data-sport="football" aria-selected="false">Football</button>
+      </div>
+      <form id="sim-form" class="sim-form" novalidate>
+        <div class="sim-grid">
+          <label>
+            League
+            <select id="sim-league" name="league"></select>
+          </label>
+          <label>
+            Home team
+            <select id="sim-home" name="home"></select>
+          </label>
+          <label>
+            Away team
+            <select id="sim-away" name="away"></select>
+          </label>
+          <label>
+            Date (UTC, optional)
+            <input id="sim-date" name="date" type="date" />
+          </label>
+          <label id="sim-variant-wrap" hidden>
+            Model variant
+            <select id="sim-variant" name="model_variant">
+              <option value="opponent">Opponent-adjusted (default)</option>
+              <option value="baseline">Baseline Poisson</option>
+              <option value="opponent_dc">Opponent + Dixon-Coles</option>
+              <option value="ensemble">Ensemble (research)</option>
+            </select>
+          </label>
+          <label id="sim-home-odds-wrap">
+            Home decimal odds (optional)
+            <input id="sim-home-odds" name="home_odds" type="number" min="1.01" max="1000" step="0.01" placeholder="e.g. 1.75" />
+          </label>
+          <label id="sim-away-odds-wrap">
+            Away decimal odds (optional)
+            <input id="sim-away-odds" name="away_odds" type="number" min="1.01" max="1000" step="0.01" placeholder="e.g. 2.15" />
+          </label>
+        </div>
+        <div class="sim-actions">
+          <button id="sim-swap" type="button" class="button secondary">Swap home / away</button>
+          <button id="sim-submit" type="submit" class="button primary">Run simulation</button>
+        </div>
+      </form>
+      <section id="sim-result" class="sim-result" hidden aria-live="polite">
+        <div class="section-heading">
+          <div>
+            <h2 id="sim-result-title">Simulation result</h2>
+            <p id="sim-result-meta" class="muted"></p>
+          </div>
+          <span class="neutral-pill">READ-ONLY SIMULATION</span>
+        </div>
+        <div id="sim-metrics" class="metrics"></div>
+        <div id="sim-details" class="sim-details"></div>
+      </section>
+      <footer>
+        Read-only research simulator. No external network calls, no ledger writes, and no betting advice.
+      </footer>
+    </main>
+  </body>
+</html>

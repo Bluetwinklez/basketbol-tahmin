@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-07T20:06:52.940802+00:00",
+  "fixture": {
+    "event_id": "EN1_c758d212cd2fd30cde385331",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "hull city afc",
+    "away": "tottenham hotspur fc",
+    "home_name": "Hull City AFC",
+    "away_name": "Tottenham Hotspur FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-07T20:01:54.875269+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-12",
+    "verified_start_utc": "2026-12-14T20:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879205",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-14T20:00:00+00:00",
+      "captured_at": "2026-12-07T20:06:16.498372+00:00",
+      "home_name": "Hull City",
+      "away_name": "Tottenham Hotspur",
+      "provider_home_id": "306",
+      "provider_away_id": "367",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879205",
+      "status": "scheduled",
+      "event_id": "EN1_c758d212cd2fd30cde385331",
+      "home": "hull city afc",
+      "away": "tottenham hotspur fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "hull city afc",
+    "away": "tottenham hotspur fc",
+    "expected_home_goals": 1.4437582231144124,
+    "expected_away_goals": 0.9306378451823832,
+    "probabilities": {
+      "home": 0.49009019651978614,
+      "draw": 0.266954147956908,
+      "away": 0.2429556555233058
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.6859426613915813,
+      "2.5": 0.4235877354021378,
+      "3.5": 0.21594290047959408
+    },
+    "both_teams_score": 0.4627295517218983,
+    "total_goals_80": [
+      1,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-07",
+    "training_games": 1130,
+    "prior_team_games": {
+      "hull city afc": 14,
+      "tottenham hotspur fc": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "5d0133ea794a8cb1b1cd4d346e96aa51201d34fe9b4fa5ed6face29993640a00",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-07T20:06:51.406185+00:00",
+    "information_cutoff_exclusive": "2026-12-07",
+    "teams": {
+      "hull city afc": {
+        "prior_finals": 14,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      },
+      "tottenham hotspur fc": {
+        "prior_finals": 242,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-06",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "550018cd3a3869814f379f22c28bf58e036bf8cceb98993cc6358dff504bb636"
+}

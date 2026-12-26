@@ -1,0 +1,358 @@
+{
+  "spec": "double-chance-pick-type-v1",
+  "protocol": "docs/double-chance-pick-type.md",
+  "criterion": {
+    "earlier_upper_bound_below": 0.77,
+    "confirm_hit_rate_below": 0.75
+  },
+  "sha256": {
+    "policy.json": "3b433c6af0ad8dcee4e3a8e94bc6a3c50cdebb3f3530e530b15cf26dff928b35",
+    "ABA.csv": "1675688368a0de5a64a5a65701c71013eb1fa17aabc87af3076ce9230c6dc8f2",
+    "ARG_LNB.csv": "df339189944c4165b094a704c0562c3c96dfe4320046f9657c7653b6ecebf799",
+    "BR1.csv": "97a1ff91aeb278c845a2ab9eb53549d1cc6500ccf9a747818d233798c9a4ce85",
+    "DE1.csv": "c3dfb6100ba927ed53bb620ae9f8ad14bd28dd21635f25c47fa7c1a8196c15f8",
+    "E.csv": "213fb704e187f4a21b3c559ce00555a4c12fe0fd3b12828a34a22f892d1c62df",
+    "ECW.csv": "8492054ab1ad18a1fdb9e6f1205a41e9a8015040a8cd67ec015a65e63d327ecb",
+    "EN1.csv": "648595cb70d7da25560e43dae3bc9fb53d498d391edc5a6f3508e7e3e33614b6",
+    "EN2.csv": "0242c123995acbfa7b4b59ec072e8dc2a88f0c65ad16dd657a551b931702acaf",
+    "ES1.csv": "3655cfe11c055299b6f220930bae340b2232c7009dea90e9665a304dc2a023fd",
+    "FEC.csv": "e077fb5525636dcc85b336247e87250f67af393e37ce4888ce90b21aeabde9b2",
+    "FR1.csv": "2680ffdbac595d23bd0aba7bda92e3a1993c89fae340f9ec89b5df9a757540fa",
+    "IT1.csv": "8b4fe391773e8773eac51a42e1dbcc1423f725b4ab0bcc328059cfbab3841159",
+    "JP_B1.csv": "13b1081ec64cb48c7734773ad7cf1dfe9cb8f4fe2a90cc99bd97cd868c744ab8",
+    "JP_B2.csv": "9c38df4a8dba17334f9adc39febc89f410618bb7afdae3a53bf97ba76c78f5ba",
+    "NBA.csv": "97786ded3be712419c3006933d8d35b9b0a374f33460d6d1c2276efd44ef0deb",
+    "NL1.csv": "e50447c7627494ebeb8b9de7db2ea17e40ec0d3edfe9ecea4d47a0b4cc04d9bb",
+    "PT1.csv": "79aaa7898a06434e7037844093e8283a594eb6361919c29e3c942701b9f7e0fd",
+    "TR1.csv": "c3f158180ac38f4ff1a312a44758001d2d4f00d7655b29e4ca81c189ce124b3d",
+    "TR_BSL.csv": "590f9df958cc4ccc51a71abc7e4299a4d39f5f02763d504c8f77ec196ea34317",
+    "UKR.csv": "49568b90847a25e2c8f4286b9513ca7cd9aaa0d64a03c43661a342f9e25a98a9",
+    "target_picks.json": "6d84beeaacdb7a45442cfdce41bf0b623612261378657d48dcddbc24f0b08190"
+  },
+  "classes": [
+    {
+      "pick": "12",
+      "band": "75%-80%",
+      "earlier": {
+        "n": 7251,
+        "hits": 5378,
+        "hit_rate": 0.7416908012687905,
+        "ci95": [
+          0.7314900171011784,
+          0.7516356335274093
+        ],
+        "mean_probability": 0.7659195649548552
+      },
+      "confirm": {
+        "n": 737,
+        "hits": 530,
+        "hit_rate": 0.7191316146540027,
+        "ci95": [
+          0.6856129922075551,
+          0.7503777263925706
+        ],
+        "mean_probability": 0.7660238990828875
+      },
+      "below_floor": true
+    },
+    {
+      "pick": "12",
+      "band": "80%-90%",
+      "earlier": {
+        "n": 210,
+        "hits": 166,
+        "hit_rate": 0.7904761904761904,
+        "ci95": [
+          0.730462994895143,
+          0.8400531279970828
+        ],
+        "mean_probability": 0.8098480410299561
+      },
+      "confirm": {
+        "n": 27,
+        "hits": 21,
+        "hit_rate": 0.7777777777777778,
+        "ci95": [
+          0.5924307113336742,
+          0.8939276054763996
+        ],
+        "mean_probability": 0.8109182584913628
+      },
+      "below_floor": false
+    },
+    {
+      "pick": "12",
+      "band": "90%-100%",
+      "earlier": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "confirm": {
+        "n": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "ci95": null,
+        "mean_probability": null
+      },
+      "below_floor": false
+    },
+    {
+      "pick": "1X",
+      "band": "75%-80%",
+      "earlier": {
+        "n": 3390,
+        "hits": 2667,
+        "hit_rate": 0.7867256637168142,
+        "ci95": [
+          0.7726162199322217,
+          0.8001860230681066
+        ],
+        "mean_probability": 0.7759576760799877
+      },
+      "confirm": {
+        "n": 286,
+        "hits": 231,
+        "hit_rate": 0.8076923076923077,
+        "ci95": [
+          0.7580592339862449,
+          0.849169285757301
+        ],
+        "mean_probability": 0.7767202068813424
+      },
+      "below_floor": false
+    },
+    {
+      "pick": "1X",
+      "band": "80%-90%",
+      "earlier": {
+        "n": 4871,
+        "hits": 4215,
+        "hit_rate": 0.8653253951960583,
+        "ci95": [
+          0.8554502128457409,
+          0.8746248121707614
+        ],
+        "mean_probability": 0.8411883074216366
+      },
+      "confirm": {
+        "n": 411,
+        "hits": 362,
+        "hit_rate": 0.8807785888077859,
+        "ci95": [
+          0.8458708603305147,
+          0.9086342484158298
+        ],
+        "mean_probability": 0.8377569184733854
+      },
+      "below_floor": false
+    },
+    {
+      "pick": "1X",
+      "band": "90%-100%",
+      "earlier": {
+        "n": 870,
+        "hits": 838,
+        "hit_rate": 0.9632183908045977,
+        "ci95": [
+          0.9485371581313813,
+          0.9738269525023135
+        ],
+        "mean_probability": 0.9235800969954543
+      },
+      "confirm": {
+        "n": 63,
+        "hits": 61,
+        "hit_rate": 0.9682539682539683,
+        "ci95": [
+          0.8914352295339257,
+          0.9912504724384196
+        ],
+        "mean_probability": 0.9198819924394966
+      },
+      "below_floor": false
+    },
+    {
+      "pick": "X2",
+      "band": "75%-80%",
+      "earlier": {
+        "n": 886,
+        "hits": 711,
+        "hit_rate": 0.8024830699774267,
+        "ci95": [
+          0.7749862309982224,
+          0.8273682611271055
+        ],
+        "mean_probability": 0.7754327067193311
+      },
+      "confirm": {
+        "n": 86,
+        "hits": 70,
+        "hit_rate": 0.813953488372093,
+        "ci95": [
+          0.7189498897582024,
+          0.8821089165972619
+        ],
+        "mean_probability": 0.7754378574017537
+      },
+      "below_floor": false
+    },
+    {
+      "pick": "X2",
+      "band": "80%-90%",
+      "earlier": {
+        "n": 1042,
+        "hits": 910,
+        "hit_rate": 0.8733205374280231,
+        "ci95": [
+          0.8517443614827254,
+          0.8921542413488015
+        ],
+        "mean_probability": 0.8370151714136425
+      },
+      "confirm": {
+        "n": 100,
+        "hits": 94,
+        "hit_rate": 0.94,
+        "ci95": [
+          0.8752318455410406,
+          0.9722138760368118
+        ],
+        "mean_probability": 0.8389003511446579
+      },
+      "below_floor": false
+    },
+    {
+      "pick": "X2",
+      "band": "90%-100%",
+      "earlier": {
+        "n": 53,
+        "hits": 48,
+        "hit_rate": 0.9056603773584906,
+        "ci95": [
+          0.7974627262370373,
+          0.9590273585027496
+        ],
+        "mean_probability": 0.9147468375505409
+      },
+      "confirm": {
+        "n": 7,
+        "hits": 6,
+        "hit_rate": 0.8571428571428571,
+        "ci95": [
+          0.4868721707256811,
+          0.9743203756552565
+        ],
+        "mean_probability": 0.9154062383456826
+      },
+      "below_floor": false
+    }
+  ],
+  "other_markets": {
+    "earlier": {
+      "n": 7004,
+      "hits": 5874,
+      "hit_rate": 0.8386636207881211,
+      "ci95": [
+        0.829863738575295,
+        0.8470922153909265
+      ],
+      "mean_probability": 0.833944767951666
+    },
+    "confirm": {
+      "n": 1183,
+      "hits": 972,
+      "hit_rate": 0.8216398985629755,
+      "ci95": [
+        0.7987948056374848,
+        0.8424028828525753
+      ],
+      "mean_probability": 0.8299307445084602
+    }
+  },
+  "list_total": {
+    "earlier": {
+      "n": 25577,
+      "hits": 20807,
+      "hit_rate": 0.8135043202877585,
+      "ci95": [
+        0.8086838603073643,
+        0.8182306227762319
+      ],
+      "mean_probability": 0.8094703925300829,
+      "picks_per_week": 36.85446685878963
+    },
+    "confirm": {
+      "n": 2900,
+      "hits": 2347,
+      "hit_rate": 0.8093103448275862,
+      "ci95": [
+        0.7946069317650288,
+        0.8231953916195882
+      ],
+      "mean_probability": 0.8102278103657287,
+      "picks_per_week": 50.0
+    }
+  },
+  "without_failing_classes_retrospective_selected_on_same_data": {
+    "earlier": {
+      "n": 18326,
+      "hits": 15429,
+      "hit_rate": 0.8419185856160646,
+      "ci95": [
+        0.8365651014751555,
+        0.8471287552422656
+      ],
+      "mean_probability": 0.8267020334090515,
+      "picks_per_week": 26.40634005763689
+    },
+    "confirm": {
+      "n": 2163,
+      "hits": 1817,
+      "hit_rate": 0.8400369856680536,
+      "ci95": [
+        0.8239878534141646,
+        0.8548804569607872
+      ],
+      "mean_probability": 0.825289429697885,
+      "picks_per_week": 37.293103448275865
+    },
+    "removed_games_with_another_qualifying_market": 5
+  },
+  "weeks_with_a_pick": {
+    "earlier": 694,
+    "confirm": 58
+  },
+  "live_reported_only": {
+    "generated_at_utc": "2026-12-25T14:20:15.276408+00:00",
+    "settled_since_registration": {
+      "registered_at_utc": "2026-12-24T00:00:00+00:00",
+      "n": 0,
+      "hits": 0
+    },
+    "upcoming_picks": 59,
+    "upcoming_by_class": {
+      "12 75%-80%": 15,
+      "12 80%-90%": 0,
+      "12 90%-100%": 0,
+      "1X 75%-80%": 4,
+      "1X 80%-90%": 4,
+      "1X 90%-100%": 0,
+      "X2 75%-80%": 3,
+      "X2 80%-90%": 1,
+      "X2 90%-100%": 0
+    },
+    "retrospective_record_not_split_by_type": {
+      "n": 413,
+      "hits": 339,
+      "hit_rate": 0.8208232445520581,
+      "ci95": [
+        0.7809328295226086,
+        0.8548004796106146
+      ],
+      "mean_probability": 0.8087543092808045
+    }
+  }
+}

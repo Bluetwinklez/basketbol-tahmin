@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-25T18:44:39.339789+00:00",
+  "event_id": "EN2_5b6577862deaeae89595e6b7",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "west bromwich albion fc",
+  "away": "stoke city fc",
+  "match_date": "2027-01-01",
+  "kickoff_utc": "2027-01-01T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-25T18:38:45.125251+00:00",
+    "probabilities": {
+      "home": 0.47631448454576214,
+      "draw": 0.27571020295089466,
+      "away": 0.24797531250334315
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-25",
+    "features": {
+      "pi": 0.5915910033519256,
+      "elo": 0.1687704692918286,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.631578947368421
+    },
+    "probabilities": {
+      "home": 0.5104693874163876,
+      "draw": 0.27911724656255793,
+      "away": 0.2104133660210546
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "70302bf326652f965160581eee626b1c584063f5d34ad7c4d3d727e544019ef3",
+    "base_payload_sha256": "2b7d8a63b2f0b513055c226442caa379337cff14cf9e738e93bb9356dea88288"
+  },
+  "sha256": "e2347bda0c9c14a1d55e8d03d5d03b56ea0ff0e60e9a7faaf1de1af98c79ab26"
+}

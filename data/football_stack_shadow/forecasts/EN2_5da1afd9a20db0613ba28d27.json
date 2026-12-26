@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.742116+00:00",
+  "event_id": "EN2_5da1afd9a20db0613ba28d27",
+  "league": "EN2",
+  "season": "2026-27",
+  "home": "norwich city fc",
+  "away": "charlton athletic fc",
+  "match_date": "2026-12-29",
+  "kickoff_utc": "2026-12-29T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-22T20:15:38.891049+00:00",
+    "probabilities": {
+      "home": 0.5845240407685328,
+      "draw": 0.2242756045319327,
+      "away": 0.19120035469953447
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-22",
+    "features": {
+      "pi": 0.6075106863536994,
+      "elo": 0.433515302663026,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.6052631578947368
+    },
+    "probabilities": {
+      "home": 0.609390191787036,
+      "draw": 0.2325696759284342,
+      "away": 0.1580401322845297
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "eb37b1cfdd80f568c702f1924e89426e379ce8a0fc8595be543398b0592a39ae"
+  },
+  "sha256": "8a9257ae78208886d1ae6e297bd7822217b8f5cabe0ae08bd799bdf043895567"
+}

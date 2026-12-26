@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-13T19:42:50.102762+00:00",
+  "fixture": {
+    "event_id": "NL1_a1bbc4008d9fa6c5bc246fe4",
+    "league": "NL1",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "psv",
+    "away": "pec zwolle",
+    "home_name": "PSV",
+    "away_name": "PEC Zwolle",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2026-27/nl.1.json",
+    "captured_at_utc": "2026-12-13T19:33:18.246090+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-20",
+    "verified_start_utc": "2026-12-20T19:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401875505",
+      "league": "NL1",
+      "season_year": 2026,
+      "start_utc": "2026-12-20T19:00:00+00:00",
+      "captured_at": "2026-12-13T19:41:45.242187+00:00",
+      "home_name": "PSV Eindhoven",
+      "away_name": "PEC Zwolle",
+      "provider_home_id": "148",
+      "provider_away_id": "2565",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401875505",
+      "status": "scheduled",
+      "event_id": "NL1_a1bbc4008d9fa6c5bc246fe4",
+      "home": "psv",
+      "away": "pec zwolle"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "NL1",
+    "home": "psv",
+    "away": "pec zwolle",
+    "expected_home_goals": 3.0695570901084968,
+    "expected_away_goals": 0.98122189968044,
+    "probabilities": {
+      "home": 0.7874718818182999,
+      "draw": 0.12535070578806973,
+      "away": 0.08717741239363051
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      3,
+      0
+    ],
+    "over": {
+      "1.5": 0.9120719579509318,
+      "2.5": 0.7692430422664716,
+      "3.5": 0.576386918670156
+    },
+    "both_teams_score": 0.5961143018697925,
+    "total_goals_80": [
+      2,
+      7
+    ],
+    "training_cutoff_exclusive": "2026-12-13",
+    "training_games": 919,
+    "prior_team_games": {
+      "psv": 102,
+      "pec zwolle": 103
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "eadf5734dc8e899d06541805407440f8713f43cfcd9171c46e12b69865f321a7",
+  "source_code_sha256": "c4c47cdc1502325964388683a0a2474f4e6949380f7444f7b4b222465f558fac",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-13T19:42:47.383673+00:00",
+    "information_cutoff_exclusive": "2026-12-13",
+    "teams": {
+      "psv": {
+        "prior_finals": 117,
+        "active_season_finals": 15,
+        "last_final_date": "2026-12-05",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "pec zwolle": {
+        "prior_finals": 246,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "ccb8f59d426ef56a09f2a1c366c9fd89ebb21144a99475750cf491d45d451c13"
+}

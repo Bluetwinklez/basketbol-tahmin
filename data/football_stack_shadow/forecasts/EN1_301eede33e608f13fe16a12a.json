@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-24T07:23:18.193979+00:00",
+  "event_id": "EN1_301eede33e608f13fe16a12a",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "fulham fc",
+  "away": "brighton & hove albion fc",
+  "match_date": "2026-12-26",
+  "kickoff_utc": "2026-12-26T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-20T10:35:10.105287+00:00",
+    "probabilities": {
+      "home": 0.2740938875657828,
+      "draw": 0.27453433103914854,
+      "away": 0.4513717813950686
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-20",
+    "features": {
+      "pi": -0.3893551585581194,
+      "elo": -0.4048899570388351,
+      "rest_home": 7.0,
+      "rest_away": 6.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.2594220214395154,
+      "draw": 0.27821929376907867,
+      "away": 0.4623586847914059
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "ee581c2d0868ca133d495c09e2cbdada46bb3a8800245763794d3d5149bbb627",
+    "base_payload_sha256": "44df4ea0ef47e9e5c8dc6b83c1a932e4dcdbeb0573cc200aac12ee8b19010a6f"
+  },
+  "sha256": "fc347354bf4e2286fca85ad5ae1cf1bd609d1b16150f7fdd90730e6f3c364e64"
+}

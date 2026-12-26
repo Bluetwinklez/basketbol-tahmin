@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-22T20:15:38.920261+00:00",
+  "fixture": {
+    "event_id": "EN2_8ff26aadf439948df712ec47",
+    "league": "EN2",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "watford fc",
+    "away": "wolverhampton wanderers fc",
+    "home_name": "Watford FC",
+    "away_name": "Wolverhampton Wanderers FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.2.json",
+    "captured_at_utc": "2026-12-22T20:15:34.063620+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-29",
+    "verified_start_utc": "2026-12-29T19:45:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879668",
+      "league": "EN2",
+      "season_year": 2026,
+      "start_utc": "2026-12-29T19:45:00+00:00",
+      "captured_at": "2026-12-22T18:18:05.533253+00:00",
+      "home_name": "Watford",
+      "away_name": "Wolverhampton Wanderers",
+      "provider_home_id": "395",
+      "provider_away_id": "380",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879668",
+      "status": "scheduled",
+      "event_id": "EN2_8ff26aadf439948df712ec47",
+      "home": "watford fc",
+      "away": "wolverhampton wanderers fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN2",
+    "home": "watford fc",
+    "away": "wolverhampton wanderers fc",
+    "expected_home_goals": 1.050299539649314,
+    "expected_away_goals": 1.6030489173636426,
+    "probabilities": {
+      "home": 0.24865084951983635,
+      "draw": 0.24926174180885047,
+      "away": 0.5020874086713132
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7427493363477703,
+      "2.5": 0.4948793243675944,
+      "3.5": 0.2756508197584669
+    },
+    "both_teams_score": 0.5193002019206032,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-22",
+    "training_games": 1669,
+    "prior_team_games": {
+      "watford fc": 138,
+      "wolverhampton wanderers fc": 22
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "788a4b17346a3faf215c42a86060ebaf25edb5ee55c00a4e202615ffe6e2becf",
+  "source_code_sha256": "d31edd6d93620711b64ef8e7100b885ea934e457aa778514e83baea065f35d8d",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-22T20:15:37.076785+00:00",
+    "information_cutoff_exclusive": "2026-12-22",
+    "teams": {
+      "watford fc": {
+        "prior_finals": 482,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      },
+      "wolverhampton wanderers fc": {
+        "prior_finals": 22,
+        "active_season_finals": 22,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 3,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "70372f8d419ce33a164d62d6c1e2462ce5f4a003876db0e046cf6a1e2639ca0d"
+}
