@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-25T18:44:34.243458+00:00",
-  "collection_checked_at_utc": "2026-12-25T18:38:40.847462+00:00",
+  "checked_at_utc": "2026-12-26T13:42:36.207964+00:00",
+  "collection_checked_at_utc": "2026-12-26T13:36:23.906201+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -19255,6 +19255,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN1_d57850a97bb64e018378bcb4",
+        "league": "EN1",
+        "season": "2026-27",
+        "date": "2027-01-01",
+        "home": "leeds united fc",
+        "away": "everton fc",
+        "home_name": "Leeds United FC",
+        "away_name": "Everton FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+        "captured_at_utc": "2026-12-26T13:36:23.906201+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-01",
+        "verified_start_utc": "2027-01-01T20:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401879182",
+          "league": "EN1",
+          "season_year": 2026,
+          "start_utc": "2027-01-01T20:00:00+00:00",
+          "captured_at": "2026-12-25T18:43:55.956308+00:00",
+          "home_name": "Leeds United",
+          "away_name": "Everton",
+          "provider_home_id": "357",
+          "provider_away_id": "368",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401879182",
+          "status": "scheduled",
+          "event_id": "EN1_d57850a97bb64e018378bcb4",
+          "home": "leeds united fc",
+          "away": "everton fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN1",
+        "home": "leeds united fc",
+        "away": "everton fc",
+        "expected_home_goals": 1.4804940984680701,
+        "expected_away_goals": 0.8755121310831898,
+        "probabilities": {
+          "home": 0.5136372576518667,
+          "draw": 0.26371638048179263,
+          "away": 0.22264636186634063
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          0
+        ],
+        "over": {
+          "1.5": 0.6818570868401389,
+          "2.5": 0.41875616582008285,
+          "3.5": 0.2121336961787742
+        },
+        "both_teams_score": 0.4506242428362355,
+        "total_goals_80": [
+          1,
+          4
+        ],
+        "training_cutoff_exclusive": "2026-12-26",
+        "training_games": 1116,
+        "prior_team_games": {
+          "leeds united fc": 54,
+          "everton fc": 112
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-26T13:36:28.121529+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -90459,68 +90556,60 @@
       "reason": "Insufficient history (current coverage): chelsea fc: 1 unresolved past fixtures; refresh/review required"
     },
     {
-      "event_id": "EN1_d57850a97bb64e018378bcb4",
+      "event_id": "EN1_1e10d4ff74a58c2f9da05d6e",
       "reason": "Fresh independent future scheduled fixture required"
     },
     {
-      "event_id": "EN1_1e10d4ff74a58c2f9da05d6e",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
       "event_id": "EN1_5cbab82fd4c490e40800f674",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_65f93e0800d57dcd7cbf6c24",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_6817d98f724ca3115434e8c2",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_c6dad12fdc690ea446abdefd",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "EN1_d637cfe1c31fd8c90323f4cc",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_df4a3dadfc63baf90783fad7",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_01965f9932b1ad087dbf2bcd",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_44326b1f0e86ab21392ac9bf",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_49bc2c1aabe70838203bef1b",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_5010b3a3f6f45b08dae5dbd1",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_55a3c90326031308db2de8ca",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_618e649203744178955ebad0",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_c8718ba957e00cb0516ac7c5",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "FR1_f6806ffbcf452fcae81573af",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_1cf524d2433be99859affabd",
@@ -90613,9 +90702,13 @@
     {
       "event_id": "IT1_f6f2b189a8796a024f1993a3",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_d637cfe1c31fd8c90323f4cc.json",
+      "reason": "Forecast was recorded after requested clock"
     }
   ],
-  "pending": 77,
+  "pending": 78,
   "requested_model_variant": "opponent",
   "publisher_performance": {
     "games": 666,

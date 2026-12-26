@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-26T13:36:28.121529+00:00",
+  "fixture": {
+    "event_id": "EN1_d57850a97bb64e018378bcb4",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2027-01-01",
+    "home": "leeds united fc",
+    "away": "everton fc",
+    "home_name": "Leeds United FC",
+    "away_name": "Everton FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-26T13:36:23.906201+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-01",
+    "verified_start_utc": "2027-01-01T20:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879182",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2027-01-01T20:00:00+00:00",
+      "captured_at": "2026-12-25T18:43:55.956308+00:00",
+      "home_name": "Leeds United",
+      "away_name": "Everton",
+      "provider_home_id": "357",
+      "provider_away_id": "368",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879182",
+      "status": "scheduled",
+      "event_id": "EN1_d57850a97bb64e018378bcb4",
+      "home": "leeds united fc",
+      "away": "everton fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "leeds united fc",
+    "away": "everton fc",
+    "expected_home_goals": 1.4804940984680701,
+    "expected_away_goals": 0.8755121310831898,
+    "probabilities": {
+      "home": 0.5136372576518667,
+      "draw": 0.26371638048179263,
+      "away": 0.22264636186634063
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.6818570868401389,
+      "2.5": 0.41875616582008285,
+      "3.5": 0.2121336961787742
+    },
+    "both_teams_score": 0.4506242428362355,
+    "total_goals_80": [
+      1,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-26",
+    "training_games": 1116,
+    "prior_team_games": {
+      "leeds united fc": 54,
+      "everton fc": 112
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "dfe7e9da4adb9bba74bfabc6fa67a10c920ddf39db74d286d08b81faf85befaa",
+  "source_code_sha256": "74c623d099d457d8c525c89aa3bbd4f503985bd20f4c1e199a73dd6ca84f1a01",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-26T13:36:26.580309+00:00",
+    "information_cutoff_exclusive": "2026-12-26",
+    "teams": {
+      "leeds united fc": {
+        "prior_finals": 168,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 7,
+        "unresolved_past_fixture_ids": []
+      },
+      "everton fc": {
+        "prior_finals": 624,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 6,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "f5dfee65fb1ba3bf596e2f6daecd3d9c4e3569af73fb723b7d0aa15b1c873136"
+}

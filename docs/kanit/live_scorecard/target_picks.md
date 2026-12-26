@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 25 Dec 2026 21:44 (Istanbul). 215 upcoming frozen forecasts checked, 67 picks.
+Generated 26 Dec 2026 16:42 (Istanbul). 202 upcoming frozen forecasts checked, 62 picks.
 
-By probability band: 75%–80%: 45, 80%–90%: 19, 90%–100%: 3.
+By probability band: 75%–80%: 44, 80%–90%: 16, 90%–100%: 2.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -48,15 +48,6 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Sat 26 Dec 07:05 | JP_B1 | Shinshu Brave Warriors – Nagasaki Velca | Winner: Nagasaki Velca | 76.7% | 80.3% [75.0%, 84.7%] | 254 |
-| Sat 26 Dec 07:05 | JP_B2 | Niigata Albirex BB – Tokyo Hachioji Bee Trains | Winner: Niigata Albirex BB | 76.4% | 88.2% [81.2%, 92.9%] | 119 |
-| Sat 26 Dec 07:10 | JP_B1 | Shimane Susanoo Magic – Saga Ballooners | Winner: Shimane Susanoo Magic | 77.0% | 80.3% [75.0%, 84.7%] | 254 |
-| Sat 26 Dec 08:05 | JP_B1 | Altiri Chiba – Alvark Tokyo | Winner: Alvark Tokyo | 89.1% | 80.3% [75.0%, 84.7%] | 254 |
-| Sat 26 Dec 08:05 | JP_B1 | Nagoya Diamond Dolphins – Osaka Evessa | Winner: Nagoya Diamond Dolphins | 92.1% | 80.3% [75.0%, 84.7%] | 254 |
-| Sat 26 Dec 09:05 | JP_B1 | Yokohama B-Corsairs – Sendai 89ers | Winner: Sendai 89ers | 87.6% | 80.3% [75.0%, 84.7%] | 254 |
-| Sat 26 Dec 09:05 | JP_B2 | Fukushima Firebonds – Koshigaya Alphas | Winner: Koshigaya Alphas | 81.0% | 88.2% [81.2%, 92.9%] | 119 |
-| Sat 26 Dec 13:00 | TR_BSL | Yukatel Denizli Basket – Fenerbahçe Tarfin | Winner: Fenerbahçe Tarfin | 77.4% | 84.8% [77.0%, 90.3%] | 112 |
-| Sat 26 Dec 15:30 | EN2 | Bolton Wanderers FC – Burnley FC | Double chance: 12 | 77.9% | 78.5% [71.9%, 83.8%] | 181 |
 | Sat 26 Dec 18:00 | ABA | U-BT Cluj-Napoca – Partizan Mozzart Bet | Winner: Partizan Mozzart Bet | 79.9% | 84.8% [77.0%, 90.3%] | 112 |
 | Sat 26 Dec 18:00 | EN1 | Ipswich Town FC – Brentford FC | Double chance: 12 | 78.2% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 26 Dec 18:00 | EN2 | West Ham United FC – Norwich City FC | Double chance: 12 | 78.0% | 78.5% [71.9%, 83.8%] | 181 |
@@ -115,7 +106,14 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Fri 01 Jan 18:00 | EN2 | Bristol City FC – West Ham United FC | Double chance: 12 | 76.7% | 78.5% [71.9%, 83.8%] | 181 |
 | Fri 01 Jan 18:00 | EN2 | Wrexham AFC – Bolton Wanderers FC | Double chance: 12 | 77.0% | 78.5% [71.9%, 83.8%] | 181 |
 | Fri 01 Jan 20:30 | EN2 | Burnley FC – Sheffield United FC | Double chance: 12 | 75.8% | 78.5% [71.9%, 83.8%] | 181 |
+| Fri 01 Jan 23:00 | EN1 | Leeds United FC – Everton FC | Double chance: 1X | 77.7% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 01:00 | NBA | Washington Wizards – San Antonio Spurs | Winner: San Antonio Spurs | 77.7% | 82.7% [77.5%, 86.8%] | 254 |
+| Sat 02 Jan 05:30 | NBA | Utah Jazz – Boston Celtics | Winner: Boston Celtics | 76.0% | 82.7% [77.5%, 86.8%] | 254 |
+| Sat 02 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 79.9% | 80.3% [75.0%, 84.7%] | 254 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
+
+Withheld: 1 qualifying forecasts whose fixture the latest schedule check does not confirm.
+- EN1: Brighton & Hove Albion FC – Manchester United FC
 
 Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.

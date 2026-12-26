@@ -1,85 +1,35 @@
 {
   "spec": "market-comparison-report-v1",
-  "checked_at_utc": "2026-12-25T18:44:50.588179+00:00",
+  "checked_at_utc": "2026-12-26T13:42:52.278134+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model_weight": 0.1,
   "primary_games": 500,
   "sports": {
     "basketball": {
-      "settled": 24,
+      "settled": 55,
       "priced": {
-        "games": 14,
-        "dates": 2,
-        "prices_captured_after_forecast": 14,
+        "games": 22,
+        "dates": 3,
+        "prices_captured_after_forecast": 22,
         "leagues": {
-          "KBL": 5,
-          "NBA": 9
+          "JP_B2": 1,
+          "KBL": 7,
+          "NBA": 14
         },
         "log_loss": {
-          "model": 0.8175733572399151,
-          "blend": 0.7633877779069416
+          "model": 0.7355904961043677,
+          "blend": 0.6896354944075234
         },
         "blend_minus_model": {
-          "delta": -0.054185579332973535,
+          "delta": -0.04595500169684423,
           "ci95": [
-            -0.06582968445101421,
-            -0.05100991430078061
+            -0.13010596334248622,
+            0.0661469600065863
           ]
         }
       },
       "coverage": {
-        "JP_B1": {
-          "games": 2,
-          "in_bulletin": 2,
-          "matched": 0,
-          "recent": {
-            "games": 2,
-            "in_bulletin": 2,
-            "matched": 0
-          },
-          "reasons": {
-            "unresolved_team": 2
-          }
-        },
-        "JP_B2": {
-          "games": 1,
-          "in_bulletin": 1,
-          "matched": 0,
-          "recent": {
-            "games": 1,
-            "in_bulletin": 1,
-            "matched": 0
-          },
-          "reasons": {
-            "unresolved_team": 1
-          }
-        },
-        "KBL": {
-          "games": 5,
-          "in_bulletin": 5,
-          "matched": 5,
-          "recent": {
-            "games": 5,
-            "in_bulletin": 5,
-            "matched": 5
-          },
-          "reasons": {}
-        },
-        "NBA": {
-          "games": 15,
-          "in_bulletin": 12,
-          "matched": 9,
-          "recent": {
-            "games": 15,
-            "in_bulletin": 12,
-            "matched": 9
-          },
-          "reasons": {
-            "incomplete_price": 3,
-            "no_bulletin_event": 3
-          }
-        },
-        "TR_BSL": {
+        "ABA": {
           "games": 1,
           "in_bulletin": 1,
           "matched": 0,
@@ -90,6 +40,71 @@
           },
           "reasons": {
             "incomplete_price": 1
+          }
+        },
+        "JP_B1": {
+          "games": 13,
+          "in_bulletin": 13,
+          "matched": 0,
+          "recent": {
+            "games": 13,
+            "in_bulletin": 13,
+            "matched": 0
+          },
+          "reasons": {
+            "unresolved_team": 13
+          }
+        },
+        "JP_B2": {
+          "games": 12,
+          "in_bulletin": 12,
+          "matched": 1,
+          "recent": {
+            "games": 12,
+            "in_bulletin": 12,
+            "matched": 1
+          },
+          "reasons": {
+            "unresolved_team": 11
+          }
+        },
+        "KBL": {
+          "games": 7,
+          "in_bulletin": 7,
+          "matched": 7,
+          "recent": {
+            "games": 7,
+            "in_bulletin": 7,
+            "matched": 7
+          },
+          "reasons": {}
+        },
+        "NBA": {
+          "games": 20,
+          "in_bulletin": 17,
+          "matched": 14,
+          "recent": {
+            "games": 20,
+            "in_bulletin": 17,
+            "matched": 14
+          },
+          "reasons": {
+            "incomplete_price": 3,
+            "no_bulletin_event": 3
+          }
+        },
+        "TR_BSL": {
+          "games": 2,
+          "in_bulletin": 1,
+          "matched": 0,
+          "recent": {
+            "games": 2,
+            "in_bulletin": 1,
+            "matched": 0
+          },
+          "reasons": {
+            "incomplete_price": 1,
+            "no_bulletin_event": 1
           }
         }
       },
