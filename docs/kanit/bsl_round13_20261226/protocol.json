@@ -1,0 +1,53 @@
+{
+  "cohort": "remaining three round-13 plus all matches in official BSL 2026/27 regular-season rounds 14\u201317; fixed 35, no replacements or filtering; if postponed, wait; if data absent, count uncovered and do not claim complete",
+  "comparison": "earliest checksum-verified pretip production reference and every frozen score/logistic/elo/ensemble component on the exact same fixtures; no tuning/reselection; report Accuracy/Brier/Log Loss and paired uncertainty; small sample cannot alone justify promotion. No main edits.",
+  "created_utc": "2026-12-26T22:48:28.671087+00:00",
+  "round13": [
+    {
+      "away": "TR_BSL_20",
+      "components": {
+        "elo": 0.5079495233071604,
+        "ensemble": 0.5068228492388984,
+        "logistic": 0.5278140404890596,
+        "score": 0.4847049839204752
+      },
+      "event_id": "TR_BSL_BID2026_1518215",
+      "forecast_sha256": "1a8c3ffe1eb9f3a524899f2d6412cf33e1a9ab60dd061be241c1c59a067a5c5b",
+      "frozen_at": "2026-12-21T16:02:10.806648+00:00",
+      "home": "TR_BSL_11",
+      "reference": 0.5079495233071604,
+      "start_utc": "2026-12-27T12:30:00+00:00"
+    },
+    {
+      "away": "TR_BSL_92",
+      "components": {
+        "elo": 0.5654880740782734,
+        "ensemble": 0.6305765403570763,
+        "logistic": 0.6736415301284775,
+        "score": 0.6526000168644781
+      },
+      "event_id": "TR_BSL_BID2026_1518212",
+      "forecast_sha256": "34f5349f10c6571151c835b6615f33a20fe544ce96ecdbde2bcc9c4b029620b2",
+      "frozen_at": "2026-12-21T16:02:11.068014+00:00",
+      "home": "TR_BSL_95",
+      "reference": 0.5654880740782734,
+      "start_utc": "2026-12-27T15:00:00+00:00"
+    },
+    {
+      "away": "TR_BSL_81",
+      "components": {
+        "elo": 0.48936534622005706,
+        "ensemble": 0.49271767998206273,
+        "logistic": 0.4982754758235075,
+        "score": 0.49051221790262367
+      },
+      "event_id": "TR_BSL_BID2026_1518214",
+      "forecast_sha256": "95ba12da38504d0c344449a0147a80819a68cb48a9a6e2f9566d771567487b3c",
+      "frozen_at": "2026-12-21T16:02:11.424196+00:00",
+      "home": "TR_BSL_79",
+      "reference": 0.48936534622005706,
+      "start_utc": "2026-12-28T16:00:00+00:00"
+    }
+  ],
+  "spec": "bsl-component-prospective-35-v1"
+}

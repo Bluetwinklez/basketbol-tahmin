@@ -1,1 +1,0 @@
-"""Kronolojik basketbol tahmin sistemi."""

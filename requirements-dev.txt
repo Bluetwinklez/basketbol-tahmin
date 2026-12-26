@@ -1,4 +1,0 @@
--r requirements.txt
-pytest==9.0.3
-# Build backend for `pip install --no-build-isolation -e .`, so CI installs it from the hashed lock.
-setuptools==84.2.1
