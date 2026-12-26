@@ -29,3 +29,18 @@ def test_source_refresh_failures_are_persisted_and_exit_nonzero(tmp_path,monkeyp
     assert m.main()==1
     report=json.loads(Path('data/football/licensed_source_refresh.json').read_text(encoding='utf8'))
     assert len(report['results'])==2 and all('error' in r for r in report['results'])
+    assert len(report['optional_results'])==1 and 'optional_error' in report['optional_results'][0]
+
+
+
+def test_optional_italian_failure_does_not_change_primary_success(tmp_path,monkeypatch):
+    m=module();monkeypatch.chdir(tmp_path);monkeypatch.setattr(m,'PAGES',{'TR1':'Süper_Lig'})
+    def fetch(url,**kwargs):
+        if 'it.wikipedia' in url:raise OSError('optional source unavailable')
+        return b'valid primary'
+    monkeypatch.setattr(m,'fetch_bytes',fetch)
+    monkeypatch.setattr(m,'parse',lambda data:[{'home_name':'A','away_name':'B'}])
+    assert m.main()==0
+    report=json.loads(Path('data/football/licensed_source_refresh.json').read_text(encoding='utf8'))
+    assert report['results']==[dict(league='TR1',dated=False,score_pairs=1)]
+    assert report['optional_results'][0]['optional_error']=='OSError: optional source unavailable'
