@@ -98,6 +98,29 @@ def metrics(rows, field):
     )
 
 
+def official_name(name):
+    words = name.casefold().replace("&", "and").split()
+    return " ".join(x for x in words if x not in {"fc", "afc"})
+
+
+def check_official_row(source, record):
+    official_id = re.escape(record["official_match_id"])
+    hits = [line for line in source.splitlines() if re.match(rf"^{official_id} ", line)]
+    if len(hits) != 1:
+        raise ValueError("official FT evidence row mismatch")
+    result = re.fullmatch(rf"{official_id} (.+?) (\d+)[–-](\d+) (.+?) FT", hits[0])
+    if not result:
+        raise ValueError("official FT evidence row mismatch")
+    home, h, a, away = result.groups()
+    if (int(h), int(a)) != tuple(record["score"]):
+        raise ValueError("official FT evidence row mismatch")
+    if (official_name(home), official_name(away)) != (
+        official_name(record["home"]),
+        official_name(record["away"]),
+    ):
+        raise ValueError("official ordered team mismatch")
+
+
 def audit(
     early_file, market_file, history_file, original_dir, current_dir, official_file=None
 ):
@@ -134,7 +157,9 @@ def audit(
             )
         )
         current[league] = event_map(read(current_dir / f"{slug}.json"))
-        captured[league] = time((current_dir / f"{slug}.utc").read_text(encoding="utf8").strip())
+        captured[league] = time(
+            (current_dir / f"{slug}.utc").read_text(encoding="utf8").strip()
+        )
     independent = keyed(read(official_file)) if official_file else {}
     if independent.keys() - left.keys():
         raise ValueError("unexpected independent event")
@@ -208,19 +233,7 @@ def audit(
             if digest(evidence) != o["sha256"]:
                 raise ValueError("independent evidence hash mismatch")
             source = evidence.read_text(encoding="utf8")
-            # Match a separately transcribed official FT row, not an unreviewed URL.
-            official_id = re.escape(o["official_match_id"])
-            hits = [
-                line
-                for line in source.splitlines()
-                if re.match(rf"^{official_id} ", line)
-            ]
-            if (
-                len(hits) != 1
-                or not hits[0].endswith(" FT")
-                or not re.search(rf" {o['score'][0]}[–-]{o['score'][1]} ", hits[0])
-            ):
-                raise ValueError("official FT evidence row mismatch")
+            check_official_row(source, o)
             if final is None or final != tuple(o["score"]):
                 raise ValueError("independent final mismatch")
             status = "verified"
@@ -299,7 +312,9 @@ if __name__ == "__main__":
     result = audit(
         a.early, a.market, a.history, a.original_dir, a.current_dir, a.official
     )
-    a.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf8")
+    a.output.write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf8"
+    )
     print(
         result["counts"],
         "metrics withheld" if not result["complete"] else "verified full cohort",

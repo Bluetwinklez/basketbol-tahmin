@@ -59,3 +59,19 @@ def test_invalid_probability_rejected():
         metrics(
             [{"outcome": "home", "p": {"home": 0.9, "draw": 0.5, "away": 0.5}}], "p"
         )
+
+
+def test_official_score_and_ordered_teams():
+    from scripts.verify_fixed_slate import check_official_row
+
+    record = {
+        "official_match_id": "2645359",
+        "home": "Fulham FC",
+        "away": "Brighton & Hove Albion FC",
+        "score": [0, 4],
+    }
+    check_official_row("2645359 Fulham 0–4 Brighton and Hove Albion FT", record)
+    with pytest.raises(ValueError, match="ordered team"):
+        check_official_row("2645359 Brighton and Hove Albion 0–4 Fulham FT", record)
+    with pytest.raises(ValueError, match="row mismatch"):
+        check_official_row("2645359 Fulham 1–4 Brighton and Hove Albion FT", record)
