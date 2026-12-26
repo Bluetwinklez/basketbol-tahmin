@@ -1,18 +1,226 @@
 {
   "source_url": "https://sportsbookv2.iddaa.com/sportsbook/events?st=2&type=0&version=0",
   "experimental": true,
-  "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+  "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
   "events": [
     {
-      "event_id": "3407464",
-      "home": "Brooklyn",
-      "away": "New Orleans",
-      "start_utc": "2026-12-26T23:00:00+00:00",
+      "event_id": "3410028",
+      "home": "BK Gapa Hradec Kralove",
+      "away": "BK Lokomotiva Plzen",
+      "start_utc": "2026-12-27T17:00:00+00:00",
+      "league_name": "Çekya NBL",
+      "model_league": null,
+      "competition_id": "28115",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 3,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 3,
+        "home_odds": 1.11,
+        "away_odds": 3.11,
+        "home_alternative_price": 1.08,
+        "away_alternative_price": 3.05
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "line": 169.5,
+          "under_odds": 1.63,
+          "over_odds": 1.64,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "home_line": -7.5,
+          "home_odds": 1.67,
+          "away_odds": 1.59,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3412077",
+      "home": "KR Reykjavik",
+      "away": "Valur Reykjavik",
+      "start_utc": "2026-12-28T19:15:00+00:00",
+      "league_name": "İzlanda Urvalsdeild",
+      "model_league": null,
+      "competition_id": "28243",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 3,
+      "promotion_flag": true,
+      "incomplete_price": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 3,
+        "listed_odds": {
+          "1": 1.0,
+          "2": 4.24
+        }
+      },
+      "moneyline": null,
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "line": 172.5,
+          "under_odds": 1.62,
+          "over_odds": 1.65,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "home_line": -9.5,
+          "home_odds": 1.62,
+          "away_odds": 1.65,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3412076",
+      "home": "Alftanes",
+      "away": "Stjarnan",
+      "start_utc": "2026-12-28T19:15:00+00:00",
+      "league_name": "İzlanda Urvalsdeild",
+      "model_league": null,
+      "competition_id": "28243",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 3,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 3,
+        "home_odds": 1.17,
+        "away_odds": 2.66,
+        "home_alternative_price": 1.15,
+        "away_alternative_price": 2.6
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "line": 198.5,
+          "under_odds": 1.63,
+          "over_odds": 1.64,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "home_line": -5.5,
+          "home_odds": 1.59,
+          "away_odds": 1.68,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3410082",
+      "home": "Pall Udinese",
+      "away": "Napoli Basket",
+      "start_utc": "2026-12-27T11:00:00+00:00",
+      "league_name": "İtalya Serie A",
+      "model_league": null,
+      "competition_id": "2170",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 2,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 2,
+        "home_odds": 1.63,
+        "away_odds": 1.64,
+        "home_alternative_price": 1.6,
+        "away_alternative_price": 1.6
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "line": 169.5,
+          "under_odds": 1.67,
+          "over_odds": 1.59,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "home_line": -2.5,
+          "home_odds": 1.86,
+          "away_odds": 1.46,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3410158",
+      "home": "Orlando",
+      "away": "Toronto",
+      "start_utc": "2026-12-27T00:00:00+00:00",
       "league_name": "ABD Amerika Basketbol Ligi",
       "model_league": "NBA",
       "competition_id": "138",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 1,
       "promotion_flag": true,
@@ -23,10 +231,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 1,
-        "home_odds": 1.51,
-        "away_odds": 1.78,
-        "home_alternative_price": 1.48,
-        "away_alternative_price": 1.75
+        "home_odds": 1.33,
+        "away_odds": 2.13,
+        "home_alternative_price": 1.3,
+        "away_alternative_price": 2.08
       },
       "totals": [
         {
@@ -35,9 +243,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 1,
-          "line": 223.5,
+          "line": 215.5,
           "under_odds": 1.65,
-          "over_odds": 1.62,
+          "over_odds": 1.61,
           "push_possible": false
         }
       ],
@@ -48,9 +256,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 1,
-          "home_line": -2.5,
-          "home_odds": 1.69,
-          "away_odds": 1.59,
+          "home_line": -4.5,
+          "home_odds": 1.64,
+          "away_odds": 1.63,
           "push_possible": false
         }
       ]
@@ -64,7 +272,7 @@
       "model_league": null,
       "competition_id": "24290",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -76,7 +284,7 @@
         "minimum_combination_count": 3,
         "listed_odds": {
           "1": 1.0,
-          "2": 6.35
+          "2": 6.55
         }
       },
       "moneyline": null,
@@ -101,112 +309,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "home_line": -13.5,
-          "home_odds": 1.64,
-          "away_odds": 1.63,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3410158",
-      "home": "Orlando",
-      "away": "Toronto",
-      "start_utc": "2026-12-27T00:00:00+00:00",
-      "league_name": "ABD Amerika Basketbol Ligi",
-      "model_league": "NBA",
-      "competition_id": "138",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 1,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 1,
-        "home_odds": 1.37,
-        "away_odds": 2.02,
-        "home_alternative_price": 1.34,
-        "away_alternative_price": 1.97
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "line": 215.5,
-          "under_odds": 1.63,
-          "over_odds": 1.64,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "home_line": -4.5,
-          "home_odds": 1.72,
-          "away_odds": 1.56,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3410084",
-      "home": "Erth Tokyo Z",
-      "away": "Tokyo United",
-      "start_utc": "2026-12-27T06:05:00+00:00",
-      "league_name": "Japonya B2.Ligi",
-      "model_league": "JP_B2",
-      "competition_id": "5821",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 3,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 3,
-        "home_odds": 3.59,
-        "away_odds": 1.05,
-        "home_alternative_price": 3.52,
-        "away_alternative_price": null
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "line": 144.5,
-          "under_odds": 1.65,
-          "over_odds": 1.61,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "home_line": 8.5,
-          "home_odds": 1.65,
-          "away_odds": 1.62,
+          "home_odds": 1.61,
+          "away_odds": 1.65,
           "push_possible": false
         }
       ]
@@ -220,7 +324,7 @@
       "model_league": "CBA",
       "competition_id": "2021",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -232,7 +336,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 5.88
+          "2": 5.69
         }
       },
       "moneyline": null,
@@ -244,111 +348,7 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 177.5,
-          "under_odds": 1.6,
-          "over_odds": 1.66,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": -13.5,
-          "home_odds": 1.65,
-          "away_odds": 1.62,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3410167",
-      "home": "Dallas",
-      "away": "Phoenix",
-      "start_utc": "2026-12-27T01:00:00+00:00",
-      "league_name": "ABD Amerika Basketbol Ligi",
-      "model_league": "NBA",
-      "competition_id": "138",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 1,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 1,
-        "home_odds": 1.46,
-        "away_odds": 1.85,
-        "home_alternative_price": 1.43,
-        "away_alternative_price": 1.81
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "line": 220.5,
-          "under_odds": 1.63,
-          "over_odds": 1.64,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "home_line": -3.5,
-          "home_odds": 1.74,
-          "away_odds": 1.53,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3410028",
-      "home": "BK Gapa Hradec Kralove",
-      "away": "BK Lokomotiva Plzen",
-      "start_utc": "2026-12-27T17:00:00+00:00",
-      "league_name": "Çekya NBL",
-      "model_league": null,
-      "competition_id": "28115",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 3,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 3,
-        "home_odds": 1.11,
-        "away_odds": 3.12,
-        "home_alternative_price": 1.08,
-        "away_alternative_price": 3.06
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "line": 168.5,
-          "under_odds": 1.61,
+          "under_odds": 1.62,
           "over_odds": 1.65,
           "push_possible": false
         }
@@ -359,10 +359,10 @@
           "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
           "price_field": "odd",
           "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "home_line": -7.5,
-          "home_odds": 1.66,
-          "away_odds": 1.6,
+          "minimum_combination_count": 2,
+          "home_line": -12.5,
+          "home_odds": 1.62,
+          "away_odds": 1.65,
           "push_possible": false
         }
       ]
@@ -376,7 +376,7 @@
       "model_league": null,
       "competition_id": "22643",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -388,7 +388,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 9.09
+          "2": 8.7
         }
       },
       "moneyline": null,
@@ -400,8 +400,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 168.5,
-          "under_odds": 1.63,
-          "over_odds": 1.64,
+          "under_odds": 1.64,
+          "over_odds": 1.63,
           "push_possible": false
         }
       ],
@@ -413,8 +413,60 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -16.5,
-          "home_odds": 1.6,
-          "away_odds": 1.66,
+          "home_odds": 1.65,
+          "away_odds": 1.62,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3410095",
+      "home": "Levanga Hokkaido",
+      "away": "Gunma Crane",
+      "start_utc": "2026-12-27T05:05:00+00:00",
+      "league_name": "Japonya B.Ligi",
+      "model_league": "JP_B1",
+      "competition_id": "5609",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 2,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 2,
+        "home_odds": 2.3,
+        "away_odds": 1.27,
+        "home_alternative_price": 2.25,
+        "away_alternative_price": 1.24
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "line": 175.5,
+          "under_odds": 1.6,
+          "over_odds": 1.67,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "home_line": 4.5,
+          "home_odds": 1.65,
+          "away_odds": 1.61,
           "push_possible": false
         }
       ]
@@ -428,7 +480,7 @@
       "model_league": "JP_B2",
       "competition_id": "5821",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -480,7 +532,7 @@
       "model_league": "JP_B2",
       "competition_id": "5821",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -491,10 +543,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 3,
-        "home_odds": 1.97,
-        "away_odds": 1.4,
-        "home_alternative_price": 1.93,
-        "away_alternative_price": 1.37
+        "home_odds": 2.62,
+        "away_odds": 1.19,
+        "home_alternative_price": 2.56,
+        "away_alternative_price": 1.17
       },
       "totals": [
         {
@@ -504,7 +556,7 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "line": 160.5,
-          "under_odds": 1.64,
+          "under_odds": 1.65,
           "over_odds": 1.62,
           "push_possible": false
         }
@@ -516,9 +568,113 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 3,
-          "home_line": 3.5,
-          "home_odds": 1.6,
-          "away_odds": 1.66,
+          "home_line": 5.5,
+          "home_odds": 1.67,
+          "away_odds": 1.6,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3410024",
+      "home": "Basket Brno",
+      "away": "BK Opava",
+      "start_utc": "2026-12-27T18:00:00+00:00",
+      "league_name": "Çekya NBL",
+      "model_league": null,
+      "competition_id": "28115",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 3,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 3,
+        "home_odds": 1.12,
+        "away_odds": 3.0,
+        "home_alternative_price": 1.1,
+        "away_alternative_price": 2.94
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "line": 170.5,
+          "under_odds": 1.59,
+          "over_odds": 1.67,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "home_line": -7.5,
+          "home_odds": 1.68,
+          "away_odds": 1.59,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3409967",
+      "home": "San Pablo Burgos",
+      "away": "Zaragoza",
+      "start_utc": "2026-12-27T15:30:00+00:00",
+      "league_name": "İspanya Liga ACB",
+      "model_league": null,
+      "competition_id": "2176",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 2,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 2,
+        "home_odds": 1.64,
+        "away_odds": 1.63,
+        "home_alternative_price": 1.6,
+        "away_alternative_price": 1.6
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "line": 183.5,
+          "under_odds": 1.66,
+          "over_odds": 1.6,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "home_line": 2.5,
+          "home_odds": 1.46,
+          "away_odds": 1.86,
           "push_possible": false
         }
       ]
@@ -532,7 +688,7 @@
       "model_league": "JP_B2",
       "competition_id": "5821",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -584,7 +740,7 @@
       "model_league": "JP_B2",
       "competition_id": "5821",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -595,10 +751,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 3,
-        "home_odds": 1.3,
-        "away_odds": 2.2,
-        "home_alternative_price": 1.28,
-        "away_alternative_price": 2.15
+        "home_odds": 1.35,
+        "away_odds": 2.08,
+        "home_alternative_price": 1.32,
+        "away_alternative_price": 2.03
       },
       "totals": [
         {
@@ -621,8 +777,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "home_line": -4.5,
-          "home_odds": 1.62,
-          "away_odds": 1.65,
+          "home_odds": 1.69,
+          "away_odds": 1.58,
           "push_possible": false
         }
       ]
@@ -636,7 +792,7 @@
       "model_league": "JP_B2",
       "competition_id": "5821",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -647,10 +803,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 3,
-        "home_odds": 2.23,
-        "away_odds": 1.29,
-        "home_alternative_price": 2.18,
-        "away_alternative_price": 1.26
+        "home_odds": 2.26,
+        "away_odds": 1.28,
+        "home_alternative_price": 2.21,
+        "away_alternative_price": 1.25
       },
       "totals": [
         {
@@ -660,7 +816,7 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "line": 174.5,
-          "under_odds": 1.62,
+          "under_odds": 1.61,
           "over_odds": 1.65,
           "push_possible": false
         }
@@ -673,8 +829,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "home_line": 4.5,
-          "home_odds": 1.62,
-          "away_odds": 1.65,
+          "home_odds": 1.68,
+          "away_odds": 1.59,
           "push_possible": false
         }
       ]
@@ -688,7 +844,7 @@
       "model_league": "JP_B2",
       "competition_id": "5821",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -740,7 +896,7 @@
       "model_league": "JP_B2",
       "competition_id": "5821",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -792,7 +948,7 @@
       "model_league": "JP_B2",
       "competition_id": "5821",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -803,7 +959,7 @@
         "includes_overtime": true,
         "minimum_combination_count": 3,
         "listed_odds": {
-          "1": 4.03,
+          "1": 3.91,
           "2": 1.0
         }
       },
@@ -828,59 +984,7 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 3,
-          "home_line": 9.5,
-          "home_odds": 1.58,
-          "away_odds": 1.7,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3407465",
-      "home": "Atlanta",
-      "away": "Charlotte",
-      "start_utc": "2026-12-26T20:30:00+00:00",
-      "league_name": "ABD Amerika Basketbol Ligi",
-      "model_league": "NBA",
-      "competition_id": "138",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 1,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 1,
-        "home_odds": 1.28,
-        "away_odds": 2.26,
-        "home_alternative_price": 1.25,
-        "away_alternative_price": 2.22
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "line": 211.5,
-          "under_odds": 1.64,
-          "over_odds": 1.63,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "home_line": -5.5,
+          "home_line": 8.5,
           "home_odds": 1.66,
           "away_odds": 1.6,
           "push_possible": false
@@ -896,7 +1000,7 @@
       "model_league": "JP_B2",
       "competition_id": "5821",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -908,7 +1012,7 @@
         "minimum_combination_count": 3,
         "listed_odds": {
           "1": 1.0,
-          "2": 4.75
+          "2": 4.42
         }
       },
       "moneyline": null,
@@ -934,7 +1038,111 @@
           "minimum_combination_count": 3,
           "home_line": -9.5,
           "home_odds": 1.59,
-          "away_odds": 1.68,
+          "away_odds": 1.67,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3410059",
+      "home": "Spartak Subotica",
+      "away": "BC Mega Bemax",
+      "start_utc": "2026-12-27T17:00:00+00:00",
+      "league_name": "ABA Liga, Group B",
+      "model_league": "ABA",
+      "competition_id": "54251",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 2,
+      "promotion_flag": true,
+      "incomplete_price": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 2,
+        "listed_odds": {
+          "1": 1.0,
+          "2": 5.66
+        }
+      },
+      "moneyline": null,
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "line": 165.5,
+          "under_odds": 1.6,
+          "over_odds": 1.66,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "home_line": -11.5,
+          "home_odds": 1.6,
+          "away_odds": 1.66,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3410167",
+      "home": "Dallas",
+      "away": "Phoenix",
+      "start_utc": "2026-12-27T01:00:00+00:00",
+      "league_name": "ABD Amerika Basketbol Ligi",
+      "model_league": "NBA",
+      "competition_id": "138",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 1,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 1,
+        "home_odds": 1.46,
+        "away_odds": 1.85,
+        "home_alternative_price": 1.43,
+        "away_alternative_price": 1.81
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 1,
+          "line": 220.5,
+          "under_odds": 1.63,
+          "over_odds": 1.64,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 1,
+          "home_line": -3.5,
+          "home_odds": 1.74,
+          "away_odds": 1.53,
           "push_possible": false
         }
       ]
@@ -948,7 +1156,7 @@
       "model_league": "NBL",
       "competition_id": "581",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -959,10 +1167,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.59,
-        "away_odds": 1.67,
-        "home_alternative_price": 1.56,
-        "away_alternative_price": 1.64
+        "home_odds": 1.67,
+        "away_odds": 1.59,
+        "home_alternative_price": 1.64,
+        "away_alternative_price": 1.56
       },
       "totals": [
         {
@@ -971,9 +1179,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "line": 194.5,
-          "under_odds": 1.67,
-          "over_odds": 1.59,
+          "line": 195.5,
+          "under_odds": 1.6,
+          "over_odds": 1.66,
           "push_possible": false
         }
       ],
@@ -984,9 +1192,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "home_line": -2.5,
-          "home_odds": 1.81,
-          "away_odds": 1.49,
+          "home_line": 2.5,
+          "home_odds": 1.48,
+          "away_odds": 1.82,
           "push_possible": false
         }
       ]
@@ -1000,7 +1208,7 @@
       "model_league": null,
       "competition_id": "24290",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -1052,7 +1260,7 @@
       "model_league": null,
       "competition_id": "18461",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1075,9 +1283,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "line": 165.5,
-          "under_odds": 1.64,
-          "over_odds": 1.63,
+          "line": 164.5,
+          "under_odds": 1.66,
+          "over_odds": 1.6,
           "push_possible": false
         }
       ],
@@ -1089,7 +1297,7 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -5.5,
-          "home_odds": 1.68,
+          "home_odds": 1.67,
           "away_odds": 1.59,
           "push_possible": false
         }
@@ -1104,7 +1312,7 @@
       "model_league": null,
       "competition_id": "46269",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -1156,7 +1364,7 @@
       "model_league": null,
       "competition_id": "22462",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1167,10 +1375,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 2.35,
-        "away_odds": 1.25,
-        "home_alternative_price": 2.3,
-        "away_alternative_price": 1.23
+        "home_odds": 2.43,
+        "away_odds": 1.23,
+        "home_alternative_price": 2.38,
+        "away_alternative_price": 1.21
       },
       "totals": [
         {
@@ -1192,9 +1400,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "home_line": 4.5,
-          "home_odds": 1.68,
-          "away_odds": 1.59,
+          "home_line": 5.5,
+          "home_odds": 1.58,
+          "away_odds": 1.69,
           "push_possible": false
         }
       ]
@@ -1208,7 +1416,7 @@
       "model_league": null,
       "competition_id": "2173",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -1252,6 +1460,58 @@
       ]
     },
     {
+      "event_id": "3410160",
+      "home": "Chicago",
+      "away": "Detroit",
+      "start_utc": "2026-12-27T01:00:00+00:00",
+      "league_name": "ABD Amerika Basketbol Ligi",
+      "model_league": "NBA",
+      "competition_id": "138",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 1,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 1,
+        "home_odds": 2.14,
+        "away_odds": 1.32,
+        "home_alternative_price": 2.09,
+        "away_alternative_price": 1.29
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 1,
+          "line": 225.5,
+          "under_odds": 1.62,
+          "over_odds": 1.65,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 1,
+          "home_line": 4.5,
+          "home_odds": 1.64,
+          "away_odds": 1.63,
+          "push_possible": false
+        }
+      ]
+    },
+    {
       "event_id": "3409960",
       "home": "Innova Chef Cb Zamora",
       "away": "Club Ourense",
@@ -1260,7 +1520,7 @@
       "model_league": null,
       "competition_id": "22643",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1312,7 +1572,7 @@
       "model_league": null,
       "competition_id": "22643",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1364,7 +1624,7 @@
       "model_league": "NBA",
       "competition_id": "138",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 1,
       "promotion_flag": true,
@@ -1408,58 +1668,6 @@
       ]
     },
     {
-      "event_id": "3407386",
-      "home": "Verona",
-      "away": "Reyer Venezia",
-      "start_utc": "2026-12-26T19:30:00+00:00",
-      "league_name": "İtalya Serie A",
-      "model_league": null,
-      "competition_id": "2170",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 2,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 2,
-        "home_odds": 1.94,
-        "away_odds": 1.41,
-        "home_alternative_price": 1.9,
-        "away_alternative_price": 1.39
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "line": 178.5,
-          "under_odds": 1.62,
-          "over_odds": 1.65,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": 4.5,
-          "home_odds": 1.48,
-          "away_odds": 1.83,
-          "push_possible": false
-        }
-      ]
-    },
-    {
       "event_id": "3410102",
       "home": "Kyoto Hannarizu",
       "away": "R.G.K.Okinaw",
@@ -1468,7 +1676,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1479,10 +1687,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.77,
-        "away_odds": 1.52,
-        "home_alternative_price": 1.73,
-        "away_alternative_price": 1.49
+        "home_odds": 1.9,
+        "away_odds": 1.44,
+        "home_alternative_price": 1.86,
+        "away_alternative_price": 1.41
       },
       "totals": [
         {
@@ -1505,8 +1713,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": 2.5,
-          "home_odds": 1.55,
-          "away_odds": 1.72,
+          "home_odds": 1.65,
+          "away_odds": 1.61,
           "push_possible": false
         }
       ]
@@ -1520,7 +1728,7 @@
       "model_league": null,
       "competition_id": "2029",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1531,10 +1739,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.96,
-        "away_odds": 1.4,
-        "home_alternative_price": 1.92,
-        "away_alternative_price": 1.37
+        "home_odds": 1.92,
+        "away_odds": 1.42,
+        "home_alternative_price": 1.88,
+        "away_alternative_price": 1.39
       },
       "totals": [
         {
@@ -1556,9 +1764,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "home_line": 3.5,
-          "home_odds": 1.59,
-          "away_odds": 1.67,
+          "home_line": 2.5,
+          "home_odds": 1.67,
+          "away_odds": 1.59,
           "push_possible": false
         }
       ]
@@ -1572,7 +1780,7 @@
       "model_league": null,
       "competition_id": "22462",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1624,7 +1832,7 @@
       "model_league": null,
       "competition_id": "46779",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -1676,7 +1884,7 @@
       "model_league": "ABA",
       "competition_id": "54250",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1728,7 +1936,7 @@
       "model_league": null,
       "competition_id": "2176",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1780,7 +1988,7 @@
       "model_league": "ABA",
       "competition_id": "54250",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1832,7 +2040,7 @@
       "model_league": null,
       "competition_id": "2023",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -1843,10 +2051,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 3.1,
+        "home_odds": 3.07,
         "away_odds": 1.11,
-        "home_alternative_price": 3.04,
-        "away_alternative_price": 1.08
+        "home_alternative_price": 3.01,
+        "away_alternative_price": 1.09
       },
       "totals": [
         {
@@ -1856,8 +2064,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 167.5,
-          "under_odds": 1.67,
-          "over_odds": 1.59,
+          "under_odds": 1.63,
+          "over_odds": 1.64,
           "push_possible": false
         }
       ],
@@ -1869,60 +2077,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": 7.5,
-          "home_odds": 1.67,
-          "away_odds": 1.59,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3410082",
-      "home": "Pall Udinese",
-      "away": "Napoli Basket",
-      "start_utc": "2026-12-27T11:00:00+00:00",
-      "league_name": "İtalya Serie A",
-      "model_league": null,
-      "competition_id": "2170",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 2,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 2,
-        "home_odds": 1.63,
-        "away_odds": 1.64,
-        "home_alternative_price": 1.6,
-        "away_alternative_price": 1.6
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "line": 169.5,
-          "under_odds": 1.67,
-          "over_odds": 1.59,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": -2.5,
-          "home_odds": 1.86,
-          "away_odds": 1.46,
+          "home_odds": 1.65,
+          "away_odds": 1.62,
           "push_possible": false
         }
       ]
@@ -1936,7 +2092,7 @@
       "model_league": null,
       "competition_id": "2176",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 1,
       "promotion_flag": true,
@@ -1947,10 +2103,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 1,
-        "home_odds": 2.22,
-        "away_odds": 1.29,
-        "home_alternative_price": 2.18,
-        "away_alternative_price": 1.27
+        "home_odds": 2.19,
+        "away_odds": 1.3,
+        "home_alternative_price": 2.14,
+        "away_alternative_price": 1.28
       },
       "totals": [
         {
@@ -1973,8 +2129,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 1,
           "home_line": 4.5,
-          "home_odds": 1.62,
-          "away_odds": 1.65,
+          "home_odds": 1.6,
+          "away_odds": 1.66,
           "push_possible": false
         }
       ]
@@ -1988,7 +2144,7 @@
       "model_league": null,
       "competition_id": "619",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2040,7 +2196,7 @@
       "model_league": null,
       "competition_id": "22462",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2084,58 +2240,6 @@
       ]
     },
     {
-      "event_id": "3407458",
-      "home": "Utah",
-      "away": "Indiana",
-      "start_utc": "2026-12-26T22:00:00+00:00",
-      "league_name": "ABD Amerika Basketbol Ligi",
-      "model_league": "NBA",
-      "competition_id": "138",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 1,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 1,
-        "home_odds": 1.9,
-        "away_odds": 1.43,
-        "home_alternative_price": 1.86,
-        "away_alternative_price": 1.4
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "line": 232.5,
-          "under_odds": 1.63,
-          "over_odds": 1.64,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "home_line": 3.5,
-          "home_odds": 1.57,
-          "away_odds": 1.71,
-          "push_possible": false
-        }
-      ]
-    },
-    {
       "event_id": "3411933",
       "home": "Artland Dragons",
       "away": "VFL Kirchheim Knights",
@@ -2144,7 +2248,7 @@
       "model_league": null,
       "competition_id": "22462",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2155,9 +2259,9 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 2.23,
+        "home_odds": 2.24,
         "away_odds": 1.29,
-        "home_alternative_price": 2.18,
+        "home_alternative_price": 2.19,
         "away_alternative_price": 1.26
       },
       "totals": [
@@ -2167,9 +2271,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "line": 167.5,
-          "under_odds": 1.64,
-          "over_odds": 1.63,
+          "line": 165.5,
+          "under_odds": 1.67,
+          "over_odds": 1.59,
           "push_possible": false
         }
       ],
@@ -2196,7 +2300,7 @@
       "model_league": null,
       "competition_id": "2173",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -2248,7 +2352,7 @@
       "model_league": null,
       "competition_id": "2176",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2259,9 +2363,9 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 2.53,
+        "home_odds": 2.5,
         "away_odds": 1.21,
-        "home_alternative_price": 2.48,
+        "home_alternative_price": 2.44,
         "away_alternative_price": 1.18
       },
       "totals": [
@@ -2272,8 +2376,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 178.5,
-          "under_odds": 1.67,
-          "over_odds": 1.59,
+          "under_odds": 1.62,
+          "over_odds": 1.64,
           "push_possible": false
         }
       ],
@@ -2285,8 +2389,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": 5.5,
-          "home_odds": 1.64,
-          "away_odds": 1.63,
+          "home_odds": 1.62,
+          "away_odds": 1.65,
           "push_possible": false
         }
       ]
@@ -2300,7 +2404,7 @@
       "model_league": null,
       "competition_id": "18461",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2311,10 +2415,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 2.13,
-        "away_odds": 1.32,
-        "home_alternative_price": 2.08,
-        "away_alternative_price": 1.29
+        "home_odds": 2.28,
+        "away_odds": 1.27,
+        "home_alternative_price": 2.23,
+        "away_alternative_price": 1.24
       },
       "totals": [
         {
@@ -2337,8 +2441,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": 4.5,
-          "home_odds": 1.59,
-          "away_odds": 1.68,
+          "home_odds": 1.68,
+          "away_odds": 1.59,
           "push_possible": false
         }
       ]
@@ -2352,7 +2456,7 @@
       "model_league": null,
       "competition_id": "2173",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -2404,7 +2508,7 @@
       "model_league": null,
       "competition_id": "2173",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -2456,7 +2560,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2508,7 +2612,7 @@
       "model_league": null,
       "competition_id": "22462",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2519,10 +2623,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.78,
-        "away_odds": 1.51,
-        "home_alternative_price": 1.74,
-        "away_alternative_price": 1.48
+        "home_odds": 1.58,
+        "away_odds": 1.69,
+        "home_alternative_price": 1.55,
+        "away_alternative_price": 1.65
       },
       "totals": [
         {
@@ -2533,7 +2637,7 @@
           "minimum_combination_count": 2,
           "line": 159.5,
           "under_odds": 1.63,
-          "over_odds": 1.63,
+          "over_odds": 1.64,
           "push_possible": false
         }
       ],
@@ -2544,9 +2648,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "home_line": 2.5,
-          "home_odds": 1.56,
-          "away_odds": 1.71,
+          "home_line": -2.5,
+          "home_odds": 1.79,
+          "away_odds": 1.5,
           "push_possible": false
         }
       ]
@@ -2560,7 +2664,7 @@
       "model_league": "CBA",
       "competition_id": "2021",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2572,7 +2676,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 5.95
+          "2": 6.01
         }
       },
       "moneyline": null,
@@ -2583,9 +2687,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "line": 175.5,
-          "under_odds": 1.66,
-          "over_odds": 1.6,
+          "line": 176.5,
+          "under_odds": 1.6,
+          "over_odds": 1.66,
           "push_possible": false
         }
       ],
@@ -2597,8 +2701,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -14.5,
-          "home_odds": 1.6,
-          "away_odds": 1.66,
+          "home_odds": 1.59,
+          "away_odds": 1.67,
           "push_possible": false
         }
       ]
@@ -2612,7 +2716,7 @@
       "model_league": "CBA",
       "competition_id": "2021",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2623,10 +2727,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.38,
-        "away_odds": 2.01,
-        "home_alternative_price": 1.35,
-        "away_alternative_price": 1.97
+        "home_odds": 1.4,
+        "away_odds": 1.96,
+        "home_alternative_price": 1.37,
+        "away_alternative_price": 1.92
       },
       "totals": [
         {
@@ -2637,7 +2741,7 @@
           "minimum_combination_count": 2,
           "line": 173.5,
           "under_odds": 1.65,
-          "over_odds": 1.62,
+          "over_odds": 1.61,
           "push_possible": false
         }
       ],
@@ -2649,8 +2753,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -3.5,
-          "home_odds": 1.59,
-          "away_odds": 1.67,
+          "home_odds": 1.63,
+          "away_odds": 1.64,
           "push_possible": false
         }
       ]
@@ -2664,7 +2768,7 @@
       "model_league": "KBL",
       "competition_id": "28409",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2675,10 +2779,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.66,
-        "away_odds": 1.6,
-        "home_alternative_price": 1.63,
-        "away_alternative_price": 1.57
+        "home_odds": 1.67,
+        "away_odds": 1.59,
+        "home_alternative_price": 1.64,
+        "away_alternative_price": 1.56
       },
       "totals": [
         {
@@ -2687,9 +2791,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "line": 167.5,
-          "under_odds": 1.61,
-          "over_odds": 1.65,
+          "line": 166.5,
+          "under_odds": 1.63,
+          "over_odds": 1.64,
           "push_possible": false
         }
       ],
@@ -2701,8 +2805,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": 2.5,
-          "home_odds": 1.5,
-          "away_odds": 1.79,
+          "home_odds": 1.51,
+          "away_odds": 1.78,
           "push_possible": false
         }
       ]
@@ -2716,7 +2820,7 @@
       "model_league": "ABA",
       "competition_id": "54251",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2768,7 +2872,7 @@
       "model_league": "KBL",
       "competition_id": "28409",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2779,10 +2883,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.17,
-        "away_odds": 2.66,
-        "home_alternative_price": 1.15,
-        "away_alternative_price": 2.6
+        "home_odds": 1.19,
+        "away_odds": 2.62,
+        "home_alternative_price": 1.17,
+        "away_alternative_price": 2.56
       },
       "totals": [
         {
@@ -2805,8 +2909,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -6.5,
-          "home_odds": 1.65,
-          "away_odds": 1.62,
+          "home_odds": 1.66,
+          "away_odds": 1.6,
           "push_possible": false
         }
       ]
@@ -2820,7 +2924,7 @@
       "model_league": null,
       "competition_id": "2029",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2872,7 +2976,7 @@
       "model_league": null,
       "competition_id": "2176",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2884,7 +2988,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 3.95
+          "2": 3.85
         }
       },
       "moneyline": null,
@@ -2896,7 +3000,7 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 195.5,
-          "under_odds": 1.61,
+          "under_odds": 1.62,
           "over_odds": 1.65,
           "push_possible": false
         }
@@ -2909,8 +3013,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -9.5,
-          "home_odds": 1.59,
-          "away_odds": 1.68,
+          "home_odds": 1.63,
+          "away_odds": 1.64,
           "push_possible": false
         }
       ]
@@ -2924,7 +3028,7 @@
       "model_league": "ABA",
       "competition_id": "54250",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -2935,10 +3039,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.21,
-        "away_odds": 2.52,
+        "home_odds": 1.2,
+        "away_odds": 2.54,
         "home_alternative_price": 1.18,
-        "away_alternative_price": 2.47
+        "away_alternative_price": 2.49
       },
       "totals": [
         {
@@ -2947,9 +3051,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "line": 157.5,
-          "under_odds": 1.67,
-          "over_odds": 1.59,
+          "line": 159.5,
+          "under_odds": 1.59,
+          "over_odds": 1.67,
           "push_possible": false
         }
       ],
@@ -2961,8 +3065,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -5.5,
-          "home_odds": 1.64,
-          "away_odds": 1.63,
+          "home_odds": 1.62,
+          "away_odds": 1.65,
           "push_possible": false
         }
       ]
@@ -2976,7 +3080,7 @@
       "model_league": null,
       "competition_id": "22462",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3020,58 +3124,6 @@
       ]
     },
     {
-      "event_id": "3410095",
-      "home": "Levanga Hokkaido",
-      "away": "Gunma Crane",
-      "start_utc": "2026-12-27T05:05:00+00:00",
-      "league_name": "Japonya B.Ligi",
-      "model_league": "JP_B1",
-      "competition_id": "5609",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 2,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 2,
-        "home_odds": 2.29,
-        "away_odds": 1.27,
-        "home_alternative_price": 2.24,
-        "away_alternative_price": 1.24
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "line": 174.5,
-          "under_odds": 1.61,
-          "over_odds": 1.65,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": 4.5,
-          "home_odds": 1.65,
-          "away_odds": 1.61,
-          "push_possible": false
-        }
-      ]
-    },
-    {
       "event_id": "3409948",
       "home": "Nuremberg Falcons BC",
       "away": "MLP Academics Heidelberg",
@@ -3080,7 +3132,7 @@
       "model_league": null,
       "competition_id": "22462",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3132,7 +3184,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3184,7 +3236,7 @@
       "model_league": "ARG_LNB",
       "competition_id": "5542",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -3236,7 +3288,7 @@
       "model_league": null,
       "competition_id": "22462",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3288,7 +3340,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3300,7 +3352,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 4.27
+          "2": 4.11
         }
       },
       "moneyline": null,
@@ -3311,7 +3363,7 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "line": 157.5,
+          "line": 159.5,
           "under_odds": 1.65,
           "over_odds": 1.62,
           "push_possible": false
@@ -3340,7 +3392,7 @@
       "model_league": null,
       "competition_id": "2170",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3351,10 +3403,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.14,
-        "away_odds": 2.89,
-        "home_alternative_price": 1.12,
-        "away_alternative_price": 2.83
+        "home_odds": 1.11,
+        "away_odds": 3.1,
+        "home_alternative_price": 1.08,
+        "away_alternative_price": 3.03
       },
       "totals": [
         {
@@ -3377,8 +3429,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -7.5,
-          "home_odds": 1.7,
-          "away_odds": 1.57,
+          "home_odds": 1.62,
+          "away_odds": 1.65,
           "push_possible": false
         }
       ]
@@ -3392,7 +3444,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3444,7 +3496,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3455,10 +3507,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.14,
-        "away_odds": 2.9,
-        "home_alternative_price": 1.12,
-        "away_alternative_price": 2.84
+        "home_odds": 1.15,
+        "away_odds": 2.8,
+        "home_alternative_price": 1.13,
+        "away_alternative_price": 2.74
       },
       "totals": [
         {
@@ -3481,8 +3533,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -6.5,
-          "home_odds": 1.63,
-          "away_odds": 1.64,
+          "home_odds": 1.66,
+          "away_odds": 1.6,
           "push_possible": false
         }
       ]
@@ -3496,7 +3548,7 @@
       "model_league": null,
       "competition_id": "2170",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3540,58 +3592,6 @@
       ]
     },
     {
-      "event_id": "3410045",
-      "home": "Asvel Villeurbanne",
-      "away": "Dijon Basket",
-      "start_utc": "2026-12-26T19:30:00+00:00",
-      "league_name": "Fransa Pro A",
-      "model_league": null,
-      "competition_id": "2023",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 2,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 2,
-        "home_odds": 1.23,
-        "away_odds": 2.45,
-        "home_alternative_price": 1.2,
-        "away_alternative_price": 2.4
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "line": 177.5,
-          "under_odds": 1.62,
-          "over_odds": 1.65,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": -5.5,
-          "home_odds": 1.65,
-          "away_odds": 1.62,
-          "push_possible": false
-        }
-      ]
-    },
-    {
       "event_id": "3410144",
       "home": "Seoul SK Knights",
       "away": "Mobis Phoebus",
@@ -3600,7 +3600,7 @@
       "model_league": "KBL",
       "competition_id": "28409",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3652,7 +3652,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3696,6 +3696,58 @@
       ]
     },
     {
+      "event_id": "3489672",
+      "home": "Ferro Carril",
+      "away": "CA San Lorenzo De Almagro",
+      "start_utc": "2026-12-28T23:05:00+00:00",
+      "league_name": "Arjantin LNB",
+      "model_league": "ARG_LNB",
+      "competition_id": "5542",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 3,
+      "promotion_flag": true,
+      "incomplete_price": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 3,
+        "listed_odds": {
+          "1": 1.0,
+          "2": 6.89
+        }
+      },
+      "moneyline": null,
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "line": 149.5,
+          "under_odds": 1.65,
+          "over_odds": 1.62,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "home_line": -12.5,
+          "home_odds": 1.68,
+          "away_odds": 1.59,
+          "push_possible": false
+        }
+      ]
+    },
+    {
       "event_id": "3412023",
       "home": "Fenerbahçe Gelişim (K)",
       "away": "Bodrum Basketbol (K)",
@@ -3704,7 +3756,7 @@
       "model_league": null,
       "competition_id": "3623",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -3732,7 +3784,7 @@
       "model_league": null,
       "competition_id": "3623",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -3752,110 +3804,6 @@
       "handicaps": []
     },
     {
-      "event_id": "3410083",
-      "home": "Olimpia Milano",
-      "away": "Maxima Roma",
-      "start_utc": "2026-12-27T15:00:00+00:00",
-      "league_name": "İtalya Serie A",
-      "model_league": null,
-      "competition_id": "2170",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 2,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 2,
-        "home_odds": 1.08,
-        "away_odds": 3.38,
-        "home_alternative_price": 1.06,
-        "away_alternative_price": 3.31
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "line": 175.5,
-          "under_odds": 1.65,
-          "over_odds": 1.62,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": -8.5,
-          "home_odds": 1.67,
-          "away_odds": 1.59,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3407383",
-      "home": "BC Oostende",
-      "away": "Den Bosch",
-      "start_utc": "2026-12-26T19:30:00+00:00",
-      "league_name": "BNXT Ligi",
-      "model_league": null,
-      "competition_id": "46269",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 3,
-      "promotion_flag": true,
-      "incomplete_price": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 3,
-        "listed_odds": {
-          "1": 1.0,
-          "2": 5.33
-        }
-      },
-      "moneyline": null,
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "line": 156.5,
-          "under_odds": 1.64,
-          "over_odds": 1.63,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "home_line": -11.5,
-          "home_odds": 1.59,
-          "away_odds": 1.68,
-          "push_possible": false
-        }
-      ]
-    },
-    {
       "event_id": "3410146",
       "home": "Kfum Nassjo",
       "away": "Uppsala Basket",
@@ -3864,7 +3812,7 @@
       "model_league": null,
       "competition_id": "27833",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -3916,7 +3864,7 @@
       "model_league": "PBA_GOV",
       "competition_id": "32508",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -3927,10 +3875,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 2.37,
-        "away_odds": 1.24,
-        "home_alternative_price": 2.32,
-        "away_alternative_price": 1.22
+        "home_odds": 2.31,
+        "away_odds": 1.27,
+        "home_alternative_price": 2.26,
+        "away_alternative_price": 1.24
       },
       "totals": [
         {
@@ -3960,110 +3908,6 @@
       ]
     },
     {
-      "event_id": "3409967",
-      "home": "San Pablo Burgos",
-      "away": "Zaragoza",
-      "start_utc": "2026-12-27T15:30:00+00:00",
-      "league_name": "İspanya Liga ACB",
-      "model_league": null,
-      "competition_id": "2176",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 2,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 2,
-        "home_odds": 1.64,
-        "away_odds": 1.63,
-        "home_alternative_price": 1.6,
-        "away_alternative_price": 1.6
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "line": 184.5,
-          "under_odds": 1.66,
-          "over_odds": 1.6,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": 2.5,
-          "home_odds": 1.46,
-          "away_odds": 1.86,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3410046",
-      "home": "Jl Bourg",
-      "away": "Limoges CSP",
-      "start_utc": "2026-12-27T15:30:00+00:00",
-      "league_name": "Fransa Pro A",
-      "model_league": null,
-      "competition_id": "2023",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 2,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 2,
-        "home_odds": 1.11,
-        "away_odds": 3.04,
-        "home_alternative_price": 1.09,
-        "away_alternative_price": 2.97
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "line": 174.5,
-          "under_odds": 1.64,
-          "over_odds": 1.63,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": -7.5,
-          "home_odds": 1.65,
-          "away_odds": 1.61,
-          "push_possible": false
-        }
-      ]
-    },
-    {
       "event_id": "3410147",
       "home": "Jamtland",
       "away": "Sodertalje",
@@ -4072,7 +3916,7 @@
       "model_league": null,
       "competition_id": "27833",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -4124,7 +3968,7 @@
       "model_league": null,
       "competition_id": "2170",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4135,10 +3979,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.61,
-        "away_odds": 1.65,
-        "home_alternative_price": 1.58,
-        "away_alternative_price": 1.62
+        "home_odds": 1.66,
+        "away_odds": 1.6,
+        "home_alternative_price": 1.63,
+        "away_alternative_price": 1.57
       },
       "totals": [
         {
@@ -4160,9 +4004,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "home_line": -2.5,
-          "home_odds": 1.84,
-          "away_odds": 1.47,
+          "home_line": 2.5,
+          "home_odds": 1.47,
+          "away_odds": 1.83,
           "push_possible": false
         }
       ]
@@ -4176,7 +4020,7 @@
       "model_league": "NBL",
       "competition_id": "581",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4200,7 +4044,7 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 191.5,
-          "under_odds": 1.64,
+          "under_odds": 1.63,
           "over_odds": 1.63,
           "push_possible": false
         }
@@ -4212,9 +4056,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "home_line": -4.5,
-          "home_odds": 1.69,
-          "away_odds": 1.58,
+          "home_line": -3.5,
+          "home_odds": 1.58,
+          "away_odds": 1.7,
           "push_possible": false
         }
       ]
@@ -4228,7 +4072,7 @@
       "model_league": null,
       "competition_id": "619",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4280,7 +4124,7 @@
       "model_league": null,
       "competition_id": "28115",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -4324,58 +4168,6 @@
       ]
     },
     {
-      "event_id": "3410160",
-      "home": "Chicago",
-      "away": "Detroit",
-      "start_utc": "2026-12-27T01:00:00+00:00",
-      "league_name": "ABD Amerika Basketbol Ligi",
-      "model_league": "NBA",
-      "competition_id": "138",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 1,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 1,
-        "home_odds": 2.12,
-        "away_odds": 1.33,
-        "home_alternative_price": 2.07,
-        "away_alternative_price": 1.3
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "line": 225.5,
-          "under_odds": 1.6,
-          "over_odds": 1.66,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 1,
-          "home_line": 4.5,
-          "home_odds": 1.62,
-          "away_odds": 1.65,
-          "push_possible": false
-        }
-      ]
-    },
-    {
       "event_id": "3409956",
       "home": "Menorca Basquet",
       "away": "Palmer Basket",
@@ -4384,7 +4176,7 @@
       "model_league": null,
       "competition_id": "22643",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4436,7 +4228,7 @@
       "model_league": null,
       "competition_id": "18445",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -4447,7 +4239,7 @@
         "includes_overtime": true,
         "minimum_combination_count": 3,
         "listed_odds": {
-          "1": 6.65,
+          "1": 6.93,
           "2": 1.0
         }
       },
@@ -4473,8 +4265,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "home_line": 13.5,
-          "home_odds": 1.59,
-          "away_odds": 1.67,
+          "home_odds": 1.65,
+          "away_odds": 1.61,
           "push_possible": false
         }
       ]
@@ -4488,7 +4280,7 @@
       "model_league": null,
       "competition_id": "2023",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4500,7 +4292,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 3.99
+          "2": 4.46
         }
       },
       "moneyline": null,
@@ -4525,8 +4317,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -10.5,
-          "home_odds": 1.65,
-          "away_odds": 1.62,
+          "home_odds": 1.63,
+          "away_odds": 1.64,
           "push_possible": false
         }
       ]
@@ -4540,7 +4332,7 @@
       "model_league": null,
       "competition_id": "2023",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4592,7 +4384,7 @@
       "model_league": null,
       "competition_id": "22643",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4603,9 +4395,9 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 3.61,
-        "away_odds": 1.05,
-        "home_alternative_price": 3.54,
+        "home_odds": 3.55,
+        "away_odds": 1.06,
+        "home_alternative_price": 3.48,
         "away_alternative_price": null
       },
       "totals": [
@@ -4629,8 +4421,112 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": 8.5,
-          "home_odds": 1.62,
-          "away_odds": 1.65,
+          "home_odds": 1.6,
+          "away_odds": 1.66,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3410084",
+      "home": "Erth Tokyo Z",
+      "away": "Tokyo United",
+      "start_utc": "2026-12-27T06:05:00+00:00",
+      "league_name": "Japonya B2.Ligi",
+      "model_league": "JP_B2",
+      "competition_id": "5821",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 3,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 3,
+        "home_odds": 3.59,
+        "away_odds": 1.05,
+        "home_alternative_price": 3.52,
+        "away_alternative_price": null
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "line": 144.5,
+          "under_odds": 1.65,
+          "over_odds": 1.61,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 3,
+          "home_line": 8.5,
+          "home_odds": 1.65,
+          "away_odds": 1.62,
+          "push_possible": false
+        }
+      ]
+    },
+    {
+      "event_id": "3410083",
+      "home": "Olimpia Milano",
+      "away": "Maxima Roma",
+      "start_utc": "2026-12-27T15:00:00+00:00",
+      "league_name": "İtalya Serie A",
+      "model_league": null,
+      "competition_id": "2170",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 2,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 2,
+        "home_odds": 1.08,
+        "away_odds": 3.38,
+        "home_alternative_price": 1.06,
+        "away_alternative_price": 3.31
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "line": 175.5,
+          "under_odds": 1.65,
+          "over_odds": 1.62,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "home_line": -8.5,
+          "home_odds": 1.67,
+          "away_odds": 1.6,
           "push_possible": false
         }
       ]
@@ -4644,7 +4540,7 @@
       "model_league": null,
       "competition_id": "2029",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4688,6 +4584,58 @@
       ]
     },
     {
+      "event_id": "3410046",
+      "home": "Jl Bourg",
+      "away": "Limoges CSP",
+      "start_utc": "2026-12-27T15:30:00+00:00",
+      "league_name": "Fransa Pro A",
+      "model_league": null,
+      "competition_id": "2023",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 2,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 2,
+        "home_odds": 1.11,
+        "away_odds": 3.04,
+        "home_alternative_price": 1.09,
+        "away_alternative_price": 2.97
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "line": 174.5,
+          "under_odds": 1.64,
+          "over_odds": 1.63,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "home_line": -7.5,
+          "home_odds": 1.65,
+          "away_odds": 1.61,
+          "push_possible": false
+        }
+      ]
+    },
+    {
       "event_id": "3410031",
       "home": "Leicester Riders",
       "away": "Newcastle Eagles",
@@ -4696,7 +4644,7 @@
       "model_league": null,
       "competition_id": "46779",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -4748,7 +4696,7 @@
       "model_league": null,
       "competition_id": "28115",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -4800,7 +4748,7 @@
       "model_league": null,
       "competition_id": "27833",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -4812,7 +4760,7 @@
         "minimum_combination_count": 3,
         "listed_odds": {
           "1": 1.0,
-          "2": 10.95
+          "2": 11.0
         }
       },
       "moneyline": null,
@@ -4837,8 +4785,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "home_line": -20.5,
-          "home_odds": 1.67,
-          "away_odds": 1.59,
+          "home_odds": 1.66,
+          "away_odds": 1.6,
           "push_possible": false
         }
       ]
@@ -4852,7 +4800,7 @@
       "model_league": "VTB",
       "competition_id": "2101",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4904,7 +4852,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4928,8 +4876,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 160.5,
-          "under_odds": 1.62,
-          "over_odds": 1.65,
+          "under_odds": 1.66,
+          "over_odds": 1.6,
           "push_possible": false
         }
       ],
@@ -4941,8 +4889,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -23.5,
-          "home_odds": 1.59,
-          "away_odds": 1.67,
+          "home_odds": 1.61,
+          "away_odds": 1.65,
           "push_possible": false
         }
       ]
@@ -4956,7 +4904,7 @@
       "model_league": null,
       "competition_id": "2029",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -4968,7 +4916,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 4.22
+          "2": 3.95
         }
       },
       "moneyline": null,
@@ -4992,9 +4940,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "home_line": -10.5,
-          "home_odds": 1.69,
-          "away_odds": 1.59,
+          "home_line": -9.5,
+          "home_odds": 1.58,
+          "away_odds": 1.7,
           "push_possible": false
         }
       ]
@@ -5008,7 +4956,7 @@
       "model_league": null,
       "competition_id": "18461",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5060,7 +5008,7 @@
       "model_league": null,
       "competition_id": "18461",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5112,7 +5060,7 @@
       "model_league": null,
       "competition_id": "2029",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5164,7 +5112,7 @@
       "model_league": "ABA",
       "competition_id": "54251",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5216,7 +5164,7 @@
       "model_league": "CBA",
       "competition_id": "2021",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5228,7 +5176,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 13.85
+          "2": 10.4
         }
       },
       "moneyline": null,
@@ -5240,8 +5188,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 163.5,
-          "under_odds": 1.64,
-          "over_odds": 1.63,
+          "under_odds": 1.61,
+          "over_odds": 1.65,
           "push_possible": false
         }
       ],
@@ -5253,8 +5201,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -19.5,
-          "home_odds": 1.59,
-          "away_odds": 1.68,
+          "home_odds": 1.66,
+          "away_odds": 1.6,
           "push_possible": false
         }
       ]
@@ -5268,7 +5216,7 @@
       "model_league": null,
       "competition_id": "2029",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5279,7 +5227,7 @@
         "includes_overtime": true,
         "minimum_combination_count": 2,
         "listed_odds": {
-          "1": 4.58,
+          "1": 4.6,
           "2": 1.0
         }
       },
@@ -5293,7 +5241,7 @@
           "minimum_combination_count": 2,
           "line": 160.5,
           "under_odds": 1.66,
-          "over_odds": 1.6,
+          "over_odds": 1.61,
           "push_possible": false
         }
       ],
@@ -5305,8 +5253,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": 10.5,
-          "home_odds": 1.65,
-          "away_odds": 1.61,
+          "home_odds": 1.67,
+          "away_odds": 1.59,
           "push_possible": false
         }
       ]
@@ -5320,7 +5268,7 @@
       "model_league": null,
       "competition_id": "2170",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5332,7 +5280,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 3.87
+          "2": 4.21
         }
       },
       "moneyline": null,
@@ -5343,9 +5291,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "line": 178.5,
-          "under_odds": 1.62,
-          "over_odds": 1.65,
+          "line": 177.5,
+          "under_odds": 1.65,
+          "over_odds": 1.62,
           "push_possible": false
         }
       ],
@@ -5356,9 +5304,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 2,
-          "home_line": -9.5,
-          "home_odds": 1.65,
-          "away_odds": 1.62,
+          "home_line": -10.5,
+          "home_odds": 1.7,
+          "away_odds": 1.57,
           "push_possible": false
         }
       ]
@@ -5372,7 +5320,7 @@
       "model_league": null,
       "competition_id": "28703",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -5383,10 +5331,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 3,
-        "home_odds": 1.27,
-        "away_odds": 2.29,
-        "home_alternative_price": 1.24,
-        "away_alternative_price": 2.24
+        "home_odds": 1.26,
+        "away_odds": 2.31,
+        "home_alternative_price": 1.23,
+        "away_alternative_price": 2.26
       },
       "totals": [
         {
@@ -5395,7 +5343,7 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 3,
-          "line": 135.5,
+          "line": 136.5,
           "under_odds": 1.65,
           "over_odds": 1.61,
           "push_possible": false
@@ -5424,7 +5372,7 @@
       "model_league": null,
       "competition_id": "18461",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5435,10 +5383,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.36,
-        "away_odds": 2.03,
-        "home_alternative_price": 1.34,
-        "away_alternative_price": 1.99
+        "home_odds": 1.4,
+        "away_odds": 1.97,
+        "home_alternative_price": 1.37,
+        "away_alternative_price": 1.93
       },
       "totals": [
         {
@@ -5448,7 +5396,7 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 172.5,
-          "under_odds": 1.61,
+          "under_odds": 1.62,
           "over_odds": 1.65,
           "push_possible": false
         }
@@ -5461,8 +5409,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -3.5,
-          "home_odds": 1.6,
-          "away_odds": 1.66,
+          "home_odds": 1.66,
+          "away_odds": 1.6,
           "push_possible": false
         }
       ]
@@ -5476,7 +5424,7 @@
       "model_league": null,
       "competition_id": "18461",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5528,7 +5476,7 @@
       "model_league": null,
       "competition_id": "28089",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -5539,10 +5487,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 3,
-        "home_odds": 2.86,
-        "away_odds": 1.14,
-        "home_alternative_price": 2.8,
-        "away_alternative_price": 1.12
+        "home_odds": 2.8,
+        "away_odds": 1.15,
+        "home_alternative_price": 2.74,
+        "away_alternative_price": 1.13
       },
       "totals": [
         {
@@ -5565,8 +5513,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "home_line": 6.5,
-          "home_odds": 1.65,
-          "away_odds": 1.62,
+          "home_odds": 1.63,
+          "away_odds": 1.64,
           "push_possible": false
         }
       ]
@@ -5580,7 +5528,7 @@
       "model_league": null,
       "competition_id": "28115",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -5632,7 +5580,7 @@
       "model_league": null,
       "competition_id": "2176",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5656,8 +5604,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 188.5,
-          "under_odds": 1.65,
-          "over_odds": 1.61,
+          "under_odds": 1.6,
+          "over_odds": 1.66,
           "push_possible": false
         }
       ],
@@ -5676,110 +5624,6 @@
       ]
     },
     {
-      "event_id": "3407381",
-      "home": "Cb Liege",
-      "away": "Belfius Mons Hainaut",
-      "start_utc": "2026-12-26T19:30:00+00:00",
-      "league_name": "BNXT Ligi",
-      "model_league": null,
-      "competition_id": "46269",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 3,
-      "promotion_flag": true,
-      "incomplete_price": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 3,
-        "listed_odds": {
-          "1": 1.0,
-          "2": 9.18
-        }
-      },
-      "moneyline": null,
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "line": 165.5,
-          "under_odds": 1.65,
-          "over_odds": 1.61,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "home_line": -16.5,
-          "home_odds": 1.64,
-          "away_odds": 1.63,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3407382",
-      "home": "Okapi Aalst",
-      "away": "Antwerp",
-      "start_utc": "2026-12-26T19:30:00+00:00",
-      "league_name": "BNXT Ligi",
-      "model_league": null,
-      "competition_id": "46269",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 3,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 3,
-        "home_odds": 3.14,
-        "away_odds": 1.11,
-        "home_alternative_price": 3.07,
-        "away_alternative_price": 1.08
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "line": 181.5,
-          "under_odds": 1.65,
-          "over_odds": 1.62,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "home_line": 7.5,
-          "home_odds": 1.67,
-          "away_odds": 1.59,
-          "push_possible": false
-        }
-      ]
-    },
-    {
       "event_id": "3410056",
       "home": "BC Maroussi Athens",
       "away": "Kolossos Rhodes",
@@ -5788,7 +5632,7 @@
       "model_league": null,
       "competition_id": "2029",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5840,7 +5684,7 @@
       "model_league": null,
       "competition_id": "2176",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5851,10 +5695,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.17,
-        "away_odds": 2.71,
-        "home_alternative_price": 1.14,
-        "away_alternative_price": 2.65
+        "home_odds": 1.16,
+        "away_odds": 2.76,
+        "home_alternative_price": 1.13,
+        "away_alternative_price": 2.7
       },
       "totals": [
         {
@@ -5864,8 +5708,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 177.5,
-          "under_odds": 1.66,
-          "over_odds": 1.6,
+          "under_odds": 1.61,
+          "over_odds": 1.65,
           "push_possible": false
         }
       ],
@@ -5892,7 +5736,7 @@
       "model_league": null,
       "competition_id": "619",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5944,7 +5788,7 @@
       "model_league": null,
       "competition_id": "2176",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -5955,10 +5799,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 2.95,
-        "away_odds": 1.13,
-        "home_alternative_price": 2.89,
-        "away_alternative_price": 1.11
+        "home_odds": 2.9,
+        "away_odds": 1.14,
+        "home_alternative_price": 2.84,
+        "away_alternative_price": 1.12
       },
       "totals": [
         {
@@ -5981,8 +5825,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": 7.5,
-          "home_odds": 1.59,
-          "away_odds": 1.67,
+          "home_odds": 1.58,
+          "away_odds": 1.7,
           "push_possible": false
         }
       ]
@@ -5996,7 +5840,7 @@
       "model_league": null,
       "competition_id": "46779",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -6040,6 +5884,58 @@
       ]
     },
     {
+      "event_id": "3409970",
+      "home": "Joventut Badalona",
+      "away": "Manresa",
+      "start_utc": "2026-12-27T11:00:00+00:00",
+      "league_name": "İspanya Liga ACB",
+      "model_league": null,
+      "competition_id": "2176",
+      "source": "iddaa-web-experimental",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
+      "pre_match": true,
+      "minimum_combination_count": 2,
+      "promotion_flag": true,
+      "incomplete_price": null,
+      "moneyline": {
+        "market_id": "1_2",
+        "market_name": "Maç Sonucu (Uzt. Dahil)",
+        "price_field": "odd",
+        "includes_overtime": true,
+        "minimum_combination_count": 2,
+        "home_odds": 1.11,
+        "away_odds": 3.08,
+        "home_alternative_price": 1.09,
+        "away_alternative_price": 3.02
+      },
+      "totals": [
+        {
+          "market_id": "2_114",
+          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "line": 181.5,
+          "under_odds": 1.6,
+          "over_odds": 1.66,
+          "push_possible": false
+        }
+      ],
+      "handicaps": [
+        {
+          "market_id": "2_113",
+          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
+          "price_field": "odd",
+          "includes_overtime": true,
+          "minimum_combination_count": 2,
+          "home_line": -7.5,
+          "home_odds": 1.63,
+          "away_odds": 1.64,
+          "push_possible": false
+        }
+      ]
+    },
+    {
       "event_id": "3410138",
       "home": "Inter Basket",
       "away": "Nitra Blue Wings",
@@ -6048,7 +5944,7 @@
       "model_league": null,
       "competition_id": "28089",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -6059,7 +5955,7 @@
         "includes_overtime": true,
         "minimum_combination_count": 3,
         "listed_odds": {
-          "1": 3.88,
+          "1": 4.13,
           "2": 1.0
         }
       },
@@ -6086,59 +5982,7 @@
           "minimum_combination_count": 3,
           "home_line": 9.5,
           "home_odds": 1.6,
-          "away_odds": 1.66,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3409970",
-      "home": "Joventut Badalona",
-      "away": "Manresa",
-      "start_utc": "2026-12-27T11:00:00+00:00",
-      "league_name": "İspanya Liga ACB",
-      "model_league": null,
-      "competition_id": "2176",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 2,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 2,
-        "home_odds": 1.11,
-        "away_odds": 3.05,
-        "home_alternative_price": 1.09,
-        "away_alternative_price": 2.99
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "line": 181.5,
-          "under_odds": 1.64,
-          "over_odds": 1.63,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": -7.5,
-          "home_odds": 1.64,
-          "away_odds": 1.63,
+          "away_odds": 1.67,
           "push_possible": false
         }
       ]
@@ -6152,7 +5996,7 @@
       "model_league": null,
       "competition_id": "22643",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -6204,7 +6048,7 @@
       "model_league": null,
       "competition_id": "18461",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -6256,7 +6100,7 @@
       "model_league": null,
       "competition_id": "46269",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -6267,10 +6111,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 3,
-        "home_odds": 1.86,
-        "away_odds": 1.46,
-        "home_alternative_price": 1.82,
-        "away_alternative_price": 1.43
+        "home_odds": 1.84,
+        "away_odds": 1.47,
+        "home_alternative_price": 1.8,
+        "away_alternative_price": 1.44
       },
       "totals": [
         {
@@ -6293,8 +6137,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "home_line": 2.5,
-          "home_odds": 1.63,
-          "away_odds": 1.64,
+          "home_odds": 1.61,
+          "away_odds": 1.66,
           "push_possible": false
         }
       ]
@@ -6308,7 +6152,7 @@
       "model_league": null,
       "competition_id": "22643",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -6320,7 +6164,7 @@
         "minimum_combination_count": 2,
         "listed_odds": {
           "1": 1.0,
-          "2": 4.35
+          "2": 4.33
         }
       },
       "moneyline": null,
@@ -6345,8 +6189,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -10.5,
-          "home_odds": 1.66,
-          "away_odds": 1.6,
+          "home_odds": 1.65,
+          "away_odds": 1.61,
           "push_possible": false
         }
       ]
@@ -6360,7 +6204,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -6384,8 +6228,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 166.5,
-          "under_odds": 1.64,
-          "over_odds": 1.63,
+          "under_odds": 1.65,
+          "over_odds": 1.62,
           "push_possible": false
         }
       ],
@@ -6412,7 +6256,7 @@
       "model_league": null,
       "competition_id": "22643",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -6464,7 +6308,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -6516,7 +6360,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -6527,10 +6371,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 2,
-        "home_odds": 1.36,
-        "away_odds": 2.03,
-        "home_alternative_price": 1.34,
-        "away_alternative_price": 1.99
+        "home_odds": 1.38,
+        "away_odds": 2.01,
+        "home_alternative_price": 1.35,
+        "away_alternative_price": 1.97
       },
       "totals": [
         {
@@ -6540,8 +6384,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "line": 166.5,
-          "under_odds": 1.63,
-          "over_odds": 1.64,
+          "under_odds": 1.64,
+          "over_odds": 1.63,
           "push_possible": false
         }
       ],
@@ -6553,8 +6397,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 2,
           "home_line": -3.5,
-          "home_odds": 1.63,
-          "away_odds": 1.64,
+          "home_odds": 1.65,
+          "away_odds": 1.61,
           "push_possible": false
         }
       ]
@@ -6568,7 +6412,7 @@
       "model_league": "ARG_LNB",
       "competition_id": "5542",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -6620,7 +6464,7 @@
       "model_league": "ARG_LNB",
       "competition_id": "5542",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -6672,7 +6516,7 @@
       "model_league": null,
       "competition_id": "24290",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -6709,8 +6553,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "home_line": -31.5,
-          "home_odds": 1.66,
-          "away_odds": 1.6,
+          "home_odds": 1.65,
+          "away_odds": 1.62,
           "push_possible": false
         }
       ]
@@ -6724,7 +6568,7 @@
       "model_league": null,
       "competition_id": "18461",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -6776,7 +6620,7 @@
       "model_league": null,
       "competition_id": "28089",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -6828,7 +6672,7 @@
       "model_league": "JP_B1",
       "competition_id": "5609",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -6839,7 +6683,7 @@
         "includes_overtime": true,
         "minimum_combination_count": 2,
         "listed_odds": {
-          "1": 9.78,
+          "1": 9.69,
           "2": 1.0
         }
       },
@@ -6880,7 +6724,7 @@
       "model_league": null,
       "competition_id": "46779",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -6891,10 +6735,10 @@
         "price_field": "odd",
         "includes_overtime": true,
         "minimum_combination_count": 3,
-        "home_odds": 1.18,
-        "away_odds": 2.62,
-        "home_alternative_price": 1.16,
-        "away_alternative_price": 2.57
+        "home_odds": 1.17,
+        "away_odds": 2.69,
+        "home_alternative_price": 1.15,
+        "away_alternative_price": 2.64
       },
       "totals": [
         {
@@ -6903,9 +6747,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 3,
-          "line": 184.5,
-          "under_odds": 1.64,
-          "over_odds": 1.63,
+          "line": 185.5,
+          "under_odds": 1.61,
+          "over_odds": 1.65,
           "push_possible": false
         }
       ],
@@ -6916,61 +6760,9 @@
           "price_field": "odd",
           "includes_overtime": true,
           "minimum_combination_count": 3,
-          "home_line": -5.5,
-          "home_odds": 1.58,
-          "away_odds": 1.69,
-          "push_possible": false
-        }
-      ]
-    },
-    {
-      "event_id": "3410024",
-      "home": "Basket Brno",
-      "away": "BK Opava",
-      "start_utc": "2026-12-27T18:00:00+00:00",
-      "league_name": "Çekya NBL",
-      "model_league": null,
-      "competition_id": "28115",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 3,
-      "promotion_flag": true,
-      "incomplete_price": null,
-      "moneyline": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 3,
-        "home_odds": 1.19,
-        "away_odds": 2.61,
-        "home_alternative_price": 1.17,
-        "away_alternative_price": 2.55
-      },
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "line": 170.5,
-          "under_odds": 1.6,
-          "over_odds": 1.66,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 3,
-          "home_line": -5.5,
-          "home_odds": 1.6,
-          "away_odds": 1.66,
+          "home_line": -6.5,
+          "home_odds": 1.68,
+          "away_odds": 1.59,
           "push_possible": false
         }
       ]
@@ -6984,7 +6776,7 @@
       "model_league": null,
       "competition_id": "28089",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -7028,58 +6820,6 @@
       ]
     },
     {
-      "event_id": "3410059",
-      "home": "Spartak Subotica",
-      "away": "BC Mega Bemax",
-      "start_utc": "2026-12-27T17:00:00+00:00",
-      "league_name": "ABA Liga, Group B",
-      "model_league": "ABA",
-      "competition_id": "54251",
-      "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
-      "pre_match": true,
-      "minimum_combination_count": 2,
-      "promotion_flag": true,
-      "incomplete_price": {
-        "market_id": "1_2",
-        "market_name": "Maç Sonucu (Uzt. Dahil)",
-        "price_field": "odd",
-        "includes_overtime": true,
-        "minimum_combination_count": 2,
-        "listed_odds": {
-          "1": 1.0,
-          "2": 5.67
-        }
-      },
-      "moneyline": null,
-      "totals": [
-        {
-          "market_id": "2_114",
-          "market_name": "Toplam Sayı Alt/Üst (Uzt. Dahil)  {0}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "line": 165.5,
-          "under_odds": 1.6,
-          "over_odds": 1.66,
-          "push_possible": false
-        }
-      ],
-      "handicaps": [
-        {
-          "market_id": "2_113",
-          "market_name": "Handikaplı Maç Sonucu (Uzt. Dahil) {h}",
-          "price_field": "odd",
-          "includes_overtime": true,
-          "minimum_combination_count": 2,
-          "home_line": -12.5,
-          "home_odds": 1.68,
-          "away_odds": 1.59,
-          "push_possible": false
-        }
-      ]
-    },
-    {
       "event_id": "3412019",
       "home": "Kk Krka",
       "away": "Cibona Zagreb",
@@ -7088,7 +6828,7 @@
       "model_league": "ABA",
       "competition_id": "54250",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 2,
       "promotion_flag": true,
@@ -7140,7 +6880,7 @@
       "model_league": null,
       "competition_id": "3623",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -7168,7 +6908,7 @@
       "model_league": null,
       "competition_id": "28115",
       "source": "iddaa-web-experimental",
-      "captured_at_utc": "2026-12-26T19:25:39.768309+00:00",
+      "captured_at_utc": "2026-12-26T23:40:54.457619+00:00",
       "pre_match": true,
       "minimum_combination_count": 3,
       "promotion_flag": true,
@@ -7179,7 +6919,7 @@
         "includes_overtime": true,
         "minimum_combination_count": 3,
         "listed_odds": {
-          "1": 4.61,
+          "1": 4.67,
           "2": 1.0
         }
       },
@@ -7205,8 +6945,8 @@
           "includes_overtime": true,
           "minimum_combination_count": 3,
           "home_line": 10.5,
-          "home_odds": 1.64,
-          "away_odds": 1.63,
+          "home_odds": 1.66,
+          "away_odds": 1.61,
           "push_possible": false
         }
       ]
