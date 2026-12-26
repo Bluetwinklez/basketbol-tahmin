@@ -1,0 +1,528 @@
+{
+  "main": "ab1b226701a2250021ec31aed82229195e28de24",
+  "native_checked_utc": "2026-12-26T13:42:42.703472+00:00",
+  "records": 0,
+  "settled_pairs": 0,
+  "started_without_record": 20,
+  "forecast_first_gate_future": 54,
+  "first_gate_pass": 30,
+  "first_gate_fail": 24,
+  "earliest_pass": {
+    "event_id": "401910211",
+    "start_utc": "2026-12-30T00:00:00+00:00",
+    "recorded_at_utc": "2026-12-23T00:34:57.362825+00:00",
+    "payload_sha256": "9badf57fafdff825b915dc3049a0443468aa66aaa362193a903460097f9a8b90",
+    "selection_eligible": true,
+    "issues": []
+  },
+  "earliest_possible_day_before": "2026-12-29T00:00:00+00:00",
+  "rows": [
+    {
+      "event_id": "401910187",
+      "start_utc": "2026-12-26T18:00:00+00:00",
+      "recorded_at_utc": "2026-12-20T10:34:01.025893+00:00",
+      "payload_sha256": "8ad2303fbf7f0baae76c1b15c7bb7f8e63b03fc6be96ee15aec3aa5f31ee5c79",
+      "selection_eligible": false,
+      "issues": [
+        "WAS: missing or stale recent results (NBA December–April limit: 30 days)",
+        "POR: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910188",
+      "start_utc": "2026-12-26T20:30:00+00:00",
+      "recorded_at_utc": "2026-12-20T10:34:04.504872+00:00",
+      "payload_sha256": "0cd90455f8f338ed43bb694416e6358627abe9fcbabc7364cbd033ba954c3889",
+      "selection_eligible": false,
+      "issues": [
+        "ATL: missing or stale recent results (NBA December–April limit: 30 days)",
+        "CHO: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910189",
+      "start_utc": "2026-12-26T22:00:00+00:00",
+      "recorded_at_utc": "2026-12-20T10:34:07.956579+00:00",
+      "payload_sha256": "8ea9bb3b20260c353c0710539b6f563ed4de2aa61fdb547a91f5f290c40cb70e",
+      "selection_eligible": false,
+      "issues": [
+        "UTA: missing or stale recent results (NBA December–April limit: 30 days)",
+        "IND: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910190",
+      "start_utc": "2026-12-26T23:00:00+00:00",
+      "recorded_at_utc": "2026-12-20T10:34:11.464695+00:00",
+      "payload_sha256": "25a62c920b9aa64cee50591e46855be7ba41f0eec2c2ecf82290f2b57f9f956b",
+      "selection_eligible": false,
+      "issues": [
+        "BRK: missing or stale recent results (NBA December–April limit: 30 days)",
+        "NOP: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910191",
+      "start_utc": "2026-12-27T00:00:00+00:00",
+      "recorded_at_utc": "2026-12-20T10:34:14.884638+00:00",
+      "payload_sha256": "6ee4d4f3e9851b42693f576dfafbc1ac620eb2cf6251cac3e81b0e2bbfb09555",
+      "selection_eligible": false,
+      "issues": [
+        "ORL: missing or stale recent results (NBA December–April limit: 30 days)",
+        "TOR: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910192",
+      "start_utc": "2026-12-27T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-20T10:34:18.374098+00:00",
+      "payload_sha256": "930a4f303bec6730bb1b847877b6667ea633835841cea15d56b2686f89293f0e",
+      "selection_eligible": false,
+      "issues": [
+        "CHI: missing or stale recent results (NBA December–April limit: 30 days)",
+        "DET: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910193",
+      "start_utc": "2026-12-27T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-20T10:34:21.880729+00:00",
+      "payload_sha256": "5b9beaff4a729952dd50c1bca49118faaf54a0d805c823452e235831e73a72ce",
+      "selection_eligible": false,
+      "issues": [
+        "DAL: missing or stale recent results (NBA December–April limit: 30 days)",
+        "PHO: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910194",
+      "start_utc": "2026-12-27T03:30:00+00:00",
+      "recorded_at_utc": "2026-12-20T10:34:25.338397+00:00",
+      "payload_sha256": "1f20fadc656fa134c760761dcb392eb62beb5a714a9bbc01803087962f7f26c3",
+      "selection_eligible": false,
+      "issues": [
+        "LAC: missing or stale recent results (NBA December–April limit: 30 days)",
+        "MEM: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910195",
+      "start_utc": "2026-12-27T20:30:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:15.162500+00:00",
+      "payload_sha256": "75d0c12f0e16b72c19916e9941e5d400599c2a1397063fde8b122ee4b0e8364c",
+      "selection_eligible": false,
+      "issues": [
+        "HOU: missing or stale recent results (NBA December–April limit: 30 days)",
+        "OKC: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910196",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:18.593220+00:00",
+      "payload_sha256": "e96fa60ecd8014a95a6eb6f0ffd758937a6e640bbecb70c2d99bbfff4df736dc",
+      "selection_eligible": false,
+      "issues": [
+        "CLE: missing or stale recent results (NBA December–April limit: 30 days)",
+        "WAS: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910197",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:22.000330+00:00",
+      "payload_sha256": "4c4059a784dc35ea183ee3fff4822189d782b3427e95cc0b8fc504413a3cb7e2",
+      "selection_eligible": false,
+      "issues": [
+        "MIA: missing or stale recent results (NBA December–April limit: 30 days)",
+        "CHO: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910198",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:25.251624+00:00",
+      "payload_sha256": "cc855e4e4634ff0113e9d076e8d4d347b6fc155562186248dcc339594538893a",
+      "selection_eligible": false,
+      "issues": [
+        "NYK: missing or stale recent results (NBA December–April limit: 30 days)",
+        "BRK: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910199",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:28.584436+00:00",
+      "payload_sha256": "23db15359d3f4de4a68ec099ecb532b7a17f4778961d624143b7a3b08403a00b",
+      "selection_eligible": false,
+      "issues": [
+        "ORL: missing or stale recent results (NBA December–April limit: 30 days)",
+        "MIL: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910200",
+      "start_utc": "2026-12-27T23:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:31.886378+00:00",
+      "payload_sha256": "b58397b33cfa62fc195c4ab25bbd86b4441b1d5cd03d9b85d89159c4a5e5a575",
+      "selection_eligible": false,
+      "issues": [
+        "SAC: missing or stale recent results (NBA December–April limit: 30 days)",
+        "UTA: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910201",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:35.265953+00:00",
+      "payload_sha256": "142aa2d38465d806a3af54896a8550aa7d633ee2606ad1babbeb503616c998dd",
+      "selection_eligible": false,
+      "issues": [
+        "DET: missing or stale recent results (NBA December–April limit: 30 days)",
+        "POR: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910202",
+      "start_utc": "2026-12-28T00:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:38.640411+00:00",
+      "payload_sha256": "7f34f2ed6dbdbc2b4e17b7f41799227fd0090dd0ee3df29e797c956fb151fa79",
+      "selection_eligible": false,
+      "issues": [
+        "SAS: missing or stale recent results (NBA December–April limit: 30 days)",
+        "ATL: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910203",
+      "start_utc": "2026-12-28T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:42.000796+00:00",
+      "payload_sha256": "8ee0b395676ec81305f754298c25dc4446e5a1e976b844b23906fa79af7b20e1",
+      "selection_eligible": false,
+      "issues": [
+        "DEN: missing or stale recent results (NBA December–April limit: 30 days)",
+        "IND: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910204",
+      "start_utc": "2026-12-28T01:30:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:45.377549+00:00",
+      "payload_sha256": "df3b6c0fc234e8fa48da39b8df317b760be33e981d03adcc77f8b47212e49639",
+      "selection_eligible": false,
+      "issues": [
+        "GSW: missing or stale recent results (NBA December–April limit: 30 days)",
+        "MIN: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910205",
+      "start_utc": "2026-12-28T02:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:48.668710+00:00",
+      "payload_sha256": "8390e1dfef00f42c27f35e5db1eee9104674869ed3e4198141814f8de9f966a4",
+      "selection_eligible": false,
+      "issues": [
+        "LAC: missing or stale recent results (NBA December–April limit: 30 days)",
+        "PHI: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910206",
+      "start_utc": "2026-12-28T02:00:00+00:00",
+      "recorded_at_utc": "2026-12-21T16:02:52.111182+00:00",
+      "payload_sha256": "4b020a0cb168cca267b831e4608771aa27cfac103c613d8563df984e80fb9919",
+      "selection_eligible": false,
+      "issues": [
+        "LAL: missing or stale recent results (NBA December–April limit: 30 days)",
+        "MEM: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910207",
+      "start_utc": "2026-12-29T00:30:00+00:00",
+      "recorded_at_utc": "2026-12-22T14:34:44.702494+00:00",
+      "payload_sha256": "d1d349eb49ba4639de71548ae0aae2c5c5fd4729d9e73ea3fef8e32b946e87a1",
+      "selection_eligible": false,
+      "issues": [
+        "TOR: missing or stale recent results (NBA December–April limit: 30 days)",
+        "NOP: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910208",
+      "start_utc": "2026-12-29T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-22T14:34:48.682576+00:00",
+      "payload_sha256": "a3f80c080a44397f924bfb7f1779395687246c9a389498e6817a02b45d0745d7",
+      "selection_eligible": false,
+      "issues": [
+        "BOS: missing or stale recent results (NBA December–April limit: 30 days)",
+        "CLE: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910209",
+      "start_utc": "2026-12-29T02:00:00+00:00",
+      "recorded_at_utc": "2026-12-22T14:34:52.742501+00:00",
+      "payload_sha256": "8f1c771feed5f06d5be7912e66d9312960798c0fbe8f42779c8f01ca28d35b62",
+      "selection_eligible": false,
+      "issues": [
+        "PHO: missing or stale recent results (NBA December–April limit: 30 days)",
+        "GSW: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910210",
+      "start_utc": "2026-12-29T03:30:00+00:00",
+      "recorded_at_utc": "2026-12-22T14:34:56.788405+00:00",
+      "payload_sha256": "bc3c45244861ac24465266ee1fd14d2fd7ef0c6405d0aca2b5873d927e0a3065",
+      "selection_eligible": false,
+      "issues": [
+        "DEN: missing or stale recent results (NBA December–April limit: 30 days)",
+        "MIN: missing or stale recent results (NBA December–April limit: 30 days)"
+      ]
+    },
+    {
+      "event_id": "401910211",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "recorded_at_utc": "2026-12-23T00:34:57.362825+00:00",
+      "payload_sha256": "9badf57fafdff825b915dc3049a0443468aa66aaa362193a903460097f9a8b90",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910212",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "recorded_at_utc": "2026-12-23T00:35:00.892740+00:00",
+      "payload_sha256": "3f32f89d50fecc92c7400a485259de98a11a41330487aa4191ec9e4e37ec54a9",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910213",
+      "start_utc": "2026-12-30T00:00:00+00:00",
+      "recorded_at_utc": "2026-12-23T00:35:04.429761+00:00",
+      "payload_sha256": "352b51e37f4db4be6e4953382468dd5142d7f92ccf8375bc638f75e4c63ae984",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910214",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-23T08:30:29.836637+00:00",
+      "payload_sha256": "1990160f1b8bba316c184baa393ee39b0c7ab61e474e7976321472fcd9b05a5e",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910215",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-23T08:30:35.474682+00:00",
+      "payload_sha256": "870ba1d7ef2aa7436e6354510548a56978c1d39f31e08e9c19e57c6f2c08412a",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910216",
+      "start_utc": "2026-12-30T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-23T08:30:41.078658+00:00",
+      "payload_sha256": "7f5300c5230f134ad43fada577b58968c47d597dd0af8e84af711de02ee282f6",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910217",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "recorded_at_utc": "2026-12-23T08:30:46.703169+00:00",
+      "payload_sha256": "5569c860c99826931fb9a89d802a975c708c1e50be74354112e1375ad2ae4b14",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910218",
+      "start_utc": "2026-12-30T03:00:00+00:00",
+      "recorded_at_utc": "2026-12-23T08:30:52.340151+00:00",
+      "payload_sha256": "ffccaf7d662e05103e44a2b726d863caa65c3c4df7432d8bba6ee9d129c06062",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910219",
+      "start_utc": "2026-12-30T03:30:00+00:00",
+      "recorded_at_utc": "2026-12-23T08:30:57.913211+00:00",
+      "payload_sha256": "b34a1520c0f9bbf8bb4a305e099175aacc5b46c6bd074b9352d94498296591b7",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910220",
+      "start_utc": "2026-12-31T00:00:00+00:00",
+      "recorded_at_utc": "2026-12-24T07:22:05.306136+00:00",
+      "payload_sha256": "cba8b447b0e719530477109dc0430573690aab3ace98944cdbb836f36ddfa4c7",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910221",
+      "start_utc": "2026-12-31T00:30:00+00:00",
+      "recorded_at_utc": "2026-12-24T07:22:08.746431+00:00",
+      "payload_sha256": "665cb24fef511386274c012fcfaf2031d51ebcbaa9135b61615812a27dced33d",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910222",
+      "start_utc": "2026-12-31T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-24T07:22:12.186520+00:00",
+      "payload_sha256": "40497ec318e5a96db456cb0f820e5eab0e7ddec84d359888246061a3a1c308b3",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910223",
+      "start_utc": "2026-12-31T02:00:00+00:00",
+      "recorded_at_utc": "2026-12-24T07:22:15.481194+00:00",
+      "payload_sha256": "217432be99a419c9aaa359f7d941920a3196d0184d97e0d19b721adb3e278160",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910224",
+      "start_utc": "2026-12-31T02:00:00+00:00",
+      "recorded_at_utc": "2026-12-24T07:22:18.912338+00:00",
+      "payload_sha256": "98f3aca716139d562d9961aecdeb0ed34663a4a68ee15ab04b9355cf04e08ca2",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910225",
+      "start_utc": "2026-12-31T03:00:00+00:00",
+      "recorded_at_utc": "2026-12-24T07:22:22.440632+00:00",
+      "payload_sha256": "5572929116239d3d7d3dcee9e15c470b6f50b906a20a735363cafa59f0656b90",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910226",
+      "start_utc": "2026-12-31T18:00:00+00:00",
+      "recorded_at_utc": "2026-12-25T14:17:47.592623+00:00",
+      "payload_sha256": "3f9a1786e31cebec6fb721da51bcc2db6e5b4e3b715701949726fe275b1225eb",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910227",
+      "start_utc": "2026-12-31T20:00:00+00:00",
+      "recorded_at_utc": "2026-12-25T14:17:53.520789+00:00",
+      "payload_sha256": "2ae7de6ca48153258b0cc7a315fc8f68bde5b2d8b69b954d394fa235f7a4e223",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910228",
+      "start_utc": "2026-12-31T20:00:00+00:00",
+      "recorded_at_utc": "2026-12-25T14:17:59.320091+00:00",
+      "payload_sha256": "ff75f3f372ab23c15b1e654f3a0b11d1f283ad02cf0e0d67a1c2e36e337f3f60",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910229",
+      "start_utc": "2026-12-31T20:00:00+00:00",
+      "recorded_at_utc": "2026-12-25T14:18:05.177808+00:00",
+      "payload_sha256": "5aff1f1f659808842f29a88552218c9134cfcb177440ab5f521e8bd1cee4c47d",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910230",
+      "start_utc": "2026-12-31T21:00:00+00:00",
+      "recorded_at_utc": "2026-12-25T14:18:11.073574+00:00",
+      "payload_sha256": "afc86152474cbc6b2bc200d797eb2e318ed1285663fcc711fa1ee494c4f1485b",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910231",
+      "start_utc": "2026-12-31T23:00:00+00:00",
+      "recorded_at_utc": "2026-12-25T14:18:16.817586+00:00",
+      "payload_sha256": "502e87228038935d4ffb6ed37a736cbd2edcb640d4326e483870edb61a1a6e86",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910232",
+      "start_utc": "2027-01-01T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-25T14:18:22.673642+00:00",
+      "payload_sha256": "12b0fbce37beeb7fa184f863385d77148b0cada24f20d1940d1ee829f9b09e98",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910233",
+      "start_utc": "2027-01-01T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-25T14:18:28.518582+00:00",
+      "payload_sha256": "a46b5a7c2f6d2245ad5b56ccba61fb50af9d833e795b033dfcd0a2cda50f0e8f",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910234",
+      "start_utc": "2027-01-01T02:00:00+00:00",
+      "recorded_at_utc": "2026-12-25T14:18:34.292155+00:00",
+      "payload_sha256": "8ed3f70a8a9d435dba30d6cebf7672c8c9e692a4cf4423c0ec188b4e68dc7fe8",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910235",
+      "start_utc": "2027-01-01T22:00:00+00:00",
+      "recorded_at_utc": "2026-12-26T13:41:33.154105+00:00",
+      "payload_sha256": "eeeefe411ee94a4dbbc9f2bb8eccebf41cb2b36ceef019d131b7c4cc41c0ce15",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910236",
+      "start_utc": "2027-01-02T00:30:00+00:00",
+      "recorded_at_utc": "2026-12-26T13:41:36.733590+00:00",
+      "payload_sha256": "53237c59eaee435b9527f5c83047eb43d20db8a3ba5de2b8c07accecba979b36",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910237",
+      "start_utc": "2027-01-02T00:30:00+00:00",
+      "recorded_at_utc": "2026-12-26T13:41:40.384285+00:00",
+      "payload_sha256": "2d833762404677e1630fe5bbc0cef6a47602d799baa41960ff20265b14e307ac",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910238",
+      "start_utc": "2027-01-02T01:00:00+00:00",
+      "recorded_at_utc": "2026-12-26T13:41:43.954856+00:00",
+      "payload_sha256": "6c2ada910dfe5c472d59ffa771229b1f5d81b3a4164f3004e0c6fe2ad1652ba9",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910239",
+      "start_utc": "2027-01-02T01:30:00+00:00",
+      "recorded_at_utc": "2026-12-26T13:41:47.586252+00:00",
+      "payload_sha256": "e06ba35d5942d6736384247ab691ffaac0f3d126d719436cef70f361da0cea88",
+      "selection_eligible": true,
+      "issues": []
+    },
+    {
+      "event_id": "401910240",
+      "start_utc": "2027-01-02T02:30:00+00:00",
+      "recorded_at_utc": "2026-12-26T13:41:51.205454+00:00",
+      "payload_sha256": "7f827a6cb2ad3361b0f8c7d8825b296358622a2a82a1ee4d048dd02ad8605730",
+      "selection_eligible": true,
+      "issues": []
+    }
+  ],
+  "gate_changed": false,
+  "as_of_utc": "2026-12-26T16:55:00+00:00",
+  "receipt_written_utc": "2026-12-26T16:55:23.066911+00:00"
+}
