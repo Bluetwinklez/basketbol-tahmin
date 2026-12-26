@@ -134,7 +134,7 @@ def audit(
             )
         )
         current[league] = event_map(read(current_dir / f"{slug}.json"))
-        captured[league] = time((current_dir / f"{slug}.utc").read_text().strip())
+        captured[league] = time((current_dir / f"{slug}.utc").read_text(encoding="utf8").strip())
     independent = keyed(read(official_file)) if official_file else {}
     if independent.keys() - left.keys():
         raise ValueError("unexpected independent event")
@@ -299,7 +299,7 @@ if __name__ == "__main__":
     result = audit(
         a.early, a.market, a.history, a.original_dir, a.current_dir, a.official
     )
-    a.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    a.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf8")
     print(
         result["counts"],
         "metrics withheld" if not result["complete"] else "verified full cohort",
