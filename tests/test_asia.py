@@ -159,6 +159,16 @@ def test_pba_publisher_schedule_lists_away_first_and_keeps_source_campaign():
     assert not fixtures and len(started)==1
 
 
+def test_pba_live_game_is_started_without_result_and_keeps_the_rest():
+    from bbtahmin.veri.pba_current import parse
+    html=pba_page(('2026-12-27',[pba_card(1,'LIVE · Q2 00:00 · Sun, Dec 27',TNT,ROS,('41','38'))]),
+                  ('2026-10-21',[pba_card(2,'FINAL · Wed, Oct 21',PHOENIX,ROS,('80','75'))]))
+    games,fixtures,_,started=parse(html,'2026-12-27T13:48Z')
+    assert [g['ev_skor'] for g in games]==[75] and not fixtures and len(started)==1
+    for broken,captured in ((html.replace('Sun, Dec 27','Mon, Dec 28'),'2026-12-27T13:48Z'),(html,'2026-12-26T13:48Z')):
+        with pytest.raises(ValueError,match='status/date'):parse(broken,captured)
+
+
 @pytest.mark.parametrize('change,message',[
     (lambda h:h.replace('Governors','Commissioners'),'senior PBA'),
     (lambda h:h.replace(PHOENIX,'New Club'),'Unknown publisher team names: New Club'),

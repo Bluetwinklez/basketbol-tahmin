@@ -26,6 +26,7 @@ NAMES={'Phoenix Super LPG Fuel Masters':'phoenix','Rain or Shine Elasto Painters
        'TNT Tropang 5G':'tnt','Macau Giant Pandas':'macau'}
 EXTRA_ALIASES={'phoenix':['Phoenix Puls'],'rainorshine':['Rain Shine','Rain or Shine']}
 FINAL=re.compile(r'FINAL(?:/\d?OT)? · (.+)')
+LIVE=re.compile(r'LIVE · Q[1-4] \d{1,2}:[0-5]\d · (.+)')
 UPCOMING=re.compile(r'(.+) · (1[0-2]|[1-9]):([0-5]\d) (AM|PM)')
 GAME_LINK=re.compile(r'/games/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})')
 
@@ -76,13 +77,15 @@ def parse(html,captured):
                 tarafsiz_saha=True,neutral_venue_verified=False,source_url=URL,source_event_id=event,source_season_id=SEASON_ID,
                 source_start_utc=None,captured_at_utc=captured,available_at_utc=None,
                 venue_label=None if venue is None else text(venue))
-            final=FINAL.fullmatch(label);upcoming=UPCOMING.fullmatch(label)
+            final=FINAL.fullmatch(label);live=LIVE.fullmatch(label);upcoming=UPCOMING.fullmatch(label)
             if final and final[1]==label_date:
                 if any(len(s)!=1 or not re.fullmatch(r'[1-9]\d*',s[0]) for s in scores) or scores[0]==scores[1]:
                     raise ValueError('Invalid publisher final score')
                 if date>=captured_time:raise ValueError('Publisher final is dated in the future')
                 # Listed dates are Manila days; no tipoff is advertised for finals.
                 games.append(dict(base,tarih_utc=date,date_precision='day',ev_skor=int(scores[1][0]),dep_skor=int(scores[0][0])))
+            elif live and live[1]==label_date and date<captured_time:
+                started.append(event)  # A running score is never stored; the final comes with a later refresh.
             elif upcoming and upcoming[1]==label_date:
                 if any(scores):raise ValueError('Upcoming publisher game carries a score')
                 hour=int(upcoming[2])%12+(12 if upcoming[4]=='PM' else 0)
