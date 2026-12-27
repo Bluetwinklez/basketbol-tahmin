@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T13:56:50.533242+00:00",
+  "event_id": "IT1_eae8129a6aabfeeddef6432d",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "torino fc",
+  "away": "venezia fc",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T14:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:39:02.088063+00:00",
+    "probabilities": {
+      "home": 0.5055186414291948,
+      "draw": 0.2589026846244864,
+      "away": 0.2355786739463188
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 0.6362150352972498,
+      "elo": 0.37719943860736366,
+      "rest_home": 13.0,
+      "rest_away": 13.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.5348205275706477,
+      "draw": 0.2700531911188246,
+      "away": 0.19512628131052787
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "468b36dbdd9f0c3fa3ce00dbf7d3b886750f0a8cb0021a0ddde9abd8a3900bef",
+    "base_payload_sha256": "1fa7ace2e65a62177aedd8e6e444058c64808e45cd1dc853ae238c098974777c"
+  },
+  "sha256": "addf7ee91b22eddc86efa90e249ec27bae74524a50a35e9f8133402cbc6b2538"
+}

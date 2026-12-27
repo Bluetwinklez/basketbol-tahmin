@@ -1,8 +1,8 @@
 # Günün tahmin listesi
 
-Hazırlanma: 27 Aralık 2026 14:39 (İstanbul)
+Hazırlanma: 27 Aralık 2026 16:57 (İstanbul)
 
-**56 tahmin** · %75–80: 36 · %80–90: 18 · %90–100: 2
+**68 tahmin** · %75–80: 45 · %80–90: 21 · %90–100: 2
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
@@ -82,6 +82,9 @@ Arsenal FC kaybetmez · **%91** ★
 **20:00** · Adriyatik Ligi (ABA) · Borac Mozzart – Budućnost VOLI\
 Budućnost VOLI kazanır · **%87** ★
 
+**20:00** · İtalya Serie A · AS Roma – Frosinone Calcio\
+beraberlik olmaz · **%82**
+
 **23:00** · Fransa Ligue 1 · Toulouse FC – Angers SCO\
 Toulouse FC kaybetmez · **%82**
 
@@ -89,6 +92,9 @@ Toulouse FC kaybetmez · **%82**
 
 **08:05** · Japonya B.PREMIER · Toyama Grouses – Tokyo Sunrockers\
 Tokyo Sunrockers kazanır · **%80**
+
+**14:30** · İtalya Serie A · FC Internazionale Milano – US Sassuolo Calcio\
+FC Internazionale Milano kaybetmez · **%87** ★
 
 ## Bugün · 27 Aralık Pazar · 7/8 tuttu
 
@@ -307,6 +313,12 @@ beraberlik olmaz · **%77**
 **22:30** · İngiltere Premier Lig · Manchester United FC – Sunderland AFC\
 beraberlik olmaz · **%75**
 
+**23:15** · İngiltere Premier Lig · Aston Villa FC – Liverpool FC\
+beraberlik olmaz · **%75**
+
+**23:15** · İngiltere Premier Lig · Ipswich Town FC – Chelsea FC\
+beraberlik olmaz · **%77**
+
 ## 31 Aralık Perşembe
 
 **03:00** · NBA · Detroit Pistons – New Orleans Pelicans\
@@ -361,6 +373,12 @@ Tokyo Sunrockers kazanır · **%79**
 **15:30** · İngiltere Premier Lig · Brighton & Hove Albion FC – Manchester United FC\
 Brighton & Hove Albion FC kaybetmez · **%82**
 
+**17:00** · İtalya Serie A · ACF Fiorentina – SS Lazio\
+beraberlik olmaz · **%77**
+
+**17:00** · İtalya Serie A · Torino FC – Venezia FC\
+Torino FC kaybetmez · **%76**
+
 **18:00** · İngiltere Premier Lig · Brentford FC – Crystal Palace FC\
 Brentford FC kaybetmez · **%83**
 
@@ -375,6 +393,21 @@ beraberlik olmaz · **%76**
 
 **20:00** · Adriyatik Ligi (ABA) · Borac Mozzart – Budućnost VOLI\
 Budućnost VOLI kazanır · **%87**
+
+**20:00** · İtalya Serie A · AS Roma – Frosinone Calcio\
+beraberlik olmaz · **%82**
+
+**20:30** · İngiltere Premier Lig · AFC Bournemouth – Aston Villa FC\
+beraberlik olmaz · **%75**
+
+**20:30** · İspanya La Liga · Real Sociedad de Fútbol – CA Osasuna\
+beraberlik olmaz · **%77** · ayrı sayılır
+
+**22:45** · İtalya Serie A · AC Monza – AC Milan\
+beraberlik olmaz · **%77**
+
+**23:00** · İspanya La Liga · RCD Espanyol de Barcelona – FC Barcelona\
+FC Barcelona kaybetmez · **%83** · ayrı sayılır
 
 **23:00** · Fransa Ligue 1 · Toulouse FC – Angers SCO\
 Toulouse FC kaybetmez · **%82**
@@ -396,6 +429,15 @@ Sendai 89ers kazanır · **%76**
 **08:05** · Japonya B.PREMIER · Toyama Grouses – Tokyo Sunrockers\
 Tokyo Sunrockers kazanır · **%80**
 
+**14:30** · İtalya Serie A · FC Internazionale Milano – US Sassuolo Calcio\
+FC Internazionale Milano kaybetmez · **%87**
+
+**15:00** · Adriyatik Ligi (ABA) · Cedevita Olimpija – Igokea m:tel\
+Cedevita Olimpija kazanır · **%78**
+
+**16:00** · İspanya La Liga · Villarreal CF – Sevilla FC\
+beraberlik olmaz · **%77** · ayrı sayılır
+
 ---
 
 Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonuçlar: [karne](scorecard.md).
@@ -403,18 +445,3 @@ Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonu
 Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya La Liga çifte şans. Ayrı sayılır.
 
 İkinci liste (%70–75), 8 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: EuroLeague maç kazananı, İtalya Serie A çifte şans, NBA maç kazananı. Ayrı sayılır.
-
----
-
-**Bekletilen: 10 maç.** Kurala uyuyorlar, ama son program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). Bu yüzden tahmin listede değil.
-
-- 30 Aralık 23:15 · İngiltere Premier Lig · Aston Villa FC – Liverpool FC
-- 30 Aralık 23:15 · İngiltere Premier Lig · Ipswich Town FC – Chelsea FC
-- 2 Ocak 17:00 · İtalya Serie A · ACF Fiorentina – SS Lazio
-- 2 Ocak 17:00 · İtalya Serie A · Torino FC – Venezia FC
-- 2 Ocak 20:00 · İtalya Serie A · AS Roma – Frosinone Calcio
-- 2 Ocak 20:30 · İngiltere Premier Lig · AFC Bournemouth – Aston Villa FC
-- 2 Ocak 20:30 · İspanya La Liga · Real Sociedad de Fútbol – CA Osasuna
-- 2 Ocak 22:45 · İtalya Serie A · AC Monza – AC Milan
-- 2 Ocak 23:00 · İspanya La Liga · RCD Espanyol de Barcelona – FC Barcelona
-- 3 Ocak 14:30 · İtalya Serie A · FC Internazionale Milano – US Sassuolo Calcio

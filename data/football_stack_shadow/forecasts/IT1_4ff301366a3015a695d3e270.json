@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T13:56:50.528120+00:00",
+  "event_id": "IT1_4ff301366a3015a695d3e270",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "cagliari calcio",
+  "away": "genoa cfc",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T11:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:39:02.051528+00:00",
+    "probabilities": {
+      "home": 0.3719447650167284,
+      "draw": 0.2984854855095621,
+      "away": 0.3295697494737093
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 0.21053332609710473,
+      "elo": -0.10871627879136106,
+      "rest_home": 13.0,
+      "rest_away": 13.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.36435437964204265,
+      "draw": 0.3136353123312118,
+      "away": 0.32201030802674563
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "468b36dbdd9f0c3fa3ce00dbf7d3b886750f0a8cb0021a0ddde9abd8a3900bef",
+    "base_payload_sha256": "4d1b0c2dc123277c3e8ed15408edc9bc8e026bda24ce9e3be32b1117cf3cd962"
+  },
+  "sha256": "25c492d23f6ad8eb51b9a9736a03bc3f157036479e1435c6ec40d5f9cf311c5f"
+}

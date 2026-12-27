@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 27 Dec 2026 14:39 (Istanbul). 199 upcoming frozen forecasts checked, 56 picks.
+Generated 27 Dec 2026 16:57 (Istanbul). 199 upcoming frozen forecasts checked, 68 picks.
 
-By probability band: 75%–80%: 36, 80%–90%: 18, 90%–100%: 2.
+By probability band: 75%–80%: 45, 80%–90%: 21, 90%–100%: 2.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -44,8 +44,10 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Sat 02 Jan 18:00 | EN1 | Liverpool FC – Coventry City FC | Double chance: 1X ★ | 86.0% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Arsenal FC – Ipswich Town FC | Double chance: 1X ★ | 92.0% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 20:00 | ABA | Borac Mozzart – Budućnost VOLI | Winner: Budućnost VOLI ★ | 87.3% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 02 Jan 20:00 | IT1 | AS Roma – Frosinone Calcio | Double chance: 12 | 82.9% | 81.7% [75.5%, 86.6%] | 186 |
 | Sat 02 Jan 23:00 | FR1 | Toulouse FC – Angers SCO | Double chance: 1X | 82.1% | 81.5% [75.8%, 86.1%] | 216 |
 | Sun 03 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 80.5% | 80.3% [75.0%, 84.7%] | 254 |
+| Sun 03 Jan 14:30 | IT1 | FC Internazionale Milano – US Sassuolo Calcio | Double chance: 1X ★ | 87.9% | 81.7% [75.5%, 86.6%] | 186 |
 
 ## Main list
 
@@ -80,6 +82,8 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Wed 30 Dec 22:30 | EN1 | Crystal Palace FC – AFC Bournemouth | Double chance: 12 | 75.9% | 78.2% [72.7%, 82.9%] | 248 |
 | Wed 30 Dec 22:30 | EN1 | Coventry City FC – Brentford FC | Double chance: 12 | 77.9% | 78.2% [72.7%, 82.9%] | 248 |
 | Wed 30 Dec 22:30 | EN1 | Manchester United FC – Sunderland AFC | Double chance: 12 | 75.8% | 78.2% [72.7%, 82.9%] | 248 |
+| Wed 30 Dec 23:15 | EN1 | Aston Villa FC – Liverpool FC | Double chance: 12 | 75.8% | 78.2% [72.7%, 82.9%] | 248 |
+| Wed 30 Dec 23:15 | EN1 | Ipswich Town FC – Chelsea FC | Double chance: 12 | 77.9% | 78.2% [72.7%, 82.9%] | 248 |
 | Thu 31 Dec 03:00 | NBA | Detroit Pistons – New Orleans Pelicans | Winner: Detroit Pistons | 75.5% | 82.7% [77.5%, 86.8%] | 254 |
 | Thu 31 Dec 23:00 | NBA | Atlanta Hawks – Milwaukee Bucks | Winner: Atlanta Hawks | 79.8% | 82.7% [77.5%, 86.8%] | 254 |
 | Fri 01 Jan 18:00 | EN2 | Middlesbrough FC – Preston North End FC | Double chance: 1X | 84.7% | 78.5% [71.9%, 83.8%] | 181 |
@@ -96,30 +100,28 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Sat 02 Jan 05:30 | NBA | Utah Jazz – Boston Celtics | Winner: Boston Celtics | 76.0% | 82.7% [77.5%, 86.8%] | 254 |
 | Sat 02 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 79.9% | 80.3% [75.0%, 84.7%] | 254 |
 | Sat 02 Jan 15:30 | EN1 | Brighton & Hove Albion FC – Manchester United FC | Double chance: 1X | 82.1% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 17:00 | IT1 | ACF Fiorentina – SS Lazio | Double chance: 12 | 77.3% | 81.7% [75.5%, 86.6%] | 186 |
+| Sat 02 Jan 17:00 | IT1 | Torino FC – Venezia FC | Double chance: 1X | 76.4% | 81.7% [75.5%, 86.6%] | 186 |
 | Sat 02 Jan 18:00 | EN1 | Brentford FC – Crystal Palace FC | Double chance: 1X | 83.2% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Liverpool FC – Coventry City FC | Double chance: 1X | 86.0% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Arsenal FC – Ipswich Town FC | Double chance: 1X | 92.0% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 19:00 | FR1 | Stade Brestois 29 – Olympique de Marseille | Double chance: 12 | 76.3% | 81.5% [75.8%, 86.1%] | 216 |
 | Sat 02 Jan 20:00 | ABA | Borac Mozzart – Budućnost VOLI | Winner: Budućnost VOLI | 87.3% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 02 Jan 20:00 | IT1 | AS Roma – Frosinone Calcio | Double chance: 12 | 82.9% | 81.7% [75.5%, 86.6%] | 186 |
+| Sat 02 Jan 20:30 | EN1 | AFC Bournemouth – Aston Villa FC | Double chance: 12 | 75.3% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 20:30 | ES1 | Real Sociedad de Fútbol – CA Osasuna | Double chance: 12 (rule from 01 Jan 2027) | 77.9% | 79.5% [73.2%, 84.6%] | 190 |
+| Sat 02 Jan 22:45 | IT1 | AC Monza – AC Milan | Double chance: 12 | 77.2% | 81.7% [75.5%, 86.6%] | 186 |
+| Sat 02 Jan 23:00 | ES1 | RCD Espanyol de Barcelona – FC Barcelona | Double chance: X2 (rule from 01 Jan 2027) | 83.5% | 79.5% [73.2%, 84.6%] | 190 |
 | Sat 02 Jan 23:00 | FR1 | Toulouse FC – Angers SCO | Double chance: 1X | 82.1% | 81.5% [75.8%, 86.1%] | 216 |
 | Sat 02 Jan 23:00 | FR1 | AS Monaco FC – OGC Nice | Double chance: 12 | 76.9% | 81.5% [75.8%, 86.1%] | 216 |
 | Sat 02 Jan 23:00 | FR1 | FC Lorient – AJ Auxerre | Double chance: 1X | 77.5% | 81.5% [75.8%, 86.1%] | 216 |
 | Sat 02 Jan 23:00 | FR1 | ES Troyes AC – Stade Rennais FC 1901 | Double chance: 12 | 77.9% | 81.5% [75.8%, 86.1%] | 216 |
 | Sun 03 Jan 08:05 | JP_B1 | Sendai 89ers – Kyoto Hannaryz | Winner: Sendai 89ers | 76.4% | 80.3% [75.0%, 84.7%] | 254 |
 | Sun 03 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 80.5% | 80.3% [75.0%, 84.7%] | 254 |
+| Sun 03 Jan 14:30 | IT1 | FC Internazionale Milano – US Sassuolo Calcio | Double chance: 1X | 87.9% | 81.7% [75.5%, 86.6%] | 186 |
+| Sun 03 Jan 15:00 | ABA | Cedevita Olimpija – Igokea m:tel | Winner: Cedevita Olimpija | 78.8% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 03 Jan 16:00 | ES1 | Villarreal CF – Sevilla FC | Double chance: 12 (rule from 01 Jan 2027) | 78.0% | 79.5% [73.2%, 84.6%] | 190 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
-
-Withheld: 10 qualifying forecasts whose fixture the latest schedule check does not confirm.
-- EN1: Aston Villa FC – Liverpool FC
-- EN1: Ipswich Town FC – Chelsea FC
-- IT1: ACF Fiorentina – SS Lazio
-- IT1: Torino FC – Venezia FC
-- IT1: AS Roma – Frosinone Calcio
-- EN1: AFC Bournemouth – Aston Villa FC
-- ES1: Real Sociedad de Fútbol – CA Osasuna
-- IT1: AC Monza – AC Milan
-- ES1: RCD Espanyol de Barcelona – FC Barcelona
-- IT1: FC Internazionale Milano – US Sassuolo Calcio
 
 Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.

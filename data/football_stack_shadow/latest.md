@@ -1,6 +1,6 @@
 # Football rating stack shadow run
 
-Checked 2026-12-27 11:39 UTC. Pairs: 72. Settled: 19. Not settled: 53.
+Checked 2026-12-27 13:56 UTC. Pairs: 85. Settled: 19. Not settled: 66.
 
 The only decision is read once, at 500 settled pairs. Until then every number here is descriptive.
 

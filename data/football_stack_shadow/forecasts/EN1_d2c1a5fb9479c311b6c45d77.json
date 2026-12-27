@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T13:56:50.310108+00:00",
+  "event_id": "EN1_d2c1a5fb9479c311b6c45d77",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "aston villa fc",
+  "away": "liverpool fc",
+  "match_date": "2026-12-30",
+  "kickoff_utc": "2026-12-30T20:15:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:39:01.896565+00:00",
+    "probabilities": {
+      "home": 0.4324441035999433,
+      "draw": 0.24220931501314552,
+      "away": 0.3253465813869113
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 0.22831675632111637,
+      "elo": -0.09075318998017182,
+      "rest_home": 4.0,
+      "rest_away": 4.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.43606733784250146,
+      "draw": 0.25811615896560897,
+      "away": 0.3058165031918896
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "468b36dbdd9f0c3fa3ce00dbf7d3b886750f0a8cb0021a0ddde9abd8a3900bef",
+    "base_payload_sha256": "408da2cc7527ef55d11f61ae06093dc7e7514d1c72ad36623dfd7d36fed94c7c"
+  },
+  "sha256": "61734ea2182b427d0fc2cb50b4ccddabfe99d0ce8534a1ae6d79dfe4cbb90922"
+}

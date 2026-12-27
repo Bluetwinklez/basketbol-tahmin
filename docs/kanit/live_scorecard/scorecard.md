@@ -1,6 +1,6 @@
 # Live forecast scorecard
 
-Data cutoff (UTC) **2026-12-27T11:39:00.358369+00:00**.
+Data cutoff (UTC) **2026-12-27T13:56:42.622686+00:00**.
 
 ## Definitions
 
@@ -21,9 +21,9 @@ Data cutoff (UTC) **2026-12-27T11:39:00.358369+00:00**.
 
 ## Basketball
 
-Ledger cutoff (UTC) **2026-12-27T11:37:59.366896+00:00**.
+Ledger cutoff (UTC) **2026-12-27T13:55:38.627660+00:00**.
 Class order is home, away.
-Ledger availability: pending: 188, scored: 897.
+Ledger availability: pending: 189, scored: 897.
 Archived odds join for scored games: incomplete price: 12, matched: 64, no bulletin event: 213, no price: 559, start time differs: 3, unresolved team: 46.
 Joined quote age before tipoff: median 2.8 h, maximum 58.6 h.
 
@@ -325,14 +325,14 @@ Scored games 897. Removed by league exclusion 138.
 
 ## Football
 
-Ledger cutoff (UTC) **2026-12-27T11:39:00.358369+00:00**.
+Ledger cutoff (UTC) **2026-12-27T13:56:42.622686+00:00**.
 Class order is home, draw, away.
 Excluded 154 publisher finals without a verified kickoff timestamp.
 Kickoff exclusions by league (DE1 15, EN1 16, EN2 19, ES1 17, FR1 16, IT1 27, NL1 15, PT1 13, TR1 16).
-Source errors in the football daily report: 10.
+Source errors in the football daily report: 8.
 - Excluded FR1 `FR1_f23f9ab69c3d540ea9e3dbe6`: provider teams, source or kickoff disagree with frozen fixture.
 - Excluded EN1 `EN1_e0b9b93d53ab08bc0a483f15`: provider teams, source or kickoff disagree with frozen fixture.
-Ledger availability: final conflict: 2, no verified kickoff: 154, pending: 70, scored: 529.
+Ledger availability: final conflict: 2, no verified kickoff: 154, pending: 83, scored: 529.
 Archived odds join for scored games: matched: 21, no capture before start: 508.
 Joined quote age before tipoff: median 3.3 h, maximum 5.8 h.
 

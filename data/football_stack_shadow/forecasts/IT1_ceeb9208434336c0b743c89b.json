@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T13:56:50.531483+00:00",
+  "event_id": "IT1_ceeb9208434336c0b743c89b",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "acf fiorentina",
+  "away": "ss lazio",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T14:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:39:02.075977+00:00",
+    "probabilities": {
+      "home": 0.23282663758183011,
+      "draw": 0.2274420422997138,
+      "away": 0.5397313201184564
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": -0.6018631661822036,
+      "elo": -0.6195748613446193,
+      "rest_home": 13.0,
+      "rest_away": 14.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.1826203073828481,
+      "draw": 0.24228583591385996,
+      "away": 0.5750938567032919
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "468b36dbdd9f0c3fa3ce00dbf7d3b886750f0a8cb0021a0ddde9abd8a3900bef",
+    "base_payload_sha256": "a164ef162ac77900e8b25db2c7ce3d58da01707e9324ff6149d2c7277119374f"
+  },
+  "sha256": "ba848de6fc9424d45e5bd005c67db5dd78a17280f4c11afa5757a211c4875c6f"
+}

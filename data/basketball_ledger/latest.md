@@ -1,6 +1,6 @@
 # Daily basketball research
 
-Checked: 2026-12-27T11:37:11.747795+00:00
+Checked: 2026-12-27T13:55:30.275292+00:00
 
 | Tipoff (Istanbul) | League | Fixture | Score forecast | Home win | Data gate / probability filter |
 |---|---|---|---|---|---|
@@ -59,7 +59,6 @@ Checked: 2026-12-27T11:37:11.747795+00:00
 | 03 Jan 09:05 | JP_B1 | 三遠 – 滋賀 | 87.7–83.8 | 67.9% | passed |
 | 03 Jan 09:05 | JP_B1 | 島根 – 茨城 | 80.2–76.4 | 63.2% | not selected |
 | 03 Jan 11:05 | JP_B1 | 長崎 – 広島 | 81.3–83.2 | 46.6% | not selected |
-| 27 Dec 15:00 | ABA | Krka – Cibona | 84.6–79.4 | 67.0% | passed |
 | 27 Dec 18:00 | ABA | Slovan Bratislava – Crvena zvezda Meridianbet | 81.6–85.4 | 35.6% | not selected |
 | 27 Dec 18:00 | ABA | BC Vienna – Perspektiva Ilirija | 82.4–78.1 | 64.1% | not selected |
 | 27 Dec 20:00 | ABA | Spartak Office Shoes – Mega Superbet | 91.5–78.6 | 82.8% | passed |
@@ -70,7 +69,7 @@ Checked: 2026-12-27T11:37:11.747795+00:00
 | 02 Jan 20:00 | ABA | Borac Mozzart – Budućnost VOLI | 76.3–91.3 | 12.7% | passed |
 | 02 Jan 22:00 | ABA | FMP MrBit – Slovan Bratislava | 78.4–81.2 | 40.8% | not selected |
 | 03 Jan 14:00 | ABA | Mega Superbet – U-BT Cluj-Napoca | 86.8–91.5 | 37.7% | not selected |
-| 27 Dec 15:30 | TR_BSL | Karşıyaka – TOFAŞ | 81.9–82.4 | 50.8% | not selected |
+| 03 Jan 15:00 | ABA | Cedevita Olimpija – Igokea m:tel | 88.7–79.3 | 78.8% | passed |
 | 27 Dec 18:00 | TR_BSL | Pizzabulls Bordo Bandırma – Esenler Erokspor | 86.9–82.2 | 56.5% | not selected |
 | 28 Dec 19:00 | TR_BSL | Bursaspor – Aliağa Petkim Spor | 82.0–82.3 | 48.9% | not selected |
 | 28 Dec 03:00 | ARG_LNB | INDEPENDIENTE (O) – ATENAS (C) | 87.3–82.2 | 62.3% | not selected |
@@ -139,7 +138,7 @@ Checked: 2026-12-27T11:37:11.747795+00:00
 | 03 Jan 05:00 | NBA | Phoenix Suns – Sacramento Kings | 116.2–106.4 | 74.8% | passed |
 | 03 Jan 06:00 | NBA | Portland Trail Blazers – Boston Celtics | 105.6–110.7 | 36.4% | not selected |
 
-Settled: 897; pending: 179; winner accuracy: 66.6%.
+Settled: 897; pending: 180; winner accuracy: 66.6%.
 
 | Fixture ID | Status | Final | Winner correct | Team MAE | Total error | Margin error | Total / margin in 80% |
 |---|---|---|---|---|---|---|---|
@@ -856,6 +855,7 @@ Settled: 897; pending: 179; winner accuracy: 66.6%.
 | ARG_LNB_a9b4af9b2996c63bc6b36dac | final | 76–77 | True | 4.27 | 8.54 | 1.94 | True / True |
 | ARG_LNB_22313fed11c910d85ee93a52 | final | 42–75 | False | 23.26 | 46.51 | 38.43 | False / False |
 | FEC_F135856 | final | 97–96 | True | 11.61 | 23.23 | 5.84 | False / True |
+| ABA_2026_133 | pending | — | — | — | — | — | — |
 | 401910142 | final | 116–131 | False | 13.45 | 26.91 | 16.56 | False / True |
 | ECW_F135402 | final | 55–92 | True | 6.83 | 0.83 | 13.67 | True / True |
 | ABA_2026_138 | pending | — | — | — | — | — | — |
@@ -1244,5 +1244,7 @@ Settled: 897; pending: 179; winner accuracy: 66.6%.
 - data/basketball_ledger/forecasts/d35c613512a5502769c05817a9d11e16fe97e72479c212c2c8c84c32eea68496.json: Rescheduled fixture requires explicit review
 - data/basketball_ledger/forecasts/dca739cef13b0f5452a891e5fedb494b0ee4e6101be64ba09e903cdd340b32eb.json: Rescheduled fixture requires explicit review
 - data/basketball_ledger/forecasts/f1895f5f13dc17042d7a87a42446ddabf393b6bbb2c6c214cb93eedb7e50de4a.json: Rescheduled fixture requires explicit review
+
+Source refresh failed (PBA_GOV): ValueError: Unexpected publisher game status/date: LIVE · Q2 00:00 · Sun, Dec 27
 
 Model probabilities are not measured accuracy. Rejected/low-probability forecasts remain visible. Only source-confirmed timestamped finals settle. No live predictor. Small batches do not establish general accuracy.

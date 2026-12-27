@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T13:56:50.534863+00:00",
+  "event_id": "IT1_f6f2b189a8796a024f1993a3",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "ac monza",
+  "away": "ac milan",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:39:02.100171+00:00",
+    "probabilities": {
+      "home": 0.2623418830353649,
+      "draw": 0.22783282200805244,
+      "away": 0.5098252949565827
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": -1.1531437446148372,
+      "elo": -0.7458326658457538,
+      "rest_home": 13.0,
+      "rest_away": 14.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.16118830116334978,
+      "draw": 0.22726734211123326,
+      "away": 0.611544356725417
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "468b36dbdd9f0c3fa3ce00dbf7d3b886750f0a8cb0021a0ddde9abd8a3900bef",
+    "base_payload_sha256": "d7b75dc84bc1e2a0b825b08a9696e968abe079685bffb088a7e9601e305ff4ec"
+  },
+  "sha256": "d28130f8af774c9d384779a66da5567ca408f3fbd0010c603eddc4065abd51ef"
+}

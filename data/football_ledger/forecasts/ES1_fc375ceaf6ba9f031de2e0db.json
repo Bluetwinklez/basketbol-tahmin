@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-27T13:49:11.958761+00:00",
+  "fixture": {
+    "event_id": "ES1_fc375ceaf6ba9f031de2e0db",
+    "league": "ES1",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "villarreal cf",
+    "away": "sevilla fc",
+    "home_name": "Villarreal CF",
+    "away_name": "Sevilla FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/es.1.json",
+    "captured_at_utc": "2026-12-27T13:49:06.019710+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-03",
+    "verified_start_utc": "2027-01-03T13:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401882747",
+      "league": "ES1",
+      "season_year": 2026,
+      "start_utc": "2027-01-03T13:00:00+00:00",
+      "captured_at": "2026-12-27T11:38:09.518051+00:00",
+      "home_name": "Villarreal",
+      "away_name": "Sevilla",
+      "provider_home_id": "102",
+      "provider_away_id": "243",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401882747",
+      "status": "scheduled",
+      "event_id": "ES1_fc375ceaf6ba9f031de2e0db",
+      "home": "villarreal cf",
+      "away": "sevilla fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "ES1",
+    "home": "villarreal cf",
+    "away": "sevilla fc",
+    "expected_home_goals": 1.9401728021567908,
+    "expected_away_goals": 1.1884859320271135,
+    "probabilities": {
+      "home": 0.5487022038997108,
+      "draw": 0.22017828309194157,
+      "away": 0.23111951300834793
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8192618791707514,
+      "2.5": 0.6050087525284805,
+      "3.5": 0.3815671138632969
+    },
+    "both_teams_score": 0.5954151295966749,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-27",
+    "training_games": 1129,
+    "prior_team_games": {
+      "villarreal cf": 113,
+      "sevilla fc": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "adaf3295b245eda1fc42e65abce0cfd719e6676b69923ff9a465b06a7bd37e71",
+  "source_code_sha256": "74c623d099d457d8c525c89aa3bbd4f503985bd20f4c1e199a73dd6ca84f1a01",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-27T13:49:09.611438+00:00",
+    "information_cutoff_exclusive": "2026-12-27",
+    "teams": {
+      "villarreal cf": {
+        "prior_finals": 511,
+        "active_season_finals": 17,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "sevilla fc": {
+        "prior_finals": 549,
+        "active_season_finals": 17,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "5ad8c0d4ae4e33ea0e2872d706c2fe0b41f45b451144b8a5d2b0b3e7ad05d730"
+}

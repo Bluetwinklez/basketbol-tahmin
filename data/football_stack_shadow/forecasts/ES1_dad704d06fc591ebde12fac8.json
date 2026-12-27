@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T13:56:50.421398+00:00",
+  "event_id": "ES1_dad704d06fc591ebde12fac8",
+  "league": "ES1",
+  "season": "2026-27",
+  "home": "rcd espanyol de barcelona",
+  "away": "fc barcelona",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T20:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:39:02.000320+00:00",
+    "probabilities": {
+      "home": 0.16494082071416402,
+      "draw": 0.19603607278081928,
+      "away": 0.6390231065050169
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": -2.2931926406718124,
+      "elo": -1.074122258659088,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.07557095884451988,
+      "draw": 0.16206487137552308,
+      "away": 0.762364169779957
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "468b36dbdd9f0c3fa3ce00dbf7d3b886750f0a8cb0021a0ddde9abd8a3900bef",
+    "base_payload_sha256": "6f83f3544d77260e0643eb844d3a8d643507f7128c75ec2f52eff23df3a7ac7b"
+  },
+  "sha256": "c3c9680220d831a33e1542fdfd6a173f4574c7a6516411ccfaf9d40a19ac5066"
+}

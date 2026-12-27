@@ -1,6 +1,6 @@
 {
   "spec": "live-scorecard-v1",
-  "data_cutoff_utc": "2026-12-27T11:39:00.358369+00:00",
+  "data_cutoff_utc": "2026-12-27T13:56:42.622686+00:00",
   "definitions": {
     "cohort": "One game per league and event ID, using the earliest checksum-verified frozen forecast. A timezone-aware start must be present and strictly later than the freeze. Basketball finals are joined by forecast checksum and fixture identity across saved settlement checks, including checks that reference earlier Argentina and prospective forecast records. Football uses publisher finals from the saved daily report joined to immutable forecasts by fixture identity and freeze time. Community publisher finals lack official verification. Football finals with date-only kickoff evidence, disputed finals and matches flagged for fixture review are excluded.",
     "cutoff": "Latest saved settlement check timestamp used, with each sport's cutoff reported separately. Basketball includes the per-record check timestamps, which can follow the report's start time.",
@@ -19,7 +19,7 @@
   },
   "sports": {
     "basketball": {
-      "cutoff_utc": "2026-12-27T11:37:59.366896+00:00",
+      "cutoff_utc": "2026-12-27T13:55:38.627660+00:00",
       "class_order": [
         "home",
         "away"
@@ -223,12 +223,12 @@
       "availability": {
         "total": {
           "scored": 897,
-          "pending": 188
+          "pending": 189
         },
         "by_league": {
           "ABA": {
             "scored": 69,
-            "pending": 15
+            "pending": 16
           },
           "ARG_LNB": {
             "scored": 83,
@@ -388,7 +388,7 @@
                 ],
                 "log_loss": [
                   0.397465534837132,
-                  1.3550999656647311
+                  1.3550999656647313
                 ],
                 "brier": [
                   0.1075701565065569,
@@ -780,7 +780,7 @@
                 ],
                 "log_loss": [
                   0.45942052349402007,
-                  0.7349678927663692
+                  0.7349678927663693
                 ],
                 "brier": [
                   0.1392296217224896,
@@ -1710,7 +1710,7 @@
                 ],
                 "brier": [
                   0.19886963080943051,
-                  0.3303565247969624
+                  0.33035652479696237
                 ]
               }
             }
@@ -3073,7 +3073,7 @@
       }
     },
     "football": {
-      "cutoff_utc": "2026-12-27T11:39:00.358369+00:00",
+      "cutoff_utc": "2026-12-27T13:56:42.622686+00:00",
       "class_order": [
         "home",
         "draw",
@@ -3372,7 +3372,7 @@
           "no_verified_kickoff": 154,
           "scored": 529,
           "final_conflict": 2,
-          "pending": 70
+          "pending": 83
         },
         "by_league": {
           "BR1": {
@@ -3386,7 +3386,7 @@
             "no_verified_kickoff": 16,
             "scored": 74,
             "final_conflict": 1,
-            "pending": 18
+            "pending": 21
           },
           "EN2": {
             "no_verified_kickoff": 19,
@@ -3395,7 +3395,8 @@
           },
           "ES1": {
             "no_verified_kickoff": 17,
-            "scored": 57
+            "scored": 57,
+            "pending": 4
           },
           "FR1": {
             "no_verified_kickoff": 16,
@@ -3405,7 +3406,8 @@
           },
           "IT1": {
             "no_verified_kickoff": 27,
-            "scored": 61
+            "scored": 61,
+            "pending": 6
           },
           "NL1": {
             "no_verified_kickoff": 15,
@@ -6648,18 +6650,6 @@
         }
       ],
       "source_errors": [
-        {
-          "league": "NL1",
-          "season": "2023-24",
-          "error": "Conflicting final score; retained previous snapshot",
-          "retained_previous": true
-        },
-        {
-          "league": "PT1",
-          "season": "2025-26",
-          "error": "Conflicting final score; retained previous snapshot",
-          "retained_previous": true
-        },
         {
           "league": "DE2",
           "season": "2026-27",

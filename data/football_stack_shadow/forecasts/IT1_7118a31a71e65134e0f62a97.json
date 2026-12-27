@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T13:56:50.529771+00:00",
+  "event_id": "IT1_7118a31a71e65134e0f62a97",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "fc internazionale milano",
+  "away": "us sassuolo calcio",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T11:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:39:02.063763+00:00",
+    "probabilities": {
+      "home": 0.7364909910622786,
+      "draw": 0.14231641901845804,
+      "away": 0.12119258991926356
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 1.9608319756967874,
+      "elo": 1.0774186150155876,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.7991764675912564,
+      "draw": 0.1380455703514917,
+      "away": 0.06277796205725193
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "468b36dbdd9f0c3fa3ce00dbf7d3b886750f0a8cb0021a0ddde9abd8a3900bef",
+    "base_payload_sha256": "91a11002e369b7dfc96df45a1b1090d2fbdfb6d607205b41b32696725a8847e8"
+  },
+  "sha256": "fd3fd626f42e8e3c76cced571ec324581991be0bb38bc700e64d0053f42b5e4f"
+}
