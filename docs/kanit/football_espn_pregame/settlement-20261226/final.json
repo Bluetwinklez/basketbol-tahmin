@@ -1,0 +1,1071 @@
+{
+  "complete": true,
+  "counts": {
+    "missing_provider": 0,
+    "pending": 0,
+    "provider_final_unconfirmed": 0,
+    "verified": 19
+  },
+  "metrics": {
+    "EN1": {
+      "early_blend": {
+        "accuracy": 0.5714285714285714,
+        "brier": 0.6620979764373303,
+        "correct": 4,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 2,
+        "log_loss": 1.0863230781370805,
+        "n": 7
+      },
+      "early_market": {
+        "accuracy": 0.5714285714285714,
+        "brier": 0.6657155789544944,
+        "correct": 4,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 2,
+        "log_loss": 1.089688779629673,
+        "n": 7
+      },
+      "history_same_cohort": {
+        "later_history": {
+          "accuracy": 0.5,
+          "brier": 0.689081828880711,
+          "correct": 3,
+          "draw_hits": 0,
+          "draw_picks": 0,
+          "draws": 2,
+          "log_loss": 1.1293160228056782,
+          "n": 6
+        },
+        "reference": {
+          "accuracy": 0.5,
+          "brier": 0.6857191784141202,
+          "correct": 3,
+          "draw_hits": 0,
+          "draw_picks": 0,
+          "draws": 2,
+          "log_loss": 1.124464749455023,
+          "n": 6
+        }
+      },
+      "later_blend": {
+        "accuracy": 0.5714285714285714,
+        "brier": 0.6623642798579347,
+        "correct": 4,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 2,
+        "log_loss": 1.0871089333922934,
+        "n": 7
+      },
+      "later_market": {
+        "accuracy": 0.5714285714285714,
+        "brier": 0.6659389688590432,
+        "correct": 4,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 2,
+        "log_loss": 1.090477544419094,
+        "n": 7
+      },
+      "reference": {
+        "accuracy": 0.5714285714285714,
+        "brier": 0.6615922159559257,
+        "correct": 4,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 2,
+        "log_loss": 1.0896568655592809,
+        "n": 7
+      }
+    },
+    "EN2": {
+      "early_blend": {
+        "accuracy": 0.16666666666666666,
+        "brier": 0.7854821997502609,
+        "correct": 2,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 6,
+        "log_loss": 1.2503260281557604,
+        "n": 12
+      },
+      "early_market": {
+        "accuracy": 0.16666666666666666,
+        "brier": 0.7897051097683744,
+        "correct": 2,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 6,
+        "log_loss": 1.255407399651406,
+        "n": 12
+      },
+      "history_same_cohort": {
+        "later_history": {
+          "accuracy": 0.25,
+          "brier": 0.7556711132813497,
+          "correct": 3,
+          "draw_hits": 0,
+          "draw_picks": 0,
+          "draws": 6,
+          "log_loss": 1.2173938392557804,
+          "n": 12
+        },
+        "reference": {
+          "accuracy": 0.25,
+          "brier": 0.7509156915292067,
+          "correct": 3,
+          "draw_hits": 0,
+          "draw_picks": 0,
+          "draws": 6,
+          "log_loss": 1.2109125790009705,
+          "n": 12
+        }
+      },
+      "later_blend": {
+        "accuracy": 0.16666666666666666,
+        "brier": 0.7855641976787799,
+        "correct": 2,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 6,
+        "log_loss": 1.2499789861490278,
+        "n": 12
+      },
+      "later_market": {
+        "accuracy": 0.16666666666666666,
+        "brier": 0.7897928634302511,
+        "correct": 2,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 6,
+        "log_loss": 1.2550230813165693,
+        "n": 12
+      },
+      "reference": {
+        "accuracy": 0.25,
+        "brier": 0.7509156915292067,
+        "correct": 3,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 6,
+        "log_loss": 1.2109125790009705,
+        "n": 12
+      }
+    },
+    "all": {
+      "early_blend": {
+        "accuracy": 0.3157894736842105,
+        "brier": 0.7400248543191812,
+        "correct": 6,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 8,
+        "log_loss": 1.1899038886751938,
+        "n": 19
+      },
+      "early_market": {
+        "accuracy": 0.3157894736842105,
+        "brier": 0.744024756310629,
+        "correct": 6,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 8,
+        "log_loss": 1.1943531712223465,
+        "n": 19
+      },
+      "history_same_cohort": {
+        "later_history": {
+          "accuracy": 0.3333333333333333,
+          "brier": 0.7334746851478033,
+          "correct": 6,
+          "draw_hits": 0,
+          "draw_picks": 0,
+          "draws": 8,
+          "log_loss": 1.1880345671057466,
+          "n": 18
+        },
+        "reference": {
+          "accuracy": 0.3333333333333333,
+          "brier": 0.7291835204908443,
+          "correct": 6,
+          "draw_hits": 0,
+          "draw_picks": 0,
+          "draws": 8,
+          "log_loss": 1.1820966358189882,
+          "n": 18
+        }
+      },
+      "later_blend": {
+        "accuracy": 0.3157894736842105,
+        "brier": 0.7401747542711,
+        "correct": 6,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 8,
+        "log_loss": 1.189974229870231,
+        "n": 19
+      },
+      "later_market": {
+        "accuracy": 0.3157894736842105,
+        "brier": 0.744162481219806,
+        "correct": 6,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 8,
+        "log_loss": 1.1944010414069728,
+        "n": 19
+      },
+      "reference": {
+        "accuracy": 0.3684210526315789,
+        "brier": 0.7180070426337871,
+        "correct": 7,
+        "draw_hits": 0,
+        "draw_picks": 0,
+        "draws": 8,
+        "log_loss": 1.16623942141719,
+        "n": 19
+      }
+    }
+  },
+  "rows": [
+    {
+      "away": "Leeds United FC",
+      "early_blend": {
+        "away": 0.2969838551054899,
+        "draw": 0.2711306357473975,
+        "home": 0.4318855091471126
+      },
+      "early_market": {
+        "away": 0.2936129647283127,
+        "draw": 0.2726406101048618,
+        "home": 0.43374642516682554
+      },
+      "event_id": "EN1_a44893d450e60fdbfac08131",
+      "final": [
+        2,
+        0
+      ],
+      "home": "Aston Villa FC",
+      "later_blend": {
+        "away": 0.2969838551054899,
+        "draw": 0.2711306357473975,
+        "home": 0.4318855091471126
+      },
+      "later_history": null,
+      "later_market": {
+        "away": 0.2936129647283127,
+        "draw": 0.2726406101048618,
+        "home": 0.43374642516682554
+      },
+      "league": "EN1",
+      "outcome": "home",
+      "provider_event_id": "401878737",
+      "reference": {
+        "away": 0.32828985904599967,
+        "draw": 0.25726288594682156,
+        "home": 0.414447255007179
+      },
+      "start_utc": "2026-12-26T12:30:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Middlesbrough FC",
+      "early_blend": {
+        "away": 0.4278006687659298,
+        "draw": 0.2654958345843031,
+        "home": 0.30670349664976715
+      },
+      "early_market": {
+        "away": 0.4350453172205438,
+        "draw": 0.26586102719033233,
+        "home": 0.2990936555891239
+      },
+      "event_id": "EN2_0690df393ddbb7daec4ebcd5",
+      "final": [
+        1,
+        0
+      ],
+      "home": "Sheffield United FC",
+      "later_blend": {
+        "away": 0.42818040773835697,
+        "draw": 0.2690975705540645,
+        "home": 0.30272202170757845
+      },
+      "later_history": {
+        "away": 0.36549321438604954,
+        "draw": 0.2613530451941296,
+        "home": 0.37315374041982086
+      },
+      "later_market": {
+        "away": 0.4354184357014813,
+        "draw": 0.26983677705443915,
+        "home": 0.29474478724407965
+      },
+      "league": "EN2",
+      "outcome": "home",
+      "provider_event_id": "401879681",
+      "reference": {
+        "away": 0.3625195172723191,
+        "draw": 0.2584712828887234,
+        "home": 0.37900919983895753
+      },
+      "start_utc": "2026-12-26T12:30:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Burnley FC",
+      "early_blend": {
+        "away": 0.3202887240471603,
+        "draw": 0.2551487088154994,
+        "home": 0.4245625671373403
+      },
+      "early_market": {
+        "away": 0.3246852346432659,
+        "draw": 0.25887066005341475,
+        "home": 0.4164441053033193
+      },
+      "event_id": "EN2_84b6316b79d92413bc7a3fd5",
+      "final": [
+        2,
+        1
+      ],
+      "home": "Bolton Wanderers FC",
+      "later_blend": {
+        "away": 0.32463703535644906,
+        "draw": 0.2516063419472536,
+        "home": 0.4237566226962974
+      },
+      "later_history": {
+        "away": 0.2923868210463647,
+        "draw": 0.21514765829130778,
+        "home": 0.4924655206623276
+      },
+      "later_market": {
+        "away": 0.3295758502101644,
+        "draw": 0.25487199082919376,
+        "home": 0.41555215896064196
+      },
+      "league": "EN2",
+      "outcome": "home",
+      "provider_event_id": "401880075",
+      "reference": {
+        "away": 0.2798325270413972,
+        "draw": 0.22122429664568077,
+        "home": 0.49894317631292195
+      },
+      "start_utc": "2026-12-26T12:30:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "AFC Bournemouth",
+      "early_blend": {
+        "away": 0.3116568148521661,
+        "draw": 0.26860471397184693,
+        "home": 0.41973847117598695
+      },
+      "early_market": {
+        "away": 0.30759603350341774,
+        "draw": 0.2686049870029845,
+        "home": 0.42379897949359774
+      },
+      "event_id": "EN1_68cb1a7e23df0f1aeb49ca35",
+      "final": [
+        1,
+        0
+      ],
+      "home": "Tottenham Hotspur FC",
+      "later_blend": {
+        "away": 0.3116568148521661,
+        "draw": 0.26860471397184693,
+        "home": 0.41973847117598695
+      },
+      "later_history": {
+        "away": 0.3453223443486809,
+        "draw": 0.26813838424826925,
+        "home": 0.3865392714030498
+      },
+      "later_market": {
+        "away": 0.30759603350341774,
+        "draw": 0.2686049870029845,
+        "home": 0.42379897949359774
+      },
+      "league": "EN1",
+      "outcome": "home",
+      "provider_event_id": "401878731",
+      "reference": {
+        "away": 0.3492342811206208,
+        "draw": 0.26747723455875744,
+        "home": 0.3832884843206216
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Brighton & Hove Albion FC",
+      "early_blend": {
+        "away": 0.49666362352571125,
+        "draw": 0.26051394490003416,
+        "home": 0.24282243157425462
+      },
+      "early_market": {
+        "away": 0.5016949152542373,
+        "draw": 0.2588597842835131,
+        "home": 0.2394453004622496
+      },
+      "event_id": "EN1_301eede33e608f13fe16a12a",
+      "final": [
+        0,
+        4
+      ],
+      "home": "Fulham FC",
+      "later_blend": {
+        "away": 0.49666362352571125,
+        "draw": 0.26051394490003416,
+        "home": 0.24282243157425462
+      },
+      "later_history": {
+        "away": 0.4630407389124136,
+        "draw": 0.27202227009536945,
+        "home": 0.26493699099221707
+      },
+      "later_market": {
+        "away": 0.5016949152542373,
+        "draw": 0.2588597842835131,
+        "home": 0.2394453004622496
+      },
+      "league": "EN1",
+      "outcome": "away",
+      "provider_event_id": "401878734",
+      "reference": {
+        "away": 0.4513717813950686,
+        "draw": 0.27453433103914854,
+        "home": 0.2740938875657828
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Brentford FC",
+      "early_blend": {
+        "away": 0.5649702401260295,
+        "draw": 0.22638907322678345,
+        "home": 0.20864068664718705
+      },
+      "early_market": {
+        "away": 0.5650946060434906,
+        "draw": 0.2273369104772663,
+        "home": 0.20756848347924317
+      },
+      "event_id": "EN1_d7f519919325dcd6dd0e6720",
+      "final": [
+        0,
+        0
+      ],
+      "home": "Ipswich Town FC",
+      "later_blend": {
+        "away": 0.5649702401260295,
+        "draw": 0.22638907322678345,
+        "home": 0.20864068664718705
+      },
+      "later_history": {
+        "away": 0.5583851768160267,
+        "draw": 0.21686988163247184,
+        "home": 0.22474494155150165
+      },
+      "later_market": {
+        "away": 0.5650946060434906,
+        "draw": 0.2273369104772663,
+        "home": 0.20756848347924317
+      },
+      "league": "EN1",
+      "outcome": "draw",
+      "provider_event_id": "401879196",
+      "reference": {
+        "away": 0.5636099397214966,
+        "draw": 0.2179407368766249,
+        "home": 0.21844932340187825
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Sunderland AFC",
+      "early_blend": {
+        "away": 0.22155184479667356,
+        "draw": 0.27324115522348436,
+        "home": 0.5052069999798421
+      },
+      "early_market": {
+        "away": 0.21689004179276553,
+        "draw": 0.27266176682519094,
+        "home": 0.5104481913820434
+      },
+      "event_id": "EN1_89cd87be7df66fc7f7548d56",
+      "final": [
+        0,
+        2
+      ],
+      "home": "Everton FC",
+      "later_blend": {
+        "away": 0.21730588984277507,
+        "draw": 0.2770448922307095,
+        "home": 0.5056492179265154
+      },
+      "later_history": {
+        "away": 0.2663376650146561,
+        "draw": 0.2727914957982639,
+        "home": 0.46087083918708
+      },
+      "later_market": {
+        "away": 0.21225453374825626,
+        "draw": 0.2768537396716386,
+        "home": 0.5108917265801052
+      },
+      "league": "EN1",
+      "outcome": "away",
+      "provider_event_id": "401879197",
+      "reference": {
+        "away": 0.26637036931217334,
+        "draw": 0.27652324543800816,
+        "home": 0.4571063852498185
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Swansea City AFC",
+      "early_blend": {
+        "away": 0.17082242911445114,
+        "draw": 0.21864604588964276,
+        "home": 0.6105315249959061
+      },
+      "early_market": {
+        "away": 0.165582807909418,
+        "draw": 0.2163866239725349,
+        "home": 0.6180305681180471
+      },
+      "event_id": "EN2_538d36cfc8b0d43599190539",
+      "final": [
+        2,
+        2
+      ],
+      "home": "Wolverhampton Wanderers FC",
+      "later_blend": {
+        "away": 0.17082242911445114,
+        "draw": 0.21864604588964276,
+        "home": 0.6105315249959061
+      },
+      "later_history": {
+        "away": 0.2375273253591119,
+        "draw": 0.23981374328179184,
+        "home": 0.5226589313590964
+      },
+      "later_market": {
+        "away": 0.165582807909418,
+        "draw": 0.2163866239725349,
+        "home": 0.6180305681180471
+      },
+      "league": "EN2",
+      "outcome": "draw",
+      "provider_event_id": "401879678",
+      "reference": {
+        "away": 0.2231637523428663,
+        "draw": 0.2369487848434286,
+        "home": 0.5398874628137049
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Norwich City FC",
+      "early_blend": {
+        "away": 0.22286445702985655,
+        "draw": 0.2320453661330506,
+        "home": 0.5450901768370928
+      },
+      "early_market": {
+        "away": 0.21735207200703827,
+        "draw": 0.23325588215389473,
+        "home": 0.549392045839067
+      },
+      "event_id": "EN2_3a70af371e45bbe301c7937d",
+      "final": [
+        1,
+        1
+      ],
+      "home": "West Ham United FC",
+      "later_blend": {
+        "away": 0.22286445702985655,
+        "draw": 0.2320453661330506,
+        "home": 0.5450901768370928
+      },
+      "later_history": {
+        "away": 0.27708390978537667,
+        "draw": 0.21971076448281326,
+        "home": 0.5032053257318101
+      },
+      "later_market": {
+        "away": 0.21735207200703827,
+        "draw": 0.23325588215389473,
+        "home": 0.549392045839067
+      },
+      "league": "EN2",
+      "outcome": "draw",
+      "provider_event_id": "401879679",
+      "reference": {
+        "away": 0.2768588308513397,
+        "draw": 0.21956336971678567,
+        "home": 0.5035777994318745
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Wrexham AFC",
+      "early_blend": {
+        "away": 0.27217940775574634,
+        "draw": 0.30498871356686175,
+        "home": 0.4228318786773919
+      },
+      "early_market": {
+        "away": 0.2686049870029845,
+        "draw": 0.30759603350341774,
+        "home": 0.42379897949359774
+      },
+      "event_id": "EN2_150b80ecdc6c54101a0f5947",
+      "final": [
+        1,
+        2
+      ],
+      "home": "Stoke City FC",
+      "later_blend": {
+        "away": 0.27217940775574634,
+        "draw": 0.30498871356686175,
+        "home": 0.4228318786773919
+      },
+      "later_history": {
+        "away": 0.3120907967186241,
+        "draw": 0.2759214119507095,
+        "home": 0.4119877913306665
+      },
+      "later_market": {
+        "away": 0.2686049870029845,
+        "draw": 0.30759603350341774,
+        "home": 0.42379897949359774
+      },
+      "league": "EN2",
+      "outcome": "away",
+      "provider_event_id": "401879680",
+      "reference": {
+        "away": 0.3055623295352352,
+        "draw": 0.2815690483541853,
+        "home": 0.4128686221105797
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Bristol City FC",
+      "early_blend": {
+        "away": 0.20176205267424227,
+        "draw": 0.23445409312395024,
+        "home": 0.5637838542018075
+      },
+      "early_market": {
+        "away": 0.19953914304443696,
+        "draw": 0.23360680161299935,
+        "home": 0.5668540553425637
+      },
+      "event_id": "EN2_ca2b00e1c42d889d1ddf75bb",
+      "final": [
+        1,
+        1
+      ],
+      "home": "Queens Park Rangers FC",
+      "later_blend": {
+        "away": 0.19740408462559983,
+        "draw": 0.23368660788607806,
+        "home": 0.568909307488322
+      },
+      "later_history": {
+        "away": 0.21508872363255596,
+        "draw": 0.23698565533621171,
+        "home": 0.5479256210312323
+      },
+      "later_market": {
+        "away": 0.19473734207276525,
+        "draw": 0.2327348722333048,
+        "home": 0.5725277856939298
+      },
+      "league": "EN2",
+      "outcome": "draw",
+      "provider_event_id": "401880069",
+      "reference": {
+        "away": 0.22246579255134385,
+        "draw": 0.24172976495443496,
+        "home": 0.5358044424942214
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Derby County FC",
+      "early_blend": {
+        "away": 0.32466521057825504,
+        "draw": 0.2835195660769922,
+        "home": 0.3918152233447527
+      },
+      "early_market": {
+        "away": 0.3241828774563049,
+        "draw": 0.28547447417794014,
+        "home": 0.39034264836575494
+      },
+      "event_id": "EN2_a0bcacf510717e255ba261cd",
+      "final": [
+        1,
+        1
+      ],
+      "home": "Preston North End FC",
+      "later_blend": {
+        "away": 0.32466521057825504,
+        "draw": 0.2835195660769922,
+        "home": 0.3918152233447527
+      },
+      "later_history": {
+        "away": 0.3221897421873556,
+        "draw": 0.26864223664892234,
+        "home": 0.409168021163722
+      },
+      "later_market": {
+        "away": 0.3241828774563049,
+        "draw": 0.28547447417794014,
+        "home": 0.39034264836575494
+      },
+      "league": "EN2",
+      "outcome": "draw",
+      "provider_event_id": "401880070",
+      "reference": {
+        "away": 0.32875048397110784,
+        "draw": 0.26628354598526843,
+        "home": 0.40496597004362367
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Watford FC",
+      "early_blend": {
+        "away": 0.24087554525763344,
+        "draw": 0.2660298657139077,
+        "home": 0.4930945890284589
+      },
+      "early_market": {
+        "away": 0.2426952990117895,
+        "draw": 0.2662906753046024,
+        "home": 0.49101402568360825
+      },
+      "event_id": "EN2_bb8b4a44086f9564f771d3cf",
+      "final": [
+        4,
+        4
+      ],
+      "home": "Portsmouth FC",
+      "later_blend": {
+        "away": 0.23642854037270034,
+        "draw": 0.26409135913215376,
+        "home": 0.49948010049514596
+      },
+      "later_history": {
+        "away": 0.23414148180365268,
+        "draw": 0.2659523987786855,
+        "home": 0.4999061194176619
+      },
+      "later_market": {
+        "away": 0.23773584905660378,
+        "draw": 0.2641509433962264,
+        "home": 0.4981132075471698
+      },
+      "league": "EN2",
+      "outcome": "draw",
+      "provider_event_id": "401880071",
+      "reference": {
+        "away": 0.22487150262668787,
+        "draw": 0.2634267737032864,
+        "home": 0.5117017236700259
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "West Bromwich Albion FC",
+      "early_blend": {
+        "away": 0.48383030847843805,
+        "draw": 0.2752401606693698,
+        "home": 0.24092953085219218
+      },
+      "early_market": {
+        "away": 0.4868542629147417,
+        "draw": 0.2755144897102058,
+        "home": 0.2376312473750525
+      },
+      "event_id": "EN2_369a8af2ed34864bc3d1af3e",
+      "final": [
+        0,
+        0
+      ],
+      "home": "Lincoln City FC",
+      "later_blend": {
+        "away": 0.48383030847843805,
+        "draw": 0.2752401606693698,
+        "home": 0.24092953085219218
+      },
+      "later_history": {
+        "away": 0.45536785843635574,
+        "draw": 0.27195057541812107,
+        "home": 0.2726815661455232
+      },
+      "later_market": {
+        "away": 0.4868542629147417,
+        "draw": 0.2755144897102058,
+        "home": 0.2376312473750525
+      },
+      "league": "EN2",
+      "outcome": "draw",
+      "provider_event_id": "401880072",
+      "reference": {
+        "away": 0.45608610481268547,
+        "draw": 0.2719724809291891,
+        "home": 0.2719414142581256
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Southampton FC",
+      "early_blend": {
+        "away": 0.49774588768964406,
+        "draw": 0.24930337555822615,
+        "home": 0.25295073675212987
+      },
+      "early_market": {
+        "away": 0.5004353504571181,
+        "draw": 0.24814976055724858,
+        "home": 0.2514148889856334
+      },
+      "event_id": "EN2_f08b184ef9fb5b58205e5618",
+      "final": [
+        2,
+        1
+      ],
+      "home": "Charlton Athletic FC",
+      "later_blend": {
+        "away": 0.49774588768964406,
+        "draw": 0.24930337555822615,
+        "home": 0.25295073675212987
+      },
+      "later_history": {
+        "away": 0.4713325683837435,
+        "draw": 0.2581641004615429,
+        "home": 0.2705033311547134
+      },
+      "later_market": {
+        "away": 0.5004353504571181,
+        "draw": 0.24814976055724858,
+        "home": 0.2514148889856334
+      },
+      "league": "EN2",
+      "outcome": "home",
+      "provider_event_id": "401880073",
+      "reference": {
+        "away": 0.4735593268335507,
+        "draw": 0.25958898262812585,
+        "home": 0.2668516905383234
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Millwall FC",
+      "early_blend": {
+        "away": 0.3015465254136779,
+        "draw": 0.23749295917272628,
+        "home": 0.46096051541359584
+      },
+      "early_market": {
+        "away": 0.29753265602322204,
+        "draw": 0.23802612481857766,
+        "home": 0.4644412191582003
+      },
+      "event_id": "EN2_3ac79138cafde092672283fb",
+      "final": [
+        0,
+        1
+      ],
+      "home": "Cardiff City FC",
+      "later_blend": {
+        "away": 0.31064406600193345,
+        "draw": 0.2377661448619799,
+        "home": 0.4515897891360867
+      },
+      "later_history": {
+        "away": 0.3169633779469803,
+        "draw": 0.2281489243671896,
+        "home": 0.45488769768583
+      },
+      "later_market": {
+        "away": 0.3075796411570853,
+        "draw": 0.23837422189674112,
+        "home": 0.4540461369461735
+      },
+      "league": "EN2",
+      "outcome": "away",
+      "provider_event_id": "401880074",
+      "reference": {
+        "away": 0.3389334004068493,
+        "draw": 0.23188282775663532,
+        "home": 0.4291837718365155
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Birmingham City FC",
+      "early_blend": {
+        "away": 0.45643623494536,
+        "draw": 0.26157269137817,
+        "home": 0.28199107367646997
+      },
+      "early_market": {
+        "away": 0.46385486693065664,
+        "draw": 0.2605212266322866,
+        "home": 0.27562390643705686
+      },
+      "event_id": "EN2_2a2829db5a9390a1a65a9c87",
+      "final": [
+        0,
+        2
+      ],
+      "home": "Blackburn Rovers FC",
+      "later_blend": {
+        "away": 0.45643623494536,
+        "draw": 0.26157269137817,
+        "home": 0.28199107367646997
+      },
+      "later_history": {
+        "away": 0.37920052855806263,
+        "draw": 0.26696660648838166,
+        "home": 0.35383286495355576
+      },
+      "later_market": {
+        "away": 0.46385486693065664,
+        "draw": 0.2605212266322866,
+        "home": 0.27562390643705686
+      },
+      "league": "EN2",
+      "outcome": "away",
+      "provider_event_id": "401880076",
+      "reference": {
+        "away": 0.38996847224073466,
+        "draw": 0.26791892639462334,
+        "home": 0.34211260136464217
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Liverpool FC",
+      "early_blend": {
+        "away": 0.596735918784507,
+        "draw": 0.2174041379032394,
+        "home": 0.18585994331225347
+      },
+      "early_market": {
+        "away": 0.6260744985673352,
+        "draw": 0.20773638968481375,
+        "home": 0.166189111747851
+      },
+      "event_id": "EN1_a38e4d426e2e74b076097c22",
+      "final": [
+        1,
+        1
+      ],
+      "home": "Hull City AFC",
+      "later_blend": {
+        "away": 0.592140558513171,
+        "draw": 0.2218845599209074,
+        "home": 0.18597488156592157
+      },
+      "later_history": {
+        "away": 0.3135001122527105,
+        "draw": 0.26768188495873924,
+        "home": 0.4188180027885503
+      },
+      "later_market": {
+        "away": 0.6210167842374118,
+        "draw": 0.21260034054974458,
+        "home": 0.1663828752128436
+      },
+      "league": "EN1",
+      "outcome": "draw",
+      "provider_event_id": "401878733",
+      "reference": {
+        "away": 0.3166574207459813,
+        "draw": 0.26758812961718426,
+        "home": 0.4157544496368345
+      },
+      "start_utc": "2026-12-26T17:30:00+00:00",
+      "status": "verified"
+    },
+    {
+      "away": "Manchester City FC",
+      "early_blend": {
+        "away": 0.5075779781447779,
+        "draw": 0.23685176710413325,
+        "home": 0.25557025475108885
+      },
+      "early_market": {
+        "away": 0.5152542372881356,
+        "draw": 0.2361581920903955,
+        "home": 0.24858757062146894
+      },
+      "event_id": "EN1_b1d558d18f25ea4ec2363a77",
+      "final": [
+        1,
+        2
+      ],
+      "home": "Newcastle United FC",
+      "later_blend": {
+        "away": 0.5042644125120126,
+        "draw": 0.2342232296119577,
+        "home": 0.2615123578760297
+      },
+      "later_history": {
+        "away": 0.41228929578016943,
+        "draw": 0.24029640280001682,
+        "home": 0.34741430141981394
+      },
+      "later_market": {
+        "away": 0.5116287481462726,
+        "draw": 0.23329836871993345,
+        "home": 0.2550728831337939
+      },
+      "league": "EN1",
+      "outcome": "away",
+      "provider_event_id": "401878732",
+      "reference": {
+        "away": 0.43707466928642497,
+        "draw": 0.23969624168630085,
+        "home": 0.32322908902727404
+      },
+      "start_utc": "2026-12-26T20:00:00+00:00",
+      "status": "verified"
+    }
+  ],
+  "source_sha256": {
+    "eng.1": "00317cb21338d6996ae0930597db8f281f03bb4454cae393483eee5a9965a107",
+    "eng.2": "d075cb06a7d82c10610a31c67ac8518f309367b672e2984e930cb8061f00f8ea"
+  }
+}
