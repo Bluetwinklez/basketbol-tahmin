@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-27T11:29:07.877274+00:00",
+  "fixture": {
+    "event_id": "FR1_c8718ba957e00cb0516ac7c5",
+    "league": "FR1",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "es troyes ac",
+    "away": "stade rennais fc 1901",
+    "home_name": "ES Troyes AC",
+    "away_name": "Stade Rennais FC 1901",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/fr.1.json",
+    "captured_at_utc": "2026-12-27T11:29:00.426770+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-02",
+    "verified_start_utc": "2027-01-02T20:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401876360",
+      "league": "FR1",
+      "season_year": 2026,
+      "start_utc": "2027-01-02T20:00:00+00:00",
+      "captured_at": "2026-12-26T13:41:58.175702+00:00",
+      "home_name": "Troyes",
+      "away_name": "Stade Rennais",
+      "provider_home_id": "170",
+      "provider_away_id": "169",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401876360",
+      "status": "scheduled",
+      "event_id": "FR1_c8718ba957e00cb0516ac7c5",
+      "home": "es troyes ac",
+      "away": "stade rennais fc 1901"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "FR1",
+    "home": "es troyes ac",
+    "away": "stade rennais fc 1901",
+    "expected_home_goals": 1.5542813322706979,
+    "expected_away_goals": 1.8966402712872967,
+    "probabilities": {
+      "home": 0.3189311940751592,
+      "draw": 0.2213799250640701,
+      "away": 0.45968888086077075
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8588328213690719,
+      "2.5": 0.6699797809770767,
+      "3.5": 0.45274076864829454
+    },
+    "both_teams_score": 0.6703032064761761,
+    "total_goals_80": [
+      1,
+      6
+    ],
+    "training_cutoff_exclusive": "2026-12-27",
+    "training_games": 890,
+    "prior_team_games": {
+      "es troyes ac": 14,
+      "stade rennais fc 1901": 99
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "8c4a66f916cda6b54197db44b921da9aebc37f6b2529e3a0a35e3d8af7ac2c6b",
+  "source_code_sha256": "74c623d099d457d8c525c89aa3bbd4f503985bd20f4c1e199a73dd6ca84f1a01",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-27T11:29:06.174839+00:00",
+    "information_cutoff_exclusive": "2026-12-27",
+    "teams": {
+      "es troyes ac": {
+        "prior_finals": 14,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 15,
+        "unresolved_past_fixture_ids": []
+      },
+      "stade rennais fc 1901": {
+        "prior_finals": 116,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-13",
+        "days_since_last_final": 14,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "7507dd0c3fd18f7524deaf1958ae082023d64f362c0befadab130af74476189c"
+}

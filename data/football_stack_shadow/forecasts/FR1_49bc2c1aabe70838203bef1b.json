@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T11:39:05.715185+00:00",
+  "event_id": "FR1_49bc2c1aabe70838203bef1b",
+  "league": "FR1",
+  "season": "2026-27",
+  "home": "stade brestois 29",
+  "away": "olympique de marseille",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T16:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:29:07.841985+00:00",
+    "probabilities": {
+      "home": 0.3516753278609113,
+      "draw": 0.23671261009897196,
+      "away": 0.4116120620401167
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": -0.2089709020272985,
+      "elo": -0.31061526084467855,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.3684210526315789
+    },
+    "probabilities": {
+      "home": 0.3036939020716024,
+      "draw": 0.25198298436664524,
+      "away": 0.44432311356175247
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "333e23b85b03e1a952978b3e1fb954abeffc037062a9706b5d7b21a4f202aab9",
+    "base_payload_sha256": "02f0de1448f474aa6f6ea6cc5f46dc8924e72685ab8d1940360ea7a821102a98"
+  },
+  "sha256": "1a6215483e4525f186d30e2c41edc5752a42f24c0b29e60eead720f52e1bc43c"
+}

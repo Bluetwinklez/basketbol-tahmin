@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T11:39:05.656816+00:00",
+  "event_id": "EN1_c6dad12fdc690ea446abdefd",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "nottingham forest fc",
+  "away": "fulham fc",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:29:07.782421+00:00",
+    "probabilities": {
+      "home": 0.4750680042493123,
+      "draw": 0.2687498264622581,
+      "away": 0.2561821692884296
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 0.2900229827023333,
+      "elo": 0.1677905674120084,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4605263157894737
+    },
+    "probabilities": {
+      "home": 0.5059817719351295,
+      "draw": 0.26852067218414827,
+      "away": 0.22549755588072218
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "333e23b85b03e1a952978b3e1fb954abeffc037062a9706b5d7b21a4f202aab9",
+    "base_payload_sha256": "250278227e44603b1be386e2aed14372d82df5173b124c060ee00444f57f43a4"
+  },
+  "sha256": "ce6b7a9fec0f5c95f414ff7abbe6763fc31eacc334800cd7928e3926fafe3f5a"
+}

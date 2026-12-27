@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T11:39:05.653885+00:00",
+  "event_id": "EN1_65f93e0800d57dcd7cbf6c24",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "arsenal fc",
+  "away": "ipswich town fc",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:29:07.757298+00:00",
+    "probabilities": {
+      "home": 0.7782822450200034,
+      "draw": 0.14164048436562948,
+      "away": 0.08007727061436687
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 1.9890527495193453,
+      "elo": 1.2706733758778455,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4605263157894737
+    },
+    "probabilities": {
+      "home": 0.8516513518228913,
+      "draw": 0.11286170137084608,
+      "away": 0.0354869468062627
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "333e23b85b03e1a952978b3e1fb954abeffc037062a9706b5d7b21a4f202aab9",
+    "base_payload_sha256": "dead3cc370d518ff7c7563ea442b2f4c883431204998f58b93f819deccaa7649"
+  },
+  "sha256": "8324b17006545bee56212cdc1d6d07f79c5b7f277d6a64cc89f2dda03841664b"
+}

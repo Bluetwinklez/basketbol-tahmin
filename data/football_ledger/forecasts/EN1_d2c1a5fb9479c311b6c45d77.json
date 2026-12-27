@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-27T11:39:01.896565+00:00",
+  "fixture": {
+    "event_id": "EN1_d2c1a5fb9479c311b6c45d77",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2026-12-30",
+    "home": "aston villa fc",
+    "away": "liverpool fc",
+    "home_name": "Aston Villa FC",
+    "away_name": "Liverpool FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-27T11:29:00.426770+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2026-12-30",
+    "verified_start_utc": "2026-12-30T20:15:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879194",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2026-12-30T20:15:00+00:00",
+      "captured_at": "2026-12-27T11:38:02.926828+00:00",
+      "home_name": "Aston Villa",
+      "away_name": "Liverpool",
+      "provider_home_id": "362",
+      "provider_away_id": "364",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879194",
+      "status": "scheduled",
+      "event_id": "EN1_d2c1a5fb9479c311b6c45d77",
+      "home": "aston villa fc",
+      "away": "liverpool fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "aston villa fc",
+    "away": "liverpool fc",
+    "expected_home_goals": 1.609061279987454,
+    "expected_away_goals": 1.3659102274801755,
+    "probabilities": {
+      "home": 0.4324441035999433,
+      "draw": 0.24220931501314552,
+      "away": 0.3253465813869113
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7970821227423319,
+      "2.5": 0.5711791655247072,
+      "3.5": 0.3471608784663363
+    },
+    "both_teams_score": 0.5958252205791937,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-27",
+    "training_games": 1121,
+    "prior_team_games": {
+      "aston villa fc": 112,
+      "liverpool fc": 112
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "21de87a51ca03c5adc25eaa9754c2fbf76665a2ca0ff473438808cecfe7e9ecc",
+  "source_code_sha256": "74c623d099d457d8c525c89aa3bbd4f503985bd20f4c1e199a73dd6ca84f1a01",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-27T11:39:00.358369+00:00",
+    "information_cutoff_exclusive": "2026-12-27",
+    "teams": {
+      "aston villa fc": {
+        "prior_finals": 245,
+        "active_season_finals": 17,
+        "last_final_date": "2026-12-26",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "liverpool fc": {
+        "prior_finals": 625,
+        "active_season_finals": 17,
+        "last_final_date": "2026-12-26",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "408da2cc7527ef55d11f61ae06093dc7e7514d1c72ad36623dfd7d36fed94c7c"
+}

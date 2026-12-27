@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T11:39:05.652290+00:00",
+  "event_id": "EN1_5cbab82fd4c490e40800f674",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "liverpool fc",
+  "away": "coventry city fc",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:29:07.744212+00:00",
+    "probabilities": {
+      "home": 0.6801810664792954,
+      "draw": 0.18030412484030134,
+      "away": 0.1395148086804033
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 1.074123529648895,
+      "elo": 0.6629787780853016,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4605263157894737
+    },
+    "probabilities": {
+      "home": 0.7248039709084276,
+      "draw": 0.1763978320506588,
+      "away": 0.09879819704091364
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "333e23b85b03e1a952978b3e1fb954abeffc037062a9706b5d7b21a4f202aab9",
+    "base_payload_sha256": "83a476f27e88396c7aaba5de73f10fe3aed5fe72bea5eb99bd4f77a514547d56"
+  },
+  "sha256": "69d40dc979300da80d98cc35b761ce32ebbb6bcdf8bb0551a239309420aa25e3"
+}

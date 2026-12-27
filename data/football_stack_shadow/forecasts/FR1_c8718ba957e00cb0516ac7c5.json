@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T11:39:05.719054+00:00",
+  "event_id": "FR1_c8718ba957e00cb0516ac7c5",
+  "league": "FR1",
+  "season": "2026-27",
+  "home": "es troyes ac",
+  "away": "stade rennais fc 1901",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T20:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:29:07.877274+00:00",
+    "probabilities": {
+      "home": 0.3189311940751592,
+      "draw": 0.2213799250640701,
+      "away": 0.45968888086077075
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": -0.20837254727501975,
+      "elo": -0.3439525645186452,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.3684210526315789
+    },
+    "probabilities": {
+      "home": 0.2804898080569842,
+      "draw": 0.23969976660274256,
+      "away": 0.4798104253402734
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "333e23b85b03e1a952978b3e1fb954abeffc037062a9706b5d7b21a4f202aab9",
+    "base_payload_sha256": "7507dd0c3fd18f7524deaf1958ae082023d64f362c0befadab130af74476189c"
+  },
+  "sha256": "f17413684dafc2fd5d856e07a2ddd0efe20d6ab4f128dc4d015dc0c66eae5525"
+}

@@ -1,25 +1,31 @@
 # Fixed model-market blend comparison
 
-Checked 2026-12-26 13:42 UTC. Games starting from 2026-12-24. Blend: 10% model, 90% de-margined bulletin price. Each price was captured before the start, often after the forecast was recorded.
+Checked 2026-12-27 11:39 UTC. Games starting from 2026-12-24. Blend: 10% model, 90% de-margined bulletin price. Each price was captured before the start, often after the forecast was recorded.
 
 ## Basketball
 
-Settled: 55. Priced: 22 of 500.
+Settled: 94. Priced: 38 of 500.
 Descriptive only until the one read at 500 priced games.
-- All priced games: 22 games on 3 dates, 22 priced after the forecast. Log loss model 0.73559, blend 0.68964, blend minus model -0.04596 [-0.13011, +0.06615].
+- All priced games: 38 games on 4 dates, 38 priced after the forecast. Log loss model 0.75020, blend 0.66565, blend minus model -0.08455 [-0.18175, -0.02449].
 
 | League | Settled | In bulletin | Priced | Reasons not priced |
 |---|---:|---:|---:|---|
-| ABA | 1 | 1 | 0 | incomplete price: 1 |
-| JP_B1 | 13 | 13 | 0 | unresolved team: 13 |
-| JP_B2 | 12 | 12 | 1 | unresolved team: 11 |
-| KBL | 7 | 7 | 7 | none |
-| NBA | 20 | 17 | 14 | incomplete price: 3, no bulletin event: 3 |
-| TR_BSL | 2 | 1 | 0 | incomplete price: 1, no bulletin event: 1 |
+| ABA | 3 | 3 | 1 | incomplete price: 2 |
+| JP_B1 | 26 | 26 | 0 | unresolved team: 26 |
+| JP_B2 | 22 | 22 | 2 | unresolved team: 20 |
+| KBL | 10 | 10 | 10 | none |
+| NBA | 28 | 25 | 22 | incomplete price: 3, no bulletin event: 3 |
+| TR_BSL | 5 | 4 | 3 | incomplete price: 1, no bulletin event: 1 |
 
 ## Football
 
-Settled: 0. Priced: 0 of 500.
+Settled: 19. Priced: 19 of 500.
 Descriptive only until the one read at 500 priced games.
+- All priced games: 19 games on 1 dates, 19 priced after the forecast. Log loss model 1.16624, blend 1.19881, blend minus model +0.03257 [+0.03257, +0.03257].
+
+| League | Settled | In bulletin | Priced | Reasons not priced |
+|---|---:|---:|---:|---|
+| EN1 | 7 | 7 | 7 | none |
+| EN2 | 12 | 12 | 12 | none |
 
 Research only. The published forecasts do not change.

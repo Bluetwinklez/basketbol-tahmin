@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T11:39:05.655557+00:00",
+  "event_id": "EN1_6817d98f724ca3115434e8c2",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "sunderland afc",
+  "away": "hull city afc",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:29:07.769837+00:00",
+    "probabilities": {
+      "home": 0.2970166579205984,
+      "draw": 0.28465287538832174,
+      "away": 0.4183304666910799
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": -0.17990848875442267,
+      "elo": -0.20867410671810618,
+      "rest_home": 3.0,
+      "rest_away": 4.0,
+      "stage": 0.47368421052631576
+    },
+    "probabilities": {
+      "home": 0.319677204540786,
+      "draw": 0.28970735373195056,
+      "away": 0.3906154417272634
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "333e23b85b03e1a952978b3e1fb954abeffc037062a9706b5d7b21a4f202aab9",
+    "base_payload_sha256": "0db7cca1472cca7b0197d8b166cdaf98595e0b8ff26e1c34679073b31d57f74c"
+  },
+  "sha256": "f1c6998874e16a27f79f2af724f6360f0ee91b777d77774f88c54c4dad514c67"
+}

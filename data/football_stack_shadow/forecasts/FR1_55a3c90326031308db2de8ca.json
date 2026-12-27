@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T11:39:05.716545+00:00",
+  "event_id": "FR1_55a3c90326031308db2de8ca",
+  "league": "FR1",
+  "season": "2026-27",
+  "home": "as monaco fc",
+  "away": "ogc nice",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T20:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:29:07.853916+00:00",
+    "probabilities": {
+      "home": 0.4957040818144055,
+      "draw": 0.23051965533105523,
+      "away": 0.2737762628545394
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 0.49999502960119147,
+      "elo": 0.23510122808039682,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.3684210526315789
+    },
+    "probabilities": {
+      "home": 0.509279671195232,
+      "draw": 0.24442481630355054,
+      "away": 0.2462955125012174
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "333e23b85b03e1a952978b3e1fb954abeffc037062a9706b5d7b21a4f202aab9",
+    "base_payload_sha256": "967bf17355a3c73c978e3e75f853224f405806c6beb04ff96451d7b20e51a7eb"
+  },
+  "sha256": "75d693cb7eaa10bb11e61febedad2c0677fed0cf656e3fffdd5dbe00a5018541"
+}

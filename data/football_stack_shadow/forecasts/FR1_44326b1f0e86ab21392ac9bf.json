@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T11:39:05.713666+00:00",
+  "event_id": "FR1_44326b1f0e86ab21392ac9bf",
+  "league": "FR1",
+  "season": "2026-27",
+  "home": "toulouse fc",
+  "away": "angers sco",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T20:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:29:07.830018+00:00",
+    "probabilities": {
+      "home": 0.5973352758357522,
+      "draw": 0.22335961465613802,
+      "away": 0.17930510950810974
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 0.8528125690750818,
+      "elo": 0.468272862701155,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.3684210526315789
+    },
+    "probabilities": {
+      "home": 0.6201285126135898,
+      "draw": 0.2261984030970851,
+      "away": 0.15367308428932502
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "333e23b85b03e1a952978b3e1fb954abeffc037062a9706b5d7b21a4f202aab9",
+    "base_payload_sha256": "28a6a99f601fa6d17e1715591bd26a91b5282e20d49e4f42d988b2aae7b92f52"
+  },
+  "sha256": "07fb68239266a887116f15ccec61870177b1a058709994c4b24ba815c4d9a403"
+}

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-27T11:39:05.650679+00:00",
+  "event_id": "EN1_1e10d4ff74a58c2f9da05d6e",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "brentford fc",
+  "away": "crystal palace fc",
+  "match_date": "2027-01-02",
+  "kickoff_utc": "2027-01-02T15:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-27T11:29:07.730900+00:00",
+    "probabilities": {
+      "home": 0.640583163361258,
+      "draw": 0.1914923796179807,
+      "away": 0.1679244570207612
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-27",
+    "features": {
+      "pi": 0.7741688472980446,
+      "elo": 0.4420035728664595,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4605263157894737
+    },
+    "probabilities": {
+      "home": 0.6639607407667363,
+      "draw": 0.19852570315433588,
+      "away": 0.13751355607892785
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "333e23b85b03e1a952978b3e1fb954abeffc037062a9706b5d7b21a4f202aab9",
+    "base_payload_sha256": "c6333d278e7db79fed6924597f4eed9b63dcd040dae805d045fcc20db252f396"
+  },
+  "sha256": "d8cb685542be57fd16a149a03d532fd1f13691f6f25fefa8b1e964a24e8037b2"
+}

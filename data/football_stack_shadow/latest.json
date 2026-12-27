@@ -1,23 +1,224 @@
 {
   "spec": "football-stack-shadow-report-v1",
-  "checked_at_utc": "2026-12-26T13:42:41.271159+00:00",
+  "checked_at_utc": "2026-12-27T11:39:05.882353+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model": "football-rating-stack-v1",
   "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
-  "pairs": 61,
-  "new_pairs": 1,
-  "reused_pairs": 60,
+  "pairs": 72,
+  "new_pairs": 11,
+  "reused_pairs": 61,
   "skipped": [
     {
-      "event_id": "EN1_d637cfe1c31fd8c90323f4cc",
+      "event_id": "EN1_d2c1a5fb9479c311b6c45d77",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "EN1_df4a3dadfc63baf90783fad7",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "EN1_f1ba78d70c13a4ce4a861191",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "ES1_5c381e63d5cc89dafdf1161b",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "ES1_694e043f1de97dbee3660f33",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "ES1_dad704d06fc591ebde12fac8",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "IT1_2e0e96d92d76cb31f0438e0d",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "IT1_4ff301366a3015a695d3e270",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "IT1_7118a31a71e65134e0f62a97",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "IT1_ceeb9208434336c0b743c89b",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "IT1_eae8129a6aabfeeddef6432d",
+      "reason": "Not pending in the latest football report, or under fixture review"
+    },
+    {
+      "event_id": "IT1_f6f2b189a8796a024f1993a3",
       "reason": "Not pending in the latest football report, or under fixture review"
     }
   ],
-  "unsettled": 61,
+  "unsettled": 53,
   "settled": {
-    "games": 0
+    "games": 19,
+    "draws": 8,
+    "arms": {
+      "base": {
+        "correct": 7,
+        "double_chance_correct": 14,
+        "brier": 0.7180070426337872,
+        "log_loss": 1.1662394214171898,
+        "draws_predicted": 0
+      },
+      "stack": {
+        "correct": 5,
+        "double_chance_correct": 14,
+        "brier": 0.7251551244743619,
+        "log_loss": 1.1734922224795388,
+        "draws_predicted": 0
+      }
+    },
+    "stack_minus_base": {
+      "correct_1x2": {
+        "delta": -0.10526315789473684,
+        "ci95": [
+          -0.10526315789473684,
+          -0.10526315789473684
+        ]
+      },
+      "double_chance": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "brier": {
+        "delta": 0.0071480818405747,
+        "ci95": [
+          0.0071480818405747,
+          0.0071480818405747
+        ]
+      },
+      "log_loss": {
+        "delta": 0.007252801062348602,
+        "ci95": [
+          0.007252801062348602,
+          0.007252801062348602
+        ]
+      }
+    },
+    "match_dates": 1,
+    "picks_at_least_75": {
+      "base": {
+        "all": {
+          "n": 8,
+          "hits": 6,
+          "hit_rate": 0.75,
+          "ci95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "1x2": {
+          "n": 0,
+          "hits": 0,
+          "hit_rate": null,
+          "ci95": null
+        },
+        "double_chance": {
+          "n": 8,
+          "hits": 6,
+          "hit_rate": 0.75,
+          "ci95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        }
+      },
+      "stack": {
+        "all": {
+          "n": 6,
+          "hits": 4,
+          "hit_rate": 0.6666666666666666,
+          "ci95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        },
+        "1x2": {
+          "n": 0,
+          "hits": 0,
+          "hit_rate": null,
+          "ci95": null
+        },
+        "double_chance": {
+          "n": 6,
+          "hits": 4,
+          "hit_rate": 0.6666666666666666,
+          "ci95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        }
+      }
+    }
   },
-  "picks_at_least_75_by_league": {},
+  "picks_at_least_75_by_league": {
+    "EN1": {
+      "base": {
+        "n": 2,
+        "hits": 1,
+        "hit_rate": 0.5,
+        "ci95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      },
+      "stack": {
+        "n": 2,
+        "hits": 1,
+        "hit_rate": 0.5,
+        "ci95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      },
+      "paired": {
+        "n": 1,
+        "both_hit": 0,
+        "only_base": 0,
+        "only_stack": 1,
+        "neither": 0
+      }
+    },
+    "EN2": {
+      "base": {
+        "n": 6,
+        "hits": 5,
+        "hit_rate": 0.8333333333333334,
+        "ci95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      },
+      "stack": {
+        "n": 4,
+        "hits": 3,
+        "hit_rate": 0.75,
+        "ci95": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      },
+      "paired": {
+        "n": 3,
+        "both_hit": 3,
+        "only_base": 0,
+        "only_stack": 0,
+        "neither": 0
+      }
+    }
+  },
   "primary_pairs": 500,
   "primary_read": null,
   "production_default_changed": false

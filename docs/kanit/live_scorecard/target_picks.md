@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 26 Dec 2026 16:42 (Istanbul). 202 upcoming frozen forecasts checked, 62 picks.
+Generated 27 Dec 2026 14:39 (Istanbul). 199 upcoming frozen forecasts checked, 56 picks.
 
-By probability band: 75%–80%: 44, 80%–90%: 16, 90%–100%: 2.
+By probability band: 75%–80%: 36, 80%–90%: 18, 90%–100%: 2.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -26,10 +26,6 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Sun 27 Dec 07:35 | JP_B2 | Fukushima Firebonds – Koshigaya Alphas | Winner: Koshigaya Alphas | 81.0% | 88.2% [81.2%, 92.9%] | 119 |
-| Sun 27 Dec 08:05 | JP_B1 | Altiri Chiba – Alvark Tokyo | Winner: Alvark Tokyo ★ | 89.1% | 80.3% [75.0%, 84.7%] | 254 |
-| Sun 27 Dec 08:05 | JP_B1 | Nagoya Diamond Dolphins – Osaka Evessa | Winner: Nagoya Diamond Dolphins ★ | 92.2% | 80.3% [75.0%, 84.7%] | 254 |
-| Sun 27 Dec 09:05 | JP_B1 | Yokohama B-Corsairs – Sendai 89ers | Winner: Sendai 89ers ★ | 87.6% | 80.3% [75.0%, 84.7%] | 254 |
 | Sun 27 Dec 20:00 | ABA | Spartak Office Shoes – Mega Superbet | Winner: Spartak Office Shoes | 82.8% | 84.8% [77.0%, 90.3%] | 112 |
 | Sun 27 Dec 21:00 | ABA | Cedevita Olimpija – HKK Široki TT Kabeli | Winner: Cedevita Olimpija | 80.5% | 84.8% [77.0%, 90.3%] | 112 |
 | Sun 27 Dec 22:00 | EN1 | Crystal Palace FC – Arsenal FC | Double chance: X2 | 80.7% | 78.2% [72.7%, 82.9%] | 248 |
@@ -43,29 +39,18 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Fri 01 Jan 18:00 | EN2 | Middlesbrough FC – Preston North End FC | Double chance: 1X | 84.7% | 78.5% [71.9%, 83.8%] | 181 |
 | Fri 01 Jan 18:00 | EN2 | Norwich City FC – Lincoln City FC | Double chance: 1X | 83.4% | 78.5% [71.9%, 83.8%] | 181 |
 | Fri 01 Jan 18:00 | EN2 | Southampton FC – Cardiff City FC | Double chance: 12 | 81.0% | 78.5% [71.9%, 83.8%] | 181 |
+| Sat 02 Jan 15:30 | EN1 | Brighton & Hove Albion FC – Manchester United FC | Double chance: 1X | 82.1% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 18:00 | EN1 | Brentford FC – Crystal Palace FC | Double chance: 1X | 83.2% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 18:00 | EN1 | Liverpool FC – Coventry City FC | Double chance: 1X ★ | 86.0% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 18:00 | EN1 | Arsenal FC – Ipswich Town FC | Double chance: 1X ★ | 92.0% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 20:00 | ABA | Borac Mozzart – Budućnost VOLI | Winner: Budućnost VOLI ★ | 87.3% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 02 Jan 23:00 | FR1 | Toulouse FC – Angers SCO | Double chance: 1X | 82.1% | 81.5% [75.8%, 86.1%] | 216 |
+| Sun 03 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 80.5% | 80.3% [75.0%, 84.7%] | 254 |
 
 ## Main list
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Sat 26 Dec 18:00 | ABA | U-BT Cluj-Napoca – Partizan Mozzart Bet | Winner: Partizan Mozzart Bet | 79.9% | 84.8% [77.0%, 90.3%] | 112 |
-| Sat 26 Dec 18:00 | EN1 | Ipswich Town FC – Brentford FC | Double chance: 12 | 78.2% | 78.2% [72.7%, 82.9%] | 248 |
-| Sat 26 Dec 18:00 | EN2 | West Ham United FC – Norwich City FC | Double chance: 12 | 78.0% | 78.5% [71.9%, 83.8%] | 181 |
-| Sat 26 Dec 18:00 | EN2 | Cardiff City FC – Millwall FC | Double chance: 12 | 76.8% | 78.5% [71.9%, 83.8%] | 181 |
-| Sat 26 Dec 18:00 | EN2 | Wolverhampton Wanderers FC – Swansea City AFC | Double chance: 1X | 77.7% | 78.5% [71.9%, 83.8%] | 181 |
-| Sat 26 Dec 18:00 | EN2 | Portsmouth FC – Watford FC | Double chance: 1X | 77.5% | 78.5% [71.9%, 83.8%] | 181 |
-| Sat 26 Dec 18:00 | EN2 | Queens Park Rangers FC – Bristol City FC | Double chance: 1X | 77.8% | 78.5% [71.9%, 83.8%] | 181 |
-| Sat 26 Dec 18:00 | TR_BSL | Beşiktaş Fuzul – Biotekno Körfez Basket | Winner: Beşiktaş Fuzul | 76.2% | 84.8% [77.0%, 90.3%] | 112 |
-| Sat 26 Dec 20:30 | ABA | Budućnost VOLI – FMP MrBit | Winner: Budućnost VOLI | 89.1% | 84.8% [77.0%, 90.3%] | 112 |
-| Sat 26 Dec 23:00 | EN1 | Newcastle United FC – Manchester City FC | Double chance: 12 | 76.0% | 78.2% [72.7%, 82.9%] | 248 |
-| Sun 27 Dec 07:05 | JP_B2 | Niigata Albirex BB – Tokyo Hachioji Bee Trains | Winner: Niigata Albirex BB | 76.4% | 88.2% [81.2%, 92.9%] | 119 |
-| Sun 27 Dec 07:35 | JP_B1 | Shimane Susanoo Magic – Saga Ballooners | Winner: Shimane Susanoo Magic | 76.9% | 80.3% [75.0%, 84.7%] | 254 |
-| Sun 27 Dec 07:35 | JP_B2 | Fukushima Firebonds – Koshigaya Alphas | Winner: Koshigaya Alphas | 81.0% | 88.2% [81.2%, 92.9%] | 119 |
-| Sun 27 Dec 08:05 | JP_B1 | Altiri Chiba – Alvark Tokyo | Winner: Alvark Tokyo | 89.1% | 80.3% [75.0%, 84.7%] | 254 |
-| Sun 27 Dec 08:05 | JP_B1 | Nagoya Diamond Dolphins – Osaka Evessa | Winner: Nagoya Diamond Dolphins | 92.2% | 80.3% [75.0%, 84.7%] | 254 |
-| Sun 27 Dec 09:05 | JP_B1 | Yokohama B-Corsairs – Sendai 89ers | Winner: Sendai 89ers | 87.6% | 80.3% [75.0%, 84.7%] | 254 |
-| Sun 27 Dec 09:05 | JP_B1 | Shinshu Brave Warriors – Nagasaki Velca | Winner: Nagasaki Velca | 76.6% | 80.3% [75.0%, 84.7%] | 254 |
-| Sun 27 Dec 09:05 | JP_B2 | Earthfriends Tokyo Z – Tokyo United BC | Winner: Tokyo United BC | 76.2% | 88.2% [81.2%, 92.9%] | 119 |
 | Sun 27 Dec 17:00 | EN1 | Coventry City FC – Chelsea FC | Double chance: 12 | 78.5% | 78.2% [72.7%, 82.9%] | 248 |
 | Sun 27 Dec 18:30 | PT1 | CD Santa Clara – CF Estrela da Amadora | Double chance: 1X | 75.7% | 88.2% [82.6%, 92.2%] | 178 |
 | Sun 27 Dec 19:30 | EN1 | Manchester United FC – Nottingham Forest FC | Double chance: 12 | 75.5% | 78.2% [72.7%, 82.9%] | 248 |
@@ -110,10 +95,31 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Sat 02 Jan 01:00 | NBA | Washington Wizards – San Antonio Spurs | Winner: San Antonio Spurs | 77.7% | 82.7% [77.5%, 86.8%] | 254 |
 | Sat 02 Jan 05:30 | NBA | Utah Jazz – Boston Celtics | Winner: Boston Celtics | 76.0% | 82.7% [77.5%, 86.8%] | 254 |
 | Sat 02 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 79.9% | 80.3% [75.0%, 84.7%] | 254 |
+| Sat 02 Jan 15:30 | EN1 | Brighton & Hove Albion FC – Manchester United FC | Double chance: 1X | 82.1% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 18:00 | EN1 | Brentford FC – Crystal Palace FC | Double chance: 1X | 83.2% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 18:00 | EN1 | Liverpool FC – Coventry City FC | Double chance: 1X | 86.0% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 18:00 | EN1 | Arsenal FC – Ipswich Town FC | Double chance: 1X | 92.0% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 19:00 | FR1 | Stade Brestois 29 – Olympique de Marseille | Double chance: 12 | 76.3% | 81.5% [75.8%, 86.1%] | 216 |
+| Sat 02 Jan 20:00 | ABA | Borac Mozzart – Budućnost VOLI | Winner: Budućnost VOLI | 87.3% | 84.8% [77.0%, 90.3%] | 112 |
+| Sat 02 Jan 23:00 | FR1 | Toulouse FC – Angers SCO | Double chance: 1X | 82.1% | 81.5% [75.8%, 86.1%] | 216 |
+| Sat 02 Jan 23:00 | FR1 | AS Monaco FC – OGC Nice | Double chance: 12 | 76.9% | 81.5% [75.8%, 86.1%] | 216 |
+| Sat 02 Jan 23:00 | FR1 | FC Lorient – AJ Auxerre | Double chance: 1X | 77.5% | 81.5% [75.8%, 86.1%] | 216 |
+| Sat 02 Jan 23:00 | FR1 | ES Troyes AC – Stade Rennais FC 1901 | Double chance: 12 | 77.9% | 81.5% [75.8%, 86.1%] | 216 |
+| Sun 03 Jan 08:05 | JP_B1 | Sendai 89ers – Kyoto Hannaryz | Winner: Sendai 89ers | 76.4% | 80.3% [75.0%, 84.7%] | 254 |
+| Sun 03 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 80.5% | 80.3% [75.0%, 84.7%] | 254 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
 
-Withheld: 1 qualifying forecasts whose fixture the latest schedule check does not confirm.
-- EN1: Brighton & Hove Albion FC – Manchester United FC
+Withheld: 10 qualifying forecasts whose fixture the latest schedule check does not confirm.
+- EN1: Aston Villa FC – Liverpool FC
+- EN1: Ipswich Town FC – Chelsea FC
+- IT1: ACF Fiorentina – SS Lazio
+- IT1: Torino FC – Venezia FC
+- IT1: AS Roma – Frosinone Calcio
+- EN1: AFC Bournemouth – Aston Villa FC
+- ES1: Real Sociedad de Fútbol – CA Osasuna
+- IT1: AC Monza – AC Milan
+- ES1: RCD Espanyol de Barcelona – FC Barcelona
+- IT1: FC Internazionale Milano – US Sassuolo Calcio
 
 Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.

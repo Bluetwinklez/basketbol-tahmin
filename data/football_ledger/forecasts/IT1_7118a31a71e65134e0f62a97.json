@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-27T11:39:02.063763+00:00",
+  "fixture": {
+    "event_id": "IT1_7118a31a71e65134e0f62a97",
+    "league": "IT1",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "fc internazionale milano",
+    "away": "us sassuolo calcio",
+    "home_name": "FC Internazionale Milano",
+    "away_name": "US Sassuolo Calcio",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/it.1.json",
+    "captured_at_utc": "2026-12-27T11:29:00.426770+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-03",
+    "verified_start_utc": "2027-01-03T11:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401874793",
+      "league": "IT1",
+      "season_year": 2026,
+      "start_utc": "2027-01-03T11:30:00+00:00",
+      "captured_at": "2026-12-27T11:38:13.767304+00:00",
+      "home_name": "Internazionale",
+      "away_name": "Sassuolo",
+      "provider_home_id": "110",
+      "provider_away_id": "3997",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401874793",
+      "status": "scheduled",
+      "event_id": "IT1_7118a31a71e65134e0f62a97",
+      "home": "fc internazionale milano",
+      "away": "us sassuolo calcio"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "IT1",
+    "home": "fc internazionale milano",
+    "away": "us sassuolo calcio",
+    "expected_home_goals": 2.993361321953893,
+    "expected_away_goals": 1.1962623881177958,
+    "probabilities": {
+      "home": 0.7364909910622786,
+      "draw": 0.14231641901845804,
+      "away": 0.12119258991926356
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      2,
+      1
+    ],
+    "over": {
+      "1.5": 0.9213668976251737,
+      "2.5": 0.788385901089582,
+      "3.5": 0.6026724557314229
+    },
+    "both_teams_score": 0.6627112317097005,
+    "total_goals_80": [
+      2,
+      7
+    ],
+    "training_cutoff_exclusive": "2026-12-27",
+    "training_games": 1120,
+    "prior_team_games": {
+      "fc internazionale milano": 112,
+      "us sassuolo calcio": 75
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "21de87a51ca03c5adc25eaa9754c2fbf76665a2ca0ff473438808cecfe7e9ecc",
+  "source_code_sha256": "74c623d099d457d8c525c89aa3bbd4f503985bd20f4c1e199a73dd6ca84f1a01",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-27T11:39:00.358369+00:00",
+    "information_cutoff_exclusive": "2026-12-27",
+    "teams": {
+      "fc internazionale milano": {
+        "prior_finals": 243,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-18",
+        "days_since_last_final": 9,
+        "unresolved_past_fixture_ids": []
+      },
+      "us sassuolo calcio": {
+        "prior_finals": 206,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "91a11002e369b7dfc96df45a1b1090d2fbdfb6d607205b41b32696725a8847e8"
+}
