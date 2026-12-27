@@ -4,6 +4,25 @@ import json
 import tempfile
 from pathlib import Path
 
+# Upstream corrections of stored finals, each checked against independent match reports
+# (docs/football.md). Any other change of a stored final score still stops the import.
+# event_id: (league, date, home, away, stored score, corrected score)
+VERIFIED_SCORES = {
+    'NL1_7f06658b0a53b9fb9080cb11': ('NL1', '2023-10-01', 'nec', 'sbv vitesse', (1, 2), (1, 3)),
+    'PT1_c56a3fbb750c7b96072eb4de': ('PT1', '2026-05-16', 'moreirense fc', 'avs', (0, 1), (0, 0)),
+    'PT1_7ed971e43b2fd118f8b08b25': ('PT1', '2026-05-16', 'casa pia ac', 'rio ave fc', (2, 1), (1, 1)),
+}
+
+
+def score(item):
+    return item['home_goals'], item['away_goals']
+
+
+def verified_correction(previous, fresh):
+    """True only for a listed fixture that moves from its listed old score to its listed new one."""
+    return VERIFIED_SCORES.get(previous['event_id']) == (
+        previous['league'], previous['date'], previous['home'], previous['away'], score(previous), score(fresh))
+
 
 def validate(rows, code, season):
     ids, fixtures = set(), set()
@@ -33,8 +52,8 @@ def save(rows, code, season, root, metadata=None):
             if fresh and any(fresh[k] != previous[k] for k in ('date', 'home', 'away')):
                 raise ValueError('Source fixture identity changed')
             if previous['status'] == 'final':
-                if fresh and fresh['status'] == 'final' and any(
-                        fresh[k] != previous[k] for k in ('home_goals', 'away_goals')):
+                if (fresh and fresh['status'] == 'final' and score(fresh) != score(previous)
+                        and not verified_correction(previous, fresh)):
                     raise ValueError('Conflicting final score; retained previous snapshot')
                 if not fresh or fresh['status'] != 'final':
                     merged[previous['event_id']] = previous

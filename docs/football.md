@@ -371,6 +371,18 @@ Games played in July 2020 were stored as July 2019, so earlier 2019-20 forecasts
 
 The 66 EN1 copies are dropped, so 134 games change date. No other season had this fault. A test checks that dates lie inside their season and that once-a-season pairings are not repeated.
 
+## Corrected final scores
+
+An import never changes a stored final score by itself. It keeps the previous snapshot of that season and reports `Conflicting final score`. On 22 December 2026 football.json corrected three finals (`d2e7f3a`), so the NL1 2023-24 and PT1 2025-26 imports stopped. Each new score was checked against independent match reports and listed in `VERIFIED_SCORES` in `football/storage.py`.
+
+| League | Date | Match | Stored | Corrected | Checked against |
+|---|---|---|---:|---:|---|
+| NL1 | 2023-10-01 | NEC - Vitesse | 1-2 | 1-3 | NOS, Fox Sports |
+| PT1 | 2026-05-16 | Moreirense - AVS | 0-1 | 0-0 | Observador, ESPN |
+| PT1 | 2026-05-16 | Casa Pia - Rio Ave | 2-1 | 1-1 | ESPN, Fox Sports |
+
+An entry applies only to that event, from that stored score to that corrected score. The stored snapshots are not edited; the next import of the season writes the corrected rows. Frozen forecasts and past study results are not changed.
+
 ## Timing review of date-conflict forecasts
 
 A forecast whose archive date turned out wrong is held in `data/football/fixture_reviews.json` with status `quarantined_date_conflict`. This section is the timing review that the hold was waiting for. It was written on 25 December 2026, before the code and before the effect of this rule was computed. Stored scores were already visible during the diagnosis, and the roadmap of 24 December had already reported a count over these games. The rule therefore uses only identity, time and status evidence, never the forecast's probabilities or whether it was right.
