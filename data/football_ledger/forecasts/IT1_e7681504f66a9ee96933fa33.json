@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-28T17:14:20.797801+00:00",
+  "fixture": {
+    "event_id": "IT1_e7681504f66a9ee96933fa33",
+    "league": "IT1",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "como 1907",
+    "away": "us lecce",
+    "home_name": "Como 1907",
+    "away_name": "US Lecce",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/it.1.json",
+    "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-03",
+    "verified_start_utc": "2027-01-03T14:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401874830",
+      "league": "IT1",
+      "season_year": 2026,
+      "start_utc": "2027-01-03T14:00:00+00:00",
+      "captured_at": "2026-12-28T17:13:13.656294+00:00",
+      "home_name": "Como",
+      "away_name": "Lecce",
+      "provider_home_id": "2572",
+      "provider_away_id": "113",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401874830",
+      "status": "scheduled",
+      "event_id": "IT1_e7681504f66a9ee96933fa33",
+      "home": "como 1907",
+      "away": "us lecce"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "IT1",
+    "home": "como 1907",
+    "away": "us lecce",
+    "expected_home_goals": 1.9121915538683902,
+    "expected_away_goals": 0.6503278011008424,
+    "probabilities": {
+      "home": 0.67440648031855,
+      "draw": 0.20726766701788524,
+      "away": 0.11832585266356488
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.7252933221086577,
+      "2.5": 0.472120957792501,
+      "3.5": 0.25586792989134316
+    },
+    "both_teams_score": 0.4074793340623008,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-28",
+    "training_games": 1120,
+    "prior_team_games": {
+      "como 1907": 91,
+      "us lecce": 112
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "5962d80a232d0b8c9889b56a53e4ef302d2c614c9d3b33ee493a6cfefddbce5d",
+  "source_code_sha256": "f6173e3980639d4bbfc8610f66175615f194b82150d31495e9b6b895427f0970",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-28T17:14:18.073749+00:00",
+    "information_cutoff_exclusive": "2026-12-28",
+    "teams": {
+      "como 1907": {
+        "prior_finals": 91,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 9,
+        "unresolved_past_fixture_ids": []
+      },
+      "us lecce": {
+        "prior_finals": 205,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-18",
+        "days_since_last_final": 10,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "279df3764e41d4d32e03fc093dc8e5f74109b8187359c399132311c677e7e564"
+}

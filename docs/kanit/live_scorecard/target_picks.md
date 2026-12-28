@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 27 Dec 2026 16:57 (Istanbul). 199 upcoming frozen forecasts checked, 68 picks.
+Generated 28 Dec 2026 20:14 (Istanbul). 205 upcoming frozen forecasts checked, 68 picks.
 
-By probability band: 75%–80%: 45, 80%–90%: 21, 90%–100%: 2.
+By probability band: 75%–80%: 43, 80%–90%: 22, 90%–100%: 3.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -26,9 +26,6 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Sun 27 Dec 20:00 | ABA | Spartak Office Shoes – Mega Superbet | Winner: Spartak Office Shoes | 82.8% | 84.8% [77.0%, 90.3%] | 112 |
-| Sun 27 Dec 21:00 | ABA | Cedevita Olimpija – HKK Široki TT Kabeli | Winner: Cedevita Olimpija | 80.5% | 84.8% [77.0%, 90.3%] | 112 |
-| Sun 27 Dec 22:00 | EN1 | Crystal Palace FC – Arsenal FC | Double chance: X2 | 80.7% | 78.2% [72.7%, 82.9%] | 248 |
 | Mon 28 Dec 23:45 | PT1 | FC Porto – CD Nacional | Double chance: 1X ★ | 88.9% | 88.2% [82.6%, 92.2%] | 178 |
 | Tue 29 Dec 22:00 | E | Hapoel IBI Tel Aviv – Maccabi Rapyd Tel Aviv | Winner: Hapoel IBI Tel Aviv | 80.4% | 79.0% [68.9%, 86.5%] | 81 |
 | Tue 29 Dec 22:45 | EN2 | Middlesbrough FC – Bolton Wanderers FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
@@ -48,17 +45,16 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Sat 02 Jan 23:00 | FR1 | Toulouse FC – Angers SCO | Double chance: 1X | 82.1% | 81.5% [75.8%, 86.1%] | 216 |
 | Sun 03 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 80.5% | 80.3% [75.0%, 84.7%] | 254 |
 | Sun 03 Jan 14:30 | IT1 | FC Internazionale Milano – US Sassuolo Calcio | Double chance: 1X ★ | 87.9% | 81.7% [75.5%, 86.6%] | 186 |
+| Sun 03 Jan 15:30 | TR_BSL | Anadolu Efes – Karşıyaka | Winner: Anadolu Efes | 84.5% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 03 Jan 17:00 | ABA | SC Derby – Partizan Mozzart Bet | Winner: Partizan Mozzart Bet ★ | 85.7% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 03 Jan 19:00 | ABA | Cibona – Crvena zvezda Meridianbet | Winner: Crvena zvezda Meridianbet ★ | 86.4% | 84.8% [77.0%, 90.3%] | 112 |
+| Mon 04 Jan 04:00 | NBA | Oklahoma City Thunder – Sacramento Kings | Winner: Oklahoma City Thunder | 84.6% | 82.7% [77.5%, 86.8%] | 254 |
+| Mon 04 Jan 18:30 | ABA | Dubai Basketball – BC Vienna | Winner: Dubai Basketball ★ | 93.0% | 84.8% [77.0%, 90.3%] | 112 |
 
 ## Main list
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Sun 27 Dec 17:00 | EN1 | Coventry City FC – Chelsea FC | Double chance: 12 | 78.5% | 78.2% [72.7%, 82.9%] | 248 |
-| Sun 27 Dec 18:30 | PT1 | CD Santa Clara – CF Estrela da Amadora | Double chance: 1X | 75.7% | 88.2% [82.6%, 92.2%] | 178 |
-| Sun 27 Dec 19:30 | EN1 | Manchester United FC – Nottingham Forest FC | Double chance: 12 | 75.5% | 78.2% [72.7%, 82.9%] | 248 |
-| Sun 27 Dec 20:00 | ABA | Spartak Office Shoes – Mega Superbet | Winner: Spartak Office Shoes | 82.8% | 84.8% [77.0%, 90.3%] | 112 |
-| Sun 27 Dec 21:00 | ABA | Cedevita Olimpija – HKK Široki TT Kabeli | Winner: Cedevita Olimpija | 80.5% | 84.8% [77.0%, 90.3%] | 112 |
-| Sun 27 Dec 22:00 | EN1 | Crystal Palace FC – Arsenal FC | Double chance: X2 | 80.7% | 78.2% [72.7%, 82.9%] | 248 |
 | Mon 28 Dec 21:00 | PT1 | CS Marítimo – Sporting Clube de Braga | Double chance: X2 | 78.4% | 88.2% [82.6%, 92.2%] | 178 |
 | Mon 28 Dec 23:45 | PT1 | FC Porto – CD Nacional | Double chance: 1X | 88.9% | 88.2% [82.6%, 92.2%] | 178 |
 | Tue 29 Dec 02:05 | ARG_LNB | FERRO – SAN LORENZO | Winner: FERRO | 77.8% | 76.9% [61.7%, 87.4%] | 39 |
@@ -100,6 +96,7 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Sat 02 Jan 05:30 | NBA | Utah Jazz – Boston Celtics | Winner: Boston Celtics | 76.0% | 82.7% [77.5%, 86.8%] | 254 |
 | Sat 02 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 79.9% | 80.3% [75.0%, 84.7%] | 254 |
 | Sat 02 Jan 15:30 | EN1 | Brighton & Hove Albion FC – Manchester United FC | Double chance: 1X | 82.1% | 78.2% [72.7%, 82.9%] | 248 |
+| Sat 02 Jan 15:30 | TR_BSL | Fenerbahçe Tarfin – Galatasaray MCT Technic | Winner: Fenerbahçe Tarfin | 76.9% | 84.8% [77.0%, 90.3%] | 112 |
 | Sat 02 Jan 17:00 | IT1 | ACF Fiorentina – SS Lazio | Double chance: 12 | 77.3% | 81.7% [75.5%, 86.6%] | 186 |
 | Sat 02 Jan 17:00 | IT1 | Torino FC – Venezia FC | Double chance: 1X | 76.4% | 81.7% [75.5%, 86.6%] | 186 |
 | Sat 02 Jan 18:00 | EN1 | Brentford FC – Crystal Palace FC | Double chance: 1X | 83.2% | 78.2% [72.7%, 82.9%] | 248 |
@@ -120,8 +117,24 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Sun 03 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 80.5% | 80.3% [75.0%, 84.7%] | 254 |
 | Sun 03 Jan 14:30 | IT1 | FC Internazionale Milano – US Sassuolo Calcio | Double chance: 1X | 87.9% | 81.7% [75.5%, 86.6%] | 186 |
 | Sun 03 Jan 15:00 | ABA | Cedevita Olimpija – Igokea m:tel | Winner: Cedevita Olimpija | 78.8% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 03 Jan 15:30 | TR_BSL | Anadolu Efes – Karşıyaka | Winner: Anadolu Efes | 84.5% | 84.8% [77.0%, 90.3%] | 112 |
 | Sun 03 Jan 16:00 | ES1 | Villarreal CF – Sevilla FC | Double chance: 12 (rule from 01 Jan 2027) | 78.0% | 79.5% [73.2%, 84.6%] | 190 |
+| Sun 03 Jan 17:00 | ABA | SC Derby – Partizan Mozzart Bet | Winner: Partizan Mozzart Bet | 85.7% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 03 Jan 19:00 | ABA | Cibona – Crvena zvezda Meridianbet | Winner: Crvena zvezda Meridianbet | 86.4% | 84.8% [77.0%, 90.3%] | 112 |
+| Mon 04 Jan 04:00 | NBA | Oklahoma City Thunder – Sacramento Kings | Winner: Oklahoma City Thunder | 84.6% | 82.7% [77.5%, 86.8%] | 254 |
+| Mon 04 Jan 18:30 | ABA | Dubai Basketball – BC Vienna | Winner: Dubai Basketball | 93.0% | 84.8% [77.0%, 90.3%] | 112 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
+
+Withheld: 9 qualifying forecasts whose fixture the latest schedule check does not confirm.
+- EN1: Chelsea FC – Newcastle United FC
+- IT1: Udinese Calcio – Atalanta BC
+- IT1: Como 1907 – US Lecce
+- ES1: Real Madrid CF – Getafe CF
+- FR1: Paris FC – Le Havre AC
+- EN1: Manchester City FC – Tottenham Hotspur FC
+- IT1: Parma Calcio 1913 – SSC Napoli
+- ES1: Málaga CF – Elche CF
+- FR1: Racing Club de Lens – Paris Saint-Germain FC
 
 Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.

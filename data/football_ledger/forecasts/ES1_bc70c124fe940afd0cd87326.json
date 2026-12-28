@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-28T17:14:20.654696+00:00",
+  "fixture": {
+    "event_id": "ES1_bc70c124fe940afd0cd87326",
+    "league": "ES1",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "rc celta de vigo",
+    "away": "rc deportivo la coruna",
+    "home_name": "RC Celta de Vigo",
+    "away_name": "RC Deportivo La Coruña",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/es.1.json",
+    "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-03",
+    "verified_start_utc": "2027-01-03T20:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401882755",
+      "league": "ES1",
+      "season_year": 2026,
+      "start_utc": "2027-01-03T20:00:00+00:00",
+      "captured_at": "2026-12-28T17:13:13.590989+00:00",
+      "home_name": "Celta Vigo",
+      "away_name": "Deportivo",
+      "provider_home_id": "85",
+      "provider_away_id": "90",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401882755",
+      "status": "scheduled",
+      "event_id": "ES1_bc70c124fe940afd0cd87326",
+      "home": "rc celta de vigo",
+      "away": "rc deportivo la coruna"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "ES1",
+    "home": "rc celta de vigo",
+    "away": "rc deportivo la coruna",
+    "expected_home_goals": 1.449678742568205,
+    "expected_away_goals": 0.9981246372421237,
+    "probabilities": {
+      "home": 0.475196168090509,
+      "draw": 0.2648643371603747,
+      "away": 0.2599394947491161
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.7018224167599517,
+      "2.5": 0.44272948582286065,
+      "3.5": 0.23132663514526874
+    },
+    "both_teams_score": 0.4832676955348544,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-28",
+    "training_games": 1129,
+    "prior_team_games": {
+      "rc celta de vigo": 113,
+      "rc deportivo la coruna": 17
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "5962d80a232d0b8c9889b56a53e4ef302d2c614c9d3b33ee493a6cfefddbce5d",
+  "source_code_sha256": "f6173e3980639d4bbfc8610f66175615f194b82150d31495e9b6b895427f0970",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-28T17:14:18.073749+00:00",
+    "information_cutoff_exclusive": "2026-12-28",
+    "teams": {
+      "rc celta de vigo": {
+        "prior_finals": 245,
+        "active_season_finals": 17,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "rc deportivo la coruna": {
+        "prior_finals": 17,
+        "active_season_finals": 17,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "d6b29fe84c01c1200846f980c51d1c4f8cefa4742c4b088d6c6c0d928f2c0fe3"
+}

@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-27T13:56:42.622686+00:00",
-  "collection_checked_at_utc": "2026-12-27T13:49:06.019710+00:00",
+  "checked_at_utc": "2026-12-28T17:14:18.073749+00:00",
+  "collection_checked_at_utc": "2026-12-28T17:06:01.258557+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -9972,8 +9972,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-21T16:03:40.613148+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.04397139683990223
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.31491765878880446
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.11378067094590028
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.3475613857074695
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.44440973597633837,
+        "away_absolute_error": 1.3754121642852988,
+        "total_absolute_error": 0.9310024283089602,
+        "margin_absolute_error": 1.8198219002616371,
+        "total_in_80": true,
+        "log_loss": 0.8736899798972737,
+        "brier": 0.5133771763905175,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -12215,8 +12251,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-21T16:03:40.636573+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 3,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.01860100292974873
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.10350172152356814
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.28906382526165064
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.10937902304053648
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.47844836064318663,
+        "away_absolute_error": 0.9831454078888582,
+        "total_absolute_error": 0.5046970472456715,
+        "margin_absolute_error": 1.4615937685320448,
+        "total_in_80": true,
+        "log_loss": 0.6896958278919836,
+        "brier": 0.37470211714096274,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -16651,8 +16723,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-21T16:03:40.659288+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.042642631620709706
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.32020937620696205
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.11690737224812299
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.20671699123619502
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.013544863863393708,
+        "away_absolute_error": 0.9380162467782582,
+        "total_absolute_error": 0.9515611106416522,
+        "margin_absolute_error": 0.9244713829148645,
+        "total_in_80": true,
+        "log_loss": 1.5242769711138817,
+        "brier": 0.9962502143134153,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -81737,8 +81845,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-21T16:03:40.709640+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 4,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.07985446187066342
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2893318036416014
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.5664401491441239
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.24220574235788456
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 2.462878356058245,
+        "away_absolute_error": 0.9860007640675323,
+        "total_absolute_error": 1.4768775919907124,
+        "margin_absolute_error": 3.448879120125777,
+        "total_in_80": true,
+        "log_loss": 0.6913006554246924,
+        "brier": 0.3737085243388521,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -93548,67 +93692,15 @@
   ],
   "skipped": [
     {
-      "event_id": "FR1_01965f9932b1ad087dbf2bcd",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "FR1_5010b3a3f6f45b08dae5dbd1",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "FR1_f6806ffbcf452fcae81573af",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "EN1_1cf524d2433be99859affabd",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "EN1_6a2ef09d9165e2cf035be2b8",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "ES1_101cb8da3e0a5c0ec255288a",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "ES1_2ac573d5e1aeac5aa2948a02",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
       "event_id": "ES1_2f51ba2672e2e21dac6ceab8",
       "reason": "Insufficient history (current coverage): rayo vallecano de madrid: 1 unresolved past fixtures; refresh/review required"
     },
     {
       "event_id": "ES1_64992330ac8ea752fc352926",
-      "reason": "Fresh independent future scheduled fixture required"
+      "reason": "Insufficient history (current coverage): athletic club: 1 unresolved past fixtures; refresh/review required"
     },
     {
       "event_id": "ES1_a2a39b57042537dc19910e12",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "ES1_bc70c124fe940afd0cd87326",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "FR1_3671d9bd194e9e8a7f0af22c",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "IT1_2e2c28bcdb11dc661ff167c8",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "IT1_373c6cec790304e177c90cb0",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "IT1_8a2295e2eab85592544c5548",
-      "reason": "Fresh independent future scheduled fixture required"
-    },
-    {
-      "event_id": "IT1_e7681504f66a9ee96933fa33",
       "reason": "Fresh independent future scheduled fixture required"
     },
     {
@@ -93630,38 +93722,146 @@
     {
       "event_id": "EN1_e746c7660ec07372ea8e3727",
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_0846aa77ab0b865c0f15adce",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_2d05ffaea1cb027a0d776633",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_923b985a2200e6a3e839c7ec",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "EN1_ddce4689eadb6dfa66b312b7",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_0938d603786ab97af6827458",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_29f12e4a7c7d03618287f76b",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_2e2b38dae3fdb9a33adbf59c",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_364dcd12c7ff1e0cd67fc817",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_4fe2bb03c0fe6f72cfed5798",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_a3aec3defa1989dd8b92d87b",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_a41168e1b4cd00d915b2937d",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_a71f87639fbe0539c9ccc841",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_d3d9f089c37a9e455048e938",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "event_id": "IT1_da1e2bd4aa0cf856522a05e3",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_1cf524d2433be99859affabd.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/EN1_6a2ef09d9165e2cf035be2b8.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/ES1_101cb8da3e0a5c0ec255288a.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/ES1_2ac573d5e1aeac5aa2948a02.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/ES1_bc70c124fe940afd0cd87326.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/FR1_01965f9932b1ad087dbf2bcd.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/FR1_3671d9bd194e9e8a7f0af22c.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/FR1_5010b3a3f6f45b08dae5dbd1.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/FR1_f6806ffbcf452fcae81573af.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/IT1_2e2c28bcdb11dc661ff167c8.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/IT1_373c6cec790304e177c90cb0.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/IT1_8a2295e2eab85592544c5548.json",
+      "reason": "Forecast was recorded after requested clock"
+    },
+    {
+      "record": "data/football_ledger/forecasts/IT1_e7681504f66a9ee96933fa33.json",
+      "reason": "Forecast was recorded after requested clock"
     }
   ],
-  "pending": 83,
+  "pending": 79,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 685,
-    "winner_accuracy": 0.527007299270073,
-    "log_loss": 1.0055922135571684,
-    "brier": 0.6010599088765443,
-    "total_mae": 1.4075772117884424,
-    "margin_mae": 1.378511558843609,
-    "total_in_80": 0.8759124087591241,
-    "team_score_games": 685,
-    "home_score_mae": 0.9957719583215875,
-    "away_score_mae": 0.9709104738092346,
-    "team_score_mae": 0.9833412160654111,
+    "games": 689,
+    "winner_accuracy": 0.5283018867924528,
+    "log_loss": 1.0052389400885169,
+    "brier": 0.6008477149675132,
+    "total_mae": 1.4050138291048913,
+    "margin_mae": 1.3816185543972517,
+    "total_in_80": 0.8766328011611031,
+    "team_score_games": 689,
+    "home_score_mae": 0.9949246339141199,
+    "away_score_mae": 0.9714894762588471,
+    "team_score_mae": 0.9832070550864837,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.8043795620437956,
-        "brier": 0.1581531538058715
+        "accuracy": 0.8055152394775036,
+        "brier": 0.1575035992021524
       },
       "over_2.5": {
-        "accuracy": 0.5605839416058395,
-        "brier": 0.24352611370763957
+        "accuracy": 0.5587808417997098,
+        "brier": 0.24360427931769818
       },
       "over_3.5": {
-        "accuracy": 0.6686131386861314,
-        "brier": 0.22002333480082722
+        "accuracy": 0.6676342525399129,
+        "brier": 0.220322462055394
       },
       "both_teams_score": {
-        "accuracy": 0.5576642335766423,
-        "brier": 0.24387259207717366
+        "accuracy": 0.5587808417997098,
+        "brier": 0.2437715365968157
       }
     }
   },

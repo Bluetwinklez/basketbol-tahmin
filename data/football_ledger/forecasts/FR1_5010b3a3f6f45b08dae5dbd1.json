@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-28T17:14:20.410371+00:00",
+  "fixture": {
+    "event_id": "FR1_5010b3a3f6f45b08dae5dbd1",
+    "league": "FR1",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "paris fc",
+    "away": "le havre ac",
+    "home_name": "Paris FC",
+    "away_name": "Le Havre AC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/fr.1.json",
+    "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-02",
+    "verified_start_utc": "2027-01-03T16:15:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401876362",
+      "league": "FR1",
+      "season_year": 2026,
+      "start_utc": "2027-01-03T16:15:00+00:00",
+      "captured_at": "2026-12-28T17:13:13.614812+00:00",
+      "home_name": "Paris FC",
+      "away_name": "Le Havre AC",
+      "provider_home_id": "6851",
+      "provider_away_id": "3236",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401876362",
+      "status": "scheduled",
+      "event_id": "FR1_5010b3a3f6f45b08dae5dbd1",
+      "home": "paris fc",
+      "away": "le havre ac"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "FR1",
+    "home": "paris fc",
+    "away": "le havre ac",
+    "expected_home_goals": 1.7822249786232645,
+    "expected_away_goals": 0.8732180200350931,
+    "probabilities": {
+      "home": 0.5886956696390266,
+      "draw": 0.2302893007350396,
+      "away": 0.1810150296259339
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      0
+    ],
+    "over": {
+      "1.5": 0.7431404160462429,
+      "2.5": 0.4953983644634729,
+      "3.5": 0.27611006568056484
+    },
+    "both_teams_score": 0.4843988334586448,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-28",
+    "training_games": 890,
+    "prior_team_games": {
+      "paris fc": 48,
+      "le havre ac": 99
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "5962d80a232d0b8c9889b56a53e4ef302d2c614c9d3b33ee493a6cfefddbce5d",
+  "source_code_sha256": "f6173e3980639d4bbfc8610f66175615f194b82150d31495e9b6b895427f0970",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-28T17:14:18.073749+00:00",
+    "information_cutoff_exclusive": "2026-12-28",
+    "teams": {
+      "paris fc": {
+        "prior_finals": 48,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 16,
+        "unresolved_past_fixture_ids": []
+      },
+      "le havre ac": {
+        "prior_finals": 116,
+        "active_season_finals": 14,
+        "last_final_date": "2026-12-12",
+        "days_since_last_final": 16,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "03cfabd2fb442e249fac682e6bd8242e247ca214570e87ccb18e017347d763b3"
+}

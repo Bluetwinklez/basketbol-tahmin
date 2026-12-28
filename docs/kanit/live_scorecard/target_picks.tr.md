@@ -1,12 +1,12 @@
 # Günün tahmin listesi
 
-Hazırlanma: 27 Aralık 2026 16:57 (İstanbul)
+Hazırlanma: 28 Aralık 2026 20:14 (İstanbul)
 
-**68 tahmin** · %75–80: 45 · %80–90: 21 · %90–100: 2
+**68 tahmin** · %75–80: 43 · %80–90: 22 · %90–100: 3
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
-**Listenin başından beri: 24/29 tuttu (%82)**
+**Listenin başından beri: 30/35 tuttu (%85)**
 
 ## Çekirdek liste (%80 ve üzeri)
 
@@ -14,18 +14,7 @@ Ana listenin model olasılığı en az %80 olan tahminleri; ★ en az %85. Aynı
 
 Geriye dönük ölçüm: son tamamlanan sezonda 1187/1363 tuttu (%87). Bu seviye sonuçlar görüldükten sonra seçildi; gelecek için söz değildir.
 
-**27 Aralık 2026 03:00 sonrasındaki maçlar: 3/4 tuttu (%75)**
-
-### 27 Aralık Pazar
-
-**20:00** · Adriyatik Ligi (ABA) · Spartak Office Shoes – Mega Superbet\
-Spartak Office Shoes kazanır · **%82**
-
-**21:00** · Adriyatik Ligi (ABA) · Cedevita Olimpija – HKK Široki TT Kabeli\
-Cedevita Olimpija kazanır · **%80**
-
-**22:00** · İngiltere Premier Lig · Crystal Palace FC – Arsenal FC\
-Arsenal FC kaybetmez · **%80**
+**27 Aralık 2026 03:00 sonrasındaki maçlar: 6/7 tuttu (%85)**
 
 ### 28 Aralık Pazartesi
 
@@ -96,7 +85,34 @@ Tokyo Sunrockers kazanır · **%80**
 **14:30** · İtalya Serie A · FC Internazionale Milano – US Sassuolo Calcio\
 FC Internazionale Milano kaybetmez · **%87** ★
 
-## Bugün · 27 Aralık Pazar · 7/8 tuttu
+**15:30** · Basketbol Süper Ligi · Anadolu Efes – Karşıyaka\
+Anadolu Efes kazanır · **%84**
+
+**17:00** · Adriyatik Ligi (ABA) · SC Derby – Partizan Mozzart Bet\
+Partizan Mozzart Bet kazanır · **%85** ★
+
+**19:00** · Adriyatik Ligi (ABA) · Cibona – Crvena zvezda Meridianbet\
+Crvena zvezda Meridianbet kazanır · **%86** ★
+
+### 4 Ocak Pazartesi
+
+**04:00** · NBA · Oklahoma City Thunder – Sacramento Kings\
+Oklahoma City Thunder kazanır · **%84**
+
+**18:30** · Adriyatik Ligi (ABA) · Dubai Basketball – BC Vienna\
+Dubai Basketball kazanır · **%93** ★
+
+## Bugün · 28 Aralık Pazartesi
+
+**21:00** · Portekiz Ligi · CS Marítimo – Sporting Clube de Braga\
+Sporting Clube de Braga kaybetmez · **%78**
+
+**23:45** · Portekiz Ligi · FC Porto – CD Nacional\
+FC Porto kaybetmez · **%88**
+
+## Son 7 gün · 30/35 tuttu
+
+### 27 Aralık Pazar · 13/14 tuttu
 
 **07:05** · Japonya B.ONE · Niigata Albirex BB – Tokyo Hachioji Bee Trains\
 Niigata Albirex BB kazanır · **%76**\
@@ -131,24 +147,28 @@ Tokyo United BC kazanır · **%76**\
 ✅ tuttu · 64–67
 
 **17:00** · İngiltere Premier Lig · Coventry City FC – Chelsea FC\
-beraberlik olmaz · **%78**
+beraberlik olmaz · **%78**\
+✅ tuttu · 1–3
 
 **18:30** · Portekiz Ligi · CD Santa Clara – CF Estrela da Amadora\
-CD Santa Clara kaybetmez · **%75**
+CD Santa Clara kaybetmez · **%75**\
+✅ tuttu · 4–0
 
 **19:30** · İngiltere Premier Lig · Manchester United FC – Nottingham Forest FC\
-beraberlik olmaz · **%75**
+beraberlik olmaz · **%75**\
+✅ tuttu · 2–0
 
 **20:00** · Adriyatik Ligi (ABA) · Spartak Office Shoes – Mega Superbet\
-Spartak Office Shoes kazanır · **%82**
+Spartak Office Shoes kazanır · **%82**\
+✅ tuttu · 83–74
 
 **21:00** · Adriyatik Ligi (ABA) · Cedevita Olimpija – HKK Široki TT Kabeli\
-Cedevita Olimpija kazanır · **%80**
+Cedevita Olimpija kazanır · **%80**\
+✅ tuttu · 76–57
 
 **22:00** · İngiltere Premier Lig · Crystal Palace FC – Arsenal FC\
-Arsenal FC kaybetmez · **%80**
-
-## Son 7 gün · 17/21 tuttu
+Arsenal FC kaybetmez · **%80**\
+✅ tuttu · 1–1
 
 ### 26 Aralık Cumartesi · 15/19 tuttu
 
@@ -237,14 +257,6 @@ Dubai Basketball kazanır · **%88**\
 **19:00** · Basketbol Süper Ligi · Bahçeşehir Koleji – Trabzonspor\
 Bahçeşehir Koleji kazanır · **%76**\
 ✅ tuttu · 101–79
-
-## 28 Aralık Pazartesi
-
-**21:00** · Portekiz Ligi · CS Marítimo – Sporting Clube de Braga\
-Sporting Clube de Braga kaybetmez · **%78**
-
-**23:45** · Portekiz Ligi · FC Porto – CD Nacional\
-FC Porto kaybetmez · **%88**
 
 ## 29 Aralık Salı
 
@@ -373,6 +385,9 @@ Tokyo Sunrockers kazanır · **%79**
 **15:30** · İngiltere Premier Lig · Brighton & Hove Albion FC – Manchester United FC\
 Brighton & Hove Albion FC kaybetmez · **%82**
 
+**15:30** · Basketbol Süper Ligi · Fenerbahçe Tarfin – Galatasaray MCT Technic\
+Fenerbahçe Tarfin kazanır · **%76**
+
 **17:00** · İtalya Serie A · ACF Fiorentina – SS Lazio\
 beraberlik olmaz · **%77**
 
@@ -435,8 +450,25 @@ FC Internazionale Milano kaybetmez · **%87**
 **15:00** · Adriyatik Ligi (ABA) · Cedevita Olimpija – Igokea m:tel\
 Cedevita Olimpija kazanır · **%78**
 
+**15:30** · Basketbol Süper Ligi · Anadolu Efes – Karşıyaka\
+Anadolu Efes kazanır · **%84**
+
 **16:00** · İspanya La Liga · Villarreal CF – Sevilla FC\
 beraberlik olmaz · **%77** · ayrı sayılır
+
+**17:00** · Adriyatik Ligi (ABA) · SC Derby – Partizan Mozzart Bet\
+Partizan Mozzart Bet kazanır · **%85**
+
+**19:00** · Adriyatik Ligi (ABA) · Cibona – Crvena zvezda Meridianbet\
+Crvena zvezda Meridianbet kazanır · **%86**
+
+## 4 Ocak Pazartesi
+
+**04:00** · NBA · Oklahoma City Thunder – Sacramento Kings\
+Oklahoma City Thunder kazanır · **%84**
+
+**18:30** · Adriyatik Ligi (ABA) · Dubai Basketball – BC Vienna\
+Dubai Basketball kazanır · **%93**
 
 ---
 
@@ -445,3 +477,17 @@ Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonu
 Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya La Liga çifte şans. Ayrı sayılır.
 
 İkinci liste (%70–75), 8 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: EuroLeague maç kazananı, İtalya Serie A çifte şans, NBA maç kazananı. Ayrı sayılır.
+
+---
+
+**Bekletilen: 9 maç.** Kurala uyuyorlar, ama son program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). Bu yüzden tahmin listede değil.
+
+- 3 Ocak 17:00 · İngiltere Premier Lig · Chelsea FC – Newcastle United FC
+- 3 Ocak 17:00 · İtalya Serie A · Udinese Calcio – Atalanta BC
+- 3 Ocak 17:00 · İtalya Serie A · Como 1907 – US Lecce
+- 3 Ocak 18:15 · İspanya La Liga · Real Madrid CF – Getafe CF
+- 3 Ocak 19:15 · Fransa Ligue 1 · Paris FC – Le Havre AC
+- 3 Ocak 19:30 · İngiltere Premier Lig · Manchester City FC – Tottenham Hotspur FC
+- 3 Ocak 20:00 · İtalya Serie A · Parma Calcio 1913 – SSC Napoli
+- 3 Ocak 20:30 · İspanya La Liga · Málaga CF – Elche CF
+- 3 Ocak 22:45 · Fransa Ligue 1 · Racing Club de Lens – Paris Saint-Germain FC
