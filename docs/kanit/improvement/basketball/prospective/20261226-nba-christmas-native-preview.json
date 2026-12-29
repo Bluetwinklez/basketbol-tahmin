@@ -1,0 +1,79 @@
+{
+  "audit_sha256": "93c8af0263d1b23d38e094c280ae19c62f285bd6e3f27535a8baa30122cfbee5",
+  "card_changed": false,
+  "card_cutoff": "2026-12-25 18:43:53.751719+00:00",
+  "comparable_equal_inputs": false,
+  "main": "ec95a876ed269449d346587b559c2b2bed0adc01",
+  "metrics": {
+    "accuracy": 0.6,
+    "brier": 0.23707693396305177,
+    "correct": 3,
+    "log_loss": 0.6668921975904508,
+    "n": 5
+  },
+  "model_changed": false,
+  "rows": [
+    {
+      "actual_home_win": 0,
+      "away": "SAS",
+      "correct": false,
+      "event_id": "401909097",
+      "frozen_at": "2026-12-19T12:43:52.857977+00:00",
+      "home": "NYK",
+      "native_scored": false,
+      "p_home": 0.5831887266080708,
+      "payload_sha256": "c033f1b616a5438462e499eb7d1d7caea83b5b66d6f7c68ee5422060b27e1f9b",
+      "start_utc": "2026-12-25T17:00:00+00:00"
+    },
+    {
+      "actual_home_win": 1,
+      "away": "MIA",
+      "correct": true,
+      "event_id": "401909098",
+      "frozen_at": "2026-12-19T12:43:56.609742+00:00",
+      "home": "BOS",
+      "native_scored": false,
+      "p_home": 0.6019356527699242,
+      "payload_sha256": "ee75a71421e1fcc1481837bd305767c010cb938406a6de93e9973fd226780893",
+      "start_utc": "2026-12-25T19:30:00+00:00"
+    },
+    {
+      "actual_home_win": 0,
+      "away": "PHI",
+      "correct": false,
+      "event_id": "401909099",
+      "frozen_at": "2026-12-19T12:44:00.019974+00:00",
+      "home": "LAL",
+      "native_scored": false,
+      "p_home": 0.5776944644222639,
+      "payload_sha256": "1fea593e9a35b4d5f673a470b9cdf4a353736287e7dcc91287f5ba420a4064bc",
+      "start_utc": "2026-12-25T22:00:00+00:00"
+    },
+    {
+      "actual_home_win": 0,
+      "away": "OKC",
+      "correct": true,
+      "event_id": "401909100",
+      "frozen_at": "2026-12-19T12:44:03.449594+00:00",
+      "home": "MIN",
+      "native_scored": false,
+      "p_home": 0.4024885018901204,
+      "payload_sha256": "1c32978e27290c6b8b7fe4d4bd981aac3cfeb868d3319121ea3a7d48cd660601",
+      "start_utc": "2026-12-26T01:00:00+00:00"
+    },
+    {
+      "actual_home_win": 0,
+      "away": "DEN",
+      "correct": true,
+      "event_id": "401909101",
+      "frozen_at": "2026-12-19T12:44:06.818196+00:00",
+      "home": "GSW",
+      "native_scored": false,
+      "p_home": 0.4371412426881379,
+      "payload_sha256": "00de363a02dfffda6d9d68f7e55019cf56d78f6c71dda1df39fcdba287f1b626",
+      "start_utc": "2026-12-26T03:30:00+00:00"
+    }
+  ],
+  "same_basketball_ledger_tree": "8bc15e711837e21309e0dcf906ccee3047e22673",
+  "spec": "native-christmas-coverage-preview-v1"
+}
