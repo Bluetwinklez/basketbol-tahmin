@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-21",
+  "earlier_report_sha256": "845dedf881ae2650ad7bcd2a303e3d41691a30e0ada04352822368a8b2f76de5",
+  "epoch": {
+    "candidate": {
+      "brier": 0.23522476342364546,
+      "correct": 17,
+      "log_loss": 0.6533774109380718,
+      "n": 32
+    },
+    "reference": {
+      "brier": 0.23312233099553561,
+      "correct": 18,
+      "log_loss": 0.6482834135406783,
+      "n": 32
+    }
+  },
+  "exact_actual_tip_and_end_not_asserted": true,
+  "ledger_sha256": "e54230df70847bb52e30fc76a58db4a54aed1e893d170e9c44de375691db3ab4",
+  "main": "7f0151da952cdf27a327ee2f05e3a3d1cbfca246",
+  "main_status": "pending",
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "match": {
+    "away": "ABA_SCD",
+    "candidate_home": 0.6373241649438053,
+    "captured_utc": "2026-12-21T22:48:48+00:00",
+    "event_id": "ABA_2026_120",
+    "fixture_source": "https://www.aba-liga.com/match/120/26/1/Overview/q1/1/home/perspektiva-ilirija-sc-derby/",
+    "home": "ABA_ILI",
+    "league": "ABA",
+    "prior_same_league": 56,
+    "quarters_home_away": [
+      [
+        24,
+        21
+      ],
+      [
+        18,
+        21
+      ],
+      [
+        19,
+        24
+      ],
+      [
+        12,
+        18
+      ]
+    ],
+    "reference_frozen_at": "2026-12-15T02:31:10.848620+00:00",
+    "reference_home": 0.6392062488479849,
+    "reference_sha256": "e13486b548011c97b47889cce9d4162d627acadacdb0f8401335561ff03b45c7",
+    "scheduled_tip_utc": "2026-12-21T17:30:00+00:00",
+    "score": [
+      73,
+      84
+    ],
+    "source_sha256": "2fbe08855211e88fbbf9bbe5c999ef7a2dfa35bbcb8e6e32979d40406de88984"
+  },
+  "n_registered": 114,
+  "research_only": true,
+  "single": {
+    "candidate": {
+      "accuracy": 0.0,
+      "brier": 0.4061820912213187,
+      "correct": 0,
+      "log_loss": 1.014245860068074,
+      "n": 1
+    },
+    "reference": {
+      "accuracy": 0.0,
+      "brier": 0.40858462856631206,
+      "correct": 0,
+      "log_loss": 1.0194488103671129,
+      "n": 1
+    }
+  }
+}
