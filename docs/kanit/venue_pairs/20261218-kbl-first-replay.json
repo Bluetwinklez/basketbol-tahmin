@@ -1,0 +1,62 @@
+{
+  "event_id": "KBL_S49G01N103",
+  "score": [
+    71,
+    79
+  ],
+  "league": "KBL",
+  "verified_korean_game_date": "20261218",
+  "scheduled_tip_utc": "2026-12-18T10:00:00+00:00",
+  "official_reported_end_minute_utc": "2026-12-18T11:57:00+00:00",
+  "exact_actual_tip_not_asserted": true,
+  "reference_sha256": "6d2aaee958419d5ec1af80ed6015e710943975394af0bdb21f052d66a22311d8",
+  "already_in_main_ledger": true,
+  "reference": {
+    "prob_home": 0.5299011426077853,
+    "correct": 0,
+    "brier": 0.2807952209370364,
+    "log_loss": 0.7548122715182592
+  },
+  "candidate": {
+    "prob_home": 0.5386072808465489,
+    "correct": 0,
+    "brier": 0.29009780298091314,
+    "log_loss": 0.7735057132684807
+  },
+  "prior_same_league": 53,
+  "matched_main_rows": [
+    [
+      "KBL",
+      "KBL_S49G01N103",
+      "6d2aaee958419d5ec1af80ed6015e710943975394af0bdb21f052d66a22311d8",
+      false
+    ],
+    [
+      "NBA",
+      "401910130",
+      "e421c7e8a25373686325002db90395418183ff4cfc12d9d63f461591b25d86b5",
+      true
+    ],
+    [
+      "NBA",
+      "401910131",
+      "d94ba8f0c93ddd54221c5fd83ea69608d5ba79b99bf5775ca972f1a0a25f6009",
+      true
+    ],
+    [
+      "NBA",
+      "401910132",
+      "ed4e30644058c183e6ba225d70b3cd5159ef6d73d574943c6134c1bf545d85a9",
+      false
+    ]
+  ],
+  "source_sha256": {
+    "kbl.json": "7ea234996fe65a47d3599a3128734ee35d06f32b6a0410abcdbc13287f0a61b6",
+    "detail.json": "1aad8ad6f6bc736d1f33c74c8ab405c9ac51794cb900835078efd0f9e5765950",
+    "check.json": "d4ece001222e2241e832fa57733eae0206eff3d759071f1c8960eb5a27ca16c4"
+  },
+  "source_urls": [
+    "https://api.kbl.or.kr/match/S49G01N103",
+    "https://api.kbl.or.kr/match/list?fromDate=20261218&toDate=20261219&seasonGrade=1"
+  ]
+}
