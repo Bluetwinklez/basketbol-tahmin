@@ -1,0 +1,519 @@
+{
+  "spec": "football-stack-original-artifact-replay-v1",
+  "checked_at_utc": "2026-12-24T13:53:18.785594+00:00",
+  "artifact_commit": "60c9df4ec2271484aef670157e8064e384be3920",
+  "artifact_parent": "e55572109da27f474d31a6a6837e307b313d7a86",
+  "tree_sha": "7cc052fedf10ea962169323f5eed748e21b9e71d",
+  "published_commit": "c41fb50674be051a48c792f4efe0bfea708479f9",
+  "original_blob_count": 815,
+  "original_blob_manifest_sha256": "d57402dd474a047cddf3fb01aa9552013addcbc7073ebed355feb40331ebfcbc",
+  "expected_base_archive_sha256": "788a4b17346a3faf215c42a86060ebaf25edb5ee55c00a4e202615ffe6e2becf",
+  "replayed_base_archive_sha256": "04649d2d83251f3955a0c3561bc49931aacfe34ac6a9f9946ab084e449d379a7",
+  "full_archive_hash_equal": false,
+  "original_rows": 90288,
+  "original_code_sha256": "d31edd6d93620711b64ef8e7100b885ea934e457aa778514e83baea065f35d8d",
+  "exact_base_probability_replays": 15,
+  "pairs": 15,
+  "changed_feature_pairs": 0,
+  "changed_top_classes": 0,
+  "primary_denominator_changed": false,
+  "target_outcomes_evaluated": false,
+  "rows": [
+    {
+      "event_id": "EN1_7a40a9dd5786539688798839",
+      "league": "EN1",
+      "kickoff_utc": "2026-12-29T20:15:00+00:00",
+      "base_payload_sha256": "fbc8091080358e40ed07825596df511731645d69ef43b2300d9a89afd02d267f",
+      "pair_sha256": "fe34232b5962b10270bd67da7f0074cbec593d237489d58dadd4d94e983c08a8",
+      "source_features": {
+        "pi": -0.6079620156802643,
+        "elo": -0.7008380099076706,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.4473684210526316
+      },
+      "activation_features": {
+        "pi": -0.6079620156802643,
+        "elo": -0.7008380099076706,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.4473684210526316
+      },
+      "source_probabilities": {
+        "home": 0.22154177888833285,
+        "draw": 0.24966845087256276,
+        "away": 0.5287897702391043
+      },
+      "activation_probabilities": {
+        "home": 0.22154177888833285,
+        "draw": 0.24966845087256276,
+        "away": 0.5287897702391043
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN1_7b16fa7ccdbdde59e66d3c50",
+      "league": "EN1",
+      "kickoff_utc": "2026-12-29T19:30:00+00:00",
+      "base_payload_sha256": "b4a3a7c2df05f8d9481654c976684a19a45bc4b3d08d9c2c2911fb2bcec6c49f",
+      "pair_sha256": "7a7bf866b1fcfd8d037abd6a88afe3e90a97b359a6a1820080da6592ec9e269d",
+      "source_features": {
+        "pi": 0.020975251699401953,
+        "elo": -0.059826980038737536,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.4473684210526316
+      },
+      "activation_features": {
+        "pi": 0.020975251699401953,
+        "elo": -0.059826980038737536,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.4473684210526316
+      },
+      "source_probabilities": {
+        "home": 0.422753851659428,
+        "draw": 0.28992267038377684,
+        "away": 0.2873234779567952
+      },
+      "activation_probabilities": {
+        "home": 0.422753851659428,
+        "draw": 0.28992267038377684,
+        "away": 0.2873234779567952
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN1_e682e5fe4e4a251573e30fac",
+      "league": "EN1",
+      "kickoff_utc": "2026-12-29T19:30:00+00:00",
+      "base_payload_sha256": "d873e1da571bbf94aeef72c5fd4d9d162420bfeff8ed6cdbad11d07fb3208b81",
+      "pair_sha256": "d50969835322f2e81e769f1f04d85a4fa5216601e42a109b3d95dac6a214a524",
+      "source_features": {
+        "pi": -0.47166033971391763,
+        "elo": -0.41733077436487603,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.4473684210526316
+      },
+      "activation_features": {
+        "pi": -0.47166033971391763,
+        "elo": -0.41733077436487603,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.4473684210526316
+      },
+      "source_probabilities": {
+        "home": 0.269880020657829,
+        "draw": 0.27765894950221703,
+        "away": 0.452461029839954
+      },
+      "activation_probabilities": {
+        "home": 0.269880020657829,
+        "draw": 0.27765894950221703,
+        "away": 0.452461029839954
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_1730f33a359dd795953568ed",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "base_payload_sha256": "e66483855383a603e5e067982f04304e7a5471bac25db955e40fb93f75d02383",
+      "pair_sha256": "570079aefd8a6cbbfdc4cbbb9db6b11492d61819cb0f59c9eed88d1fa732cf18",
+      "source_features": {
+        "pi": -0.05755908596452142,
+        "elo": -0.3409044246373422,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": -0.05755908596452142,
+        "elo": -0.3409044246373422,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.3112762213796018,
+        "draw": 0.28877219516639496,
+        "away": 0.39995158345400317
+      },
+      "activation_probabilities": {
+        "home": 0.3112762213796018,
+        "draw": 0.28877219516639496,
+        "away": 0.39995158345400317
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_2708d89b447a152219ee2b74",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T20:15:00+00:00",
+      "base_payload_sha256": "81d7d25a7e1c9f42ce3c3f1c912204e527a44b4cc9ab4d6d55dd0c031e6e56fe",
+      "pair_sha256": "a5db70ad9dc963f2a0c200fd27e5e11059cb70f2d26082a5289a825a38124107",
+      "source_features": {
+        "pi": 0.6859092873045254,
+        "elo": 0.20759455679735297,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": 0.6859092873045254,
+        "elo": 0.20759455679735297,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.5189216884658192,
+        "draw": 0.24789636433397888,
+        "away": 0.23318194720020202
+      },
+      "activation_probabilities": {
+        "home": 0.5189216884658192,
+        "draw": 0.24789636433397888,
+        "away": 0.23318194720020202
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_2a2369ee837157ac198c67db",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T20:00:00+00:00",
+      "base_payload_sha256": "b561f5f349c6c99d8ac7ea620a9244141a755b686e70dd71eaeb0a99dfa02cfc",
+      "pair_sha256": "b02b5dc186866f533e7a8bac301d5753d9886d6375e0277153a46de89d09a3e0",
+      "source_features": {
+        "pi": 0.5505184844135025,
+        "elo": 0.24481554646406026,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": 0.5505184844135025,
+        "elo": 0.24481554646406026,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.5531259212149756,
+        "draw": 0.23481994249528634,
+        "away": 0.21205413628973804
+      },
+      "activation_probabilities": {
+        "home": 0.5531259212149756,
+        "draw": 0.23481994249528634,
+        "away": 0.21205413628973804
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_395953f479cf9a5eee0364ea",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "base_payload_sha256": "7d53a0d3939645b8970d72e0d8826eb09bc7aae85683f2a0e3e99f839b0819a2",
+      "pair_sha256": "b9c1da1246508ce107e6ce0fcb9b8e8ccc396a775a4414e72a9560a1b4b66939",
+      "source_features": {
+        "pi": 0.46140029671139904,
+        "elo": 0.05804915898080355,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": 0.46140029671139904,
+        "elo": 0.05804915898080355,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.4694040462554815,
+        "draw": 0.28503736765952814,
+        "away": 0.24555858608499037
+      },
+      "activation_probabilities": {
+        "home": 0.4694040462554815,
+        "draw": 0.28503736765952814,
+        "away": 0.24555858608499037
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_39892a6e0f2ffdd6b7a4a7c5",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "base_payload_sha256": "98d7a8efca9232e8f10acc77e6bc846b7c3e3d9256f848f845ceee0241b12cf7",
+      "pair_sha256": "eeceb79ba9c67458d5d4a531609d8abbb34328ff39cb26b28f5f6188352098f8",
+      "source_features": {
+        "pi": 0.7533276756554577,
+        "elo": 0.40076975649176183,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": 0.7533276756554577,
+        "elo": 0.40076975649176183,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.6301773681472527,
+        "draw": 0.21571275173973073,
+        "away": 0.1541098801130166
+      },
+      "activation_probabilities": {
+        "home": 0.6301773681472527,
+        "draw": 0.21571275173973073,
+        "away": 0.1541098801130166
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_59602083293351597d7fdd17",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "base_payload_sha256": "cfbcfe10540352a4bab4bd2af8f5463e29f15f682ae0eecc75721b144ddb47a9",
+      "pair_sha256": "b13fa2206cb2f33ebeb86577c9f1d6878acbf2b2e17d42f3a51bc4472d454e4a",
+      "source_features": {
+        "pi": 0.37493493953056367,
+        "elo": 0.07153944393369815,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": 0.37493493953056367,
+        "elo": 0.07153944393369815,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.4810081321486005,
+        "draw": 0.26599964024009204,
+        "away": 0.25299222761130735
+      },
+      "activation_probabilities": {
+        "home": 0.4810081321486005,
+        "draw": 0.26599964024009204,
+        "away": 0.25299222761130735
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_5da1afd9a20db0613ba28d27",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "base_payload_sha256": "eb37b1cfdd80f568c702f1924e89426e379ce8a0fc8595be543398b0592a39ae",
+      "pair_sha256": "8a9257ae78208886d1ae6e297bd7822217b8f5cabe0ae08bd799bdf043895567",
+      "source_features": {
+        "pi": 0.6075106863536994,
+        "elo": 0.433515302663026,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": 0.6075106863536994,
+        "elo": 0.433515302663026,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.609390191787036,
+        "draw": 0.2325696759284342,
+        "away": 0.1580401322845297
+      },
+      "activation_probabilities": {
+        "home": 0.609390191787036,
+        "draw": 0.2325696759284342,
+        "away": 0.1580401322845297
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_787ba97c46eda46e9ff135e2",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "base_payload_sha256": "dd5cf63ae25b65f680ab15151bd54164b401a6c200c6d1359d97abd1bde660f4",
+      "pair_sha256": "bcf9f58a8348c13c451868cfcecad2580071fa97988cdaf19396abda394f3fd8",
+      "source_features": {
+        "pi": 0.6242622822275454,
+        "elo": 0.4646327712146987,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": 0.6242622822275454,
+        "elo": 0.4646327712146987,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.5797593003964097,
+        "draw": 0.23746600969432505,
+        "away": 0.18277468990926532
+      },
+      "activation_probabilities": {
+        "home": 0.5797593003964097,
+        "draw": 0.23746600969432505,
+        "away": 0.18277468990926532
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_8ff26aadf439948df712ec47",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "base_payload_sha256": "70372f8d419ce33a164d62d6c1e2462ce5f4a003876db0e046cf6a1e2639ca0d",
+      "pair_sha256": "c348b5314fdb6ba6954167432de7fc750dab4240c1c528e021520410693100eb",
+      "source_features": {
+        "pi": -0.27181589891000724,
+        "elo": -0.4995764948651727,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": -0.27181589891000724,
+        "elo": -0.4995764948651727,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.23708871256621078,
+        "draw": 0.2679573017207041,
+        "away": 0.4949539857130851
+      },
+      "activation_probabilities": {
+        "home": 0.23708871256621078,
+        "draw": 0.2679573017207041,
+        "away": 0.4949539857130851
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_a2ce4855d1b30fc886ef18fb",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "base_payload_sha256": "643ce65cdb087c9c0e9d58093eeb939f1c16d751657a04348fdf428b071c51b0",
+      "pair_sha256": "daad0e90407773fe337743b6cbc10b951dc6d31f72c54df4b8b9b6a390828f6a",
+      "source_features": {
+        "pi": -0.23336424359913877,
+        "elo": -0.28573847199438673,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": -0.23336424359913877,
+        "elo": -0.28573847199438673,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.3158992471860874,
+        "draw": 0.280383351271684,
+        "away": 0.4037174015422286
+      },
+      "activation_probabilities": {
+        "home": 0.3158992471860874,
+        "draw": 0.280383351271684,
+        "away": 0.4037174015422286
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "EN2_fcbe1a6bc84e031c49d9ffa7",
+      "league": "EN2",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "base_payload_sha256": "ba8f389efb3608d0b3f5a87d8d1e775b471d97cc54c83fedc1705e846585fdb8",
+      "pair_sha256": "12bbc4c6e4524e45d73d2dc429c6a2db52d8a9dd9cb16bc32fe16238f9da9c45",
+      "source_features": {
+        "pi": 0.8408778046245453,
+        "elo": 0.48575707349969377,
+        "rest_home": 3,
+        "rest_away": 3,
+        "stage": 0.6052631578947368
+      },
+      "activation_features": {
+        "pi": 0.8408778046245453,
+        "elo": 0.48575707349969377,
+        "rest_home": 3.0,
+        "rest_away": 3.0,
+        "stage": 0.6052631578947368
+      },
+      "source_probabilities": {
+        "home": 0.6194304771281663,
+        "draw": 0.2404413068743964,
+        "away": 0.14012821599743724
+      },
+      "activation_probabilities": {
+        "home": 0.6194304771281663,
+        "draw": 0.2404413068743964,
+        "away": 0.14012821599743724
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    },
+    {
+      "event_id": "PT1_f35d26e7377899eee178f648",
+      "league": "PT1",
+      "kickoff_utc": "2026-12-29T18:45:00+00:00",
+      "base_payload_sha256": "fa142fae2ed8e4970c82696dec9226c4a96253539c861f217156fc3a668b1354",
+      "pair_sha256": "9f20772abcaf23d7c597e7a196d538876d9cfeb22691d868f3c6d1ae9b3e62c8",
+      "source_features": {
+        "pi": -0.5573983337387747,
+        "elo": -0.4481651651795369,
+        "rest_home": 10,
+        "rest_away": 8,
+        "stage": 0.39473684210526316
+      },
+      "activation_features": {
+        "pi": -0.5573983337387747,
+        "elo": -0.4481651651795369,
+        "rest_home": 10.0,
+        "rest_away": 8.0,
+        "stage": 0.39473684210526316
+      },
+      "source_probabilities": {
+        "home": 0.2249366460951776,
+        "draw": 0.26168419791812014,
+        "away": 0.5133791559867023
+      },
+      "activation_probabilities": {
+        "home": 0.2249366460951776,
+        "draw": 0.26168419791812014,
+        "away": 0.5133791559867023
+      },
+      "changed_features": [],
+      "changed_top_class": false
+    }
+  ],
+  "sha256": "475b70d1e5dcc85c9c80bb1cc6de282b66b47f5cc4b9ff92c267399d5efc5880"
+}
