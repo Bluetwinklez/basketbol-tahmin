@@ -130,6 +130,60 @@ def confirm(fixture,observations,aliases):
     return dict(status='confirmed',event_id=fixture['event_id'],observation=result)
 
 
+
+def recover_recent_history(frame, now, lookback, aliases, fetch_day, primary_reports):
+    """Retry only unresolved recent archive rows outside the ordinary window.
+
+    The extra historical pages cannot invalidate a healthy current-fixture
+    refresh. A failed or ambiguous historical match is simply retained unresolved.
+    """
+    now = timestamp(now)
+    start = (now - pd.Timedelta(days=7)).strftime('%Y-%m-%d')
+    limit = (now - pd.Timedelta(days=lookback)).strftime('%Y-%m-%d')
+    if limit <= start:
+        return [], []
+    candidates = frame.loc[frame.league.isin(CODES) & (frame.status != 'final') &
+                           (frame.date >= start) & (frame.date < limit)].to_dict('records')
+    def days(fixture):
+        return [(fixture['league'], CODES[fixture['league']],
+                 (pd.Timestamp(fixture['date']) + pd.Timedelta(days=offset)).strftime('%Y%m%d'))
+                for offset in range(-2, 3)]
+    requests = sorted({request for fixture in candidates for request in days(fixture)})
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pages = dict(zip(requests, pool.map(fetch_day, requests), strict=True))
+    errors, matched = [], []
+    primary = {(r['observation']['league'], r['observation']['provider_event_id']): r['event_id']
+               for r in primary_reports if r['status'] in ('confirmed', 'date_conflict')}
+    for fixture in candidates:
+        event_id = fixture['event_id']
+        parts = [pages[request] for request in days(fixture)]
+        if any(error is not None for _, _, error in parts):
+            errors.append(dict(event_id=event_id, league=fixture['league'], reason='Historical publisher page unavailable'))
+            continue
+        try:
+            unique = {}
+            for _, observations, _ in parts:
+                for row in observations:
+                    prior = unique.get(row['provider_event_id'])
+                    if prior and any(prior.get(k) != row.get(k) for k in (*RESULT_FIELDS, 'home_name', 'away_name')):
+                        raise ValueError('Conflicting historical publisher pages')
+                    unique[row['provider_event_id']] = row
+            check = confirm(fixture, list(unique.values()), aliases)
+            if check['status'] in ('confirmed', 'date_conflict') and check['observation']['status'] == 'final':
+                matched.append(check)
+        except Exception as exc:
+            errors.append(dict(event_id=event_id, league=fixture['league'], reason=f'{type(exc).__name__}: {exc}'))
+    from collections import Counter
+    keys = [(r['observation']['league'], r['observation']['provider_event_id']) for r in matched]
+    counts = Counter(keys)
+    result = []
+    for check, provider_key in zip(matched, keys, strict=True):
+        if provider_key in primary or counts[provider_key] != 1:
+            errors.append(dict(event_id=check['event_id'], league=provider_key[0], reason='Ambiguous historical provider identity'))
+        else:
+            result.append(check)
+    return result, errors
+
 def refresh(lookback=2,root=None):
     from .data import ROOT,load,write_json
     root=Path(root or ROOT)
@@ -173,8 +227,10 @@ def refresh(lookback=2,root=None):
             group=groups[code]
             reports.extend(confirm(f,list(unique.values()),aliases) for f in group.to_dict('records'))
         except Exception as exc: errors.append(dict(league=code,reason=f'{type(exc).__name__}: {exc}'))
+    recovered, history_errors = recover_recent_history(frame, now, lookback, aliases, fetch_day, reports)
+    reports.extend(recovered)
     result=dict(spec='football-fixture-confirmation-v1',checked_at_utc=pd.Timestamp.now(tz='UTC').isoformat(),
-                reviews=reports,errors=errors,note='Publisher fixture validation and settlement facts only. No scores imported into model training archives; explicit aliases, ordered teams and unique same-day identity required.')
+                reviews=reports,errors=errors,history_reconciliation_errors=history_errors,note='Publisher fixture validation and settlement facts only. No scores imported into model training archives; explicit aliases, ordered teams and unique same-day identity required.')
     output = root.parent/'football_fixture_checks'
     evidence_path = output / SETTLEMENT_FILE
     evidence = read_settlement_evidence(evidence_path)
