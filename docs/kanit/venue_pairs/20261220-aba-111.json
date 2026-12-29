@@ -1,0 +1,72 @@
+{
+  "row": {
+    "away": "ABA_FMP",
+    "candidate_home": 0.9002049399536786,
+    "event_id": "ABA_2026_111",
+    "fixture_source": "https://www.aba-liga.com/match/111/26/1/Overview/q1/1/home/crvena-zvezda-meridianbet-fmp-mrbit/",
+    "home": "ABA_CZV",
+    "league": "ABA",
+    "prior_same_league": 53,
+    "reference_frozen_at": "2026-12-13T19:41:10.998411+00:00",
+    "reference_home": 0.8991635468857512,
+    "reference_sha256": "019e504ed32bf9f20688c0c29a7036aff55cc62de72a013bf5f1a7cfb4a70e7c",
+    "scheduled_tip_utc": "2026-12-20T12:00:00+00:00",
+    "score": [
+      97,
+      77
+    ],
+    "quarters": [
+      [
+        25,
+        21
+      ],
+      [
+        29,
+        15
+      ],
+      [
+        26,
+        14
+      ],
+      [
+        17,
+        27
+      ]
+    ],
+    "captured_utc": "2026-12-20T16:44:17.655730184Z",
+    "source_sha256": "9d9488e03d3b6656fc5b6cb43420d3f13139561ff3e8cd45960104c18b3d2511"
+  },
+  "model": {
+    "reference": {
+      "game": {
+        "n": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "brier": 0.010167990276662101,
+        "log_loss": 0.10629034015984146
+      },
+      "epoch": {
+        "n": 25,
+        "correct": 13,
+        "log_loss": 0.6771818821960831,
+        "brier": 0.24562394665016168
+      }
+    },
+    "candidate": {
+      "game": {
+        "n": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "brier": 0.009959054009648902,
+        "log_loss": 0.10513283052041168
+      },
+      "epoch": {
+        "n": 25,
+        "correct": 12,
+        "log_loss": 0.6762100556242739,
+        "brier": 0.2448271239150263
+      }
+    }
+  },
+  "live_status": "pending"
+}

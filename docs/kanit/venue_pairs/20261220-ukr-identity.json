@@ -1,0 +1,161 @@
+{
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "results_export_sha256": "c3ff3728ad43ad22f97cc882ebb74d17649c4c2f54ecd7a153286ab843f4ec99",
+  "observed_utc": "2026-12-20T16:44:20.255132+00:00",
+  "research_only": true,
+  "compared": [
+    {
+      "event_id": "UKR_2026_N73_UKR_2228_UKR_334833",
+      "scheduled_tip_utc": "2026-12-19T11:00:00+00:00",
+      "home": "UKR_2228",
+      "away": "UKR_334833",
+      "original_number": 73,
+      "state": "no_export_fixture",
+      "export_candidate": null,
+      "scored": false
+    },
+    {
+      "event_id": "UKR_2026_N74_UKR_2233_UKR_21058",
+      "scheduled_tip_utc": "2026-12-19T15:00:00+00:00",
+      "home": "UKR_2233",
+      "away": "UKR_21058",
+      "original_number": 74,
+      "state": "number_changed_do_not_score",
+      "export_candidate": {
+        "number": 73,
+        "scheduled_tip_utc": "2026-12-19T15:00:00+00:00",
+        "home": "UKR_2233",
+        "away": "UKR_21058",
+        "score": [
+          73,
+          56
+        ]
+      },
+      "scored": false
+    },
+    {
+      "event_id": "UKR_2026_N75_UKR_4657261_UKR_4638193",
+      "scheduled_tip_utc": "2026-12-18T22:00:00+00:00",
+      "home": "UKR_4657261",
+      "away": "UKR_4638193",
+      "original_number": 75,
+      "state": "withdrawn_volyn",
+      "export_candidate": null,
+      "scored": false
+    },
+    {
+      "event_id": "UKR_2026_N76_UKR_4656005_UKR_2226",
+      "scheduled_tip_utc": "2026-12-19T14:00:00+00:00",
+      "home": "UKR_4656005",
+      "away": "UKR_2226",
+      "original_number": 76,
+      "state": "number_changed_do_not_score",
+      "export_candidate": {
+        "number": 74,
+        "scheduled_tip_utc": "2026-12-19T14:00:00+00:00",
+        "home": "UKR_4656005",
+        "away": "UKR_2226",
+        "score": [
+          76,
+          49
+        ]
+      },
+      "scored": false
+    },
+    {
+      "event_id": "UKR_2026_N77_UKR_4680419_UKR_4704541",
+      "scheduled_tip_utc": "2026-12-19T11:00:00+00:00",
+      "home": "UKR_4680419",
+      "away": "UKR_4704541",
+      "original_number": 77,
+      "state": "number_changed_do_not_score",
+      "export_candidate": {
+        "number": 75,
+        "scheduled_tip_utc": "2026-12-19T11:00:00+00:00",
+        "home": "UKR_4680419",
+        "away": "UKR_4704541",
+        "score": [
+          97,
+          91
+        ]
+      },
+      "scored": false
+    },
+    {
+      "event_id": "UKR_2026_N78_UKR_2233_UKR_4638193",
+      "scheduled_tip_utc": "2026-12-20T13:00:00+00:00",
+      "home": "UKR_2233",
+      "away": "UKR_4638193",
+      "original_number": 78,
+      "state": "number_changed_do_not_score",
+      "export_candidate": {
+        "number": 76,
+        "scheduled_tip_utc": "2026-12-20T13:00:00+00:00",
+        "home": "UKR_2233",
+        "away": "UKR_4638193",
+        "score": [
+          81,
+          76
+        ]
+      },
+      "scored": false
+    },
+    {
+      "event_id": "UKR_2026_N79_UKR_4657261_UKR_21058",
+      "scheduled_tip_utc": "2026-12-19T22:00:00+00:00",
+      "home": "UKR_4657261",
+      "away": "UKR_21058",
+      "original_number": 79,
+      "state": "withdrawn_volyn",
+      "export_candidate": null,
+      "scored": false
+    },
+    {
+      "event_id": "UKR_2026_N80_UKR_4656005_UKR_4704541",
+      "scheduled_tip_utc": "2026-12-20T14:00:00+00:00",
+      "home": "UKR_4656005",
+      "away": "UKR_4704541",
+      "original_number": 80,
+      "state": "number_changed_do_not_score",
+      "export_candidate": {
+        "number": 77,
+        "scheduled_tip_utc": "2026-12-20T14:00:00+00:00",
+        "home": "UKR_4656005",
+        "away": "UKR_4704541",
+        "score": [
+          83,
+          51
+        ]
+      },
+      "scored": false
+    },
+    {
+      "event_id": "UKR_2026_N81_UKR_4680419_UKR_2226",
+      "scheduled_tip_utc": "2026-12-20T11:00:00+00:00",
+      "home": "UKR_4680419",
+      "away": "UKR_2226",
+      "original_number": 81,
+      "state": "number_changed_do_not_score",
+      "export_candidate": {
+        "number": 78,
+        "scheduled_tip_utc": "2026-12-20T11:00:00+00:00",
+        "home": "UKR_4680419",
+        "away": "UKR_2226",
+        "score": [
+          77,
+          59
+        ]
+      },
+      "scored": false
+    }
+  ],
+  "affected_historical_live_ids": [
+    "UKR_2026_N37_UKR_4657261_UKR_2226",
+    "UKR_2026_N41_UKR_4657261_UKR_4704541",
+    "UKR_2026_N46_UKR_4680419_UKR_4657261",
+    "UKR_2026_N50_UKR_4656005_UKR_4657261",
+    "UKR_2026_N67_UKR_2228_UKR_4657261"
+  ],
+  "affected_historical_correct": 3,
+  "historical_rows_changed": 0
+}
