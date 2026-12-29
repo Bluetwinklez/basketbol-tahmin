@@ -40,6 +40,7 @@ NON_PREDICTION = {
     'football/storage.py': 'Collector-side archive validation and writes.',
     'football/turkey_second.py': 'Historical football archive import.',
     'football_calibration_report.py': 'Post-hoc calibration reporting on the settled football ledger.',
+    'football_pending_preview.py': 'Read-only settlement coverage audit, never a source of forecasts.',
     'football_rating_stack.py': 'Shadow-run ratings and stack; never supplies a published probability.',
     'forecast_exchange.py': 'Offline validation and comparison of finished forecast deliveries.',
     'four_factors.py': 'Historical feature ablation outside the pregame forecast paths.',
@@ -114,7 +115,7 @@ def test_every_python_module_is_classified():
     assert not (included | excluded) - actual, f'Stale classifications: {sorted((included | excluded) - actual)}'
 
 
-@pytest.mark.parametrize('module,changes', [('app.py', False), ('football/health.py', True)])
+@pytest.mark.parametrize('module,changes', [('app.py', False), ('football_pending_preview.py', False), ('football/health.py', True)])
 def test_prediction_fingerprint_scope(source_tree, module, changes):
     before = prediction_fingerprint(source_tree)
     full_before = fingerprint(source_tree)
