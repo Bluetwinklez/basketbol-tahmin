@@ -1,0 +1,81 @@
+{
+  "changes": [
+    {
+      "earlier": "Questionable",
+      "later": "Available",
+      "matchup": "SAS@NYK",
+      "player": "Clarkson,Jordan",
+      "team": "NYK"
+    }
+  ],
+  "evidence": {
+    "earlier_captured_utc": "2026-12-25T10:45:39.742921881Z",
+    "earlier_published_utc": "2026-12-25T10:45:00+00:00",
+    "later_captured_utc": "2026-12-25T16:50:43.054230314Z",
+    "later_published_utc": "2026-12-25T16:45:00+00:00",
+    "schedule_captured_utc": "2026-12-25T16:50:48.209544547Z",
+    "sha256": {
+      "board": "2d03125d58c97838950aeb7560035a5e3ca2649645f68bf946fd88b399e1671e",
+      "earlier": "3bafea60d542096d5b613eb970f56d372a5a2c4de9a4bdb7e4f53bece59a5f47",
+      "fixtures": "272affa59c9181da790903c73187d1694ec58b2b02c2d0408d34f8260f6b2f73",
+      "later": "2fb56624eed244143d151522ddae873121ed75078de5843acf5ce3ae29f8786b"
+    }
+  },
+  "games": [
+    {
+      "away": "SAS",
+      "event_id": "401909097",
+      "home": "NYK",
+      "start_utc": "2026-12-25T17:00:00+00:00"
+    },
+    {
+      "away": "MIA",
+      "event_id": "401909098",
+      "home": "BOS",
+      "start_utc": "2026-12-25T19:30:00+00:00"
+    },
+    {
+      "away": "PHI",
+      "event_id": "401909099",
+      "home": "LAL",
+      "start_utc": "2026-12-25T22:00:00+00:00"
+    },
+    {
+      "away": "OKC",
+      "event_id": "401909100",
+      "home": "MIN",
+      "start_utc": "2026-12-26T01:00:00+00:00"
+    },
+    {
+      "away": "DEN",
+      "event_id": "401909101",
+      "home": "GSW",
+      "start_utc": "2026-12-26T03:30:00+00:00"
+    }
+  ],
+  "model_changed": false,
+  "scored": 0,
+  "spec": "nba-pretip-refresh-v1",
+  "summary": {
+    "earlier": {
+      "rows": 37,
+      "states": {
+        "Available": 3,
+        "Out": 27,
+        "Probable": 3,
+        "Questionable": 4
+      },
+      "teams_with_player_rows": 10
+    },
+    "later": {
+      "rows": 37,
+      "states": {
+        "Available": 4,
+        "Out": 27,
+        "Probable": 3,
+        "Questionable": 3
+      },
+      "teams_with_player_rows": 10
+    }
+  }
+}
