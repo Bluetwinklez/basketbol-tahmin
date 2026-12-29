@@ -1,0 +1,281 @@
+{
+  "all_five": {
+    "elo": {
+      "accuracy": 0.8,
+      "brier": 0.10147994878911668,
+      "correct": 4,
+      "log_loss": 0.37013011624252623,
+      "n": 5
+    },
+    "ensemble": {
+      "accuracy": 1.0,
+      "brier": 0.08397124712667806,
+      "correct": 5,
+      "log_loss": 0.3213196682638428,
+      "n": 5
+    },
+    "logistic": {
+      "accuracy": 1.0,
+      "brier": 0.07140635935489095,
+      "correct": 5,
+      "log_loss": 0.2812464157313389,
+      "n": 5
+    },
+    "reference": {
+      "accuracy": 0.8,
+      "brier": 0.10147994878911668,
+      "correct": 4,
+      "log_loss": 0.37013011624252623,
+      "n": 5
+    },
+    "score": {
+      "accuracy": 1.0,
+      "brier": 0.083064677845085,
+      "correct": 5,
+      "log_loss": 0.31572669018479005,
+      "n": 5
+    }
+  },
+  "all_native_basketball_count": 858,
+  "base_commit": "020f787b098718e0b4f5400639729d777673b791",
+  "card_cutoff": "2026-12-26 13:41:55.159089+00:00",
+  "comparison_retrospective_diagnostic_only": true,
+  "fixtures": 8,
+  "live_card_changed": false,
+  "model_changed": false,
+  "native_bsl": {
+    "elo": {
+      "accuracy": 0.7540983606557377,
+      "brier": 0.1885566789411739,
+      "correct": 46,
+      "log_loss": 0.561931081532156,
+      "n": 61
+    },
+    "ensemble": {
+      "accuracy": 0.7377049180327869,
+      "brier": 0.17978536923853494,
+      "correct": 45,
+      "log_loss": 0.5408957872066013,
+      "n": 61
+    },
+    "logistic": {
+      "accuracy": 0.7377049180327869,
+      "brier": 0.1759034005260633,
+      "correct": 45,
+      "log_loss": 0.5299743975538216,
+      "n": 61
+    },
+    "reference": {
+      "accuracy": 0.7540983606557377,
+      "brier": 0.1885566789411739,
+      "correct": 46,
+      "log_loss": 0.561931081532156,
+      "n": 61
+    },
+    "score": {
+      "accuracy": 0.7540983606557377,
+      "brier": 0.17914453726390378,
+      "correct": 46,
+      "log_loss": 0.5392465916952185,
+      "n": 61
+    }
+  },
+  "native_plus_missing_preview": {
+    "elo": {
+      "accuracy": 0.75,
+      "brier": 0.18600254944549735,
+      "correct": 48,
+      "log_loss": 0.5563667565182984,
+      "n": 64
+    },
+    "ensemble": {
+      "accuracy": 0.75,
+      "brier": 0.1768383851502841,
+      "correct": 48,
+      "log_loss": 0.5343710525538041,
+      "n": 64
+    },
+    "logistic": {
+      "accuracy": 0.75,
+      "brier": 0.17247665288703118,
+      "correct": 48,
+      "log_loss": 0.5222100745330776,
+      "n": 64
+    },
+    "reference": {
+      "accuracy": 0.75,
+      "brier": 0.18600254944549735,
+      "correct": 48,
+      "log_loss": 0.5563667565182984,
+      "n": 64
+    },
+    "score": {
+      "accuracy": 0.765625,
+      "brier": 0.17617466111338248,
+      "correct": 49,
+      "log_loss": 0.5326907234984275,
+      "n": 64
+    }
+  },
+  "new_coverage_only": {
+    "elo": {
+      "accuracy": 0.6666666666666666,
+      "brier": 0.13406858303340738,
+      "correct": 2,
+      "log_loss": 0.44322548123652744,
+      "n": 3
+    },
+    "ensemble": {
+      "accuracy": 1.0,
+      "brier": 0.11691637535585038,
+      "correct": 3,
+      "log_loss": 0.40170144794692914,
+      "n": 3
+    },
+    "logistic": {
+      "accuracy": 1.0,
+      "brier": 0.10279945089337826,
+      "correct": 3,
+      "log_loss": 0.36433550644461565,
+      "n": 3
+    },
+    "reference": {
+      "accuracy": 0.6666666666666666,
+      "brier": 0.13406858303340738,
+      "correct": 2,
+      "log_loss": 0.44322548123652744,
+      "n": 3
+    },
+    "score": {
+      "accuracy": 1.0,
+      "brier": 0.11578717938611571,
+      "correct": 3,
+      "log_loss": 0.3993880701636769,
+      "n": 3
+    }
+  },
+  "observed_at_utc": "2026-12-26T22:46:26.183000+00:00",
+  "pending": 3,
+  "rows": [
+    {
+      "actual_home_win": 1,
+      "already_native": true,
+      "away": "TR_BSL_93",
+      "event_id": "TR_BSL_BID2026_1518218",
+      "forecast_sha256": "1a21eaca5b3f2c83f4311a404df162c92d5d0dd8b1538bc83f9762af9effe71e",
+      "frozen_at": "2026-12-21T16:02:09.474185+00:00",
+      "home": "TR_BSL_78",
+      "probabilities": {
+        "elo": 0.7674032570731286,
+        "ensemble": 0.8627718190169915,
+        "logistic": 0.9203480551811073,
+        "reference": 0.7674032570731286,
+        "score": 0.900564144796739
+      },
+      "score": [
+        101,
+        79
+      ],
+      "start": "2026-12-25T16:00:00+00:00",
+      "tbf_id": "346370"
+    },
+    {
+      "actual_home_win": 0,
+      "already_native": true,
+      "away": "TR_BSL_4",
+      "event_id": "TR_BSL_BID2026_1518211",
+      "forecast_sha256": "712463590b95d46d4314d48aa89d958b1ba3d0802479c44c608034c568bcaaaa",
+      "frozen_at": "2026-12-21T16:02:09.726950+00:00",
+      "home": "TR_BSL_84",
+      "probabilities": {
+        "elo": 0.2260370545401177,
+        "ensemble": 0.224222068293765,
+        "logistic": 0.20564292300219839,
+        "reference": 0.2260370545401177,
+        "score": 0.24098622733897895
+      },
+      "score": [
+        74,
+        98
+      ],
+      "start": "2026-12-26T10:00:00+00:00",
+      "tbf_id": "346377"
+    },
+    {
+      "actual_home_win": 1,
+      "already_native": false,
+      "away": "TR_BSL_3",
+      "event_id": "TR_BSL_BID2026_1518217",
+      "forecast_sha256": "b57db8a7310c8463a65ca70abce9d34d109d2d59886bd0987c3e30c83e6415e4",
+      "frozen_at": "2026-12-21T16:02:09.985446+00:00",
+      "home": "TR_BSL_10",
+      "probabilities": {
+        "elo": 0.48720494995167335,
+        "ensemble": 0.5058965470157851,
+        "logistic": 0.5229973477103259,
+        "reference": 0.48720494995167335,
+        "score": 0.5074873433853561
+      },
+      "score": [
+        87,
+        75
+      ],
+      "start": "2026-12-26T12:30:00+00:00",
+      "tbf_id": "346371"
+    },
+    {
+      "actual_home_win": 1,
+      "already_native": false,
+      "away": "TR_BSL_86",
+      "event_id": "TR_BSL_BID2026_1518213",
+      "forecast_sha256": "6f13ee721d87e6b71539416f7ecd07e2c8b1f3acddf6aeca3906ebe4e350d520",
+      "frozen_at": "2026-12-21T16:02:10.284455+00:00",
+      "home": "TR_BSL_9",
+      "probabilities": {
+        "elo": 0.7623178955260218,
+        "ensemble": 0.7882345575957479,
+        "logistic": 0.8309256201198253,
+        "reference": 0.7623178955260218,
+        "score": 0.7714601571413968
+      },
+      "score": [
+        101,
+        87
+      ],
+      "start": "2026-12-26T15:00:00+00:00",
+      "tbf_id": "346375"
+    },
+    {
+      "actual_home_win": 0,
+      "already_native": false,
+      "away": "TR_BSL_1",
+      "event_id": "TR_BSL_BID2026_1518216",
+      "forecast_sha256": "327bb1e90cd53393073f84c0d08538099e47b3abfd6ce94ceba7206856ce91ab",
+      "frozen_at": "2026-12-21T16:02:10.549693+00:00",
+      "home": "TR_BSL_94",
+      "probabilities": {
+        "elo": 0.28767030253221687,
+        "ensemble": 0.24852827046426382,
+        "logistic": 0.2286496806402436,
+        "reference": 0.28767030253221687,
+        "score": 0.229264828220331
+      },
+      "score": [
+        87,
+        93
+      ],
+      "start": "2026-12-26T17:30:00+00:00",
+      "tbf_id": "346372"
+    }
+  ],
+  "sources": {
+    "bein-r13.json": "5de0696232f617158335cb020fc279ee3f95549b8b8bd6b3851458c215e8d19c",
+    "bein-r13.utc": "e51db34404ae92e9959adb3f2b6859ad7162258ffc4070307879fa92ed0be238",
+    "standings.html": "e0f4e2d588614c244d18d9763e1b2a853e21578029a569183c95883d96882238",
+    "standings.utc": "399b9f318475fb0caec6c9ddc717ea9e0a6eb80202949d361502faa60b758a57",
+    "tbf.json": "99e207cb8d56b8a336a9c9161c9fa343d2ada514baaa42c425b9a7630321aba8"
+  },
+  "spec": "bsl-round13-source-and-components-v1",
+  "standings_matched": 16,
+  "verified_finals": 5
+}
