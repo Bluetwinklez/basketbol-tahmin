@@ -1,0 +1,674 @@
+{
+  "available": 10,
+  "cutoff_minutes": 30,
+  "model_changed": false,
+  "receipt_sha256": "c103b93d957ee6f9b9410ebc71d389e75f279a7a512c19da9aae6c27d0cd5e56",
+  "rows": [
+    {
+      "away": "Leeds United FC",
+      "board_at": "2026-12-26T14:13:50.177284+00:00",
+      "board_sha256": "d30a0cadb6587cd785f8e7c29f7c443c2746762ede038de4764ea3ce565a287e",
+      "board_state": "STATUS_SECOND_HALF",
+      "event_id": "EN1_a44893d450e60fdbfac08131",
+      "home": "Aston Villa FC",
+      "league": "EN1",
+      "provider_event_id": "401878737",
+      "reference_payload_sha256": "bb8ef35004075f0fcbcdb3389d108cbfaec05c11e2d405f2588307d6ed159818",
+      "start_utc": "2026-12-26T12:30:00+00:00",
+      "status": "past_cutoff_or_not_pregame"
+    },
+    {
+      "away": "AFC Bournemouth",
+      "board_at": "2026-12-26T14:13:50.177284+00:00",
+      "board_sha256": "d30a0cadb6587cd785f8e7c29f7c443c2746762ede038de4764ea3ce565a287e",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN1_68cb1a7e23df0f1aeb49ca35",
+      "home": "Tottenham Hotspur FC",
+      "league": "EN1",
+      "provider_event_id": "401878731",
+      "reference_payload_sha256": "061549e27ebca320e5bbcae8d6430f3c16e2b49a346d79239881599acf6ff3a0",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "289824",
+            "122268",
+            "279155",
+            "346588",
+            "305684",
+            "357719",
+            "314790",
+            "243364",
+            "222776",
+            "245916",
+            "361809"
+          ],
+          "team_id": "349"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "324393",
+            "268533",
+            "290076",
+            "282583",
+            "296512",
+            "346820",
+            "194450",
+            "395939",
+            "261047",
+            "266599",
+            "194115"
+          ],
+          "team_id": "367"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:51.937815+00:00",
+      "summary_sha256": "40e3c1e7ca4cb2d39974382c7560fd829077785fb6c0f067a864f7df181e9c88"
+    },
+    {
+      "away": "Brighton & Hove Albion FC",
+      "board_at": "2026-12-26T14:13:50.177284+00:00",
+      "board_sha256": "d30a0cadb6587cd785f8e7c29f7c443c2746762ede038de4764ea3ce565a287e",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN1_301eede33e608f13fe16a12a",
+      "home": "Fulham FC",
+      "league": "EN1",
+      "provider_event_id": "401878734",
+      "reference_payload_sha256": "44df4ea0ef47e9e5c8dc6b83c1a932e4dcdbeb0573cc200aac12ee8b19010a6f",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "291609",
+            "216017",
+            "364962",
+            "238318",
+            "246771",
+            "301327",
+            "387489",
+            "192278",
+            "132659",
+            "328011",
+            "387655"
+          ],
+          "team_id": "331"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "153765",
+            "190974",
+            "313230",
+            "263110",
+            "197163",
+            "193246",
+            "218998",
+            "364812",
+            "392697",
+            "301525",
+            "175063"
+          ],
+          "team_id": "370"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:51.919065+00:00",
+      "summary_sha256": "a48efd1fa111e3ed50ecfed811280d010e8a8ca06247b3c1bccafbd3d4013851"
+    },
+    {
+      "away": "Brentford FC",
+      "board_at": "2026-12-26T14:13:50.177284+00:00",
+      "board_sha256": "d30a0cadb6587cd785f8e7c29f7c443c2746762ede038de4764ea3ce565a287e",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN1_d7f519919325dcd6dd0e6720",
+      "home": "Ipswich Town FC",
+      "league": "EN1",
+      "provider_event_id": "401879196",
+      "reference_payload_sha256": "993eaf59f7904bd05924d919a769cb83719ffca9144c20818e0d8a76c94d7bb3",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "249527",
+            "356640",
+            "270507",
+            "206173",
+            "284490",
+            "315530",
+            "342029",
+            "225564",
+            "307657",
+            "308932",
+            "301894"
+          ],
+          "team_id": "337"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "168746",
+            "246825",
+            "230963",
+            "243440",
+            "336794",
+            "318680",
+            "269343",
+            "283086",
+            "256607",
+            "222300",
+            "261598"
+          ],
+          "team_id": "373"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:51.962480+00:00",
+      "summary_sha256": "b72a65bdf29b089b47a8f748f7985981ad83d40af65b8860c9ca688ae5ce317c"
+    },
+    {
+      "away": "Sunderland AFC",
+      "board_at": "2026-12-26T14:13:50.177284+00:00",
+      "board_sha256": "d30a0cadb6587cd785f8e7c29f7c443c2746762ede038de4764ea3ce565a287e",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN1_89cd87be7df66fc7f7548d56",
+      "home": "Everton FC",
+      "league": "EN1",
+      "provider_event_id": "401879197",
+      "reference_payload_sha256": "562853924cff89ed0929b93eac1440f8e0efcdea4f21d360933aac4f8b118089",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "301449",
+            "250543",
+            "191574",
+            "214188",
+            "230081",
+            "290207",
+            "410687",
+            "340240",
+            "324991",
+            "318090",
+            "387460"
+          ],
+          "team_id": "366"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "159443",
+            "286965",
+            "155226",
+            "262594",
+            "311963",
+            "252389",
+            "282978",
+            "378458",
+            "301166",
+            "172850",
+            "340640"
+          ],
+          "team_id": "368"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:51.776303+00:00",
+      "summary_sha256": "0d1c23d9d235732059621cd75ca9346894cd6e87d711c389fe78316cb03a3206"
+    },
+    {
+      "away": "Liverpool FC",
+      "board_at": "2026-12-26T14:13:50.177284+00:00",
+      "board_sha256": "d30a0cadb6587cd785f8e7c29f7c443c2746762ede038de4764ea3ce565a287e",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN1_a38e4d426e2e74b076097c22",
+      "home": "Hull City AFC",
+      "league": "EN1",
+      "provider_event_id": "401878733",
+      "reference_payload_sha256": "45f0f8f83378110e301504d32edee301e6e7c04aa5175636cd8210680b70c1b0",
+      "rosters": {},
+      "start_utc": "2026-12-26T17:30:00+00:00",
+      "status": "incomplete_rosters",
+      "summary_at": "2026-12-26T14:13:57.210790+00:00",
+      "summary_sha256": "166b9c5890dbd72608c266085277386362deccb7e1f4ca0720d54d96c74f57e1"
+    },
+    {
+      "away": "Manchester City FC",
+      "board_at": "2026-12-26T14:13:50.177284+00:00",
+      "board_sha256": "d30a0cadb6587cd785f8e7c29f7c443c2746762ede038de4764ea3ce565a287e",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN1_b1d558d18f25ea4ec2363a77",
+      "home": "Newcastle United FC",
+      "league": "EN1",
+      "provider_event_id": "401878732",
+      "reference_payload_sha256": "cf29243094354dab1af4f12650d24a3798d7580e80ff3f657328dcb64c8907f8",
+      "rosters": {},
+      "start_utc": "2026-12-26T20:00:00+00:00",
+      "status": "incomplete_rosters",
+      "summary_at": "2026-12-26T14:13:57.362675+00:00",
+      "summary_sha256": "ce184e5ccca2026f413221e151f66135c5ab7561d925fb973efde023fcf08731"
+    },
+    {
+      "away": "Middlesbrough FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SECOND_HALF",
+      "event_id": "EN2_0690df393ddbb7daec4ebcd5",
+      "home": "Sheffield United FC",
+      "league": "EN2",
+      "provider_event_id": "401879681",
+      "reference_payload_sha256": "fa494ad6d7fd4027f61b9e73e418dac7b81f732e588f4c05b30eb1e534316496",
+      "start_utc": "2026-12-26T12:30:00+00:00",
+      "status": "past_cutoff_or_not_pregame"
+    },
+    {
+      "away": "Burnley FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SECOND_HALF",
+      "event_id": "EN2_84b6316b79d92413bc7a3fd5",
+      "home": "Bolton Wanderers FC",
+      "league": "EN2",
+      "provider_event_id": "401880075",
+      "reference_payload_sha256": "14db1cfdbb7da4f0e67ae7c0cc76769e43eb91dce4b8dff9a749e2424aa0266a",
+      "start_utc": "2026-12-26T12:30:00+00:00",
+      "status": "past_cutoff_or_not_pregame"
+    },
+    {
+      "away": "Swansea City AFC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_538d36cfc8b0d43599190539",
+      "home": "Wolverhampton Wanderers FC",
+      "league": "EN2",
+      "provider_event_id": "401879678",
+      "reference_payload_sha256": "69afa553627ac0fb748a37ee10c1c72af797d14472aedf93bddc6cb5c0243ce4",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "195816",
+            "168050",
+            "233348",
+            "275596",
+            "367446",
+            "406203",
+            "270505",
+            "266555",
+            "330240",
+            "297791",
+            "251936"
+          ],
+          "team_id": "318"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "181278",
+            "284641",
+            "194116",
+            "380196",
+            "320848",
+            "308456",
+            "143637",
+            "395625",
+            "189777",
+            "304216",
+            "301462"
+          ],
+          "team_id": "380"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:53.413998+00:00",
+      "summary_sha256": "6016d83a660113bf271030d06fa06c19438c1b7fb3815303d8dcc2a93d58847e"
+    },
+    {
+      "away": "Norwich City FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_3a70af371e45bbe301c7937d",
+      "home": "West Ham United FC",
+      "league": "EN2",
+      "provider_event_id": "401879679",
+      "reference_payload_sha256": "e0b4708267ac06a3cc2899f995a851fbbb6f1235f91b8019f60d9e7081b7fea6",
+      "rosters": {},
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "incomplete_rosters",
+      "summary_at": "2026-12-26T14:13:53.402229+00:00",
+      "summary_sha256": "22c0aff7935f2e73f8433f947d0d3d6ba8e7ce749106916387834de1e8a3044a"
+    },
+    {
+      "away": "Wrexham AFC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_150b80ecdc6c54101a0f5947",
+      "home": "Stoke City FC",
+      "league": "EN2",
+      "provider_event_id": "401879680",
+      "reference_payload_sha256": "a2961e8ee0a9977d19a8e420a635d7ca0387d5e5919afc53274f04a0bd64276a",
+      "rosters": {
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "258902",
+            "246945",
+            "323201",
+            "40299",
+            "303512",
+            "381072",
+            "9426",
+            "163274",
+            "291468",
+            "305628",
+            "241325"
+          ],
+          "team_id": "336"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "incomplete_rosters",
+      "summary_at": "2026-12-26T14:13:53.374934+00:00",
+      "summary_sha256": "23cf87e7143e622916abf9403469c745f6963205f200d480b98dd0af3823d309"
+    },
+    {
+      "away": "Bristol City FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_ca2b00e1c42d889d1ddf75bb",
+      "home": "Queens Park Rangers FC",
+      "league": "EN2",
+      "provider_event_id": "401880069",
+      "reference_payload_sha256": "be3c4b2c199e5e5bb9dfd643f0ac08b55aae7464a23433499d0764c4d6e31153",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "243625",
+            "313212",
+            "303608",
+            "406479",
+            "291438",
+            "289798",
+            "312141",
+            "41011",
+            "328040",
+            "112718",
+            "169337"
+          ],
+          "team_id": "333"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "352759",
+            "300966",
+            "250584",
+            "276039",
+            "354937",
+            "175064",
+            "272629",
+            "261089",
+            "306532",
+            "281722",
+            "231890"
+          ],
+          "team_id": "334"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:53.546470+00:00",
+      "summary_sha256": "fa0c19b9a7e2a09d579cbc1bdd207bc23761ea3ae35433be8049d923ae301b47"
+    },
+    {
+      "away": "Derby County FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_a0bcacf510717e255ba261cd",
+      "home": "Preston North End FC",
+      "league": "EN2",
+      "provider_event_id": "401880070",
+      "reference_payload_sha256": "c3cbba31927f0bee12b45ee4b38fff4ac511e2cdb7b16efaa00166cb10a0dd3d",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "286810",
+            "218482",
+            "147255",
+            "135369",
+            "243581",
+            "320881",
+            "255765",
+            "192991",
+            "191596",
+            "223547",
+            "209626"
+          ],
+          "team_id": "374"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "143638",
+            "10176",
+            "308243",
+            "261431",
+            "306013",
+            "307126",
+            "313009",
+            "173744",
+            "328022",
+            "223046",
+            "268606"
+          ],
+          "team_id": "394"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:54.850370+00:00",
+      "summary_sha256": "6fe6e6a0ccf3e6a811d027a53aba102eac09b09970292c4f2c686a2628a1a376"
+    },
+    {
+      "away": "Watford FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_bb8b4a44086f9564f771d3cf",
+      "home": "Portsmouth FC",
+      "league": "EN2",
+      "provider_event_id": "401880071",
+      "reference_payload_sha256": "ad9cb248a6275e70aa0009b9ecd2ab2a90e53972be4966629997932b13f0a9be",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "245626",
+            "406061",
+            "281721",
+            "291914",
+            "313891",
+            "330242",
+            "268986",
+            "289365",
+            "308737",
+            "324213",
+            "259143"
+          ],
+          "team_id": "395"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "258885",
+            "369506",
+            "212275",
+            "338292",
+            "293335",
+            "275674",
+            "363973",
+            "272343",
+            "324002",
+            "307595",
+            "255481"
+          ],
+          "team_id": "385"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:54.826245+00:00",
+      "summary_sha256": "151c1d690f340ff78439b5ee64859f733d3e75eedf7441fccd0aa9ed09f5bcd8"
+    },
+    {
+      "away": "West Bromwich Albion FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_369a8af2ed34864bc3d1af3e",
+      "home": "Lincoln City FC",
+      "league": "EN2",
+      "provider_event_id": "401880072",
+      "reference_payload_sha256": "fa293d3582aebed7f923d435b742c09fb185e4c29d61d1d9ffc811ad74187b2d",
+      "rosters": {},
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "incomplete_rosters",
+      "summary_at": "2026-12-26T14:13:54.807811+00:00",
+      "summary_sha256": "653af69e85f14dbbedc55b817814c2ab4675143de024d27ae0c157d0d5917520"
+    },
+    {
+      "away": "Southampton FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_f08b184ef9fb5b58205e5618",
+      "home": "Charlton Athletic FC",
+      "league": "EN2",
+      "provider_event_id": "401880073",
+      "reference_payload_sha256": "5b3f9afbd801c3c177a4fda67b8d25c3787c74078cf6308fa243072a13808a38",
+      "rosters": {},
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "incomplete_rosters",
+      "summary_at": "2026-12-26T14:13:54.842528+00:00",
+      "summary_sha256": "34bc860d9fb4451cf564ea2433a3f624c94e6d2cbd02c06e17de4ada0c64d5e5"
+    },
+    {
+      "away": "Millwall FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_3ac79138cafde092672283fb",
+      "home": "Cardiff City FC",
+      "league": "EN2",
+      "provider_event_id": "401880074",
+      "reference_payload_sha256": "7a4f6536adf430c59bb17eade970365961f124da71b415696b4e659a28461135",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "272911",
+            "353201",
+            "190963",
+            "267300",
+            "146223",
+            "225522",
+            "310173",
+            "205701",
+            "314178",
+            "328018",
+            "315189"
+          ],
+          "team_id": "391"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "243429",
+            "302640",
+            "212257",
+            "223360",
+            "359218",
+            "347306",
+            "378638",
+            "313225",
+            "222154",
+            "367502",
+            "320915"
+          ],
+          "team_id": "347"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:57.159015+00:00",
+      "summary_sha256": "31a5a808f8ac9326ba3ea2f68f6f172067350ea6f1e8ef9154000747010d469a"
+    },
+    {
+      "away": "Birmingham City FC",
+      "board_at": "2026-12-26T14:13:50.520031+00:00",
+      "board_sha256": "7914a4c071e38843f4393fe32cc52577fde2257d54d3ec01f026319c69c0bc5d",
+      "board_state": "STATUS_SCHEDULED",
+      "event_id": "EN2_2a2829db5a9390a1a65a9c87",
+      "home": "Blackburn Rovers FC",
+      "league": "EN2",
+      "provider_event_id": "401880076",
+      "reference_payload_sha256": "3e12726c536b93c14784a7d1aff3a9d2f5f0f01177a3e2b45f66b3e60a87f9cb",
+      "rosters": {
+        "away": {
+          "squad_size": 20,
+          "starters": [
+            "329170",
+            "251627",
+            "263133",
+            "217071",
+            "223792",
+            "271879",
+            "172019",
+            "285048",
+            "286056",
+            "301248",
+            "330460"
+          ],
+          "team_id": "392"
+        },
+        "home": {
+          "squad_size": 20,
+          "starters": [
+            "243667",
+            "274535",
+            "243604",
+            "241040",
+            "395895",
+            "138879",
+            "252916",
+            "387548",
+            "243380",
+            "310324",
+            "283613"
+          ],
+          "team_id": "365"
+        }
+      },
+      "start_utc": "2026-12-26T15:00:00+00:00",
+      "status": "available",
+      "summary_at": "2026-12-26T14:13:57.362777+00:00",
+      "summary_sha256": "a3074ecc0e75924f8c948e07caa445fb4ca37f241df5c33dc2661acad0d54f82"
+    }
+  ],
+  "scored": 0,
+  "spec": "football-fixed-lineup-capture-v1",
+  "total": 19
+}
