@@ -1,0 +1,241 @@
+{
+  "injury_submission": {
+    "spec": "nba-report-submission-audit-v1",
+    "checked_at_utc": "2026-12-25T10:46:47.040451+00:00",
+    "published_at_utc": "2026-12-25T10:45:00+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_05_45AM.pdf",
+    "source_pdf_sha256": "3bafea60d542096d5b613eb970f56d372a5a2c4de9a4bdb7e4f53bece59a5f47",
+    "eastern_game_date": "2026-12-25",
+    "games": 5,
+    "team_states": {
+      "players_listed": 10
+    },
+    "both_submitted": 5,
+    "model_changed": false,
+    "rows": [
+      {
+        "event_id": "401909097",
+        "away": "SAS",
+        "home": "NYK",
+        "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+        "start_utc": "2026-12-25T17:00:00+00:00",
+        "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+        "submission": {
+          "away": "players_listed",
+          "home": "players_listed"
+        },
+        "both_submitted": true
+      },
+      {
+        "event_id": "401909098",
+        "away": "MIA",
+        "home": "BOS",
+        "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+        "start_utc": "2026-12-25T19:30:00+00:00",
+        "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+        "submission": {
+          "away": "players_listed",
+          "home": "players_listed"
+        },
+        "both_submitted": true
+      },
+      {
+        "event_id": "401909099",
+        "away": "PHI",
+        "home": "LAL",
+        "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+        "start_utc": "2026-12-25T22:00:00+00:00",
+        "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+        "submission": {
+          "away": "players_listed",
+          "home": "players_listed"
+        },
+        "both_submitted": true
+      },
+      {
+        "event_id": "401909100",
+        "away": "OKC",
+        "home": "MIN",
+        "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+        "start_utc": "2026-12-26T01:00:00+00:00",
+        "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+        "submission": {
+          "away": "players_listed",
+          "home": "players_listed"
+        },
+        "both_submitted": true
+      },
+      {
+        "event_id": "401909101",
+        "away": "DEN",
+        "home": "GSW",
+        "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+        "start_utc": "2026-12-26T03:30:00+00:00",
+        "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+        "submission": {
+          "away": "players_listed",
+          "home": "players_listed"
+        },
+        "both_submitted": true
+      }
+    ],
+    "sha256": "4e3998d5932a5e9152ade855cdd3823170f5989cdf0b6cac5cc87274450bfebe"
+  },
+  "status_diff": {
+    "previous_rows": 37,
+    "current_rows": 37,
+    "previous_out": 27,
+    "current_out": 27,
+    "changes": []
+  },
+  "fresh_schedule": {
+    "capture": "2026-12-25T10:49:50.628691573Z",
+    "source_sha256": "f3e48fd8be9ae145ca78b0e79ad817dc9c4979c0d828c8ae08e32ae2698deb3d",
+    "fixtures": [
+      {
+        "event": "401909097",
+        "start": "2026-12-25T17:00Z",
+        "home": "NYK",
+        "away": "SAS",
+        "espn_names": {
+          "home": "New York Knicks",
+          "away": "San Antonio Spurs"
+        }
+      },
+      {
+        "event": "401909098",
+        "start": "2026-12-25T19:30Z",
+        "home": "BOS",
+        "away": "MIA",
+        "espn_names": {
+          "home": "Boston Celtics",
+          "away": "Miami Heat"
+        }
+      },
+      {
+        "event": "401909099",
+        "start": "2026-12-25T22:00Z",
+        "home": "LAL",
+        "away": "PHI",
+        "espn_names": {
+          "home": "Los Angeles Lakers",
+          "away": "Philadelphia 76ers"
+        }
+      },
+      {
+        "event": "401909100",
+        "start": "2026-12-26T01:00Z",
+        "home": "MIN",
+        "away": "OKC",
+        "espn_names": {
+          "home": "Minnesota Timberwolves",
+          "away": "Oklahoma City Thunder"
+        }
+      },
+      {
+        "event": "401909101",
+        "start": "2026-12-26T03:30Z",
+        "home": "GSW",
+        "away": "DEN",
+        "espn_names": {
+          "home": "Golden State Warriors",
+          "away": "Denver Nuggets"
+        }
+      }
+    ],
+    "refresh_problems": [
+      "The latest daily check is not from the last 24 hours"
+    ],
+    "model_changed": false
+  },
+  "isolated_day_before": {
+    "spec": "nba-day-before-report-v1",
+    "checked_at_utc": "2026-12-25T10:49:34.174647+00:00",
+    "start_utc": "2026-12-24T00:00:00+00:00",
+    "end_utc": "2027-07-01T00:00:00+00:00",
+    "primary_pairs": 650,
+    "records": 0,
+    "new_records": 0,
+    "new_event_ids": [],
+    "settled_pairs": 0,
+    "started_without_record": 15,
+    "refused": [
+      {
+        "event_id": "401909097",
+        "game": "SAS at NYK",
+        "start_utc": "2026-12-25T17:00:00+00:00",
+        "reason": "Fixture capture is stale or in the future"
+      },
+      {
+        "event_id": "401909098",
+        "game": "MIA at BOS",
+        "start_utc": "2026-12-25T19:30:00+00:00",
+        "reason": "Fixture capture is stale or in the future"
+      },
+      {
+        "event_id": "401909099",
+        "game": "PHI at LAL",
+        "start_utc": "2026-12-25T22:00:00+00:00",
+        "reason": "Fixture capture is stale or in the future"
+      },
+      {
+        "event_id": "401909100",
+        "game": "OKC at MIN",
+        "start_utc": "2026-12-26T01:00:00+00:00",
+        "reason": "Fixture capture is stale or in the future"
+      },
+      {
+        "event_id": "401909101",
+        "game": "DEN at GSW",
+        "start_utc": "2026-12-26T03:30:00+00:00",
+        "reason": "Fixture capture is stale or in the future"
+      }
+    ],
+    "settlement_problems": [],
+    "primary_read": null,
+    "production_default_changed": false
+  },
+  "first_forecast_gate": [
+    {
+      "event_id": "401909097",
+      "recorded_at_utc": "2026-12-19T12:43:52.857977+00:00",
+      "payload_sha256": "c033f1b616a5438462e499eb7d1d7caea83b5b66d6f7c68ee5422060b27e1f9b",
+      "selection_eligible": false,
+      "reason": "First forecast did not pass the data gate"
+    },
+    {
+      "event_id": "401909098",
+      "recorded_at_utc": "2026-12-19T12:43:56.609742+00:00",
+      "payload_sha256": "ee75a71421e1fcc1481837bd305767c010cb938406a6de93e9973fd226780893",
+      "selection_eligible": false,
+      "reason": "First forecast did not pass the data gate"
+    },
+    {
+      "event_id": "401909099",
+      "recorded_at_utc": "2026-12-19T12:44:00.019974+00:00",
+      "payload_sha256": "1fea593e9a35b4d5f673a470b9cdf4a353736287e7dcc91287f5ba420a4064bc",
+      "selection_eligible": false,
+      "reason": "First forecast did not pass the data gate"
+    },
+    {
+      "event_id": "401909100",
+      "recorded_at_utc": "2026-12-19T12:44:03.449594+00:00",
+      "payload_sha256": "1c32978e27290c6b8b7fe4d4bd981aac3cfeb868d3319121ea3a7d48cd660601",
+      "selection_eligible": false,
+      "reason": "First forecast did not pass the data gate"
+    },
+    {
+      "event_id": "401909101",
+      "recorded_at_utc": "2026-12-19T12:44:06.818196+00:00",
+      "payload_sha256": "00de363a02dfffda6d9d68f7e55019cf56d78f6c71dda1df39fcdba287f1b626",
+      "selection_eligible": false,
+      "reason": "First forecast did not pass the data gate"
+    }
+  ],
+  "prior_daily_run": {
+    "url": "https://github.com/Bluetwinklez/basketbol-tahmin/actions/runs/51602152103",
+    "state": "completed_success_gate_only",
+    "refresh": "skipped",
+    "publish": "skipped"
+  }
+}
