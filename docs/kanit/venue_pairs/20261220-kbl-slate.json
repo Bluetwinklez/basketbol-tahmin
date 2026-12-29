@@ -1,0 +1,256 @@
+{
+  "main": "0b6e2b2d59b5903c2ffb55a2bb3912fddafaca87",
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "ledger_sha256": "e22fcd5f8850d7e4366a551cc5caa3c6d6b4d8ba20e0c3fae7cac28083690df6",
+  "prior_sha256": "267c9f5eb3036fb09b3a3f4a64ee337797aa97d6d23a95e92f8f0b3345725901",
+  "board_sha256": "31ac64ac1b7a9ac3dc00ac67580dd0ae9199c1159bd5b246f6cf8302bc010454",
+  "board_url": "https://api.kbl.or.kr/match/list?fromDate=20261220&toDate=20261220&seasonGrade=1",
+  "board_capture": "2026-12-20T10:49:22.590206702Z",
+  "research_only": true,
+  "rows": [
+    {
+      "event_id": "KBL_S49G01N107",
+      "score": [
+        92,
+        99
+      ],
+      "league": "KBL",
+      "verified_korean_game_date": "20261220",
+      "scheduled_tip_utc": "2026-12-20T05:00:00+00:00",
+      "official_reported_end_minute_utc": "2026-12-20T07:08:00+00:00",
+      "exact_actual_tip_not_asserted": true,
+      "reference_sha256": "72d164c9e45d9e35ef07927a3e57ab95be87e299e15e80b2aa3a13196adfc597",
+      "already_in_main_ledger": true,
+      "reference": {
+        "prob_home": 0.706175615915656,
+        "correct": 0,
+        "brier": 0.49868400051385614,
+        "log_loss": 1.2247730231643648
+      },
+      "candidate": {
+        "prob_home": 0.7181773517491863,
+        "correct": 0,
+        "brier": 0.5157787085654745,
+        "log_loss": 1.2664773128009386
+      },
+      "prior_same_league": 59,
+      "official_url": "https://api.kbl.or.kr/match/S49G01N107",
+      "detail_sha256": "88dcb446798ebadc852e7d8d2aed59d8cb6b23d0b6ff3c4330ccd45d9bd9af72",
+      "captured_at": "2026-12-20T10:49:22.590206702Z",
+      "period_points": {
+        "home": [
+          18,
+          32,
+          21,
+          21
+        ],
+        "away": [
+          25,
+          22,
+          28,
+          24
+        ]
+      }
+    },
+    {
+      "event_id": "KBL_S49G01N108",
+      "score": [
+        69,
+        72
+      ],
+      "league": "KBL",
+      "verified_korean_game_date": "20261220",
+      "scheduled_tip_utc": "2026-12-20T07:30:00+00:00",
+      "official_reported_end_minute_utc": "2026-12-20T09:32:00+00:00",
+      "exact_actual_tip_not_asserted": true,
+      "reference_sha256": "deda8bd312c9b063b784b5ae037583a0956e1316c70a3bf2bf5a1d79788ef272",
+      "already_in_main_ledger": true,
+      "reference": {
+        "prob_home": 0.5477552723698744,
+        "correct": 0,
+        "brier": 0.30003583840899534,
+        "log_loss": 0.793531812861752
+      },
+      "candidate": {
+        "prob_home": 0.5622163790510316,
+        "correct": 0,
+        "brier": 0.31608725687325323,
+        "log_loss": 0.8260305067700927
+      },
+      "prior_same_league": 59,
+      "official_url": "https://api.kbl.or.kr/match/S49G01N108",
+      "detail_sha256": "667423a4a961f5257b60beb1863a9fa84e11d4fe6937da8d95e85a2cdb1ae665",
+      "captured_at": "2026-12-20T10:49:22.590206702Z",
+      "period_points": {
+        "home": [
+          15,
+          13,
+          20,
+          21
+        ],
+        "away": [
+          18,
+          22,
+          14,
+          18
+        ]
+      }
+    },
+    {
+      "event_id": "KBL_S49G01N109",
+      "score": [
+        82,
+        76
+      ],
+      "league": "KBL",
+      "verified_korean_game_date": "20261220",
+      "scheduled_tip_utc": "2026-12-20T07:30:00+00:00",
+      "official_reported_end_minute_utc": "2026-12-20T09:39:00+00:00",
+      "exact_actual_tip_not_asserted": true,
+      "reference_sha256": "6b232e0020f85c433c26670ea665fea5542f1dca889636531e9e963f040b406e",
+      "already_in_main_ledger": true,
+      "reference": {
+        "prob_home": 0.5652415633438812,
+        "correct": 1,
+        "brier": 0.18901489824367246,
+        "log_loss": 0.5705020934659512
+      },
+      "candidate": {
+        "prob_home": 0.5795726940886606,
+        "correct": 1,
+        "brier": 0.17675911955586693,
+        "log_loss": 0.5454641812936719
+      },
+      "prior_same_league": 59,
+      "official_url": "https://api.kbl.or.kr/match/S49G01N109",
+      "detail_sha256": "e9978c70c736a7b6818bccbb8dc88cbb9de8d62245c1e5544a9fca16c3b043a1",
+      "captured_at": "2026-12-20T10:49:22.590206702Z",
+      "period_points": {
+        "home": [
+          28,
+          21,
+          19,
+          14
+        ],
+        "away": [
+          17,
+          17,
+          17,
+          25
+        ]
+      }
+    }
+  ],
+  "nba_main_reconciliation": [
+    {
+      "event_id": "401910145",
+      "reference_sha256": "00b6753c7c14d16782b4e9cfd464b3ef07130909fef93ebe123065f1ce8190bf",
+      "score": [
+        108,
+        119
+      ],
+      "main_status": "final",
+      "unchanged_research_status": "withheld_nba_exact_clock"
+    },
+    {
+      "event_id": "401910146",
+      "reference_sha256": "b152f6854b8ce2ae49ce0d5fc24d2a6b7d4096ab72501b635f7194e8b733dbaa",
+      "score": [
+        99,
+        91
+      ],
+      "main_status": "final",
+      "unchanged_research_status": "withheld_nba_exact_clock"
+    },
+    {
+      "event_id": "401910147",
+      "reference_sha256": "a7c65637690079a8bf39e3fc144d95d294bfe9f60fd6d29b7d94ae66a391cb41",
+      "score": [
+        128,
+        107
+      ],
+      "main_status": "final",
+      "unchanged_research_status": "withheld_nba_exact_clock"
+    },
+    {
+      "event_id": "401910148",
+      "reference_sha256": "7fdf66a14c100bccb197fe699f5e5b7d4bae3adb83f262833fdc6d7fcbacba90",
+      "score": [
+        106,
+        114
+      ],
+      "main_status": "final",
+      "unchanged_research_status": "paired"
+    }
+  ],
+  "slate": {
+    "reference": {
+      "n": 3,
+      "correct": 1,
+      "brier": 0.3292449123888413,
+      "log_loss": 0.8629356431640227
+    },
+    "candidate": {
+      "n": 3,
+      "correct": 1,
+      "brier": 0.33620836166486484,
+      "log_loss": 0.8793240002882344
+    }
+  },
+  "epoch_progress": {
+    "reference": {
+      "n": 24,
+      "correct": 12,
+      "brier": 0.2554346114990575,
+      "log_loss": 0.7009690297809265
+    },
+    "candidate": {
+      "n": 24,
+      "correct": 11,
+      "brier": 0.254613293494417,
+      "log_loss": 0.7000049400036016
+    }
+  },
+  "live": {
+    "basketball": {
+      "n": 680,
+      "accuracy": 0.6661764705882353,
+      "log_loss": 0.5870532577519723,
+      "brier": 0.20339721413088258,
+      "ci95": {
+        "accuracy": [
+          0.6298860196812978,
+          0.7005999388473706
+        ],
+        "log_loss": [
+          0.5595732924322897,
+          0.6148008305892649
+        ],
+        "brier": [
+          0.19129376340660342,
+          0.21532110819893763
+        ]
+      }
+    },
+    "football": {
+      "n": 482,
+      "accuracy": 0.504149377593361,
+      "log_loss": 1.0182702436963849,
+      "brier": 0.6097872660956262,
+      "ci95": {
+        "accuracy": [
+          0.45965794982367586,
+          0.5485751886361613
+        ],
+        "log_loss": [
+          0.9809692257915833,
+          1.0539998166493678
+        ],
+        "brier": [
+          0.5832947116207567,
+          0.6349927406471761
+        ]
+      }
+    }
+  }
+}
