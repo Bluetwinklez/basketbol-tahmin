@@ -1,0 +1,260 @@
+{
+  "archive_files_sha256": "2f103e1c7a05350a52549e2f9e105a063328efb5ba2acfa7b152ec7f878443f6",
+  "base": "85937d4b35d9736c86827cad64cbe86d0ac6117c",
+  "base_archive_hashes_equal_current_normalized": 0,
+  "changed_top_classes": 3,
+  "distinct_base_archive_hashes": 8,
+  "earliest_start": "2026-12-26T12:30:00+00:00",
+  "exact_utc_starts": 42,
+  "first_run_utc": "2026-12-24T01:54:17.129218+00:00",
+  "future_score_mutation_changed_features": false,
+  "groups": [
+    {
+      "capture_after_earliest_base": 105,
+      "capture_after_latest_base": 55,
+      "cutoff": "2026-12-20",
+      "league": "EN1",
+      "missing_capture_time": 0,
+      "pairs": 7,
+      "post_cutoff_finals_perturbed": 4,
+      "prior_final_rows": 6235
+    },
+    {
+      "capture_after_earliest_base": 54,
+      "capture_after_latest_base": 54,
+      "cutoff": "2026-12-21",
+      "league": "EN1",
+      "missing_capture_time": 0,
+      "pairs": 3,
+      "post_cutoff_finals_perturbed": 0,
+      "prior_final_rows": 6239
+    },
+    {
+      "capture_after_earliest_base": 54,
+      "capture_after_latest_base": 54,
+      "cutoff": "2026-12-22",
+      "league": "EN1",
+      "missing_capture_time": 0,
+      "pairs": 3,
+      "post_cutoff_finals_perturbed": 0,
+      "prior_final_rows": 6239
+    },
+    {
+      "capture_after_earliest_base": 7844,
+      "capture_after_latest_base": 7844,
+      "cutoff": "2026-12-19",
+      "league": "EN2",
+      "missing_capture_time": 0,
+      "pairs": 2,
+      "post_cutoff_finals_perturbed": 11,
+      "prior_final_rows": 7929
+    },
+    {
+      "capture_after_earliest_base": 179,
+      "capture_after_latest_base": 107,
+      "cutoff": "2026-12-20",
+      "league": "EN2",
+      "missing_capture_time": 0,
+      "pairs": 10,
+      "post_cutoff_finals_perturbed": 0,
+      "prior_final_rows": 7940
+    },
+    {
+      "capture_after_earliest_base": 95,
+      "capture_after_latest_base": 95,
+      "cutoff": "2026-12-22",
+      "league": "EN2",
+      "missing_capture_time": 0,
+      "pairs": 12,
+      "post_cutoff_finals_perturbed": 0,
+      "prior_final_rows": 7940
+    },
+    {
+      "capture_after_earliest_base": 65,
+      "capture_after_latest_base": 65,
+      "cutoff": "2026-12-21",
+      "league": "PT1",
+      "missing_capture_time": 0,
+      "pairs": 1,
+      "post_cutoff_finals_perturbed": 2,
+      "prior_final_rows": 2578
+    },
+    {
+      "capture_after_earliest_base": 67,
+      "capture_after_latest_base": 67,
+      "cutoff": "2026-12-22",
+      "league": "PT1",
+      "missing_capture_time": 0,
+      "pairs": 4,
+      "post_cutoff_finals_perturbed": 0,
+      "prior_final_rows": 2580
+    }
+  ],
+  "immutable_listing_sha256": "85fd39f98010802cda72720c34a283ad0f5e282af01d8b55022e3b00b4d505f3",
+  "latest_start": "2026-12-29T20:15:00+00:00",
+  "league_counts": {
+    "EN1": 13,
+    "EN2": 24,
+    "PT1": 5
+  },
+  "local_only": true,
+  "native_published_pairs": 0,
+  "normalized_archive_sha256": "ccd6c0b4e500056247da70cf5106c43f67545da80fdba79dff91f8155ad2a1b7",
+  "original_en2": {
+    "added_finals": [
+      {
+        "away": "norwich city fc",
+        "away_goals": 2.0,
+        "date": "2026-12-13",
+        "event_id": "EN2_31547acce5f23e5f3dfa2de8",
+        "home": "lincoln city fc",
+        "home_goals": 2.0
+      }
+    ],
+    "changed_common_rows": 0,
+    "changed_top_classes": 1,
+    "original_commit": "af50582d23746bb59f8bc79806ab872023c3ba01",
+    "pairs": [
+      {
+        "activation_features": {
+          "elo": -0.2059791597625359,
+          "pi": 0.03671917680036185,
+          "rest_away": 7.0,
+          "rest_home": 8.0,
+          "stage": 0.5789473684210527
+        },
+        "activation_probabilities": {
+          "away": 0.3678910573355132,
+          "draw": 0.2780981980581409,
+          "home": 0.3540107446063459
+        },
+        "away": "Middlesbrough FC",
+        "changed_top_class": false,
+        "event_id": "EN2_0690df393ddbb7daec4ebcd5",
+        "home": "Sheffield United FC",
+        "source_features": {
+          "elo": -0.2059791597625359,
+          "pi": 0.03671917680036185,
+          "rest_away": 14,
+          "rest_home": 8,
+          "stage": 0.5657894736842105
+        },
+        "source_probabilities": {
+          "away": 0.36870552941481116,
+          "draw": 0.2747033708263985,
+          "home": 0.3565910997587903
+        }
+      },
+      {
+        "activation_features": {
+          "elo": -0.2797859297691938,
+          "pi": -0.3696650102596435,
+          "rest_away": 7.0,
+          "rest_home": 7.0,
+          "stage": 0.5789473684210527
+        },
+        "activation_probabilities": {
+          "away": 0.359714355022377,
+          "draw": 0.253396867846242,
+          "home": 0.3868887771313811
+        },
+        "away": "Burnley FC",
+        "changed_top_class": true,
+        "event_id": "EN2_84b6316b79d92413bc7a3fd5",
+        "home": "Bolton Wanderers FC",
+        "source_features": {
+          "elo": -0.2797859297691938,
+          "pi": -0.3696650102596435,
+          "rest_away": 14,
+          "rest_home": 14,
+          "stage": 0.5526315789473685
+        },
+        "source_probabilities": {
+          "away": 0.3792684439167125,
+          "draw": 0.25158061529593784,
+          "home": 0.36915094078734967
+        }
+      }
+    ],
+    "prior_current": 7929,
+    "prior_original": 7928,
+    "removed": 0,
+    "source_blobs": [
+      {
+        "git_blob_sha1": "eee620172cdef7444c6d0170d98b925715985483",
+        "path": "data/football/EN2_2010-11.json.gz"
+      },
+      {
+        "git_blob_sha1": "5e34198dcbf86897fc1edb2a54e7a24bfe24357c",
+        "path": "data/football/EN2_2011-12.json.gz"
+      },
+      {
+        "git_blob_sha1": "3c6e8a6576b9b868048f3213b166820292403ac7",
+        "path": "data/football/EN2_2012-13.json.gz"
+      },
+      {
+        "git_blob_sha1": "46d241deaa5cbb2d3f3f9ba5478febc7bba9e4ab",
+        "path": "data/football/EN2_2013-14.json.gz"
+      },
+      {
+        "git_blob_sha1": "72b3ce53650fcc02a7ef55eb5d9189eb69f2ad30",
+        "path": "data/football/EN2_2014-15.json.gz"
+      },
+      {
+        "git_blob_sha1": "c14b061b96a2df324be6405c8df86ada4acab2fb",
+        "path": "data/football/EN2_2015-16.json.gz"
+      },
+      {
+        "git_blob_sha1": "820986967dd75a57c9cc77e29b771979658cf208",
+        "path": "data/football/EN2_2018-19.json.gz"
+      },
+      {
+        "git_blob_sha1": "526d2120899e7c84da097b8c9608234e28daa403",
+        "path": "data/football/EN2_2019-20.json.gz"
+      },
+      {
+        "git_blob_sha1": "516a4286f49d65958b75ebc65324ddd2a6c635b5",
+        "path": "data/football/EN2_2020-21.json.gz"
+      },
+      {
+        "git_blob_sha1": "e3f7d0ec46fa90a3e2a048081f63d74eb7d42d67",
+        "path": "data/football/EN2_2021-22.json.gz"
+      },
+      {
+        "git_blob_sha1": "09af1f756119921a36bba4b946e02e4bd9e5b4ed",
+        "path": "data/football/EN2_2022-23.json.gz"
+      },
+      {
+        "git_blob_sha1": "4e2088461545bd4c8e0d4c1de3cd50c84cc2562e",
+        "path": "data/football/EN2_2023-24.json.gz"
+      },
+      {
+        "git_blob_sha1": "421f5c9dc64b492153a66757b621747f55a1ce6c",
+        "path": "data/football/EN2_2024-25.json.gz"
+      },
+      {
+        "git_blob_sha1": "2060c37a23ee7ff2d9a88c1af347420e1dbc556f",
+        "path": "data/football/EN2_2025-26.json.gz"
+      },
+      {
+        "git_blob_sha1": "05e5acfae1925de2fa428c59ea6483d0682ab50f",
+        "path": "data/football/EN2_2026-27.json.gz"
+      },
+      {
+        "git_blob_sha1": "86c01f5f3ceaf5baaf2ded34768b0954ec713c45",
+        "path": "data/football/fixture_reviews.json"
+      },
+      {
+        "git_blob_sha1": "634b9b2e0adf68e91f62a473a62cf03028df5f36",
+        "path": "data/football/licensed_overlays/EN2_2026-27.json.gz"
+      }
+    ]
+  },
+  "pairs": 42,
+  "primary_decision": null,
+  "prior_availability_verified": false,
+  "second_run_utc": "2026-12-24T01:54:33.858719+00:00",
+  "settled": 0,
+  "source_code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+  "spec": "football-stack-activation-preflight-v1"
+}
