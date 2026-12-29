@@ -1,0 +1,718 @@
+{
+  "base": "85937d4b35d9736c86827cad64cbe86d0ac6117c",
+  "dec22_eastern": {
+    "candidate": {
+      "accuracy": 0.0,
+      "brier": 0.40083701944069156,
+      "correct": 0,
+      "log_loss": 1.0055979717878438,
+      "n": 3
+    },
+    "reference": {
+      "accuracy": 0.0,
+      "brier": 0.4042935125101621,
+      "correct": 0,
+      "log_loss": 1.0133346980016016,
+      "n": 3
+    }
+  },
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "native_new_settlements": 0,
+  "pooled": {
+    "candidate": {
+      "accuracy": 0.38461538461538464,
+      "brier": 0.264116297689236,
+      "correct": 5,
+      "log_loss": 0.7192025328556793,
+      "n": 13
+    },
+    "reference": {
+      "accuracy": 0.38461538461538464,
+      "brier": 0.2647337869825525,
+      "correct": 5,
+      "log_loss": 0.7207318806488192,
+      "n": 13
+    }
+  },
+  "research_only": true,
+  "rows": [
+    {
+      "actions": 461,
+      "away": "PHI",
+      "candidate_home": 0.6367318128380409,
+      "espn_captured_at": "2026-12-22T10:45:50.624208365+00:00",
+      "espn_end_game_wallclock": "2026-12-22T02:30:19+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T00:10:18+00:00",
+      "espn_sha256": "7958161fcae5842a9a4f00958b9286e2ff170f0fe0b7a4d7c77bab13e1e70229",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910159",
+      "event_id": "401910159",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:35.107001+00:00",
+      "home": "CHO",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 140,
+      "observed_elapsed_seconds": 8401,
+      "official_gamebook_sha256": "d29a9f42af876dcfdb473e78fa02c2d4b764950e8aeb7816fb977ecec0d44431",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_PHICHA_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600410",
+      "official_period_scores": {
+        "away": [
+          30,
+          25,
+          16,
+          25
+        ],
+        "home": [
+          27,
+          34,
+          26,
+          20
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T00:35:45+00:00",
+        "2026-12-22T01:10:34+00:00",
+        "2026-12-22T01:52:22+00:00",
+        "2026-12-22T02:30:19+00:00"
+      ],
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:36.506644+00:00",
+      "reference_home": 0.6363833745221421,
+      "reference_sha256": "6a5ebaf6a2cd6ff28d65f650e83e89909e6ac64fd8eb85309fec2cccb68fcb14",
+      "scheduled_tip_utc": "2026-12-22T00:00:00+00:00",
+      "score": [
+        107,
+        96
+      ],
+      "wallclock_reorderings": 0
+    },
+    {
+      "actions": 443,
+      "away": "NYK",
+      "candidate_home": 0.44483680398150816,
+      "espn_captured_at": "2026-12-22T10:45:50.682376188+00:00",
+      "espn_end_game_wallclock": "2026-12-22T02:27:26+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T00:11:03+00:00",
+      "espn_sha256": "66771e40695234015f0786db2f55e897fc68ff73f493cc191e7d4d95fee20afb",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910160",
+      "event_id": "401910160",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:35.115255+00:00",
+      "home": "CLE",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 136,
+      "observed_elapsed_seconds": 8183,
+      "official_gamebook_sha256": "db13ac788968543671bb1c33640644a776bc5395d9dbd334cb970ddf7614aca4",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_NYKCLE_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600411",
+      "official_period_scores": {
+        "away": [
+          22,
+          25,
+          19,
+          34
+        ],
+        "home": [
+          31,
+          22,
+          22,
+          32
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T00:38:55+00:00",
+        "2026-12-22T01:08:22+00:00",
+        "2026-12-22T01:49:28+00:00",
+        "2026-12-22T02:27:26+00:00"
+      ],
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:39.530358+00:00",
+      "reference_home": 0.4444648939905098,
+      "reference_sha256": "17163c1205b4937d3e3515fc41565ec459639ef45d9f7d2d7df20b41984ce899",
+      "scheduled_tip_utc": "2026-12-22T00:00:00+00:00",
+      "score": [
+        107,
+        100
+      ],
+      "wallclock_reorderings": 1
+    },
+    {
+      "actions": 495,
+      "away": "SAC",
+      "candidate_home": 0.6968132646370213,
+      "espn_captured_at": "2026-12-22T10:45:51.512259325+00:00",
+      "espn_end_game_wallclock": "2026-12-22T02:29:27+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T00:10:44+00:00",
+      "espn_sha256": "708462fe458189e6f41dd4b8c944e3b935b6a12203389999f352eda6e0769e35",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910161",
+      "event_id": "401910161",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:34.843568+00:00",
+      "home": "ORL",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 138,
+      "observed_elapsed_seconds": 8323,
+      "official_gamebook_sha256": "b3ed7774b9f60145372ab96a264992fc8dcfb508cec9daddc2e20fe11769fa45",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_SACORL_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600412",
+      "official_period_scores": {
+        "away": [
+          24,
+          25,
+          27,
+          27
+        ],
+        "home": [
+          38,
+          32,
+          41,
+          25
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T00:35:49+00:00",
+        "2026-12-22T01:13:37+00:00",
+        "2026-12-22T02:01:35+00:00",
+        "2026-12-22T02:29:27+00:00"
+      ],
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:42.681717+00:00",
+      "reference_home": 0.6964949856955776,
+      "reference_sha256": "b4836f71b5a0ec7bae8ef1de78daf48a70be8c3fcb1a9114e5052a4d3f66f102",
+      "scheduled_tip_utc": "2026-12-22T00:00:00+00:00",
+      "score": [
+        136,
+        103
+      ],
+      "wallclock_reorderings": 3
+    },
+    {
+      "actions": 524,
+      "away": "POR",
+      "candidate_home": 0.35434848856882356,
+      "espn_captured_at": "2026-12-22T10:45:50.839518187+00:00",
+      "espn_end_game_wallclock": "2026-12-22T03:03:38+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T00:40:46+00:00",
+      "espn_sha256": "e119b0e132c2ec75310e3e0f75dfca27429863c45691ae4fe6cb7039148ca9f9",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910162",
+      "event_id": "401910162",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:34.974440+00:00",
+      "home": "BRK",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 142,
+      "observed_elapsed_seconds": 8572,
+      "official_gamebook_sha256": "bc71701b1ee998fb3e2b884e9cd054cf89c978181ec0a8c6f8fd4aaf284e8aa9",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_PORBKN_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600413",
+      "official_period_scores": {
+        "away": [
+          26,
+          23,
+          26,
+          20
+        ],
+        "home": [
+          32,
+          31,
+          33,
+          16
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T01:06:42+00:00",
+        "2026-12-22T01:45:11+00:00",
+        "2026-12-22T02:29:51+00:00",
+        "2026-12-22T03:03:38+00:00"
+      ],
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:45.650121+00:00",
+      "reference_home": 0.3540039910926731,
+      "reference_sha256": "06ec3ebec1b3b828f874ba8e1dc02a780993ca72dd242833ce9fa7b312e58d00",
+      "scheduled_tip_utc": "2026-12-22T00:30:00+00:00",
+      "score": [
+        112,
+        95
+      ],
+      "wallclock_reorderings": 2
+    },
+    {
+      "actions": 539,
+      "away": "CHI",
+      "candidate_home": 0.6570335193244171,
+      "espn_captured_at": "2026-12-22T10:45:51.515537258+00:00",
+      "espn_end_game_wallclock": "2026-12-22T03:11:52+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T00:41:44+00:00",
+      "espn_sha256": "c4bc5c56aa14bc3abc8c184d42977df6f332536fccda1d3ef473d42f42349823",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910163",
+      "event_id": "401910163",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:36.642562+00:00",
+      "home": "MIA",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 150,
+      "observed_elapsed_seconds": 9008,
+      "official_gamebook_sha256": "dd813703d33e340daa9eb13f7332acb5e2b9ab0cb5409f38d442e7ea9232a212",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_CHIMIA_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600414",
+      "official_period_scores": {
+        "away": [
+          28,
+          25,
+          29,
+          40
+        ],
+        "home": [
+          40,
+          25,
+          30,
+          33
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T01:05:32+00:00",
+        "2026-12-22T01:41:45+00:00",
+        "2026-12-22T02:25:41+00:00",
+        "2026-12-22T03:11:52+00:00"
+      ],
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:48.863536+00:00",
+      "reference_home": 0.6566940547371545,
+      "reference_sha256": "ae85862880d614841f10fdb54e3e74bc5ed041b783b2c931d2e450e0501c499a",
+      "scheduled_tip_utc": "2026-12-22T00:30:00+00:00",
+      "score": [
+        128,
+        122
+      ],
+      "wallclock_reorderings": 2
+    },
+    {
+      "actions": 517,
+      "away": "PHO",
+      "candidate_home": 0.5682169253070944,
+      "espn_captured_at": "2026-12-22T10:45:50.783518558+00:00",
+      "espn_end_game_wallclock": "2026-12-22T03:34:04+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T01:10:42+00:00",
+      "espn_sha256": "37068190661ff7b6bf49cf90093cfcb0721c1ef17808d7138ae1fbe72725fe07",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910164",
+      "event_id": "401910164",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:36.479168+00:00",
+      "home": "MIN",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 143,
+      "observed_elapsed_seconds": 8602,
+      "official_gamebook_sha256": "2cda93119798159c2ffdc24308cbbcdf6b67d6b5ee062c598b143c02a395257d",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_PHXMIN_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600415",
+      "official_period_scores": {
+        "away": [
+          34,
+          31,
+          24,
+          30
+        ],
+        "home": [
+          26,
+          32,
+          27,
+          28
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T01:38:58+00:00",
+        "2026-12-22T02:09:48+00:00",
+        "2026-12-22T02:54:26+00:00",
+        "2026-12-22T03:34:04+00:00"
+      ],
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:52.085834+00:00",
+      "reference_home": 0.5678473721225692,
+      "reference_sha256": "329dfcef9b7f15a6c9d5d2feeab999a733eb54d693f358dee3361f9fd2f5e765",
+      "scheduled_tip_utc": "2026-12-22T01:00:00+00:00",
+      "score": [
+        113,
+        119
+      ],
+      "wallclock_reorderings": 2
+    },
+    {
+      "actions": 502,
+      "away": "MEM",
+      "candidate_home": 0.6552239136875365,
+      "espn_captured_at": "2026-12-22T10:45:50.806344830+00:00",
+      "espn_end_game_wallclock": "2026-12-22T03:25:48+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T01:10:25+00:00",
+      "espn_sha256": "26f3f7e801ed4523b9eea3841564293e4baa9fcaa1c42ea32b264ccd473f353a",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910165",
+      "event_id": "401910165",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:36.431974+00:00",
+      "home": "NOP",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 135,
+      "observed_elapsed_seconds": 8123,
+      "official_gamebook_sha256": "154d0c094adae2c1658daad90d64319d13395204b6a856e76adce197b41831d4",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_MEMNOP_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600416",
+      "official_period_scores": {
+        "away": [
+          30,
+          22,
+          20,
+          30
+        ],
+        "home": [
+          26,
+          17,
+          15,
+          32
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T01:37:28+00:00",
+        "2026-12-22T02:07:31+00:00",
+        "2026-12-22T02:46:49+00:00",
+        "2026-12-22T03:25:48+00:00"
+      ],
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:55.087763+00:00",
+      "reference_home": 0.6548835987880498,
+      "reference_sha256": "6300a8309999f571341e307791389ec242f26c1e502496b0b1372ac71c7068cf",
+      "scheduled_tip_utc": "2026-12-22T01:00:00+00:00",
+      "score": [
+        90,
+        102
+      ],
+      "wallclock_reorderings": 2
+    },
+    {
+      "actions": 484,
+      "away": "MIL",
+      "candidate_home": 0.7862649838737719,
+      "espn_captured_at": "2026-12-22T10:45:51.351949284+00:00",
+      "espn_end_game_wallclock": "2026-12-22T03:20:20+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T01:10:27+00:00",
+      "espn_sha256": "6d3eec09dd32af8dfa93bfc5835c72201ffbc7fc8190c00370de89dc92de60de",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910166",
+      "event_id": "401910166",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:36.482863+00:00",
+      "home": "SAS",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 129,
+      "observed_elapsed_seconds": 7793,
+      "official_gamebook_sha256": "6edb1167a8e8b3a5ddf9089de30b89754bdc7b4cbac70690ee019fe1af7f7311",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_MILSAS_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600417",
+      "official_period_scores": {
+        "away": [
+          19,
+          28,
+          28,
+          28
+        ],
+        "home": [
+          31,
+          19,
+          28,
+          40
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T01:38:27+00:00",
+        "2026-12-22T02:02:07+00:00",
+        "2026-12-22T02:43:28+00:00",
+        "2026-12-22T03:20:20+00:00"
+      ],
+      "prior_same_league": 29,
+      "reference_frozen_at": "2026-12-15T02:31:58.128116+00:00",
+      "reference_home": 0.786011771780915,
+      "reference_sha256": "d3a6aac435834a21b36b73d5a4e3f82045e8a37e88b0cb3e62d5b76177fd2aab",
+      "scheduled_tip_utc": "2026-12-22T01:00:00+00:00",
+      "score": [
+        118,
+        103
+      ],
+      "wallclock_reorderings": 0
+    },
+    {
+      "actions": 471,
+      "away": "IND",
+      "candidate_home": 0.6779180426919066,
+      "espn_captured_at": "2026-12-22T10:45:50.737855332+00:00",
+      "espn_end_game_wallclock": "2026-12-22T05:24:51+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T03:10:21+00:00",
+      "espn_sha256": "bf6a08a324361775f8cc36a57b4c08977903fc2a3b79497f8878c9645568881f",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910167",
+      "event_id": "401910167",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:37.819281+00:00",
+      "home": "LAL",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 134,
+      "observed_elapsed_seconds": 8070,
+      "official_gamebook_sha256": "4d049b8d7f7ed348e7a08b96f5f39e90262c2e24eb001605afec0f73e248fed8",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_INDLAL_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600418",
+      "official_period_scores": {
+        "away": [
+          20,
+          35,
+          26,
+          27
+        ],
+        "home": [
+          32,
+          23,
+          29,
+          25
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T03:35:42+00:00",
+        "2026-12-22T04:10:40+00:00",
+        "2026-12-22T04:50:51+00:00",
+        "2026-12-22T05:24:51+00:00"
+      ],
+      "prior_same_league": 39,
+      "reference_frozen_at": "2026-12-16T02:36:09.610150+00:00",
+      "reference_home": 0.6717906229961935,
+      "reference_sha256": "f411d2bbe70ddcb62621ef713fb9f66e6d27a3c063d8c487f86ce077ee28bf24",
+      "scheduled_tip_utc": "2026-12-22T03:00:00+00:00",
+      "score": [
+        109,
+        108
+      ],
+      "wallclock_reorderings": 1
+    },
+    {
+      "actions": 487,
+      "away": "DEN",
+      "candidate_home": 0.5126485037770228,
+      "espn_captured_at": "2026-12-22T10:45:51.409134011+00:00",
+      "espn_end_game_wallclock": "2026-12-22T05:49:04+00:00",
+      "espn_first_jump_wallclock": "2026-12-22T03:40:23+00:00",
+      "espn_sha256": "edd652d0d46b0258c4495e76ea78dc95049cb6d8f753fba41ed7f43d290045d9",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910168",
+      "event_id": "401910168",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261221",
+      "gamebook_captured_at": "2026-12-24T04:47:37.846660+00:00",
+      "home": "LAC",
+      "league": "NBA",
+      "native_settled_at": "2026-12-22T14:33:48.738702+00:00",
+      "nba_duration_minutes": 128,
+      "observed_elapsed_seconds": 7721,
+      "official_gamebook_sha256": "805915cec5145bbec699ac7bc1677c313ee31c7e7e47ed75e2ccac8fcff38946",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261221/20261221_DENLAC_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600419",
+      "official_period_scores": {
+        "away": [
+          32,
+          29,
+          33,
+          32
+        ],
+        "home": [
+          20,
+          26,
+          16,
+          26
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-22T04:02:52+00:00",
+        "2026-12-22T04:33:26+00:00",
+        "2026-12-22T05:18:28+00:00",
+        "2026-12-22T05:49:04+00:00"
+      ],
+      "prior_same_league": 39,
+      "reference_frozen_at": "2026-12-16T02:36:12.414848+00:00",
+      "reference_home": 0.5056696121651094,
+      "reference_sha256": "3d4a57b922567e4442562cb23859500b5eb8bf6e1d119ea53cba14c55ca3f767",
+      "scheduled_tip_utc": "2026-12-22T03:30:00+00:00",
+      "score": [
+        88,
+        126
+      ],
+      "wallclock_reorderings": 1
+    },
+    {
+      "actions": 496,
+      "away": "TOR",
+      "candidate_home": 0.31333546045141464,
+      "espn_captured_at": "2026-12-24T04:46:09+00:00",
+      "espn_end_game_wallclock": "2026-12-23T02:40:31+00:00",
+      "espn_first_jump_wallclock": "2026-12-23T00:12:06+00:00",
+      "espn_sha256": "266d25611ac460c54fc309734c8f9698909db33cc7633485cc6eda2f9e948eaf",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910169",
+      "event_id": "401910169",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261222",
+      "gamebook_captured_at": "2026-12-24T04:46:46+00:00",
+      "home": "WAS",
+      "league": "NBA",
+      "native_settled_at": "2026-12-23T08:29:30.149589+00:00",
+      "nba_duration_minutes": 148,
+      "observed_elapsed_seconds": 8905,
+      "official_gamebook_sha256": "a359fa4447f945adfbb3ac2bbf1bb504041b182132c7fdaf95ca2a6628797069",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_TORWAS_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600420",
+      "official_period_scores": {
+        "away": [
+          21,
+          35,
+          27,
+          19
+        ],
+        "home": [
+          29,
+          25,
+          24,
+          31
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-23T00:41:24+00:00",
+        "2026-12-23T01:18:19+00:00",
+        "2026-12-23T02:03:33+00:00",
+        "2026-12-23T02:40:31+00:00"
+      ],
+      "prior_same_league": 39,
+      "reference_frozen_at": "2026-12-16T02:36:15.305877+00:00",
+      "reference_home": 0.3073586787361209,
+      "reference_sha256": "2b16e3eceac84d264a5c796d693c7362d8fe57253e254552f6832a02eab46044",
+      "scheduled_tip_utc": "2026-12-23T00:00:00+00:00",
+      "score": [
+        109,
+        102
+      ],
+      "wallclock_reorderings": 3
+    },
+    {
+      "actions": 444,
+      "away": "DET",
+      "candidate_home": 0.6228770720972786,
+      "espn_captured_at": "2026-12-24T04:46:11+00:00",
+      "espn_end_game_wallclock": "2026-12-23T03:38:07+00:00",
+      "espn_first_jump_wallclock": "2026-12-23T01:12:38+00:00",
+      "espn_sha256": "de1e4ccee07857d0d228de2b787ab622af691df2ff4909907c530396cb1421f5",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910170",
+      "event_id": "401910170",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261222",
+      "gamebook_captured_at": "2026-12-24T04:46:48+00:00",
+      "home": "OKC",
+      "league": "NBA",
+      "native_settled_at": "2026-12-23T08:29:30.149589+00:00",
+      "nba_duration_minutes": 145,
+      "observed_elapsed_seconds": 8729,
+      "official_gamebook_sha256": "8d22f3c09fcece09284e81458185100184b4b38b3c8724dbe655fda85918f36c",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_DETOKC_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600421",
+      "official_period_scores": {
+        "away": [
+          32,
+          37,
+          35,
+          23
+        ],
+        "home": [
+          32,
+          28,
+          35,
+          22
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-23T01:37:41+00:00",
+        "2026-12-23T02:16:48+00:00",
+        "2026-12-23T02:59:30+00:00",
+        "2026-12-23T03:38:07+00:00"
+      ],
+      "prior_same_league": 39,
+      "reference_frozen_at": "2026-12-16T02:36:18.119990+00:00",
+      "reference_home": 0.6162952063354291,
+      "reference_sha256": "98cbb8458d4daea94aff349fc4b7a3d3b256cf9024cef4201082b4a1433bafba",
+      "scheduled_tip_utc": "2026-12-23T01:00:00+00:00",
+      "score": [
+        117,
+        127
+      ],
+      "wallclock_reorderings": 0
+    },
+    {
+      "actions": 477,
+      "away": "DAL",
+      "candidate_home": 0.585685087315808,
+      "espn_captured_at": "2026-12-24T04:46:12+00:00",
+      "espn_end_game_wallclock": "2026-12-23T06:00:26+00:00",
+      "espn_first_jump_wallclock": "2026-12-23T03:46:04+00:00",
+      "espn_sha256": "b1bf295063f98bbb935e3ef48bc18b3a02dac79fffbf122fa2bfc23079f473a0",
+      "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910171",
+      "event_id": "401910171",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261222",
+      "gamebook_captured_at": "2026-12-24T04:46:49+00:00",
+      "home": "GSW",
+      "league": "NBA",
+      "native_settled_at": "2026-12-23T08:29:30.149589+00:00",
+      "nba_duration_minutes": 134,
+      "observed_elapsed_seconds": 8062,
+      "official_gamebook_sha256": "2a62b5ca13bdbbcc5028d75ce93edd79eda6af08f1dc0beff3dbf61a452ac83f",
+      "official_gamebook_url": "https://statsdmz.nba.com/pdfs/20261222/20261222_DALGSW_book.pdf",
+      "official_nba_absolute_clock_verified": false,
+      "official_nba_id": "0022600422",
+      "official_period_scores": {
+        "away": [
+          34,
+          32,
+          37,
+          25
+        ],
+        "home": [
+          32,
+          26,
+          32,
+          28
+        ]
+      },
+      "period_end_wallclocks": [
+        "2026-12-23T04:14:15+00:00",
+        "2026-12-23T04:43:46+00:00",
+        "2026-12-23T05:30:39+00:00",
+        "2026-12-23T06:00:26+00:00"
+      ],
+      "prior_same_league": 41,
+      "reference_frozen_at": "2026-12-16T17:33:58.334533+00:00",
+      "reference_home": 0.5943978097674023,
+      "reference_sha256": "2b713bd88f509992b005ace9ea7f914c5e3b670b1a77501113fb88322344e39c",
+      "scheduled_tip_utc": "2026-12-23T03:30:00+00:00",
+      "score": [
+        118,
+        128
+      ],
+      "wallclock_reorderings": 2
+    }
+  ],
+  "spec": "nba-gamebook-clock-preview-v1",
+  "strict_cohort_increment": 0
+}
