@@ -1,0 +1,77 @@
+{
+  "base": "1eddae557870657467c9aaa2001a376d57188d63",
+  "capture_utc": "2026-12-22T13:48:54.563797+00:00",
+  "coverage": {
+    "events": {
+      "2": 199
+    },
+    "football": {
+      "1": 113
+    }
+  },
+  "fixtures": [
+    {
+      "espn_id": "401885363",
+      "event_id": "PT1_c0f29609b2bea724601355cd",
+      "lead_seconds": 17765,
+      "provider_event_id": 3392023,
+      "reference_frozen_at_utc": "2026-12-16T02:31:30.954716+00:00",
+      "reference_probabilities": {
+        "away": 0.25374150514388466,
+        "draw": 0.24543272930796406,
+        "home": 0.5008257655481512
+      },
+      "research_probabilities": {
+        "away": 0.13931388910434278,
+        "draw": 0.19567996837414586,
+        "home": 0.6650061425215112
+      },
+      "scheduled_tip_utc": "2026-12-22T18:45:00+00:00",
+      "source_slot_flag": true
+    },
+    {
+      "espn_id": "401885358",
+      "event_id": "PT1_7930b1b975f15e91485e220c",
+      "lead_seconds": 24965,
+      "provider_event_id": 3392022,
+      "reference_frozen_at_utc": "2026-12-16T02:31:30.941054+00:00",
+      "reference_probabilities": {
+        "away": 0.10040865377013176,
+        "draw": 0.1489339053054655,
+        "home": 0.7506574409244027
+      },
+      "research_probabilities": {
+        "away": 0.07226854989990068,
+        "draw": 0.12323249838422373,
+        "home": 0.8044989517158755
+      },
+      "scheduled_tip_utc": "2026-12-22T20:45:00+00:00",
+      "source_slot_flag": true
+    }
+  ],
+  "ledger_sha256": "6e4bd1c2b2da70e7f2b8fcb4ceabba162c6de5e59f904aac05c0c220ce59d90e",
+  "scored": 0,
+  "sources": {
+    "events": {
+      "observed_at_utc": "2026-12-22T13:48:42.395146+00:00",
+      "sha256": "536a44a33151c5fe363edcc29bf93e18fccea5b873c5fce858600bcad503b9da",
+      "url": "https://sportsbookv2.iddaa.com/sportsbook/events?st=2&type=0&version=0"
+    },
+    "football": {
+      "observed_at_utc": "2026-12-22T13:48:54.563797+00:00",
+      "sha256": "7871167948418927237ef3eb0167f83e695eea2f96c079d5f3c113c38824f9a7",
+      "url": "https://sportsbookv2.iddaa.com/sportsbook/events?st=1&type=0&version=0"
+    },
+    "markets": {
+      "observed_at_utc": "2026-12-22T13:48:42.365570+00:00",
+      "sha256": "dc2094df1ddcd0cca88293a6878b32d96f2618a379d2ae066bd3bb7ff5f72c09",
+      "url": "https://sportsbookv2.iddaa.com/sportsbook/get_market_config"
+    },
+    "sports": {
+      "observed_at_utc": "2026-12-22T13:48:42.008012+00:00",
+      "sha256": "7bb5dfad256b93d5fae273f6c8ce8daca7dbf2853291301efaa5a2f5847b262f",
+      "url": "https://sportsbookv2.iddaa.com/sportsbook/competitions"
+    }
+  },
+  "status": "prospective_source_benchmark_only"
+}
