@@ -1,0 +1,245 @@
+{
+  "argentina": [
+    {
+      "candidate": {
+        "brier": 0.1770861487010033,
+        "correct": 1,
+        "log_loss": 0.5461351504960158
+      },
+      "event_id": "ARG_LNB_20fc55a7d5ac1369877b6f4f",
+      "match_local_date": "2026-12-20",
+      "observed_utc": "2026-12-21T04:46:36Z",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2AHOHpPjVDIDfLpfV3JZqxCadSXts_AXjfujFAKanzsQANU5x554_Yw==/atenas-c-vs-platense",
+      "periods": 4,
+      "reference": {
+        "brier": 0.13925504275946035,
+        "correct": 1,
+        "log_loss": 0.46707818433292664
+      },
+      "reference_sha256": "652e31ab690d7af119db1d96a7882cbb0f8745e907a32566e630f1e73e193119",
+      "scheduled_tip_utc": "2026-12-20T23:30:00+00:00",
+      "scores": [
+        87,
+        77
+      ],
+      "sha256": "f1a3051fd42ac6675206f9df748deff35581924bf2adda3869b349e6a67cdefa"
+    },
+    {
+      "candidate": {
+        "brier": 0.12531785597801,
+        "correct": 1,
+        "log_loss": 0.43695983314609865
+      },
+      "event_id": "ARG_LNB_bae07513995086b0621073b6",
+      "match_local_date": "2026-12-20",
+      "observed_utc": "2026-12-21T04:46:36Z",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2xaPZDbcCJ-FeBqyEn0qCLW9-V2TjnAK-HnJhWZuuKZaEc3Pyj0WJaQ==/regatas-c-vs-la-union-fsa",
+      "periods": 4,
+      "reference": {
+        "brier": 0.09602132777936515,
+        "correct": 1,
+        "log_loss": 0.3708797611184955
+      },
+      "reference_sha256": "daa7a5e404079a41813b55eef180c61c776adad57f01003b817f7385c0467686",
+      "scheduled_tip_utc": "2026-12-21T00:00:00+00:00",
+      "scores": [
+        89,
+        79
+      ],
+      "sha256": "ba8d3c472775eccdb32cdb8fc88d0f227fc9bba6053db86c3180ca54a1e81acc"
+    }
+  ],
+  "board_captured": "2026-12-21T04:46:54Z",
+  "board_sha256": "caa21b36e8c177f608a61b6ccc31a257988050436cbfb8854620693cf7633ed1",
+  "epoch": {
+    "candidate": {
+      "brier": 0.22949825287632333,
+      "correct": 16,
+      "log_loss": 0.6409521994494889,
+      "n": 30
+    },
+    "reference": {
+      "brier": 0.22778831125914,
+      "correct": 17,
+      "log_loss": 0.6365735646063124,
+      "n": 30
+    }
+  },
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "n_registered": 114,
+  "nba_audit": [
+    {
+      "espn_captured": "2026-12-21T04:46:21Z",
+      "espn_event_id": "401910149",
+      "espn_final_utc": "2026-12-20T22:33:50Z",
+      "espn_sha256": "b975fab26f8771d9a70c67cf80a932f62ba0935ed586ca94649425e62a2f9bd2",
+      "espn_tip_utc": "2026-12-20T20:11:11Z",
+      "event_id": "401910149",
+      "evidence": "official_final_but_exact_nba_clock_missing_not_scored",
+      "nba_captured": "2026-12-21T04:46:25Z",
+      "nba_sha256": "4ece56f6070cc17387ce454e2fb1f5ab4bed4f7417a93df71089da0a23dea6f5",
+      "nba_url": "https://www.nba.com/game/was-vs-bkn-0022600400/play-by-play",
+      "score": [
+        105,
+        102
+      ]
+    },
+    {
+      "espn_captured": "2026-12-21T04:46:21Z",
+      "espn_event_id": "401910150",
+      "espn_final_utc": "2026-12-20T23:05:49Z",
+      "espn_sha256": "6ccd7b93f303ed2d44fa4db68b2a1d8967732e8f308c397a3d1d3fe768aa59d1",
+      "espn_tip_utc": "2026-12-20T20:42:18Z",
+      "event_id": "401910150",
+      "evidence": "official_final_but_exact_nba_clock_missing_not_scored",
+      "nba_captured": "2026-12-21T04:46:23Z",
+      "nba_sha256": "640b859a069d78ac75839740478924e1dbea6708981a018df1c347e8cf6e3304",
+      "nba_url": "https://www.nba.com/game/hou-vs-tor-0022600401/play-by-play",
+      "score": [
+        108,
+        106
+      ]
+    },
+    {
+      "espn_captured": "2026-12-21T04:46:22Z",
+      "espn_event_id": "401910151",
+      "espn_final_utc": "2026-12-20T23:22:22Z",
+      "espn_sha256": "fcf2fcbc2aecd16ba90e219e50ababc27dc9c830884d7235b7a9dcb711734cf1",
+      "espn_tip_utc": "2026-12-20T21:10:02Z",
+      "event_id": "401910151",
+      "evidence": "official_final_but_exact_nba_clock_missing_not_scored",
+      "nba_captured": "2026-12-21T04:46:24Z",
+      "nba_sha256": "a888c4d5ae01989595ecdf217fcfb9238eb6edb7f2587157a2017275fa577eee",
+      "nba_url": "https://www.nba.com/game/phx-vs-mem-0022600402/play-by-play",
+      "score": [
+        96,
+        105
+      ]
+    },
+    {
+      "espn_captured": "2026-12-21T04:46:22Z",
+      "espn_event_id": "401910152",
+      "espn_final_utc": "2026-12-21T01:32:09Z",
+      "espn_sha256": "bba6367e6105b1557d8585662cdb62d39b7bb183061ddc40742c9786ae7edd6e",
+      "espn_tip_utc": "2026-12-20T23:10:51Z",
+      "event_id": "401910152",
+      "evidence": "official_final_but_exact_nba_clock_missing_not_scored",
+      "nba_captured": "2026-12-21T04:46:24Z",
+      "nba_sha256": "2cd8469e2753a687eefba4fa462d2cac3946476bfdcd89abae406f34dd8dac8c",
+      "nba_url": "https://www.nba.com/game/uta-vs-cle-0022600403/play-by-play",
+      "score": [
+        119,
+        115
+      ]
+    },
+    {
+      "espn_captured": "2026-12-21T04:46:22Z",
+      "espn_event_id": "401910153",
+      "espn_final_utc": "2026-12-21T01:25:44Z",
+      "espn_sha256": "d04bc7d0213c76efcd7939a111b8042837b811783b9c12c48dd283f824c8c5f5",
+      "espn_tip_utc": "2026-12-20T23:11:16Z",
+      "event_id": "401910153",
+      "evidence": "official_final_but_exact_nba_clock_missing_not_scored",
+      "nba_captured": "2026-12-21T04:46:24Z",
+      "nba_sha256": "c3c8b76a9e83dc46a4c4e139f9d2869abed0206227f23d3889c0958856d34376",
+      "nba_url": "https://www.nba.com/game/sac-vs-mia-0022600404/play-by-play",
+      "score": [
+        119,
+        107
+      ]
+    },
+    {
+      "espn_captured": "2026-12-21T04:46:22Z",
+      "espn_event_id": "401910154",
+      "espn_final_utc": "2026-12-21T02:26:37Z",
+      "espn_sha256": "dbc9dfd0f1afcc486bf86f5540efcd85640b1f8240e04881b6a98d8f604fd9b7",
+      "espn_tip_utc": "2026-12-21T00:10:33Z",
+      "event_id": "401910154",
+      "evidence": "official_final_but_exact_nba_clock_missing_not_scored",
+      "nba_captured": "2026-12-21T04:46:23Z",
+      "nba_sha256": "33905c35c5a8af1a6366604ee51a2579aa61b3e8ca6bba12f886673daa510224",
+      "nba_url": "https://www.nba.com/game/okc-vs-atl-0022600405/play-by-play",
+      "score": [
+        110,
+        120
+      ]
+    },
+    {
+      "espn_captured": "2026-12-21T04:46:21Z",
+      "espn_event_id": "401910155",
+      "espn_final_utc": "2026-12-21T02:27:13Z",
+      "espn_sha256": "e6643a56db142678cc79644e263b71cc352f5bfe5a52818adb6d8db35a4666b2",
+      "espn_tip_utc": "2026-12-21T00:10:30Z",
+      "event_id": "401910155",
+      "evidence": "official_final_but_exact_nba_clock_missing_not_scored",
+      "nba_captured": "2026-12-21T04:46:24Z",
+      "nba_sha256": "c7d7657a5c63463445746f0454879c87992f7ab193f18397c86fc86c1d3b71b1",
+      "nba_url": "https://www.nba.com/game/sas-vs-nop-0022600406/play-by-play",
+      "score": [
+        96,
+        109
+      ]
+    },
+    {
+      "espn_captured": "2026-12-21T04:46:21Z",
+      "espn_event_id": "401910156",
+      "espn_final_utc": "2026-12-21T03:36:25Z",
+      "espn_sha256": "2bcf8cfe88b65059b4c87d0d295d7ab579a9d5f080f3a73b88f071055be97a16",
+      "espn_tip_utc": "2026-12-21T01:10:25Z",
+      "event_id": "401910156",
+      "evidence": "official_final_but_exact_nba_clock_missing_not_scored",
+      "nba_captured": "2026-12-21T04:46:24Z",
+      "nba_sha256": "1e8e5c5366fcdae194eae311fc7d72a090c0379c565a581e119474471f2d8623",
+      "nba_url": "https://www.nba.com/game/det-vs-bos-0022600407/play-by-play",
+      "score": [
+        118,
+        115
+      ]
+    },
+    {
+      "espn_captured": "2026-12-21T04:46:21Z",
+      "espn_event_id": "401910157",
+      "espn_final_utc": "2026-12-21T03:25:31Z",
+      "espn_sha256": "254f0c255071d8cad792c3e6ba1c3106cc5b6f94276a45acca77eb52c544261f",
+      "espn_tip_utc": "2026-12-21T01:09:44Z",
+      "event_id": "401910157",
+      "evidence": "official_final_but_exact_nba_clock_missing_not_scored",
+      "nba_captured": "2026-12-21T04:46:24Z",
+      "nba_sha256": "20da20490397cda35696beb3e53e4ce308326096a729ec352401384e0448bec8",
+      "nba_url": "https://www.nba.com/game/gsw-vs-mil-0022600408/play-by-play",
+      "score": [
+        101,
+        116
+      ]
+    },
+    {
+      "espn_captured": "2026-12-21T04:46:21Z",
+      "espn_event_id": "401910158",
+      "espn_sha256": "81a609b1e02436802c3b8d5e2113eaf423b4305f6b0c78febe1256920348e0c8",
+      "event_id": "401910158",
+      "evidence": "in_progress_not_scored",
+      "explicit_nba_first_action_utc": "2026-12-21T03:10:34.310Z",
+      "nba_captured": "2026-12-21T04:46:23Z",
+      "nba_sha256": "516cef1f8a874271f62a4e4e7666cfe79d772606bed287a46f29dbe4b2583a7c",
+      "nba_url": "https://www.nba.com/game/ind-vs-lac-0022600409/play-by-play",
+      "official_clock": "Q3 1:33",
+      "period": 3
+    }
+  ],
+  "new_argentina": {
+    "candidate": {
+      "brier": 0.15120200233950665,
+      "correct": 2,
+      "log_loss": 0.4915474918210572,
+      "n": 2
+    },
+    "reference": {
+      "brier": 0.11763818526941275,
+      "correct": 2,
+      "log_loss": 0.41897897272571105,
+      "n": 2
+    }
+  },
+  "prior_sha256": "26a6356bd24eba02e6f203156959a2795607fc84f2a057441891aac5bd8f1e4b",
+  "research_only": true
+}
