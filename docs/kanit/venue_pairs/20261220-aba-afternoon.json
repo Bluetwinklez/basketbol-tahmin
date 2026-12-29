@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-20",
+  "earlier_report_sha256": "48ce2d0925e1f05f623a6194b71f26ade76efadf39d864a0c3d3846e43069dc3",
+  "epoch": {
+    "candidate": {
+      "accuracy": 0.5,
+      "brier": 0.23509084220038165,
+      "correct": 14,
+      "log_loss": 0.6516239642800912,
+      "n": 28
+    },
+    "reference": {
+      "accuracy": 0.5357142857142857,
+      "brier": 0.23565617740126338,
+      "correct": 15,
+      "log_loss": 0.6521160354549268,
+      "n": 28
+    }
+  },
+  "exact_actual_tip_not_asserted": true,
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "new_rows": {
+    "candidate": {
+      "accuracy": 0.6666666666666666,
+      "brier": 0.1539551612450095,
+      "correct": 2,
+      "log_loss": 0.44673986974523444,
+      "n": 3
+    },
+    "reference": {
+      "accuracy": 0.6666666666666666,
+      "brier": 0.15259143366044428,
+      "correct": 2,
+      "log_loss": 0.4432339792786253,
+      "n": 3
+    }
+  },
+  "previously_scored": [
+    "ABA_2026_111"
+  ],
+  "research_only": true,
+  "rows": [
+    {
+      "away": "ABA_FMP",
+      "candidate_home": 0.9002049399536786,
+      "captured_utc": "2026-12-20T22:48:22Z",
+      "event_id": "ABA_2026_111",
+      "fixture_source": "https://www.aba-liga.com/match/111/26/1/Overview/q1/1/home/crvena-zvezda-meridianbet-fmp-mrbit/",
+      "home": "ABA_CZV",
+      "league": "ABA",
+      "prior_same_league": 53,
+      "quarters_home_away": [
+        [
+          25,
+          21
+        ],
+        [
+          29,
+          15
+        ],
+        [
+          26,
+          14
+        ],
+        [
+          17,
+          27
+        ]
+      ],
+      "reference_frozen_at": "2026-12-13T19:41:10.998411+00:00",
+      "reference_home": 0.8991635468857512,
+      "reference_sha256": "019e504ed32bf9f20688c0c29a7036aff55cc62de72a013bf5f1a7cfb4a70e7c",
+      "scheduled_tip_utc": "2026-12-20T12:00:00+00:00",
+      "score": [
+        97,
+        77
+      ],
+      "source_sha256": "20f860a4e2ac89b1cdaeabd0a73735c7d4f38a37c2bb1e52ec1e5a76cc0c7ba5"
+    },
+    {
+      "away": "ABA_PAR",
+      "candidate_home": 0.11811885573698971,
+      "captured_utc": "2026-12-20T22:48:22Z",
+      "event_id": "ABA_2026_116",
+      "fixture_source": "https://www.aba-liga.com/match/116/26/1/Overview/q1/1/home/mega-superbet-partizan-mozzart-bet/",
+      "home": "ABA_MEG",
+      "league": "ABA",
+      "prior_same_league": 53,
+      "quarters_home_away": [
+        [
+          17,
+          22
+        ],
+        [
+          18,
+          31
+        ],
+        [
+          22,
+          17
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "reference_frozen_at": "2026-12-13T19:41:11.915368+00:00",
+      "reference_home": 0.11692218703083994,
+      "reference_sha256": "ea4ad5a6e53840662f16dc2dbb560babc280d1c16592eec4a175987e97044aa0",
+      "scheduled_tip_utc": "2026-12-20T18:30:00+00:00",
+      "score": [
+        79,
+        94
+      ],
+      "source_sha256": "6e78d2035160abb6a6e3164ff3277342fa57ae6090476749f0ea12cad922fff6"
+    },
+    {
+      "away": "ABA_DUB",
+      "candidate_home": 0.14196299443654456,
+      "captured_utc": "2026-12-20T22:48:22Z",
+      "event_id": "ABA_2026_117",
+      "fixture_source": "https://www.aba-liga.com/match/117/26/1/Overview/q1/1/home/bc-vienna-dubai-basketball/",
+      "home": "ABA_VIE",
+      "league": "ABA",
+      "prior_same_league": 53,
+      "quarters_home_away": [
+        [
+          20,
+          22
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          26,
+          17
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "reference_frozen_at": "2026-12-13T19:41:11.606871+00:00",
+      "reference_home": 0.14056326274755207,
+      "reference_sha256": "3e214bd905fb42aa72a5f2bee908c49dc1bae8829162e755c85f4ac62e39ff66",
+      "scheduled_tip_utc": "2026-12-20T17:00:00+00:00",
+      "score": [
+        67,
+        77
+      ],
+      "source_sha256": "23a7d7599a84988c8e9521e282baf7c604d3b3bbf4c6ffb9befc5d60c396bc04"
+    },
+    {
+      "away": "ABA_CLU",
+      "candidate_home": 0.6540335831324124,
+      "captured_utc": "2026-12-20T22:48:21Z",
+      "event_id": "ABA_2026_118",
+      "fixture_source": "https://www.aba-liga.com/match/118/26/1/Overview/q1/1/home/zadar-u-bt-cluj-napoca/",
+      "home": "ABA_ZAD",
+      "league": "ABA",
+      "prior_same_league": 53,
+      "quarters_home_away": [
+        [
+          20,
+          29
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          22,
+          20
+        ],
+        [
+          20,
+          24
+        ]
+      ],
+      "reference_frozen_at": "2026-12-13T19:41:11.302416+00:00",
+      "reference_home": 0.6514180472837859,
+      "reference_sha256": "87c161d933ad2b2689b3acb53dd38e6a09990dffb1443b490a4578bbd77e6aac",
+      "scheduled_tip_utc": "2026-12-20T16:00:00+00:00",
+      "score": [
+        79,
+        87
+      ],
+      "source_sha256": "f30ede4b82616b91d4508e84256237805e4c22036d1d7ce472d04f9f6b96b9e2"
+    }
+  ]
+}
