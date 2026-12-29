@@ -1,0 +1,56 @@
+{
+  "base": "1eddae557870657467c9aaa2001a376d57188d63",
+  "fixtures": [
+    {
+      "capture_lead_seconds": 39277,
+      "captured_at_utc": "2026-12-22T07:50:23+00:00",
+      "espn_id": "401885363",
+      "event_id": "PT1_c0f29609b2bea724601355cd",
+      "provider_clubs": {
+        "away": "21607",
+        "home": "2994"
+      },
+      "reference_frozen_at_utc": "2026-12-16T02:31:30.954716+00:00",
+      "scheduled_tip_utc": "2026-12-22T18:45:00+00:00",
+      "source_sha256": "392bbe790bad9bd943c0a4f18e8bb46ee854ce2b20d28c0445b2684644bc5df9",
+      "starter_counts": {
+        "away": 0,
+        "home": 0
+      },
+      "t_minus_30_proven": false,
+      "two_complete_xi": false
+    },
+    {
+      "capture_lead_seconds": 46477,
+      "captured_at_utc": "2026-12-22T07:50:23+00:00",
+      "espn_id": "401885358",
+      "event_id": "PT1_7930b1b975f15e91485e220c",
+      "provider_clubs": {
+        "away": "12216",
+        "home": "2250"
+      },
+      "reference_frozen_at_utc": "2026-12-16T02:31:30.941054+00:00",
+      "scheduled_tip_utc": "2026-12-22T20:45:00+00:00",
+      "source_sha256": "1423c94c4ff60788852a86eb15b2c6b93e178ac75d7454341299c287fe888805",
+      "starter_counts": {
+        "away": 0,
+        "home": 0
+      },
+      "t_minus_30_proven": false,
+      "two_complete_xi": false
+    }
+  ],
+  "ledger_sha256": "6e4bd1c2b2da70e7f2b8fcb4ceabba162c6de5e59f904aac05c0c220ce59d90e",
+  "model_only_after_later_freeze": true,
+  "published": {
+    "basketball": {
+      "accuracy": 0.6747159090909091,
+      "n": 704
+    },
+    "football": {
+      "accuracy": 0.5089108910891089,
+      "n": 505
+    }
+  },
+  "status": "source_readiness_only"
+}
