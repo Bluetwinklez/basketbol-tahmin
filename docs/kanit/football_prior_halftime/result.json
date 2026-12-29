@@ -1,0 +1,1673 @@
+{
+  "spec": "football_prior_halftime_v1",
+  "source_commit": "d2e7f3a19cc33c927bc094a6206e6251475cfa20",
+  "audit": {
+    "EN1_2022-23.json": {
+      "exact": 380,
+      "halftime": 357
+    },
+    "EN1_2023-24.json": {
+      "exact": 380,
+      "halftime": 369
+    },
+    "EN1_2024-25.json": {
+      "exact": 380,
+      "halftime": 364
+    },
+    "EN1_2025-26.json": {
+      "exact": 380,
+      "halftime": 353
+    },
+    "EN2_2022-23.json": {
+      "exact": 557,
+      "halftime": 508
+    },
+    "EN2_2023-24.json": {
+      "exact": 557,
+      "halftime": 520
+    },
+    "EN2_2024-25.json": {
+      "exact": 557,
+      "halftime": 513
+    },
+    "EN2_2025-26.json": {
+      "exact": 557,
+      "halftime": 520
+    }
+  },
+  "train_games_eligible": 908,
+  "train_games_total": 937,
+  "all": {
+    "raw": {
+      "all": {
+        "games": 1874,
+        "accuracy": 0.47225186766275346,
+        "log_loss": 1.0409129102114922,
+        "brier": 0.6264563238497242
+      },
+      "selected": {
+        "games": 1874,
+        "accuracy": 0.47225186766275346,
+        "log_loss": 1.0409129102114922,
+        "brier": 0.6264563238497242
+      },
+      "coverage": 1.0,
+      "confusion_actual_by_predicted": [
+        [
+          675,
+          0,
+          127
+        ],
+        [
+          384,
+          0,
+          118
+        ],
+        [
+          360,
+          0,
+          210
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "games": 359,
+          "mean_confidence": 0.3829427100071104,
+          "accuracy": 0.415041782729805
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "games": 956,
+          "mean_confidence": 0.44612295904929344,
+          "accuracy": 0.42782426778242677
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "games": 418,
+          "mean_confidence": 0.5418592670332195,
+          "accuracy": 0.5741626794258373
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "games": 118,
+          "mean_confidence": 0.6363540188008453,
+          "accuracy": 0.5847457627118644
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "games": 23,
+          "mean_confidence": 0.72254843602395,
+          "accuracy": 0.782608695652174
+        }
+      ],
+      "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+    },
+    "control": {
+      "all": {
+        "games": 1874,
+        "accuracy": 0.4599786552828175,
+        "log_loss": 1.0433113106225973,
+        "brier": 0.6283320104659247
+      },
+      "selected": {
+        "games": 1874,
+        "accuracy": 0.4599786552828175,
+        "log_loss": 1.0433113106225973,
+        "brier": 0.6283320104659247
+      },
+      "coverage": 1.0,
+      "confusion_actual_by_predicted": [
+        [
+          642,
+          0,
+          160
+        ],
+        [
+          366,
+          0,
+          136
+        ],
+        [
+          350,
+          0,
+          220
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "games": 276,
+          "mean_confidence": 0.384350572459378,
+          "accuracy": 0.34057971014492755
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "games": 858,
+          "mean_confidence": 0.4476675981620274,
+          "accuracy": 0.4114219114219114
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "games": 490,
+          "mean_confidence": 0.5452286480766605,
+          "accuracy": 0.5285714285714286
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "games": 192,
+          "mean_confidence": 0.6416452574763186,
+          "accuracy": 0.6041666666666666
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "games": 56,
+          "mean_confidence": 0.7368732007596966,
+          "accuracy": 0.6785714285714286
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "games": 2,
+          "mean_confidence": 0.8221511272867242,
+          "accuracy": 1.0
+        }
+      ],
+      "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+    },
+    "halftime": {
+      "all": {
+        "games": 1874,
+        "accuracy": 0.4626467449306297,
+        "log_loss": 1.0476584842245236,
+        "brier": 0.6308483554683734
+      },
+      "selected": {
+        "games": 1874,
+        "accuracy": 0.4626467449306297,
+        "log_loss": 1.0476584842245236,
+        "brier": 0.6308483554683734
+      },
+      "coverage": 1.0,
+      "confusion_actual_by_predicted": [
+        [
+          643,
+          0,
+          159
+        ],
+        [
+          363,
+          0,
+          139
+        ],
+        [
+          346,
+          0,
+          224
+        ]
+      ],
+      "confidence_bins": [
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "games": 271,
+          "mean_confidence": 0.38117598806525094,
+          "accuracy": 0.41697416974169743
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "games": 808,
+          "mean_confidence": 0.4470561953988336,
+          "accuracy": 0.38613861386138615
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "games": 523,
+          "mean_confidence": 0.5428680502108569,
+          "accuracy": 0.5258126195028681
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "games": 207,
+          "mean_confidence": 0.6389909585439738,
+          "accuracy": 0.5990338164251208
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "games": 62,
+          "mean_confidence": 0.7344146357278375,
+          "accuracy": 0.6612903225806451
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "games": 3,
+          "mean_confidence": 0.8202907936448334,
+          "accuracy": 0.6666666666666666
+        }
+      ],
+      "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+    },
+    "control_vs_halftime": {
+      "games": 1874,
+      "day_blocks": 348,
+      "changes": {
+        "accuracy": {
+          "delta": 0.0026680896478121665,
+          "day_block_95_interval": [
+            -0.006652254249815226,
+            0.011964328254175528
+          ]
+        },
+        "log_loss": {
+          "delta": 0.004347173601928676,
+          "day_block_95_interval": [
+            0.0010411745542728027,
+            0.007888204177069131
+          ]
+        },
+        "brier": {
+          "delta": 0.0025163450024489414,
+          "day_block_95_interval": [
+            0.0004280915137027136,
+            0.004740728620129105
+          ]
+        }
+      },
+      "equal_coverage": [
+        {
+          "variant": "control",
+          "requested_coverage": 0.25,
+          "coverage": 0.2502668089647812,
+          "games": 469,
+          "accuracy": 0.5970149253731343,
+          "log_loss": 0.939149708054611,
+          "brier": 0.5567574765601133
+        },
+        {
+          "variant": "control",
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "games": 937,
+          "accuracy": 0.5346851654215582,
+          "log_loss": 1.0008624995202053,
+          "brier": 0.5983917125348556
+        },
+        {
+          "variant": "control",
+          "requested_coverage": 0.75,
+          "coverage": 0.7502668089647813,
+          "games": 1406,
+          "accuracy": 0.49359886201991465,
+          "log_loss": 1.0304388737976138,
+          "brier": 0.6189513514238032
+        },
+        {
+          "variant": "control",
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "games": 1874,
+          "accuracy": 0.4599786552828175,
+          "log_loss": 1.043311310622596,
+          "brier": 0.6283320104659261
+        },
+        {
+          "variant": "halftime",
+          "requested_coverage": 0.25,
+          "coverage": 0.2502668089647812,
+          "games": 469,
+          "accuracy": 0.5906183368869936,
+          "log_loss": 0.9532379271069709,
+          "brier": 0.5646921337071338
+        },
+        {
+          "variant": "halftime",
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "games": 937,
+          "accuracy": 0.5325506937033084,
+          "log_loss": 1.0083036610266722,
+          "brier": 0.6024468155714796
+        },
+        {
+          "variant": "halftime",
+          "requested_coverage": 0.75,
+          "coverage": 0.7502668089647813,
+          "games": 1406,
+          "accuracy": 0.4864864864864865,
+          "log_loss": 1.0375116277263101,
+          "brier": 0.6231257526252768
+        },
+        {
+          "variant": "halftime",
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "games": 1874,
+          "accuracy": 0.4626467449306297,
+          "log_loss": 1.047658484224524,
+          "brier": 0.6308483554683751
+        }
+      ],
+      "replicates": 1000,
+      "seed": 20261025,
+      "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+    },
+    "eligible": 1831
+  },
+  "by_league": {
+    "EN1": {
+      "raw": {
+        "all": {
+          "games": 760,
+          "accuracy": 0.5052631578947369,
+          "log_loss": 1.021453805964656,
+          "brier": 0.611708433987028
+        },
+        "selected": {
+          "games": 760,
+          "accuracy": 0.5052631578947369,
+          "log_loss": 1.021453805964656,
+          "brier": 0.611708433987028
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            263,
+            0,
+            54
+          ],
+          [
+            136,
+            0,
+            61
+          ],
+          [
+            125,
+            0,
+            121
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 109,
+            "mean_confidence": 0.3855786541427922,
+            "accuracy": 0.3944954128440367
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 379,
+            "mean_confidence": 0.44674329623765124,
+            "accuracy": 0.45910290237467016
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 188,
+            "mean_confidence": 0.5434083937065223,
+            "accuracy": 0.6170212765957447
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 71,
+            "mean_confidence": 0.6366568147580148,
+            "accuracy": 0.5492957746478874
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 13,
+            "mean_confidence": 0.7236593249139489,
+            "accuracy": 0.9230769230769231
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "control": {
+        "all": {
+          "games": 760,
+          "accuracy": 0.48947368421052634,
+          "log_loss": 1.0212153252619847,
+          "brier": 0.612592473001001
+        },
+        "selected": {
+          "games": 760,
+          "accuracy": 0.48947368421052634,
+          "log_loss": 1.0212153252619847,
+          "brier": 0.612592473001001
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            247,
+            0,
+            70
+          ],
+          [
+            132,
+            0,
+            65
+          ],
+          [
+            121,
+            0,
+            125
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 94,
+            "mean_confidence": 0.38387675594096304,
+            "accuracy": 0.3829787234042553
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 334,
+            "mean_confidence": 0.44734000634430277,
+            "accuracy": 0.41317365269461076
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 206,
+            "mean_confidence": 0.5487074415919379,
+            "accuracy": 0.5825242718446602
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 91,
+            "mean_confidence": 0.6410781188294602,
+            "accuracy": 0.5934065934065934
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 35,
+            "mean_confidence": 0.7367631042009618,
+            "accuracy": 0.6857142857142857
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "halftime": {
+        "all": {
+          "games": 760,
+          "accuracy": 0.4776315789473684,
+          "log_loss": 1.0278221209082543,
+          "brier": 0.6165954161404327
+        },
+        "selected": {
+          "games": 760,
+          "accuracy": 0.4776315789473684,
+          "log_loss": 1.0278221209082543,
+          "brier": 0.6165954161404327
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            240,
+            0,
+            77
+          ],
+          [
+            127,
+            0,
+            70
+          ],
+          [
+            123,
+            0,
+            123
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 90,
+            "mean_confidence": 0.381220060071957,
+            "accuracy": 0.43333333333333335
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 315,
+            "mean_confidence": 0.44571927698688024,
+            "accuracy": 0.3619047619047619
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 217,
+            "mean_confidence": 0.5436547329559882,
+            "accuracy": 0.5714285714285714
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 98,
+            "mean_confidence": 0.6372895557097875,
+            "accuracy": 0.6020408163265306
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 40,
+            "mean_confidence": 0.733310219372199,
+            "accuracy": 0.675
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "control_vs_halftime": {
+        "games": 760,
+        "day_blocks": 223,
+        "changes": {
+          "accuracy": {
+            "delta": -0.011842105263157895,
+            "day_block_95_interval": [
+              -0.026952271420356527,
+              0.002695691343660297
+            ]
+          },
+          "log_loss": {
+            "delta": 0.006606795646270531,
+            "day_block_95_interval": [
+              0.0014225288549610535,
+              0.011882850463004056
+            ]
+          },
+          "brier": {
+            "delta": 0.00400294313943137,
+            "day_block_95_interval": [
+              0.0004911161520110835,
+              0.007377742451006438
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "control",
+            "requested_coverage": 0.25,
+            "coverage": 0.25,
+            "games": 190,
+            "accuracy": 0.631578947368421,
+            "log_loss": 0.8979809546010413,
+            "brier": 0.5277615036468969
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.5,
+            "coverage": 0.5,
+            "games": 380,
+            "accuracy": 0.5815789473684211,
+            "log_loss": 0.9618432501843422,
+            "brier": 0.5700553261345589
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.75,
+            "coverage": 0.75,
+            "games": 570,
+            "accuracy": 0.531578947368421,
+            "log_loss": 1.0021620554868502,
+            "brier": 0.5984821105073324
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 760,
+            "accuracy": 0.48947368421052634,
+            "log_loss": 1.021215325261985,
+            "brier": 0.6125924730010013
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.25,
+            "coverage": 0.25,
+            "games": 190,
+            "accuracy": 0.6105263157894737,
+            "log_loss": 0.926476064740112,
+            "brier": 0.545733215152147
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.5,
+            "coverage": 0.5,
+            "games": 380,
+            "accuracy": 0.5710526315789474,
+            "log_loss": 0.9726088770875434,
+            "brier": 0.5762693985008602
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.75,
+            "coverage": 0.75,
+            "games": 570,
+            "accuracy": 0.5175438596491229,
+            "log_loss": 1.0124290515935475,
+            "brier": 0.6045883603357083
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 760,
+            "accuracy": 0.4776315789473684,
+            "log_loss": 1.027822120908254,
+            "brier": 0.6165954161404331
+          }
+        ],
+        "replicates": 1000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      },
+      "eligible": 748
+    },
+    "EN2": {
+      "raw": {
+        "all": {
+          "games": 1114,
+          "accuracy": 0.4497307001795332,
+          "log_loss": 1.0541884211877903,
+          "brier": 0.6365177208835208
+        },
+        "selected": {
+          "games": 1114,
+          "accuracy": 0.4497307001795332,
+          "log_loss": 1.0541884211877903,
+          "brier": 0.6365177208835208
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            412,
+            0,
+            73
+          ],
+          [
+            248,
+            0,
+            57
+          ],
+          [
+            235,
+            0,
+            89
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 250,
+            "mean_confidence": 0.38179343836395324,
+            "accuracy": 0.424
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 577,
+            "mean_confidence": 0.4457154932011346,
+            "accuracy": 0.4072790294627383
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 230,
+            "mean_confidence": 0.5405930243611285,
+            "accuracy": 0.5391304347826087
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 47,
+            "mean_confidence": 0.6358966036315045,
+            "accuracy": 0.6382978723404256
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 10,
+            "mean_confidence": 0.7211042804669517,
+            "accuracy": 0.6
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "control": {
+        "all": {
+          "games": 1114,
+          "accuracy": 0.4398563734290844,
+          "log_loss": 1.058385771012239,
+          "brier": 0.6390699354868798
+        },
+        "selected": {
+          "games": 1114,
+          "accuracy": 0.4398563734290844,
+          "log_loss": 1.058385771012239,
+          "brier": 0.6390699354868798
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            395,
+            0,
+            90
+          ],
+          [
+            234,
+            0,
+            71
+          ],
+          [
+            229,
+            0,
+            95
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 182,
+            "mean_confidence": 0.384595290880977,
+            "accuracy": 0.31868131868131866
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 524,
+            "mean_confidence": 0.4478764066870655,
+            "accuracy": 0.41030534351145037
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 284,
+            "mean_confidence": 0.5427052978507904,
+            "accuracy": 0.4894366197183099
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 101,
+            "mean_confidence": 0.642156243781904,
+            "accuracy": 0.6138613861386139
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 21,
+            "mean_confidence": 0.7370566950242546,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "games": 2,
+            "mean_confidence": 0.8221511272867242,
+            "accuracy": 1.0
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "halftime": {
+        "all": {
+          "games": 1114,
+          "accuracy": 0.4524236983842011,
+          "log_loss": 1.0611913712266472,
+          "brier": 0.6405720842737941
+        },
+        "selected": {
+          "games": 1114,
+          "accuracy": 0.4524236983842011,
+          "log_loss": 1.0611913712266472,
+          "brier": 0.6405720842737941
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            403,
+            0,
+            82
+          ],
+          [
+            236,
+            0,
+            69
+          ],
+          [
+            223,
+            0,
+            101
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 181,
+            "mean_confidence": 0.3811540738077728,
+            "accuracy": 0.4088397790055249
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 493,
+            "mean_confidence": 0.4479104130454164,
+            "accuracy": 0.40162271805273836
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 306,
+            "mean_confidence": 0.5423101738850611,
+            "accuracy": 0.4934640522875817
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 109,
+            "mean_confidence": 0.6405206601747103,
+            "accuracy": 0.5963302752293578
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 22,
+            "mean_confidence": 0.7364226654653622,
+            "accuracy": 0.6363636363636364
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "games": 3,
+            "mean_confidence": 0.8202907936448334,
+            "accuracy": 0.6666666666666666
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "control_vs_halftime": {
+        "games": 1114,
+        "day_blocks": 252,
+        "changes": {
+          "accuracy": {
+            "delta": 0.012567324955116697,
+            "day_block_95_interval": [
+              0.0008118234804329737,
+              0.025641573994867408
+            ]
+          },
+          "log_loss": {
+            "delta": 0.002805600214406407,
+            "day_block_95_interval": [
+              -0.002082445214830382,
+              0.0076845295894517355
+            ]
+          },
+          "brier": {
+            "delta": 0.0015021487869133524,
+            "day_block_95_interval": [
+              -0.0016377313092199872,
+              0.004507347761964324
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "control",
+            "requested_coverage": 0.25,
+            "coverage": 0.2504488330341113,
+            "games": 279,
+            "accuracy": 0.5770609318996416,
+            "log_loss": 0.9654982830187437,
+            "brier": 0.5750744921649826
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.5,
+            "coverage": 0.5,
+            "games": 557,
+            "accuracy": 0.5026929982046678,
+            "log_loss": 1.0271933496479753,
+            "brier": 0.6175940745197211
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.75,
+            "coverage": 0.7504488330341114,
+            "games": 836,
+            "accuracy": 0.4688995215311005,
+            "log_loss": 1.0503752514759153,
+            "brier": 0.6332401369068132
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 1114,
+            "accuracy": 0.4398563734290844,
+            "log_loss": 1.0583857710122402,
+            "brier": 0.63906993548688
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.25,
+            "coverage": 0.2504488330341113,
+            "games": 279,
+            "accuracy": 0.5698924731182796,
+            "log_loss": 0.9767328506033072,
+            "brier": 0.5819896367462564
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.5,
+            "coverage": 0.5,
+            "games": 557,
+            "accuracy": 0.5008976660682226,
+            "log_loss": 1.0376099593068477,
+            "brier": 0.6234632840629507
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.75,
+            "coverage": 0.7504488330341114,
+            "games": 836,
+            "accuracy": 0.4677033492822967,
+            "log_loss": 1.0548627486341515,
+            "brier": 0.6357518450801207
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 1114,
+            "accuracy": 0.4524236983842011,
+            "log_loss": 1.0611913712266456,
+            "brier": 0.6405720842737935
+          }
+        ],
+        "replicates": 1000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      },
+      "eligible": 1083
+    }
+  },
+  "by_season": {
+    "2024-25": {
+      "raw": {
+        "all": {
+          "games": 937,
+          "accuracy": 0.4951974386339381,
+          "log_loss": 1.0242785454685979,
+          "brier": 0.6147567442690292
+        },
+        "selected": {
+          "games": 937,
+          "accuracy": 0.4951974386339381,
+          "log_loss": 1.0242785454685979,
+          "brier": 0.6147567442690292
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            350,
+            0,
+            59
+          ],
+          [
+            188,
+            0,
+            61
+          ],
+          [
+            165,
+            0,
+            114
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 164,
+            "mean_confidence": 0.383435661141307,
+            "accuracy": 0.42073170731707316
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 441,
+            "mean_confidence": 0.44682757065762946,
+            "accuracy": 0.4308390022675737
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 232,
+            "mean_confidence": 0.5419437314398405,
+            "accuracy": 0.603448275862069
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 81,
+            "mean_confidence": 0.6397094118684924,
+            "accuracy": 0.6172839506172839
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 19,
+            "mean_confidence": 0.7234883513843852,
+            "accuracy": 0.7894736842105263
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "control": {
+        "all": {
+          "games": 937,
+          "accuracy": 0.4781216648879402,
+          "log_loss": 1.0273974455050108,
+          "brier": 0.6167566037012575
+        },
+        "selected": {
+          "games": 937,
+          "accuracy": 0.4781216648879402,
+          "log_loss": 1.0273974455050108,
+          "brier": 0.6167566037012575
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            331,
+            0,
+            78
+          ],
+          [
+            182,
+            0,
+            67
+          ],
+          [
+            162,
+            0,
+            117
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 125,
+            "mean_confidence": 0.3832634051665357,
+            "accuracy": 0.336
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 395,
+            "mean_confidence": 0.44747253209465143,
+            "accuracy": 0.4151898734177215
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 275,
+            "mean_confidence": 0.547064079817573,
+            "accuracy": 0.5345454545454545
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 96,
+            "mean_confidence": 0.6472501470172477,
+            "accuracy": 0.65625
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 44,
+            "mean_confidence": 0.7392588756877423,
+            "accuracy": 0.6818181818181818
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "games": 2,
+            "mean_confidence": 0.8221511272867242,
+            "accuracy": 1.0
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "halftime": {
+        "all": {
+          "games": 937,
+          "accuracy": 0.47705442902881534,
+          "log_loss": 1.0334961491725945,
+          "brier": 0.6207060723909036
+        },
+        "selected": {
+          "games": 937,
+          "accuracy": 0.47705442902881534,
+          "log_loss": 1.0334961491725945,
+          "brier": 0.6207060723909036
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            328,
+            0,
+            81
+          ],
+          [
+            180,
+            0,
+            69
+          ],
+          [
+            160,
+            0,
+            119
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 127,
+            "mean_confidence": 0.3804412609568117,
+            "accuracy": 0.3937007874015748
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 372,
+            "mean_confidence": 0.4469860573304239,
+            "accuracy": 0.3924731182795699
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 274,
+            "mean_confidence": 0.5441291998909846,
+            "accuracy": 0.5364963503649635
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 114,
+            "mean_confidence": 0.6404346849523189,
+            "accuracy": 0.6140350877192983
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 47,
+            "mean_confidence": 0.7361016577116197,
+            "accuracy": 0.6808510638297872
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "games": 3,
+            "mean_confidence": 0.8202907936448334,
+            "accuracy": 0.6666666666666666
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "control_vs_halftime": {
+        "games": 937,
+        "day_blocks": 173,
+        "changes": {
+          "accuracy": {
+            "delta": -0.0010672358591248667,
+            "day_block_95_interval": [
+              -0.012513612600718163,
+              0.011754734885345446
+            ]
+          },
+          "log_loss": {
+            "delta": 0.006098703667584339,
+            "day_block_95_interval": [
+              0.0015544374530689594,
+              0.010953863792296658
+            ]
+          },
+          "brier": {
+            "delta": 0.003949468689646962,
+            "day_block_95_interval": [
+              0.0010434935610599304,
+              0.00715763648373868
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "control",
+            "requested_coverage": 0.25,
+            "coverage": 0.2508004268943437,
+            "games": 235,
+            "accuracy": 0.6212765957446809,
+            "log_loss": 0.9056169803204958,
+            "brier": 0.5333180791163048
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.5,
+            "coverage": 0.5005336179295624,
+            "games": 469,
+            "accuracy": 0.5714285714285714,
+            "log_loss": 0.9677321514215621,
+            "brier": 0.5747462560763786
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.75,
+            "coverage": 0.7502668089647813,
+            "games": 703,
+            "accuracy": 0.5263157894736842,
+            "log_loss": 1.0042611808702784,
+            "brier": 0.6003602915979352
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 937,
+            "accuracy": 0.4781216648879402,
+            "log_loss": 1.0273974455050094,
+            "brier": 0.6167566037012571
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.25,
+            "coverage": 0.2508004268943437,
+            "games": 235,
+            "accuracy": 0.6,
+            "log_loss": 0.9368841170670472,
+            "brier": 0.5536705771694442
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.5,
+            "coverage": 0.5005336179295624,
+            "games": 469,
+            "accuracy": 0.5628997867803838,
+            "log_loss": 0.9798523384918043,
+            "brier": 0.5824392645036508
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.75,
+            "coverage": 0.7502668089647813,
+            "games": 703,
+            "accuracy": 0.5163584637268848,
+            "log_loss": 1.0137381885970131,
+            "brier": 0.6064193148077832
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 937,
+            "accuracy": 0.47705442902881534,
+            "log_loss": 1.033496149172594,
+            "brier": 0.6207060723909051
+          }
+        ],
+        "replicates": 1000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      },
+      "eligible": 910
+    },
+    "2025-26": {
+      "raw": {
+        "all": {
+          "games": 937,
+          "accuracy": 0.44930629669156885,
+          "log_loss": 1.0575472749543873,
+          "brier": 0.6381559034304193
+        },
+        "selected": {
+          "games": 937,
+          "accuracy": 0.44930629669156885,
+          "log_loss": 1.0575472749543873,
+          "brier": 0.6381559034304193
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            325,
+            0,
+            68
+          ],
+          [
+            196,
+            0,
+            57
+          ],
+          [
+            195,
+            0,
+            96
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 195,
+            "mean_confidence": 0.3825281254634784,
+            "accuracy": 0.41025641025641024
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 515,
+            "mean_confidence": 0.445519592604097,
+            "accuracy": 0.42524271844660194
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 186,
+            "mean_confidence": 0.5417539135797997,
+            "accuracy": 0.5376344086021505
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 37,
+            "mean_confidence": 0.6290084285716722,
+            "accuracy": 0.5135135135135135
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 4,
+            "mean_confidence": 0.718083838061884,
+            "accuracy": 0.75
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "control": {
+        "all": {
+          "games": 937,
+          "accuracy": 0.4418356456776948,
+          "log_loss": 1.059225175740178,
+          "brier": 0.6399074172305949
+        },
+        "selected": {
+          "games": 937,
+          "accuracy": 0.4418356456776948,
+          "log_loss": 1.059225175740178,
+          "brier": 0.6399074172305949
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            311,
+            0,
+            82
+          ],
+          [
+            184,
+            0,
+            69
+          ],
+          [
+            188,
+            0,
+            103
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 151,
+            "mean_confidence": 0.38525054538391634,
+            "accuracy": 0.3443708609271523
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 463,
+            "mean_confidence": 0.4478340152173481,
+            "accuracy": 0.408207343412527
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 215,
+            "mean_confidence": 0.5428810028266561,
+            "accuracy": 0.5209302325581395
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 96,
+            "mean_confidence": 0.6360403679353895,
+            "accuracy": 0.5520833333333334
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 12,
+            "mean_confidence": 0.7281257260235289,
+            "accuracy": 0.6666666666666666
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "halftime": {
+        "all": {
+          "games": 937,
+          "accuracy": 0.44823906083244397,
+          "log_loss": 1.0618208192764522,
+          "brier": 0.6409906385458457
+        },
+        "selected": {
+          "games": 937,
+          "accuracy": 0.44823906083244397,
+          "log_loss": 1.0618208192764522,
+          "brier": 0.6409906385458457
+        },
+        "coverage": 1.0,
+        "confusion_actual_by_predicted": [
+          [
+            315,
+            0,
+            78
+          ],
+          [
+            183,
+            0,
+            70
+          ],
+          [
+            186,
+            0,
+            105
+          ]
+        ],
+        "confidence_bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "games": 144,
+            "mean_confidence": 0.3818239765567215,
+            "accuracy": 0.4375
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "games": 436,
+            "mean_confidence": 0.44711603797096305,
+            "accuracy": 0.38073394495412843
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "games": 249,
+            "mean_confidence": 0.5414802790769009,
+            "accuracy": 0.5140562248995983
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "games": 93,
+            "mean_confidence": 0.6372212293982604,
+            "accuracy": 0.5806451612903226
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "games": 15,
+            "mean_confidence": 0.7291286335119866,
+            "accuracy": 0.6
+          }
+        ],
+        "brier_convention": "Sum over classes; binary value is twice the one-probability binary Brier."
+      },
+      "control_vs_halftime": {
+        "games": 937,
+        "day_blocks": 175,
+        "changes": {
+          "accuracy": {
+            "delta": 0.0064034151547491995,
+            "day_block_95_interval": [
+              -0.008101851851851851,
+              0.021162089686625297
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0025956435362730146,
+            "day_block_95_interval": [
+              -0.0027261654707987698,
+              0.007721634996428802
+            ]
+          },
+          "brier": {
+            "delta": 0.0010832213152509207,
+            "day_block_95_interval": [
+              -0.0023919596694562087,
+              0.004290238255149819
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "control",
+            "requested_coverage": 0.25,
+            "coverage": 0.2508004268943437,
+            "games": 235,
+            "accuracy": 0.5702127659574469,
+            "log_loss": 0.9762353717299623,
+            "brier": 0.5823072324372065
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.5,
+            "coverage": 0.5005336179295624,
+            "games": 469,
+            "accuracy": 0.488272921108742,
+            "log_loss": 1.039658748373079,
+            "brier": 0.6259722197864667
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.75,
+            "coverage": 0.7502668089647813,
+            "games": 703,
+            "accuracy": 0.46372688477951635,
+            "log_loss": 1.0566595785521813,
+            "brier": 0.6374931355444335
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 937,
+            "accuracy": 0.4418356456776948,
+            "log_loss": 1.059225175740181,
+            "brier": 0.6399074172305954
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.25,
+            "coverage": 0.2508004268943437,
+            "games": 235,
+            "accuracy": 0.5787234042553191,
+            "log_loss": 0.9750977872579475,
+            "brier": 0.5788978593147484
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.5,
+            "coverage": 0.5005336179295624,
+            "games": 469,
+            "accuracy": 0.4989339019189765,
+            "log_loss": 1.0418170028811813,
+            "brier": 0.625454803804263
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 0.75,
+            "coverage": 0.7502668089647813,
+            "games": 703,
+            "accuracy": 0.4594594594594595,
+            "log_loss": 1.0594841527702605,
+            "brier": 0.6386934598334281
+          },
+          {
+            "variant": "halftime",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 937,
+            "accuracy": 0.44823906083244397,
+            "log_loss": 1.0618208192764536,
+            "brier": 0.6409906385458453
+          }
+        ],
+        "replicates": 1000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      },
+      "eligible": 921
+    }
+  },
+  "row_sha256": "0b32cd2f66fc2960f166a29c52e0eabf96d0f473ceb344c4a3e2f5c29dac06e6",
+  "production_changed": false
+}
