@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 28 Dec 2026 20:14 (Istanbul). 205 upcoming frozen forecasts checked, 68 picks.
+Generated 29 Dec 2026 18:27 (Istanbul). 203 upcoming frozen forecasts checked, 74 picks.
 
-By probability band: 75%–80%: 43, 80%–90%: 22, 90%–100%: 3.
+By probability band: 75%–80%: 46, 80%–90%: 24, 90%–100%: 4.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -26,7 +26,6 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Mon 28 Dec 23:45 | PT1 | FC Porto – CD Nacional | Double chance: 1X ★ | 88.9% | 88.2% [82.6%, 92.2%] | 178 |
 | Tue 29 Dec 22:00 | E | Hapoel IBI Tel Aviv – Maccabi Rapyd Tel Aviv | Winner: Hapoel IBI Tel Aviv | 80.4% | 79.0% [68.9%, 86.5%] | 81 |
 | Tue 29 Dec 22:45 | EN2 | Middlesbrough FC – Bolton Wanderers FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
 | Tue 29 Dec 22:45 | EN2 | Norwich City FC – Charlton Athletic FC | Double chance: 1X | 80.9% | 78.5% [71.9%, 83.8%] | 181 |
@@ -47,7 +46,10 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Sun 03 Jan 14:30 | IT1 | FC Internazionale Milano – US Sassuolo Calcio | Double chance: 1X ★ | 87.9% | 81.7% [75.5%, 86.6%] | 186 |
 | Sun 03 Jan 15:30 | TR_BSL | Anadolu Efes – Karşıyaka | Winner: Anadolu Efes | 84.5% | 84.8% [77.0%, 90.3%] | 112 |
 | Sun 03 Jan 17:00 | ABA | SC Derby – Partizan Mozzart Bet | Winner: Partizan Mozzart Bet ★ | 85.7% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 03 Jan 17:00 | IT1 | Como 1907 – US Lecce | Double chance: 1X ★ | 88.2% | 81.7% [75.5%, 86.6%] | 186 |
 | Sun 03 Jan 19:00 | ABA | Cibona – Crvena zvezda Meridianbet | Winner: Crvena zvezda Meridianbet ★ | 86.4% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 03 Jan 19:15 | FR1 | Paris FC – Le Havre AC | Double chance: 1X | 81.9% | 81.5% [75.8%, 86.1%] | 216 |
+| Sun 03 Jan 19:30 | EN1 | Manchester City FC – Tottenham Hotspur FC | Double chance: 1X | 81.7% | 78.2% [72.7%, 82.9%] | 248 |
 | Mon 04 Jan 04:00 | NBA | Oklahoma City Thunder – Sacramento Kings | Winner: Oklahoma City Thunder | 84.6% | 82.7% [77.5%, 86.8%] | 254 |
 | Mon 04 Jan 18:30 | ABA | Dubai Basketball – BC Vienna | Winner: Dubai Basketball ★ | 93.0% | 84.8% [77.0%, 90.3%] | 112 |
 
@@ -55,10 +57,6 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Mon 28 Dec 21:00 | PT1 | CS Marítimo – Sporting Clube de Braga | Double chance: X2 | 78.4% | 88.2% [82.6%, 92.2%] | 178 |
-| Mon 28 Dec 23:45 | PT1 | FC Porto – CD Nacional | Double chance: 1X | 88.9% | 88.2% [82.6%, 92.2%] | 178 |
-| Tue 29 Dec 02:05 | ARG_LNB | FERRO – SAN LORENZO | Winner: FERRO | 77.8% | 76.9% [61.7%, 87.4%] | 39 |
-| Tue 29 Dec 03:00 | ARG_LNB | RACING (CH) – ARGENTINO (J) | Winner: RACING (CH) | 78.3% | 76.9% [61.7%, 87.4%] | 39 |
 | Tue 29 Dec 22:00 | E | Hapoel IBI Tel Aviv – Maccabi Rapyd Tel Aviv | Winner: Hapoel IBI Tel Aviv | 80.4% | 79.0% [68.9%, 86.5%] | 81 |
 | Tue 29 Dec 22:45 | EN2 | Middlesbrough FC – Bolton Wanderers FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
 | Tue 29 Dec 22:45 | EN2 | Swansea City AFC – Queens Park Rangers FC | Double chance: 12 | 75.2% | 78.5% [71.9%, 83.8%] | 181 |
@@ -120,21 +118,20 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Sun 03 Jan 15:30 | TR_BSL | Anadolu Efes – Karşıyaka | Winner: Anadolu Efes | 84.5% | 84.8% [77.0%, 90.3%] | 112 |
 | Sun 03 Jan 16:00 | ES1 | Villarreal CF – Sevilla FC | Double chance: 12 (rule from 01 Jan 2027) | 78.0% | 79.5% [73.2%, 84.6%] | 190 |
 | Sun 03 Jan 17:00 | ABA | SC Derby – Partizan Mozzart Bet | Winner: Partizan Mozzart Bet | 85.7% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 03 Jan 17:00 | EN1 | Chelsea FC – Newcastle United FC | Double chance: 12 | 77.2% | 78.2% [72.7%, 82.9%] | 248 |
+| Sun 03 Jan 17:00 | IT1 | Udinese Calcio – Atalanta BC | Double chance: 12 | 76.3% | 81.7% [75.5%, 86.6%] | 186 |
+| Sun 03 Jan 17:00 | IT1 | Como 1907 – US Lecce | Double chance: 1X | 88.2% | 81.7% [75.5%, 86.6%] | 186 |
+| Sun 03 Jan 18:15 | ES1 | Real Madrid CF – Getafe CF | Double chance: 1X (rule from 01 Jan 2027) | 91.7% | 79.5% [73.2%, 84.6%] | 190 |
 | Sun 03 Jan 19:00 | ABA | Cibona – Crvena zvezda Meridianbet | Winner: Crvena zvezda Meridianbet | 86.4% | 84.8% [77.0%, 90.3%] | 112 |
+| Sun 03 Jan 19:15 | FR1 | Paris FC – Le Havre AC | Double chance: 1X | 81.9% | 81.5% [75.8%, 86.1%] | 216 |
+| Sun 03 Jan 19:30 | EN1 | Manchester City FC – Tottenham Hotspur FC | Double chance: 1X | 81.7% | 78.2% [72.7%, 82.9%] | 248 |
+| Sun 03 Jan 20:00 | IT1 | Parma Calcio 1913 – SSC Napoli | Double chance: X2 | 79.3% | 81.7% [75.5%, 86.6%] | 186 |
+| Sun 03 Jan 20:30 | ES1 | Málaga CF – Elche CF | Double chance: 12 (rule from 01 Jan 2027) | 75.6% | 79.5% [73.2%, 84.6%] | 190 |
+| Sun 03 Jan 22:45 | FR1 | Racing Club de Lens – Paris Saint-Germain FC | Double chance: 12 | 76.4% | 81.5% [75.8%, 86.1%] | 216 |
 | Mon 04 Jan 04:00 | NBA | Oklahoma City Thunder – Sacramento Kings | Winner: Oklahoma City Thunder | 84.6% | 82.7% [77.5%, 86.8%] | 254 |
 | Mon 04 Jan 18:30 | ABA | Dubai Basketball – BC Vienna | Winner: Dubai Basketball | 93.0% | 84.8% [77.0%, 90.3%] | 112 |
+| Mon 04 Jan 23:00 | ES1 | Real Betis Balompié – Deportivo Alavés | Double chance: 12 (rule from 01 Jan 2027) | 76.8% | 79.5% [73.2%, 84.6%] | 190 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
-
-Withheld: 9 qualifying forecasts whose fixture the latest schedule check does not confirm.
-- EN1: Chelsea FC – Newcastle United FC
-- IT1: Udinese Calcio – Atalanta BC
-- IT1: Como 1907 – US Lecce
-- ES1: Real Madrid CF – Getafe CF
-- FR1: Paris FC – Le Havre AC
-- EN1: Manchester City FC – Tottenham Hotspur FC
-- IT1: Parma Calcio 1913 – SSC Napoli
-- ES1: Málaga CF – Elche CF
-- FR1: Racing Club de Lens – Paris Saint-Germain FC
 
 Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.289598+00:00",
+  "event_id": "EN1_6a2ef09d9165e2cf035be2b8",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "chelsea fc",
+  "away": "newcastle united fc",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T14:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-28T17:14:20.514345+00:00",
+    "probabilities": {
+      "home": 0.44754864721911636,
+      "draw": 0.22792405730309645,
+      "away": 0.32452729547778736
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-28",
+    "features": {
+      "pi": 0.2998851346435496,
+      "elo": 0.017683699046010658,
+      "rest_home": 4.0,
+      "rest_away": 4.0,
+      "stage": 0.47368421052631576
+    },
+    "probabilities": {
+      "home": 0.4655029344161507,
+      "draw": 0.2451678047405901,
+      "away": 0.2893292608432593
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "abba68c4c9521dce0636cb3c1f867f68af9638bee9764f1f0a589aac137b1924"
+  },
+  "sha256": "d457fbbb49b26961f922cf7a27061977edbbd601d3953f8f79f6dd66e4e5a1e8"
+}

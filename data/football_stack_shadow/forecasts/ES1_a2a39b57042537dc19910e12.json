@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.459084+00:00",
+  "event_id": "ES1_a2a39b57042537dc19910e12",
+  "league": "ES1",
+  "season": "2026-27",
+  "home": "real betis balompie",
+  "away": "deportivo alaves",
+  "match_date": "2027-01-04",
+  "kickoff_utc": "2027-01-04T20:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-29T15:19:34.760702+00:00",
+    "probabilities": {
+      "home": 0.5063623945900305,
+      "draw": 0.23205753303708893,
+      "away": 0.26158007237288045
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-29",
+    "features": {
+      "pi": 0.6358322961626737,
+      "elo": 0.28509374583669694,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.5407146082687397,
+      "draw": 0.24564579240791592,
+      "away": 0.2136395993233444
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "b1c404d00940b508cb1a845201204f5c95178e3158b80d89842a080ea357d817"
+  },
+  "sha256": "a7bcc3770c2bf6a749cf601e3febfc1b7c2c29ba9572b82dcb24726855bb1910"
+}

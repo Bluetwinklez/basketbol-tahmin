@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.376601+00:00",
+  "event_id": "ES1_101cb8da3e0a5c0ec255288a",
+  "league": "ES1",
+  "season": "2026-27",
+  "home": "real madrid cf",
+  "away": "getafe cf",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T15:15:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-28T17:14:20.574271+00:00",
+    "probabilities": {
+      "home": 0.7359937491074792,
+      "draw": 0.1813842642279691,
+      "away": 0.08262198666455202
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-28",
+    "features": {
+      "pi": 2.1815221933045237,
+      "elo": 0.9775319828689097,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.8037594030285529,
+      "draw": 0.15214681746459405,
+      "away": 0.044093779506853135
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "361ad7a75c1d5cb74c4d23d8343b5594955f5822cf4c75cf78b61278978ced54"
+  },
+  "sha256": "ec1dbace813017f8ad7d2bc51c3673b694379b34ba384f2e89d11f1c3480297c"
+}

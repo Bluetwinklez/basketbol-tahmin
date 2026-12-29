@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.540576+00:00",
+  "event_id": "FR1_f6806ffbcf452fcae81573af",
+  "league": "FR1",
+  "season": "2026-27",
+  "home": "le mans fc",
+  "away": "olympique lyonnais",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T14:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-28T17:14:20.432041+00:00",
+    "probabilities": {
+      "home": 0.32638068911108004,
+      "draw": 0.2552624635435523,
+      "away": 0.4183568473453678
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-28",
+    "features": {
+      "pi": -0.358270508348266,
+      "elo": -0.3708252505710615,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.3684210526315789
+    },
+    "probabilities": {
+      "home": 0.2751834977726109,
+      "draw": 0.2625665284044977,
+      "away": 0.4622499738228913
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "3fcbf874aaa99a5564a4fd69352346348c8af93f1dbbc874c3f8b7b7748ddc20"
+  },
+  "sha256": "64c8d474e2c7c9788b778ac101970e1a934a11a848d06a79c8b7bd77cc898a38"
+}

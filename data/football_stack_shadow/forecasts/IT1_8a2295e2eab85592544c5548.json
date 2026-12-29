@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.628589+00:00",
+  "event_id": "IT1_8a2295e2eab85592544c5548",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "bologna fc 1909",
+  "away": "juventus fc",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-28T17:14:20.777210+00:00",
+    "probabilities": {
+      "home": 0.3314590923215713,
+      "draw": 0.2721226355138558,
+      "away": 0.39641827216457326
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-28",
+    "features": {
+      "pi": -0.19897014039325556,
+      "elo": -0.17351054122283144,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.42105263157894735
+    },
+    "probabilities": {
+      "home": 0.30643432397253945,
+      "draw": 0.29187304084891647,
+      "away": 0.40169263517854414
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "4d6c01dacde54263fc197ab8d3cbd165fa4b810ed4ca59336e11ce1783555698"
+  },
+  "sha256": "065fae5b2f2dbb9ae979283cdb0413dd8320d9abf2a3f64a19193cb4d90a0a10"
+}

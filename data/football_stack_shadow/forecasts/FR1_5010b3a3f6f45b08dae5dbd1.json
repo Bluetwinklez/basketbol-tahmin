@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.538587+00:00",
+  "event_id": "FR1_5010b3a3f6f45b08dae5dbd1",
+  "league": "FR1",
+  "season": "2026-27",
+  "home": "paris fc",
+  "away": "le havre ac",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T16:15:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-28T17:14:20.410371+00:00",
+    "probabilities": {
+      "home": 0.5886956696390266,
+      "draw": 0.2302893007350396,
+      "away": 0.1810150296259339
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-28",
+    "features": {
+      "pi": 0.6281206078844217,
+      "elo": 0.4827028778295771,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.3684210526315789
+    },
+    "probabilities": {
+      "home": 0.6051423815813207,
+      "draw": 0.2332563970893003,
+      "away": 0.16160122132937893
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "03cfabd2fb442e249fac682e6bd8242e247ca214570e87ccb18e017347d763b3"
+  },
+  "sha256": "2f972c2ff018971c064fa15d62b26f48484df5e42de58ef61eeff5c8c4958472"
+}

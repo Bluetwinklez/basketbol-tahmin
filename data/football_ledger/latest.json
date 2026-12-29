@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2026-12-28T17:14:18.073749+00:00",
-  "collection_checked_at_utc": "2026-12-28T17:06:01.258557+00:00",
+  "checked_at_utc": "2026-12-29T15:26:27.747549+00:00",
+  "collection_checked_at_utc": "2026-12-29T15:19:29.941007+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -10014,6 +10014,103 @@
     },
     {
       "fixture": {
+        "event_id": "EN1_1cf524d2433be99859affabd",
+        "league": "EN1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "manchester city fc",
+        "away": "tottenham hotspur fc",
+        "home_name": "Manchester City FC",
+        "away_name": "Tottenham Hotspur FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T16:30:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401879180",
+          "league": "EN1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T16:30:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.291146+00:00",
+          "home_name": "Manchester City",
+          "away_name": "Tottenham Hotspur",
+          "provider_home_id": "382",
+          "provider_away_id": "367",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401879180",
+          "status": "scheduled",
+          "event_id": "EN1_1cf524d2433be99859affabd",
+          "home": "manchester city fc",
+          "away": "tottenham hotspur fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN1",
+        "home": "manchester city fc",
+        "away": "tottenham hotspur fc",
+        "expected_home_goals": 1.8947210690886445,
+        "expected_away_goals": 0.9426273056441116,
+        "probabilities": {
+          "home": 0.5968206098488462,
+          "draw": 0.22030623772708735,
+          "away": 0.18287315242406643
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          0
+        ],
+        "over": {
+          "1.5": 0.775205083369142,
+          "2.5": 0.5394013987506315,
+          "3.5": 0.316382331647856
+        },
+        "both_teams_score": 0.5186176415302235,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 1122,
+        "prior_team_games": {
+          "manchester city fc": 113,
+          "tottenham hotspur fc": 112
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.491319+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "EN1_1e10d4ff74a58c2f9da05d6e",
         "league": "EN1",
         "season": "2026-27",
@@ -14193,6 +14290,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "EN1_6a2ef09d9165e2cf035be2b8",
+        "league": "EN1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "chelsea fc",
+        "away": "newcastle united fc",
+        "home_name": "Chelsea FC",
+        "away_name": "Newcastle United FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T14:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401879183",
+          "league": "EN1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T14:00:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.291146+00:00",
+          "home_name": "Chelsea",
+          "away_name": "Newcastle United",
+          "provider_home_id": "363",
+          "provider_away_id": "361",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401879183",
+          "status": "scheduled",
+          "event_id": "EN1_6a2ef09d9165e2cf035be2b8",
+          "home": "chelsea fc",
+          "away": "newcastle united fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN1",
+        "home": "chelsea fc",
+        "away": "newcastle united fc",
+        "expected_home_goals": 1.7944380511189324,
+        "expected_away_goals": 1.501697909410729,
+        "probabilities": {
+          "home": 0.44754864721911636,
+          "draw": 0.22792405730309645,
+          "away": 0.32452729547778736
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.8409314369657226,
+          "2.5": 0.6397969325200903,
+          "3.5": 0.4188080415179032
+        },
+        "both_teams_score": 0.6480535006020611,
+        "total_goals_80": [
+          1,
+          6
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 1122,
+        "prior_team_games": {
+          "chelsea fc": 112,
+          "newcastle united fc": 112
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.514345+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -43582,6 +43776,103 @@
     },
     {
       "fixture": {
+        "event_id": "ES1_101cb8da3e0a5c0ec255288a",
+        "league": "ES1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "real madrid cf",
+        "away": "getafe cf",
+        "home_name": "Real Madrid CF",
+        "away_name": "Getafe CF",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/es.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T15:15:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401882749",
+          "league": "ES1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T15:15:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.590989+00:00",
+          "home_name": "Real Madrid",
+          "away_name": "Getafe",
+          "provider_home_id": "86",
+          "provider_away_id": "2922",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401882749",
+          "status": "scheduled",
+          "event_id": "ES1_101cb8da3e0a5c0ec255288a",
+          "home": "real madrid cf",
+          "away": "getafe cf"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "ES1",
+        "home": "real madrid cf",
+        "away": "getafe cf",
+        "expected_home_goals": 2.065004718140248,
+        "expected_away_goals": 0.5269838736748416,
+        "probabilities": {
+          "home": 0.7359937491074792,
+          "draw": 0.1813842642279691,
+          "away": 0.08262198666455202
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          2,
+          0
+        ],
+        "over": {
+          "1.5": 0.7310642074773923,
+          "2.5": 0.4795573486226982,
+          "3.5": 0.2622563789844931
+        },
+        "both_teams_score": 0.3576703552684977,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 1129,
+        "prior_team_games": {
+          "real madrid cf": 113,
+          "getafe cf": 113
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.574271+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "ES1_107541cc5d2de09de460b4f8",
         "league": "ES1",
         "season": "2026-27",
@@ -44469,6 +44760,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "ES1_2ac573d5e1aeac5aa2948a02",
+        "league": "ES1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "malaga cf",
+        "away": "elche cf",
+        "home_name": "Málaga CF",
+        "away_name": "Elche CF",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/es.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T17:30:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401882752",
+          "league": "ES1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T17:30:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.590989+00:00",
+          "home_name": "Málaga",
+          "away_name": "Elche",
+          "provider_home_id": "99",
+          "provider_away_id": "3751",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401882752",
+          "status": "scheduled",
+          "event_id": "ES1_2ac573d5e1aeac5aa2948a02",
+          "home": "malaga cf",
+          "away": "elche cf"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "ES1",
+        "home": "malaga cf",
+        "away": "elche cf",
+        "expected_home_goals": 1.3226345136324769,
+        "expected_away_goals": 1.5949490010958434,
+        "probabilities": {
+          "home": 0.31734970672667995,
+          "draw": 0.24438622012081357,
+          "away": 0.4382640731525066
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.788199079836957,
+          "2.5": 0.5580940159532377,
+          "3.5": 0.3343104356056888
+        },
+        "both_teams_score": 0.5847128413740161,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 1129,
+        "prior_team_games": {
+          "malaga cf": 17,
+          "elche cf": 55
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.596399+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -48758,6 +49146,103 @@
     },
     {
       "fixture": {
+        "event_id": "ES1_a2a39b57042537dc19910e12",
+        "league": "ES1",
+        "season": "2026-27",
+        "date": "2027-01-04",
+        "home": "real betis balompie",
+        "away": "deportivo alaves",
+        "home_name": "Real Betis Balompié",
+        "away_name": "Deportivo Alavés",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/es.1.json",
+        "captured_at_utc": "2026-12-29T15:19:29.941007+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-04T20:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401882756",
+          "league": "ES1",
+          "season_year": 2026,
+          "start_utc": "2027-01-04T20:00:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.545035+00:00",
+          "home_name": "Real Betis",
+          "away_name": "Alavés",
+          "provider_home_id": "244",
+          "provider_away_id": "96",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401882756",
+          "status": "scheduled",
+          "event_id": "ES1_a2a39b57042537dc19910e12",
+          "home": "real betis balompie",
+          "away": "deportivo alaves"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "ES1",
+        "home": "real betis balompie",
+        "away": "deportivo alaves",
+        "expected_home_goals": 1.7900364534617532,
+        "expected_away_goals": 1.2252824008298453,
+        "probabilities": {
+          "home": 0.5063623945900305,
+          "draw": 0.23205753303708893,
+          "away": 0.26158007237288045
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.8031281154986211,
+          "2.5": 0.580233205388438,
+          "3.5": 0.356200130394816
+        },
+        "both_teams_score": 0.5884013613852986,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-29",
+        "training_games": 1129,
+        "prior_team_games": {
+          "real betis balompie": 113,
+          "deportivo alaves": 113
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-29T15:19:34.760702+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "ES1_a2bd11d84dc413552d1eb2cf",
         "league": "ES1",
         "season": "2026-27",
@@ -49791,6 +50276,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "ES1_bc70c124fe940afd0cd87326",
+        "league": "ES1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "rc celta de vigo",
+        "away": "rc deportivo la coruna",
+        "home_name": "RC Celta de Vigo",
+        "away_name": "RC Deportivo La Coruña",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/es.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T20:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401882755",
+          "league": "ES1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T20:00:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.590989+00:00",
+          "home_name": "Celta Vigo",
+          "away_name": "Deportivo",
+          "provider_home_id": "85",
+          "provider_away_id": "90",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401882755",
+          "status": "scheduled",
+          "event_id": "ES1_bc70c124fe940afd0cd87326",
+          "home": "rc celta de vigo",
+          "away": "rc deportivo la coruna"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "ES1",
+        "home": "rc celta de vigo",
+        "away": "rc deportivo la coruna",
+        "expected_home_goals": 1.449678742568205,
+        "expected_away_goals": 0.9981246372421237,
+        "probabilities": {
+          "home": 0.475196168090509,
+          "draw": 0.2648643371603747,
+          "away": 0.2599394947491161
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          0
+        ],
+        "over": {
+          "1.5": 0.7018224167599517,
+          "2.5": 0.44272948582286065,
+          "3.5": 0.23132663514526874
+        },
+        "both_teams_score": 0.4832676955348544,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 1129,
+        "prior_team_games": {
+          "rc celta de vigo": 113,
+          "rc deportivo la coruna": 17
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.654696+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -52491,6 +53073,103 @@
     },
     {
       "fixture": {
+        "event_id": "FR1_01965f9932b1ad087dbf2bcd",
+        "league": "FR1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "lille osc",
+        "away": "rc strasbourg alsace",
+        "home_name": "Lille OSC",
+        "away_name": "RC Strasbourg Alsace",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/fr.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-02",
+        "verified_start_utc": "2027-01-03T16:15:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401876365",
+          "league": "FR1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T16:15:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.614812+00:00",
+          "home_name": "Lille",
+          "away_name": "Strasbourg",
+          "provider_home_id": "166",
+          "provider_away_id": "180",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876365",
+          "status": "scheduled",
+          "event_id": "FR1_01965f9932b1ad087dbf2bcd",
+          "home": "lille osc",
+          "away": "rc strasbourg alsace"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "FR1",
+        "home": "lille osc",
+        "away": "rc strasbourg alsace",
+        "expected_home_goals": 1.560218444651424,
+        "expected_away_goals": 1.0902559982090136,
+        "probabilities": {
+          "home": 0.4818834145345789,
+          "draw": 0.2525793869205816,
+          "away": 0.26553719854483965
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.742211887113608,
+          "2.5": 0.4941666905938982,
+          "3.5": 0.27502087257730284
+        },
+        "both_teams_score": 0.5243970940314387,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 890,
+        "prior_team_games": {
+          "lille osc": 99,
+          "rc strasbourg alsace": 99
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.385895+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "FR1_022b68d8ff6fcb59fe450af2",
         "league": "FR1",
         "season": "2026-27",
@@ -53546,6 +54225,103 @@
     },
     {
       "fixture": {
+        "event_id": "FR1_3671d9bd194e9e8a7f0af22c",
+        "league": "FR1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "racing club de lens",
+        "away": "paris saint-germain fc",
+        "home_name": "Racing Club de Lens",
+        "away_name": "Paris Saint-Germain FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/fr.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401876359",
+          "league": "FR1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T19:45:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.614812+00:00",
+          "home_name": "Lens",
+          "away_name": "Paris Saint-Germain",
+          "provider_home_id": "175",
+          "provider_away_id": "160",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876359",
+          "status": "scheduled",
+          "event_id": "FR1_3671d9bd194e9e8a7f0af22c",
+          "home": "racing club de lens",
+          "away": "paris saint-germain fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "FR1",
+        "home": "racing club de lens",
+        "away": "paris saint-germain fc",
+        "expected_home_goals": 1.3090872768263617,
+        "expected_away_goals": 1.7275351200145417,
+        "probabilities": {
+          "home": 0.29123386649506156,
+          "draw": 0.23571926414523944,
+          "away": 0.47304686935969875
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.8062553249870374,
+          "2.5": 0.5849645878217096,
+          "3.5": 0.36097245159182006
+        },
+        "both_teams_score": 0.6002083563408507,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 890,
+        "prior_team_games": {
+          "racing club de lens": 99,
+          "paris saint-germain fc": 99
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.676404+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "FR1_3da1285b09dbe6e06bc148a9",
         "league": "FR1",
         "season": "2026-27",
@@ -54397,6 +55173,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "FR1_5010b3a3f6f45b08dae5dbd1",
+        "league": "FR1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "paris fc",
+        "away": "le havre ac",
+        "home_name": "Paris FC",
+        "away_name": "Le Havre AC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/fr.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-02",
+        "verified_start_utc": "2027-01-03T16:15:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401876362",
+          "league": "FR1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T16:15:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.614812+00:00",
+          "home_name": "Paris FC",
+          "away_name": "Le Havre AC",
+          "provider_home_id": "6851",
+          "provider_away_id": "3236",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876362",
+          "status": "scheduled",
+          "event_id": "FR1_5010b3a3f6f45b08dae5dbd1",
+          "home": "paris fc",
+          "away": "le havre ac"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "FR1",
+        "home": "paris fc",
+        "away": "le havre ac",
+        "expected_home_goals": 1.7822249786232645,
+        "expected_away_goals": 0.8732180200350931,
+        "probabilities": {
+          "home": 0.5886956696390266,
+          "draw": 0.2302893007350396,
+          "away": 0.1810150296259339
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          0
+        ],
+        "over": {
+          "1.5": 0.7431404160462429,
+          "2.5": 0.4953983644634729,
+          "3.5": 0.27611006568056484
+        },
+        "both_teams_score": 0.4843988334586448,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 890,
+        "prior_team_games": {
+          "paris fc": 48,
+          "le havre ac": 99
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.410371+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -60043,6 +60916,103 @@
     },
     {
       "fixture": {
+        "event_id": "FR1_f6806ffbcf452fcae81573af",
+        "league": "FR1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "le mans fc",
+        "away": "olympique lyonnais",
+        "home_name": "Le Mans FC",
+        "away_name": "Olympique Lyonnais",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/fr.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-02",
+        "verified_start_utc": "2027-01-03T14:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401876366",
+          "league": "FR1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T14:00:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.614812+00:00",
+          "home_name": "Le Mans",
+          "away_name": "Lyon",
+          "provider_home_id": "2697",
+          "provider_away_id": "167",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401876366",
+          "status": "scheduled",
+          "event_id": "FR1_f6806ffbcf452fcae81573af",
+          "home": "le mans fc",
+          "away": "olympique lyonnais"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "FR1",
+        "home": "le mans fc",
+        "away": "olympique lyonnais",
+        "expected_home_goals": 1.2625889098509069,
+        "expected_away_goals": 1.4633310833403663,
+        "probabilities": {
+          "home": 0.32638068911108004,
+          "draw": 0.2552624635435523,
+          "away": 0.4183568473453678
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.7560046701462809,
+          "2.5": 0.51270349693234,
+          "3.5": 0.29163031945541523
+        },
+        "both_teams_score": 0.5511013434476087,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 890,
+        "prior_team_games": {
+          "le mans fc": 14,
+          "olympique lyonnais": 99
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.432041+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "FR1_f68edc918f2b32527ae2dd08",
         "league": "FR1",
         "season": "2026-27",
@@ -62436,6 +63406,103 @@
     },
     {
       "fixture": {
+        "event_id": "IT1_2e2c28bcdb11dc661ff167c8",
+        "league": "IT1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "udinese calcio",
+        "away": "atalanta bc",
+        "home_name": "Udinese Calcio",
+        "away_name": "Atalanta BC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/it.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T14:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401874770",
+          "league": "IT1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T14:00:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.656294+00:00",
+          "home_name": "Udinese",
+          "away_name": "Atalanta",
+          "provider_home_id": "118",
+          "provider_away_id": "105",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401874770",
+          "status": "scheduled",
+          "event_id": "IT1_2e2c28bcdb11dc661ff167c8",
+          "home": "udinese calcio",
+          "away": "atalanta bc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "IT1",
+        "home": "udinese calcio",
+        "away": "atalanta bc",
+        "expected_home_goals": 1.2673007728148311,
+        "expected_away_goals": 1.7158056431692927,
+        "probabilities": {
+          "home": 0.28329232352752376,
+          "draw": 0.23720007885838862,
+          "away": 0.4795075976140876
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.7983142315656668,
+          "2.5": 0.5730144133626627,
+          "3.5": 0.3489833022955168
+        },
+        "both_teams_score": 0.5892258283595667,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 1120,
+        "prior_team_games": {
+          "udinese calcio": 112,
+          "atalanta bc": 112
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.733844+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "IT1_2e60f6868ae3dfa6596762ae",
         "league": "IT1",
         "season": "2026-27",
@@ -63061,6 +64128,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "IT1_373c6cec790304e177c90cb0",
+        "league": "IT1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "parma calcio 1913",
+        "away": "ssc napoli",
+        "home_name": "Parma Calcio 1913",
+        "away_name": "SSC Napoli",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/it.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T17:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401875020",
+          "league": "IT1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T17:00:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.656294+00:00",
+          "home_name": "Parma",
+          "away_name": "Napoli",
+          "provider_home_id": "115",
+          "provider_away_id": "114",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401875020",
+          "status": "scheduled",
+          "event_id": "IT1_373c6cec790304e177c90cb0",
+          "home": "parma calcio 1913",
+          "away": "ssc napoli"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "IT1",
+        "home": "parma calcio 1913",
+        "away": "ssc napoli",
+        "expected_home_goals": 0.7751789864204286,
+        "expected_away_goals": 1.4061462871021917,
+        "probabilities": {
+          "home": 0.20664414961885033,
+          "draw": 0.27382856022392577,
+          "away": 0.5195272901572241
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          0,
+          1
+        ],
+        "over": {
+          "1.5": 0.6408544032979715,
+          "2.5": 0.3722746087090685,
+          "3.5": 0.17698797741097247
+        },
+        "both_teams_score": 0.40718453375965075,
+        "total_goals_80": [
+          0,
+          4
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 1120,
+        "prior_team_games": {
+          "parma calcio 1913": 91,
+          "ssc napoli": 112
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.755920+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -65781,6 +66945,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "IT1_8a2295e2eab85592544c5548",
+        "league": "IT1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "bologna fc 1909",
+        "away": "juventus fc",
+        "home_name": "Bologna FC 1909",
+        "away_name": "Juventus FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/it.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401875000",
+          "league": "IT1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T19:45:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.656294+00:00",
+          "home_name": "Bologna",
+          "away_name": "Juventus",
+          "provider_home_id": "107",
+          "provider_away_id": "111",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401875000",
+          "status": "scheduled",
+          "event_id": "IT1_8a2295e2eab85592544c5548",
+          "home": "bologna fc 1909",
+          "away": "juventus fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "IT1",
+        "home": "bologna fc 1909",
+        "away": "juventus fc",
+        "expected_home_goals": 1.160223992965131,
+        "expected_away_goals": 1.2955733798261988,
+        "probabilities": {
+          "home": 0.3314590923215713,
+          "draw": 0.2721226355138558,
+          "away": 0.39641827216457326
+        },
+        "predicted_outcome": "away",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.7035107015539529,
+          "2.5": 0.4447991518076298,
+          "3.5": 0.23301810374836512
+        },
+        "both_teams_score": 0.4986379258701325,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 1120,
+        "prior_team_games": {
+          "bologna fc 1909": 112,
+          "juventus fc": 112
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.777210+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -69762,6 +71023,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "IT1_e7681504f66a9ee96933fa33",
+        "league": "IT1",
+        "season": "2026-27",
+        "date": "2027-01-03",
+        "home": "como 1907",
+        "away": "us lecce",
+        "home_name": "Como 1907",
+        "away_name": "US Lecce",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/it.1.json",
+        "captured_at_utc": "2026-12-28T17:06:01.258557+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-03",
+        "verified_start_utc": "2027-01-03T14:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401874830",
+          "league": "IT1",
+          "season_year": 2026,
+          "start_utc": "2027-01-03T14:00:00+00:00",
+          "captured_at": "2026-12-28T17:13:13.656294+00:00",
+          "home_name": "Como",
+          "away_name": "Lecce",
+          "provider_home_id": "2572",
+          "provider_away_id": "113",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401874830",
+          "status": "scheduled",
+          "event_id": "IT1_e7681504f66a9ee96933fa33",
+          "home": "como 1907",
+          "away": "us lecce"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "IT1",
+        "home": "como 1907",
+        "away": "us lecce",
+        "expected_home_goals": 1.9121915538683902,
+        "expected_away_goals": 0.6503278011008424,
+        "probabilities": {
+          "home": 0.67440648031855,
+          "draw": 0.20726766701788524,
+          "away": 0.11832585266356488
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          0
+        ],
+        "over": {
+          "1.5": 0.7252933221086577,
+          "2.5": 0.472120957792501,
+          "3.5": 0.25586792989134316
+        },
+        "both_teams_score": 0.4074793340623008,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2026-12-28",
+        "training_games": 1120,
+        "prior_team_games": {
+          "como 1907": 91,
+          "us lecce": 112
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2026-12-28T17:14:20.797801+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -80643,8 +82001,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-22T14:35:44.295854+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.04500349718930682
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.19571851454390757
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.4437833491484735
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.29187157774888073
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.814312093402433,
+        "away_absolute_error": 0.2702542860778837,
+        "total_absolute_error": 1.0845663794803166,
+        "margin_absolute_error": 0.5440578073245494,
+        "total_in_80": true,
+        "log_loss": 0.3459271597872468,
+        "brier": 0.13081229067429967,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -84325,8 +85719,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-22T14:28:59.541147+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.03934182048298623
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.33409765686579884
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.12529552645173542
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.3221470747176465
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.0983648459391608,
+        "away_absolute_error": 0.09299543699872692,
+        "total_absolute_error": 1.005369408940434,
+        "margin_absolute_error": 1.1913602829378878,
+        "total_in_80": true,
+        "log_loss": 0.5758292118051402,
+        "brier": 0.2874722488295855,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -85996,8 +87426,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-22T14:28:59.554706+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.11806547675078144
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.15168721981042732
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.03597662616101159
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2999844641979717
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.21590036046099237,
+        "away_absolute_error": 0.029639215362087246,
+        "total_absolute_error": 0.24553957582307984,
+        "margin_absolute_error": 0.18626114509890512,
+        "total_in_80": true,
+        "log_loss": 1.2512628764199483,
+        "brier": 0.7686939460741409,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primeira_Liga"
+      },
       "fixture_review": null
     },
     {
@@ -93700,28 +95166,24 @@
       "reason": "Insufficient history (current coverage): athletic club: 1 unresolved past fixtures; refresh/review required"
     },
     {
-      "event_id": "ES1_a2a39b57042537dc19910e12",
+      "event_id": "EN1_3adf64208da29229f0cd76a1",
       "reason": "Fresh independent future scheduled fixture required"
     },
     {
-      "event_id": "EN1_3adf64208da29229f0cd76a1",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
       "event_id": "EN1_42646ebbcdb377828730b6cb",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_a3e53167474c72da2b55b8b8",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_a421b3e8ae4ba48f3444ce93",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_e746c7660ec07372ea8e3727",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "EN1_0846aa77ab0b865c0f15adce",
@@ -93780,88 +95242,40 @@
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
     {
-      "record": "data/football_ledger/forecasts/EN1_1cf524d2433be99859affabd.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/EN1_6a2ef09d9165e2cf035be2b8.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/ES1_101cb8da3e0a5c0ec255288a.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/ES1_2ac573d5e1aeac5aa2948a02.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/ES1_bc70c124fe940afd0cd87326.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/FR1_01965f9932b1ad087dbf2bcd.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/FR1_3671d9bd194e9e8a7f0af22c.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/FR1_5010b3a3f6f45b08dae5dbd1.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/FR1_f6806ffbcf452fcae81573af.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/IT1_2e2c28bcdb11dc661ff167c8.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/IT1_373c6cec790304e177c90cb0.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/IT1_8a2295e2eab85592544c5548.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/IT1_e7681504f66a9ee96933fa33.json",
-      "reason": "Forecast was recorded after requested clock"
+      "event_id": "EN1_cd14d4615d565ec1f013731f",
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     }
   ],
-  "pending": 79,
+  "pending": 90,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 689,
-    "winner_accuracy": 0.5283018867924528,
-    "log_loss": 1.0052389400885169,
-    "brier": 0.6008477149675132,
-    "total_mae": 1.4050138291048913,
-    "margin_mae": 1.3816185543972517,
-    "total_in_80": 0.8766328011611031,
-    "team_score_games": 689,
-    "home_score_mae": 0.9949246339141199,
-    "away_score_mae": 0.9714894762588471,
-    "team_score_mae": 0.9832070550864837,
+    "games": 692,
+    "winner_accuracy": 0.5289017341040463,
+    "log_loss": 1.0040211690303475,
+    "brier": 0.599958170662131,
+    "total_mae": 1.4022976930888928,
+    "margin_mae": 1.3784058716980747,
+    "total_in_80": 0.8771676300578035,
+    "team_score_games": 692,
+    "home_score_mae": 0.9936873555876173,
+    "away_score_mae": 0.9678455752612491,
+    "team_score_mae": 0.9807664654244332,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.8055152394775036,
-        "brier": 0.1575035992021524
+        "accuracy": 0.8063583815028902,
+        "brier": 0.15711328127847698
       },
       "over_2.5": {
-        "accuracy": 0.5587808417997098,
-        "brier": 0.24360427931769818
+        "accuracy": 0.5592485549132948,
+        "brier": 0.2435330228917835
       },
       "over_3.5": {
-        "accuracy": 0.6676342525399129,
-        "brier": 0.220322462055394
+        "accuracy": 0.6676300578034682,
+        "brier": 0.22024166453457758
       },
       "both_teams_score": {
-        "accuracy": 0.5587808417997098,
-        "brier": 0.2437715365968157
+        "accuracy": 0.5563583815028902,
+        "brier": 0.24403553732929267
       }
     }
   },

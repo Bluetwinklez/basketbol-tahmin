@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.285712+00:00",
+  "event_id": "EN1_1cf524d2433be99859affabd",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "manchester city fc",
+  "away": "tottenham hotspur fc",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T16:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-28T17:14:20.491319+00:00",
+    "probabilities": {
+      "home": 0.5968206098488462,
+      "draw": 0.22030623772708735,
+      "away": 0.18287315242406643
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-28",
+    "features": {
+      "pi": 1.1874677780276863,
+      "elo": 0.726412029437623,
+      "rest_home": 8.0,
+      "rest_away": 8.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.6847061967975832,
+      "draw": 0.2010928595140261,
+      "away": 0.1142009436883907
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "765f043287e1916699654ae7c36bf034360f6fd2639a41292f20083a8218cdad"
+  },
+  "sha256": "7b0a597bdf4362399557ab18bb4757542597573089732dbd039e6e154ba38c42"
+}

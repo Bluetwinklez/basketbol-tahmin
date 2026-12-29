@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.536330+00:00",
+  "event_id": "FR1_3671d9bd194e9e8a7f0af22c",
+  "league": "FR1",
+  "season": "2026-27",
+  "home": "racing club de lens",
+  "away": "paris saint-germain fc",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-28T17:14:20.676404+00:00",
+    "probabilities": {
+      "home": 0.29123386649506156,
+      "draw": 0.23571926414523944,
+      "away": 0.47304686935969875
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-28",
+    "features": {
+      "pi": -0.961411204604721,
+      "elo": -0.5134963584063924,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.3684210526315789
+    },
+    "probabilities": {
+      "home": 0.20845122170391778,
+      "draw": 0.23441680277538599,
+      "away": 0.5571319755206963
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "a59233ac2ea4befa45a5cb9830cec584d113363461be225f6ecc58e8e2103a5e"
+  },
+  "sha256": "696b78f060a771217f18b717b651c359424d5ef4c61377194849d255db0cc51d"
+}

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.379136+00:00",
+  "event_id": "ES1_2ac573d5e1aeac5aa2948a02",
+  "league": "ES1",
+  "season": "2026-27",
+  "home": "malaga cf",
+  "away": "elche cf",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T17:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-28T17:14:20.596399+00:00",
+    "probabilities": {
+      "home": 0.31734970672667995,
+      "draw": 0.24438622012081357,
+      "away": 0.4382640731525066
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-28",
+    "features": {
+      "pi": 0.03015408757719551,
+      "elo": -0.3392608265530207,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.3053769375188473,
+      "draw": 0.2670134199349853,
+      "away": 0.4276096425461675
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "1416fd12c99fea2639a2627c2fbeec13aaa84dc90202aac2079582b8c245dc07"
+  },
+  "sha256": "d3e83f79e65ecd64a9512d9272c24b083d83f3cc12a6d9699e0f667c01f9d691"
+}

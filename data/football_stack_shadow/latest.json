@@ -1,89 +1,36 @@
 {
   "spec": "football-stack-shadow-report-v1",
-  "checked_at_utc": "2026-12-28T17:14:26.041331+00:00",
+  "checked_at_utc": "2026-12-29T15:26:34.877382+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model": "football-rating-stack-v1",
   "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
-  "pairs": 85,
-  "new_pairs": 0,
+  "pairs": 99,
+  "new_pairs": 14,
   "reused_pairs": 85,
-  "skipped": [
-    {
-      "event_id": "EN1_1cf524d2433be99859affabd",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "EN1_6a2ef09d9165e2cf035be2b8",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "ES1_101cb8da3e0a5c0ec255288a",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "ES1_2ac573d5e1aeac5aa2948a02",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "ES1_bc70c124fe940afd0cd87326",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "FR1_01965f9932b1ad087dbf2bcd",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "FR1_3671d9bd194e9e8a7f0af22c",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "FR1_5010b3a3f6f45b08dae5dbd1",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "FR1_f6806ffbcf452fcae81573af",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "IT1_2e2c28bcdb11dc661ff167c8",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "IT1_373c6cec790304e177c90cb0",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "IT1_8a2295e2eab85592544c5548",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "IT1_e7681504f66a9ee96933fa33",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    }
-  ],
-  "unsettled": 62,
+  "skipped": [],
+  "unsettled": 73,
   "settled": {
-    "games": 23,
-    "draws": 9,
+    "games": 26,
+    "draws": 10,
     "arms": {
       "base": {
-        "correct": 10,
-        "double_chance_correct": 18,
-        "brier": 0.6913118192272045,
-        "log_loss": 1.1277179322284538,
+        "correct": 12,
+        "double_chance_correct": 20,
+        "brier": 0.6571980895309127,
+        "log_loss": 1.0811742957410297,
         "draws_predicted": 0
       },
       "stack": {
-        "correct": 8,
-        "double_chance_correct": 18,
-        "brier": 0.6951518159984059,
-        "log_loss": 1.1282292780739864,
+        "correct": 10,
+        "double_chance_correct": 20,
+        "brier": 0.6552728939162401,
+        "log_loss": 1.0725877777820132,
         "draws_predicted": 0
       }
     },
     "stack_minus_base": {
       "correct_1x2": {
-        "delta": -0.08695652173913043,
+        "delta": -0.07692307692307693,
         "ci95": [
           -0.10526315789473684,
           0.0
@@ -97,30 +44,30 @@
         ]
       },
       "brier": {
-        "delta": 0.003839996771201419,
+        "delta": -0.0019251956146725433,
         "ci95": [
-          -0.011873407308321662,
+          -0.04612500390637292,
           0.0071480818405747
         ]
       },
       "log_loss": {
-        "delta": 0.0005113458455323482,
+        "delta": -0.00858651795901654,
         "ci95": [
-          -0.031510566434344855,
+          -0.07833680712722468,
           0.007252801062348602
         ]
       }
     },
-    "match_dates": 2,
+    "match_dates": 3,
     "picks_at_least_75": {
       "base": {
         "all": {
-          "n": 12,
-          "hits": 10,
-          "hit_rate": 0.8333333333333334,
+          "n": 14,
+          "hits": 12,
+          "hit_rate": 0.8571428571428571,
           "ci95": [
-            0.5519691377470266,
-            0.9530348578161463
+            0.6005862050302965,
+            0.9599060787285351
           ]
         },
         "1x2": {
@@ -130,23 +77,23 @@
           "ci95": null
         },
         "double_chance": {
-          "n": 12,
-          "hits": 10,
-          "hit_rate": 0.8333333333333334,
+          "n": 14,
+          "hits": 12,
+          "hit_rate": 0.8571428571428571,
           "ci95": [
-            0.5519691377470266,
-            0.9530348578161463
+            0.6005862050302965,
+            0.9599060787285351
           ]
         }
       },
       "stack": {
         "all": {
-          "n": 9,
-          "hits": 7,
-          "hit_rate": 0.7777777777777778,
+          "n": 11,
+          "hits": 9,
+          "hit_rate": 0.8181818181818182,
           "ci95": [
-            0.45258896910698887,
-            0.9367748928821533
+            0.523019438039156,
+            0.9486323102539149
           ]
         },
         "1x2": {
@@ -156,12 +103,12 @@
           "ci95": null
         },
         "double_chance": {
-          "n": 9,
-          "hits": 7,
-          "hit_rate": 0.7777777777777778,
+          "n": 11,
+          "hits": 9,
+          "hit_rate": 0.8181818181818182,
           "ci95": [
-            0.45258896910698887,
-            0.9367748928821533
+            0.523019438039156,
+            0.9486323102539149
           ]
         }
       }
@@ -224,26 +171,26 @@
     },
     "PT1": {
       "base": {
-        "n": 1,
-        "hits": 1,
+        "n": 3,
+        "hits": 3,
         "hit_rate": 1.0,
         "ci95": [
-          0.20654931437723745,
+          0.4385029682449546,
           1.0
         ]
       },
       "stack": {
-        "n": 1,
-        "hits": 1,
+        "n": 3,
+        "hits": 3,
         "hit_rate": 1.0,
         "ci95": [
-          0.20654931437723745,
+          0.4385029682449546,
           1.0
         ]
       },
       "paired": {
-        "n": 1,
-        "both_hit": 1,
+        "n": 3,
+        "both_hit": 3,
         "only_base": 0,
         "only_stack": 0,
         "neither": 0

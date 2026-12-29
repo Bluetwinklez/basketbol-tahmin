@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-29T15:26:34.381124+00:00",
+  "event_id": "ES1_bc70c124fe940afd0cd87326",
+  "league": "ES1",
+  "season": "2026-27",
+  "home": "rc celta de vigo",
+  "away": "rc deportivo la coruna",
+  "match_date": "2027-01-03",
+  "kickoff_utc": "2027-01-03T20:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-28T17:14:20.654696+00:00",
+    "probabilities": {
+      "home": 0.475196168090509,
+      "draw": 0.2648643371603747,
+      "away": 0.2599394947491161
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-28",
+    "features": {
+      "pi": 0.23796250247320483,
+      "elo": 0.06368873749833498,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.4671230085201976,
+      "draw": 0.2783276276119221,
+      "away": 0.25454936386788046
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "9b918db3cd65cca9aed9f2b162319c7dcca7ce6c8c345c8511114724d80e7aa5",
+    "base_payload_sha256": "d6b29fe84c01c1200846f980c51d1c4f8cefa4742c4b088d6c6c0d928f2c0fe3"
+  },
+  "sha256": "6581c3193fc62a7b2ac8d8806f18cba1d655185108da35d74ed2e0c85d8211ea"
+}

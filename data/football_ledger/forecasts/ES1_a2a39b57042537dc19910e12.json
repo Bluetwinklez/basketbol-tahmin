@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-29T15:19:34.760702+00:00",
+  "fixture": {
+    "event_id": "ES1_a2a39b57042537dc19910e12",
+    "league": "ES1",
+    "season": "2026-27",
+    "date": "2027-01-04",
+    "home": "real betis balompie",
+    "away": "deportivo alaves",
+    "home_name": "Real Betis Balompié",
+    "away_name": "Deportivo Alavés",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/es.1.json",
+    "captured_at_utc": "2026-12-29T15:19:29.941007+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-03",
+    "verified_start_utc": "2027-01-04T20:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401882756",
+      "league": "ES1",
+      "season_year": 2026,
+      "start_utc": "2027-01-04T20:00:00+00:00",
+      "captured_at": "2026-12-28T17:13:13.545035+00:00",
+      "home_name": "Real Betis",
+      "away_name": "Alavés",
+      "provider_home_id": "244",
+      "provider_away_id": "96",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401882756",
+      "status": "scheduled",
+      "event_id": "ES1_a2a39b57042537dc19910e12",
+      "home": "real betis balompie",
+      "away": "deportivo alaves"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "ES1",
+    "home": "real betis balompie",
+    "away": "deportivo alaves",
+    "expected_home_goals": 1.7900364534617532,
+    "expected_away_goals": 1.2252824008298453,
+    "probabilities": {
+      "home": 0.5063623945900305,
+      "draw": 0.23205753303708893,
+      "away": 0.26158007237288045
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.8031281154986211,
+      "2.5": 0.580233205388438,
+      "3.5": 0.356200130394816
+    },
+    "both_teams_score": 0.5884013613852986,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-29",
+    "training_games": 1129,
+    "prior_team_games": {
+      "real betis balompie": 113,
+      "deportivo alaves": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "5493a128e0f31a4d66d8bd8fe48a4843c140f344167c1f0b0b615fd15ae471f9",
+  "source_code_sha256": "f6173e3980639d4bbfc8610f66175615f194b82150d31495e9b6b895427f0970",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-29T15:19:32.696419+00:00",
+    "information_cutoff_exclusive": "2026-12-29",
+    "teams": {
+      "real betis balompie": {
+        "prior_finals": 245,
+        "active_season_finals": 17,
+        "last_final_date": "2026-12-21",
+        "days_since_last_final": 8,
+        "unresolved_past_fixture_ids": []
+      },
+      "deportivo alaves": {
+        "prior_finals": 207,
+        "active_season_finals": 17,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 9,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "b1c404d00940b508cb1a845201204f5c95178e3158b80d89842a080ea357d817"
+}
