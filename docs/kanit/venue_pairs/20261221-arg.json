@@ -1,0 +1,91 @@
+{
+  "added": {
+    "candidate": {
+      "brier": 0.4566072655836213,
+      "correct": 0.0,
+      "log_loss": 1.1325534071247558
+    },
+    "reference": {
+      "brier": 0.5142132599756554,
+      "correct": 0.0,
+      "log_loss": 1.2710019255071607
+    }
+  },
+  "board_capture_utc": "2026-12-22T04:49:01+00:00",
+  "board_sha256": "a3e11858683aaf18794262a48590b76c514410ea15c5511e157e6064592b272d",
+  "date": "2026-12-21",
+  "epoch": {
+    "candidate": {
+      "brier": 0.2482472635507029,
+      "correct": 17,
+      "log_loss": 0.6815642342431708,
+      "n": 34
+    },
+    "reference": {
+      "brier": 0.24965709152377796,
+      "correct": 18,
+      "log_loss": 0.684913914244589,
+      "n": 34
+    }
+  },
+  "ledger_sha256": "e54230df70847bb52e30fc76a58db4a54aed1e893d170e9c44de375691db3ab4",
+  "main": "1eddae557870657467c9aaa2001a376d57188d63",
+  "manifest_sha256": "a1edd24913930a97acea59da9430b88b752a3e11d33444550ad4edd36679b66c",
+  "n_registered": 114,
+  "prior_sha256": "90163e841d07c4199ae6fdcd586b355d90918627c1abafc8bd2450056feda903",
+  "research_only": true,
+  "rows": [
+    {
+      "already_in_main_ledger": false,
+      "candidate": {
+        "brier": 0.5249922693740571,
+        "correct": 0,
+        "log_loss": 1.2893981765993756
+      },
+      "detail_capture_utc": "2026-12-22T04:48:59+00:00",
+      "event_id": "ARG_LNB_46aee6842953745efac61f84",
+      "main_status": "pending",
+      "match_local_date": "2026-12-21",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2yZCukBP0MDw4__yV-p5lFYAP0gIXNvHUOZ-90h5KW7218wgGjTntPA==/boca-vs-ferro",
+      "periods": 4,
+      "reference": {
+        "brier": 0.5814059755079571,
+        "correct": 0,
+        "log_loss": 1.4375868976348718
+      },
+      "reference_sha256": "750368c1432a5902911bc0f9245173d96afb7c8a4b24906ec61b8a68874fa928",
+      "scheduled_tip_utc": "2026-12-21T23:05:00+00:00",
+      "scores": [
+        71,
+        82
+      ],
+      "source_sha256": "f117f4b5f1b02504fd5838bc90edcc130614afe82dfef67c1be4bed20e7dbe4d"
+    },
+    {
+      "already_in_main_ledger": false,
+      "candidate": {
+        "brier": 0.3882222617931856,
+        "correct": 0,
+        "log_loss": 0.9757086376501363
+      },
+      "detail_capture_utc": "2026-12-22T04:49:15+00:00",
+      "event_id": "ARG_LNB_e4d625d3b8a56fbef7f5a21f",
+      "main_status": "pending",
+      "match_local_date": "2026-12-21",
+      "official_url": "https://www.laliganacional.com.ar/laliga/partido/v2xu0d2ZmZvGpev_pewkkKSORrYFVwRqN2pdkYANfvAqfZVH6GvSRreQ==/quimsa-vs-gimnasia-cr",
+      "periods": 4,
+      "reference": {
+        "brier": 0.4470205444433536,
+        "correct": 0,
+        "log_loss": 1.1044169533794495
+      },
+      "reference_sha256": "063cd13420c3b62029c7366563ee84630252dce23f0b854b454e4d767328bf80",
+      "scheduled_tip_utc": "2026-12-22T00:30:00+00:00",
+      "scores": [
+        72,
+        81
+      ],
+      "source_sha256": "82be7938b76d691464e85e10a930c010da22488dc7b761b782427d68e35dd936"
+    }
+  ]
+}
