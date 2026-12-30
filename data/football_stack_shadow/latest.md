@@ -1,20 +1,20 @@
 # Football rating stack shadow run
 
-Checked 2026-12-29 15:26 UTC. Pairs: 99. Settled: 26. Not settled: 73.
+Checked 2026-12-30 14:45 UTC. Pairs: 104. Settled: 41. Not settled: 63.
 
 The only decision is read once, at 500 settled pairs. Until then every number here is descriptive.
 
 ## All settled pairs
 
-26 games on 3 dates. Intervals resample match dates.
+41 games on 4 dates. Intervals resample match dates.
 
 | | Base | Stack | Stack minus base (95% interval) |
 |---|---:|---:|---:|
-| Correct 1X2 | 12 (46.2%) | 10 (38.5%) | -7.69 [-10.53, +0.00] pp |
-| Double chance | 20 (76.9%) | 20 (76.9%) | +0.00 [+0.00, +0.00] pp |
-| Brier | 0.65720 | 0.65527 | -0.00193 [-0.04613, +0.00715] |
-| Log loss | 1.08117 | 1.07259 | -0.00859 [-0.07834, +0.00725] |
-| Picks of at least 75% | 12 of 14 (85.7%) | 9 of 11 (81.8%) | not paired |
+| Correct 1X2 | 17 (41.5%) | 15 (36.6%) | -4.88 [-9.84, +0.00] pp |
+| Double chance | 29 (70.7%) | 29 (70.7%) | +0.00 [+0.00, +0.00] pp |
+| Brier | 0.67017 | 0.67429 | +0.00411 [-0.02655, +0.01238] |
+| Log loss | 1.10248 | 1.10691 | +0.00443 [-0.05158, +0.02114] |
+| Picks of at least 75% | 18 of 23 (78.3%) | 15 of 21 (71.4%) | not paired |
 
 ## Picks of at least 75% by league (descriptive)
 
@@ -22,8 +22,8 @@ All settled pairs. Base and stack columns are not paired. The last four columns 
 
 | League | Base | Stack | Both hit | Only base | Only stack | Neither |
 |---|---:|---:|---:|---:|---:|---:|
-| EN1 | 4 of 5 (80.0%) | 3 of 4 (75.0%) | 2 | 0 | 1 | 0 |
-| EN2 | 5 of 6 (83.3%) | 3 of 4 (75.0%) | 3 | 0 | 0 | 0 |
+| EN1 | 4 of 6 (66.7%) | 4 of 5 (80.0%) | 2 | 0 | 2 | 0 |
+| EN2 | 11 of 14 (78.6%) | 8 of 13 (61.5%) | 7 | 2 | 0 | 1 |
 | PT1 | 3 of 3 (100.0%) | 3 of 3 (100.0%) | 3 | 0 | 0 | 0 |
 
 Research only. The published forecasts do not use the stack.

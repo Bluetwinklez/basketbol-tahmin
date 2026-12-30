@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-30T14:45:52.640477+00:00",
+  "event_id": "EN1_3adf64208da29229f0cd76a1",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "everton fc",
+  "away": "aston villa fc",
+  "match_date": "2027-01-05",
+  "kickoff_utc": "2027-01-05T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-30T14:38:35.077495+00:00",
+    "probabilities": {
+      "home": 0.319086754866582,
+      "draw": 0.2508744008584578,
+      "away": 0.43003884427496014
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-30",
+    "features": {
+      "pi": -0.12388570449265468,
+      "elo": -0.4015590722413117,
+      "rest_home": 4.0,
+      "rest_away": 3.0,
+      "stage": 0.4868421052631579
+    },
+    "probabilities": {
+      "home": 0.3050323251786596,
+      "draw": 0.2645100032782865,
+      "away": 0.4304576715430538
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "aa4e07f598b27a8563b388a92d2918673923ce8d238c89a3952219b02726b283",
+    "base_payload_sha256": "306cdec64e196428fd4367f2d8452d89d8b5d8b134fe39faff409ff9177c96c4"
+  },
+  "sha256": "82b1bfc4ac7222bcf23a2e52986ace4bf016a5488a43e54f68819d70575ca7c3"
+}

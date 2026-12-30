@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-30T14:45:52.642526+00:00",
+  "event_id": "EN1_42646ebbcdb377828730b6cb",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "arsenal fc",
+  "away": "brentford fc",
+  "match_date": "2027-01-05",
+  "kickoff_utc": "2027-01-05T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-30T14:38:35.102405+00:00",
+    "probabilities": {
+      "home": 0.52992780571624,
+      "draw": 0.24606839040373643,
+      "away": 0.22400380388002364
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-30",
+    "features": {
+      "pi": 1.0410847502487306,
+      "elo": 0.5204870529676622,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.47368421052631576
+    },
+    "probabilities": {
+      "home": 0.6273547776709255,
+      "draw": 0.22863395039201775,
+      "away": 0.1440112719370567
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "aa4e07f598b27a8563b388a92d2918673923ce8d238c89a3952219b02726b283",
+    "base_payload_sha256": "09160882c925e229c11235463d530b248b86a2be6baa5952a5172353405919de"
+  },
+  "sha256": "9485609ce1787e548e5eb45d817478fc6099566ad10ee7b89f698b0dc242c8bc"
+}

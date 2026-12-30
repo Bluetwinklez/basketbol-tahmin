@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-30T14:45:52.645308+00:00",
+  "event_id": "EN1_a421b3e8ae4ba48f3444ce93",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "brighton & hove albion fc",
+  "away": "afc bournemouth",
+  "match_date": "2027-01-05",
+  "kickoff_utc": "2027-01-05T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-30T14:38:35.144474+00:00",
+    "probabilities": {
+      "home": 0.561942145444021,
+      "draw": 0.23581535986505023,
+      "away": 0.20224249469092898
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-30",
+    "features": {
+      "pi": 0.6639000737078289,
+      "elo": 0.1854803651739328,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4868421052631579
+    },
+    "probabilities": {
+      "home": 0.5799251887407225,
+      "draw": 0.2404687679757298,
+      "away": 0.17960604328354773
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "aa4e07f598b27a8563b388a92d2918673923ce8d238c89a3952219b02726b283",
+    "base_payload_sha256": "a89b68124629370838820c976574ee6d3fe43683da7c19568e0cf7477d496161"
+  },
+  "sha256": "d048ae8ee245cf9b3c2496a688022c4c124e832c35ce6d74d5a9357ad79f6f8e"
+}

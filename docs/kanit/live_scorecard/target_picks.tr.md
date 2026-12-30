@@ -1,12 +1,12 @@
 # Günün tahmin listesi
 
-Hazırlanma: 29 Aralık 2026 18:27 (İstanbul)
+Hazırlanma: 30 Aralık 2026 17:46 (İstanbul)
 
-**74 tahmin** · %75–80: 46 · %80–90: 24 · %90–100: 4
+**64 tahmin** · %75–80: 40 · %80–90: 20 · %90–100: 4
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
-**Listenin başından beri: 34/39 tuttu (%87)**
+**Listenin başından beri: 44/52 tuttu (%84)**
 
 ## Çekirdek liste (%80 ve üzeri)
 
@@ -14,26 +14,9 @@ Ana listenin model olasılığı en az %80 olan tahminleri; ★ en az %85. Aynı
 
 Geriye dönük ölçüm: son tamamlanan sezonda 1187/1363 tuttu (%87). Bu seviye sonuçlar görüldükten sonra seçildi; gelecek için söz değildir.
 
-**27 Aralık 2026 03:00 sonrasındaki maçlar: 7/8 tuttu (%87)**
-
-### 29 Aralık Salı
-
-**22:00** · EuroLeague · Hapoel IBI Tel Aviv – Maccabi Rapyd Tel Aviv\
-Hapoel IBI Tel Aviv kazanır · **%80**
-
-**22:45** · İngiltere Championship · Middlesbrough FC – Bolton Wanderers FC\
-Middlesbrough FC kaybetmez · **%81**
-
-**22:45** · İngiltere Championship · Norwich City FC – Charlton Athletic FC\
-Norwich City FC kaybetmez · **%80**
-
-**22:45** · İngiltere Championship · West Bromwich Albion FC – Preston North End FC\
-West Bromwich Albion FC kaybetmez · **%81**
+**27 Aralık 2026 03:00 sonrasındaki maçlar: 11/13 tuttu (%84)**
 
 ### 30 Aralık Çarşamba
-
-**13:05** · Japonya B.PREMIER · Nagasaki Velca – Akita Northern Happinets\
-Nagasaki Velca kazanır · **%86** ★
 
 **22:00** · EuroLeague · LDLC ASVEL Villeurbanne – Olympiacos Piraeus\
 Olympiacos Piraeus kazanır · **%91** ★
@@ -106,7 +89,49 @@ Oklahoma City Thunder kazanır · **%84**
 **18:30** · Adriyatik Ligi (ABA) · Dubai Basketball – BC Vienna\
 Dubai Basketball kazanır · **%93** ★
 
-## Bugün · 29 Aralık Salı · 2/2 tuttu
+### 5 Ocak Salı
+
+**20:00** · FIBA Europe Cup · Athilitikos Omilos Mykonoy KAE – Esenler Erokspor\
+Esenler Erokspor kazanır · **%80**
+
+## Bugün · 30 Aralık Çarşamba · 3/3 tuttu
+
+**04:00** · NBA · Oklahoma City Thunder – Milwaukee Bucks\
+Oklahoma City Thunder kazanır · **%79**\
+✅ tuttu · 116–104
+
+**08:05** · Japonya B.PREMIER · Nagoya Diamond Dolphins – Shimane Susanoo Magic\
+Nagoya Diamond Dolphins kazanır · **%75**\
+✅ tuttu · 84–80
+
+**13:05** · Japonya B.PREMIER · Nagasaki Velca – Akita Northern Happinets\
+Nagasaki Velca kazanır · **%86**\
+✅ tuttu · 82–71
+
+**22:00** · EuroLeague · LDLC ASVEL Villeurbanne – Olympiacos Piraeus\
+Olympiacos Piraeus kazanır · **%91**
+
+**22:30** · İngiltere Premier Lig · Fulham FC – Arsenal FC\
+Arsenal FC kaybetmez · **%77**
+
+**22:30** · İngiltere Premier Lig · Crystal Palace FC – AFC Bournemouth\
+beraberlik olmaz · **%75**
+
+**22:30** · İngiltere Premier Lig · Coventry City FC – Brentford FC\
+beraberlik olmaz · **%77**
+
+**22:30** · İngiltere Premier Lig · Manchester United FC – Sunderland AFC\
+beraberlik olmaz · **%75**
+
+**23:15** · İngiltere Premier Lig · Aston Villa FC – Liverpool FC\
+beraberlik olmaz · **%75**
+
+**23:15** · İngiltere Premier Lig · Ipswich Town FC – Chelsea FC\
+beraberlik olmaz · **%77**
+
+## Son 7 gün · 41/49 tuttu
+
+### 29 Aralık Salı · 9/12 tuttu
 
 **02:05** · Arjantin Basketbol Ligi · FERRO – SAN LORENZO\
 FERRO kazanır · **%77**\
@@ -117,39 +142,48 @@ RACING (CH) kazanır · **%78**\
 ✅ tuttu · 89–72
 
 **22:00** · EuroLeague · Hapoel IBI Tel Aviv – Maccabi Rapyd Tel Aviv\
-Hapoel IBI Tel Aviv kazanır · **%80**
+Hapoel IBI Tel Aviv kazanır · **%80**\
+✅ tuttu · 91–89
 
 **22:45** · İngiltere Championship · Middlesbrough FC – Bolton Wanderers FC\
-Middlesbrough FC kaybetmez · **%81**
+Middlesbrough FC kaybetmez · **%81**\
+✅ tuttu · 3–2
 
 **22:45** · İngiltere Championship · Swansea City AFC – Queens Park Rangers FC\
-beraberlik olmaz · **%75**
+beraberlik olmaz · **%75**\
+❌ tutmadı · 2–2
 
 **22:45** · İngiltere Championship · Norwich City FC – Charlton Athletic FC\
-Norwich City FC kaybetmez · **%80**
+Norwich City FC kaybetmez · **%80**\
+✅ tuttu · 1–0
 
 **22:45** · İngiltere Championship · Burnley FC – Lincoln City FC\
-beraberlik olmaz · **%76**
+beraberlik olmaz · **%76**\
+✅ tuttu · 1–0
 
 **22:45** · İngiltere Championship · Watford FC – Wolverhampton Wanderers FC\
-Wolverhampton Wanderers FC kaybetmez · **%75**
+Wolverhampton Wanderers FC kaybetmez · **%75**\
+✅ tuttu · 0–0
 
 **22:45** · İngiltere Championship · West Bromwich Albion FC – Preston North End FC\
-West Bromwich Albion FC kaybetmez · **%81**
+West Bromwich Albion FC kaybetmez · **%81**\
+❌ tutmadı · 0–6
 
 **23:00** · İngiltere Championship · Birmingham City FC – Cardiff City FC\
-beraberlik olmaz · **%78**
+beraberlik olmaz · **%78**\
+✅ tuttu · 3–4
 
 **23:15** · İngiltere Premier Lig · Everton FC – Manchester City FC\
-beraberlik olmaz · **%75**
+beraberlik olmaz · **%75**\
+❌ tutmadı · 0–0
 
 **23:15** · İngiltere Championship · Southampton FC – West Ham United FC\
-beraberlik olmaz · **%76**
+beraberlik olmaz · **%76**\
+✅ tuttu · 0–3
 
 **23:45** · Portekiz Ligi · Sport Lisboa e Benfica – Sporting Clube de Portugal\
-beraberlik olmaz · **%77**
-
-## Son 7 gün · 32/37 tuttu
+beraberlik olmaz · **%77**\
+⏳ sonuç bekliyor
 
 ### 28 Aralık Pazartesi · 2/2 tuttu
 
@@ -306,38 +340,6 @@ Dubai Basketball kazanır · **%88**\
 **19:00** · Basketbol Süper Ligi · Bahçeşehir Koleji – Trabzonspor\
 Bahçeşehir Koleji kazanır · **%76**\
 ✅ tuttu · 101–79
-
-## 30 Aralık Çarşamba
-
-**04:00** · NBA · Oklahoma City Thunder – Milwaukee Bucks\
-Oklahoma City Thunder kazanır · **%79**
-
-**08:05** · Japonya B.PREMIER · Nagoya Diamond Dolphins – Shimane Susanoo Magic\
-Nagoya Diamond Dolphins kazanır · **%75**
-
-**13:05** · Japonya B.PREMIER · Nagasaki Velca – Akita Northern Happinets\
-Nagasaki Velca kazanır · **%86**
-
-**22:00** · EuroLeague · LDLC ASVEL Villeurbanne – Olympiacos Piraeus\
-Olympiacos Piraeus kazanır · **%91**
-
-**22:30** · İngiltere Premier Lig · Fulham FC – Arsenal FC\
-Arsenal FC kaybetmez · **%77**
-
-**22:30** · İngiltere Premier Lig · Crystal Palace FC – AFC Bournemouth\
-beraberlik olmaz · **%75**
-
-**22:30** · İngiltere Premier Lig · Coventry City FC – Brentford FC\
-beraberlik olmaz · **%77**
-
-**22:30** · İngiltere Premier Lig · Manchester United FC – Sunderland AFC\
-beraberlik olmaz · **%75**
-
-**23:15** · İngiltere Premier Lig · Aston Villa FC – Liverpool FC\
-beraberlik olmaz · **%75**
-
-**23:15** · İngiltere Premier Lig · Ipswich Town FC – Chelsea FC\
-beraberlik olmaz · **%77**
 
 ## 31 Aralık Perşembe
 
@@ -508,6 +510,22 @@ Dubai Basketball kazanır · **%93**
 **23:00** · İspanya La Liga · Real Betis Balompié – Deportivo Alavés\
 beraberlik olmaz · **%76** · ayrı sayılır
 
+## 5 Ocak Salı
+
+**20:00** · FIBA Europe Cup · Athilitikos Omilos Mykonoy KAE – Esenler Erokspor\
+Esenler Erokspor kazanır · **%80**
+
+**22:30** · İngiltere Premier Lig · Arsenal FC – Brentford FC\
+Arsenal FC kaybetmez · **%77**
+
+**22:30** · İngiltere Premier Lig · Brighton & Hove Albion FC – AFC Bournemouth\
+Brighton & Hove Albion FC kaybetmez · **%79**
+
+## 6 Ocak Çarşamba
+
+**06:00** · NBA · Sacramento Kings – Detroit Pistons\
+Detroit Pistons kazanır · **%78**
+
 ---
 
 Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonuçlar: [karne](scorecard.md).
@@ -515,3 +533,12 @@ Canlı kayıt (liste öncesi, geriye dönük): 339/413 tuttu (%82). Güncel sonu
 Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya La Liga çifte şans. Ayrı sayılır.
 
 İkinci liste (%70–75), 8 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: EuroLeague maç kazananı, İtalya Serie A çifte şans, NBA maç kazananı. Ayrı sayılır.
+
+---
+
+**Bekletilen: 4 maç.** Kurala uyuyorlar, ama son program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). Bu yüzden tahmin listede değil.
+
+- 5 Ocak 20:30 · İtalya Serie A · Venezia FC – AS Roma
+- 5 Ocak 22:45 · İtalya Serie A · AC Milan – ACF Fiorentina
+- 6 Ocak 14:30 · İtalya Serie A · Juventus FC – Torino FC
+- 6 Ocak 17:00 · İtalya Serie A · Frosinone Calcio – Bologna FC 1909

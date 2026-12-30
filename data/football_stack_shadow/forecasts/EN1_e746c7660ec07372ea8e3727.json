@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-30T14:45:52.646652+00:00",
+  "event_id": "EN1_e746c7660ec07372ea8e3727",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "nottingham forest fc",
+  "away": "hull city afc",
+  "match_date": "2027-01-05",
+  "kickoff_utc": "2027-01-05T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-30T14:38:35.165247+00:00",
+    "probabilities": {
+      "home": 0.34909857010432793,
+      "draw": 0.28255957778710195,
+      "away": 0.3683418521085699
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-30",
+    "features": {
+      "pi": 0.10441007763989596,
+      "elo": 0.03136960479788296,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4868421052631579
+    },
+    "probabilities": {
+      "home": 0.40113776589025735,
+      "draw": 0.28603120594749054,
+      "away": 0.31283102816225206
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "aa4e07f598b27a8563b388a92d2918673923ce8d238c89a3952219b02726b283",
+    "base_payload_sha256": "fd07b44fd11e6d8fd7aad7323046ea9290b198c6956b894e9ebd55ca853d1a1d"
+  },
+  "sha256": "5183052190486691405cd86823b7c405a7cd66207caf15fa34fbc4773f4fee3d"
+}

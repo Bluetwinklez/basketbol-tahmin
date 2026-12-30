@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 29 Dec 2026 18:27 (Istanbul). 203 upcoming frozen forecasts checked, 74 picks.
+Generated 30 Dec 2026 17:46 (Istanbul). 185 upcoming frozen forecasts checked, 64 picks.
 
-By probability band: 75%–80%: 46, 80%–90%: 24, 90%–100%: 4.
+By probability band: 75%–80%: 40, 80%–90%: 20, 90%–100%: 4.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -26,11 +26,6 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Tue 29 Dec 22:00 | E | Hapoel IBI Tel Aviv – Maccabi Rapyd Tel Aviv | Winner: Hapoel IBI Tel Aviv | 80.4% | 79.0% [68.9%, 86.5%] | 81 |
-| Tue 29 Dec 22:45 | EN2 | Middlesbrough FC – Bolton Wanderers FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 22:45 | EN2 | Norwich City FC – Charlton Athletic FC | Double chance: 1X | 80.9% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 22:45 | EN2 | West Bromwich Albion FC – Preston North End FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
-| Wed 30 Dec 13:05 | JP_B1 | Nagasaki Velca – Akita Northern Happinets | Winner: Nagasaki Velca ★ | 86.4% | 80.3% [75.0%, 84.7%] | 254 |
 | Wed 30 Dec 22:00 | E | LDLC ASVEL Villeurbanne – Olympiacos Piraeus | Winner: Olympiacos Piraeus ★ | 91.6% | 79.0% [68.9%, 86.5%] | 81 |
 | Fri 01 Jan 18:00 | EN2 | Middlesbrough FC – Preston North End FC | Double chance: 1X | 84.7% | 78.5% [71.9%, 83.8%] | 181 |
 | Fri 01 Jan 18:00 | EN2 | Norwich City FC – Lincoln City FC | Double chance: 1X | 83.4% | 78.5% [71.9%, 83.8%] | 181 |
@@ -52,25 +47,12 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Sun 03 Jan 19:30 | EN1 | Manchester City FC – Tottenham Hotspur FC | Double chance: 1X | 81.7% | 78.2% [72.7%, 82.9%] | 248 |
 | Mon 04 Jan 04:00 | NBA | Oklahoma City Thunder – Sacramento Kings | Winner: Oklahoma City Thunder | 84.6% | 82.7% [77.5%, 86.8%] | 254 |
 | Mon 04 Jan 18:30 | ABA | Dubai Basketball – BC Vienna | Winner: Dubai Basketball ★ | 93.0% | 84.8% [77.0%, 90.3%] | 112 |
+| Tue 05 Jan 20:00 | FEC | Athilitikos Omilos Mykonoy KAE – Esenler Erokspor | Winner: Esenler Erokspor | 80.4% | 77.0% [67.1%, 84.6%] | 87 |
 
 ## Main list
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Tue 29 Dec 22:00 | E | Hapoel IBI Tel Aviv – Maccabi Rapyd Tel Aviv | Winner: Hapoel IBI Tel Aviv | 80.4% | 79.0% [68.9%, 86.5%] | 81 |
-| Tue 29 Dec 22:45 | EN2 | Middlesbrough FC – Bolton Wanderers FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 22:45 | EN2 | Swansea City AFC – Queens Park Rangers FC | Double chance: 12 | 75.2% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 22:45 | EN2 | Norwich City FC – Charlton Athletic FC | Double chance: 1X | 80.9% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 22:45 | EN2 | Burnley FC – Lincoln City FC | Double chance: 12 | 76.9% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 22:45 | EN2 | Watford FC – Wolverhampton Wanderers FC | Double chance: X2 | 75.1% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 22:45 | EN2 | West Bromwich Albion FC – Preston North End FC | Double chance: 1X | 81.5% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 23:00 | EN2 | Birmingham City FC – Cardiff City FC | Double chance: 12 | 78.5% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 23:15 | EN1 | Everton FC – Manchester City FC | Double chance: 12 | 75.4% | 78.2% [72.7%, 82.9%] | 248 |
-| Tue 29 Dec 23:15 | EN2 | Southampton FC – West Ham United FC | Double chance: 12 | 76.9% | 78.5% [71.9%, 83.8%] | 181 |
-| Tue 29 Dec 23:45 | PT1 | Sport Lisboa e Benfica – Sporting Clube de Portugal | Double chance: 12 | 77.9% | 88.2% [82.6%, 92.2%] | 178 |
-| Wed 30 Dec 04:00 | NBA | Oklahoma City Thunder – Milwaukee Bucks | Winner: Oklahoma City Thunder | 79.5% | 82.7% [77.5%, 86.8%] | 254 |
-| Wed 30 Dec 08:05 | JP_B1 | Nagoya Diamond Dolphins – Shimane Susanoo Magic | Winner: Nagoya Diamond Dolphins | 75.2% | 80.3% [75.0%, 84.7%] | 254 |
-| Wed 30 Dec 13:05 | JP_B1 | Nagasaki Velca – Akita Northern Happinets | Winner: Nagasaki Velca | 86.4% | 80.3% [75.0%, 84.7%] | 254 |
 | Wed 30 Dec 22:00 | E | LDLC ASVEL Villeurbanne – Olympiacos Piraeus | Winner: Olympiacos Piraeus | 91.6% | 79.0% [68.9%, 86.5%] | 81 |
 | Wed 30 Dec 22:30 | EN1 | Fulham FC – Arsenal FC | Double chance: X2 | 77.9% | 78.2% [72.7%, 82.9%] | 248 |
 | Wed 30 Dec 22:30 | EN1 | Crystal Palace FC – AFC Bournemouth | Double chance: 12 | 75.9% | 78.2% [72.7%, 82.9%] | 248 |
@@ -131,7 +113,17 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Mon 04 Jan 04:00 | NBA | Oklahoma City Thunder – Sacramento Kings | Winner: Oklahoma City Thunder | 84.6% | 82.7% [77.5%, 86.8%] | 254 |
 | Mon 04 Jan 18:30 | ABA | Dubai Basketball – BC Vienna | Winner: Dubai Basketball | 93.0% | 84.8% [77.0%, 90.3%] | 112 |
 | Mon 04 Jan 23:00 | ES1 | Real Betis Balompié – Deportivo Alavés | Double chance: 12 (rule from 01 Jan 2027) | 76.8% | 79.5% [73.2%, 84.6%] | 190 |
+| Tue 05 Jan 20:00 | FEC | Athilitikos Omilos Mykonoy KAE – Esenler Erokspor | Winner: Esenler Erokspor | 80.4% | 77.0% [67.1%, 84.6%] | 87 |
+| Tue 05 Jan 22:30 | EN1 | Arsenal FC – Brentford FC | Double chance: 1X | 77.6% | 78.2% [72.7%, 82.9%] | 248 |
+| Tue 05 Jan 22:30 | EN1 | Brighton & Hove Albion FC – AFC Bournemouth | Double chance: 1X | 79.8% | 78.2% [72.7%, 82.9%] | 248 |
+| Wed 06 Jan 06:00 | NBA | Sacramento Kings – Detroit Pistons | Winner: Detroit Pistons | 78.2% | 82.7% [77.5%, 86.8%] | 254 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
+
+Withheld: 4 qualifying forecasts whose fixture the latest schedule check does not confirm.
+- IT1: Venezia FC – AS Roma
+- IT1: AC Milan – ACF Fiorentina
+- IT1: Juventus FC – Torino FC
+- IT1: Frosinone Calcio – Bologna FC 1909
 
 Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.

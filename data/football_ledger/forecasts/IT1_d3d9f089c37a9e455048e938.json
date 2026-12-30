@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-30T14:45:48.421462+00:00",
+  "fixture": {
+    "event_id": "IT1_d3d9f089c37a9e455048e938",
+    "league": "IT1",
+    "season": "2026-27",
+    "date": "2027-01-05",
+    "home": "venezia fc",
+    "away": "as roma",
+    "home_name": "Venezia FC",
+    "away_name": "AS Roma",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/it.1.json",
+    "captured_at_utc": "2026-12-30T14:38:29.941224+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-06",
+    "verified_start_utc": "2027-01-05T17:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401875099",
+      "league": "IT1",
+      "season_year": 2026,
+      "start_utc": "2027-01-05T17:30:00+00:00",
+      "captured_at": "2026-12-30T14:44:55.277493+00:00",
+      "home_name": "Venezia",
+      "away_name": "AS Roma",
+      "provider_home_id": "17530",
+      "provider_away_id": "104",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401875099",
+      "status": "scheduled",
+      "event_id": "IT1_d3d9f089c37a9e455048e938",
+      "home": "venezia fc",
+      "away": "as roma"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "IT1",
+    "home": "venezia fc",
+    "away": "as roma",
+    "expected_home_goals": 0.7968113867939253,
+    "expected_away_goals": 1.955935464162089,
+    "probabilities": {
+      "home": 0.14466875456853542,
+      "draw": 0.20922395525758258,
+      "away": 0.6461072901738818
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      0,
+      1
+    ],
+    "over": {
+      "1.5": 0.760752999429462,
+      "2.5": 0.5192070350774709,
+      "3.5": 0.2975687375004455
+    },
+    "both_teams_score": 0.47155640469525223,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-30",
+    "training_games": 1110,
+    "prior_team_games": {
+      "venezia fc": 53,
+      "as roma": 111
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "3787e5549d7d544db909754d085ccdaf37221a449048f435936c73c1135243aa",
+  "source_code_sha256": "f6173e3980639d4bbfc8610f66175615f194b82150d31495e9b6b895427f0970",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-30T14:45:46.169586+00:00",
+    "information_cutoff_exclusive": "2026-12-30",
+    "teams": {
+      "venezia fc": {
+        "prior_finals": 91,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 10,
+        "unresolved_past_fixture_ids": []
+      },
+      "as roma": {
+        "prior_finals": 509,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 11,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "95ad4504510d07865d29285768d14a8c524d6bc32ffa6531fd7492f9f44c7719"
+}

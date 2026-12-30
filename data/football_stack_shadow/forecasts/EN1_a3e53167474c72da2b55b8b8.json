@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-30T14:45:52.643964+00:00",
+  "event_id": "EN1_a3e53167474c72da2b55b8b8",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "sunderland afc",
+  "away": "liverpool fc",
+  "match_date": "2027-01-05",
+  "kickoff_utc": "2027-01-05T20:15:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-30T14:38:35.123041+00:00",
+    "probabilities": {
+      "home": 0.29837953856356075,
+      "draw": 0.26736998620288305,
+      "away": 0.434250475233556
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-30",
+    "features": {
+      "pi": -0.502304110671135,
+      "elo": -0.5798904045207118,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.47368421052631576
+    },
+    "probabilities": {
+      "home": 0.25376768401789185,
+      "draw": 0.2694512322835449,
+      "away": 0.47678108369856326
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "aa4e07f598b27a8563b388a92d2918673923ce8d238c89a3952219b02726b283",
+    "base_payload_sha256": "b30a6e9b007d88b669f16fdeb3f601a82d5046fe3c259784277d810722afb78c"
+  },
+  "sha256": "7db26f43a03eb612ba91cdfe8a4cbf1aae255cceef4774b6b5b25a786267c37d"
+}
