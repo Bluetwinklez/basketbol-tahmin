@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-31T14:56:51.230981+00:00",
+  "event_id": "IT1_0938d603786ab97af6827458",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "us lecce",
+  "away": "parma calcio 1913",
+  "match_date": "2027-01-06",
+  "kickoff_utc": "2027-01-06T14:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-30T14:45:48.180502+00:00",
+    "probabilities": {
+      "home": 0.3736619092947217,
+      "draw": 0.29965711538152745,
+      "away": 0.3266809753237509
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-30",
+    "features": {
+      "pi": -0.14062459141014982,
+      "elo": -0.0075321973841981915,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.38276340841085177,
+      "draw": 0.31481655085915783,
+      "away": 0.30242004072999035
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "a681787b51dd676da243190fe73aa9654740bae30b0afa4c070fe95156fa68cc",
+    "base_payload_sha256": "30276bbee3a61a0fb02891b0db532aa726fd461c5fad63ee119e39ce75a1fe52"
+  },
+  "sha256": "14b02b6e7769c380176ea57a34fe5d2277ed74abe2bdd4e35967558b08dafec1"
+}

@@ -1,98 +1,98 @@
 {
   "spec": "football-stack-shadow-report-v1",
-  "checked_at_utc": "2026-12-30T14:45:52.879978+00:00",
+  "checked_at_utc": "2026-12-31T14:56:51.571926+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model": "football-rating-stack-v1",
   "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
-  "pairs": 104,
-  "new_pairs": 5,
-  "reused_pairs": 99,
+  "pairs": 110,
+  "new_pairs": 6,
+  "reused_pairs": 104,
   "skipped": [
     {
-      "event_id": "IT1_0938d603786ab97af6827458",
+      "event_id": "EN1_0846aa77ab0b865c0f15adce",
       "reason": "Not pending in the latest football report, or under fixture review"
     },
     {
-      "event_id": "IT1_29f12e4a7c7d03618287f76b",
+      "event_id": "EN1_2d05ffaea1cb027a0d776633",
       "reason": "Not pending in the latest football report, or under fixture review"
     },
     {
-      "event_id": "IT1_364dcd12c7ff1e0cd67fc817",
+      "event_id": "EN1_923b985a2200e6a3e839c7ec",
       "reason": "Not pending in the latest football report, or under fixture review"
     },
     {
-      "event_id": "IT1_4fe2bb03c0fe6f72cfed5798",
+      "event_id": "EN1_ddce4689eadb6dfa66b312b7",
       "reason": "Not pending in the latest football report, or under fixture review"
     },
     {
-      "event_id": "IT1_a41168e1b4cd00d915b2937d",
+      "event_id": "IT1_a3aec3defa1989dd8b92d87b",
       "reason": "Not pending in the latest football report, or under fixture review"
     },
     {
-      "event_id": "IT1_d3d9f089c37a9e455048e938",
+      "event_id": "IT1_da1e2bd4aa0cf856522a05e3",
       "reason": "Not pending in the latest football report, or under fixture review"
     }
   ],
-  "unsettled": 63,
+  "unsettled": 62,
   "settled": {
-    "games": 41,
-    "draws": 15,
+    "games": 48,
+    "draws": 16,
     "arms": {
       "base": {
-        "correct": 17,
-        "double_chance_correct": 29,
-        "brier": 0.6701732403581334,
-        "log_loss": 1.1024778056679414,
+        "correct": 22,
+        "double_chance_correct": 35,
+        "brier": 0.6450792415297896,
+        "log_loss": 1.067308366301515,
         "draws_predicted": 0
       },
       "stack": {
-        "correct": 15,
-        "double_chance_correct": 29,
-        "brier": 0.674287679295944,
-        "log_loss": 1.1069098851431949,
+        "correct": 20,
+        "double_chance_correct": 36,
+        "brier": 0.6437211645214989,
+        "log_loss": 1.0641726003892904,
         "draws_predicted": 0
       }
     },
     "stack_minus_base": {
       "correct_1x2": {
-        "delta": -0.04878048780487805,
+        "delta": -0.041666666666666664,
         "ci95": [
-          -0.09836065573770492,
+          -0.08955223880597014,
           0.0
         ]
       },
       "double_chance": {
-        "delta": 0.0,
+        "delta": 0.020833333333333332,
         "ci95": [
           0.0,
-          0.0
+          0.08333333333333333
         ]
       },
       "brier": {
-        "delta": 0.004114438937810469,
+        "delta": -0.0013580770082906573,
         "ci95": [
-          -0.026552662993200773,
-          0.012375856285407272
+          -0.033000126598661896,
+          0.009756414784282784
         ]
       },
       "log_loss": {
-        "delta": 0.004432079475253608,
+        "delta": -0.0031357659122245654,
         "ci95": [
-          -0.05157895530272193,
-          0.021135896819439177
+          -0.052521964710211734,
+          0.016681895150185574
         ]
       }
     },
-    "match_dates": 4,
+    "match_dates": 5,
     "picks_at_least_75": {
       "base": {
         "all": {
-          "n": 23,
-          "hits": 18,
-          "hit_rate": 0.782608695652174,
+          "n": 29,
+          "hits": 24,
+          "hit_rate": 0.8275862068965517,
           "ci95": [
-            0.5809651698373599,
-            0.9033602197341379
+            0.6545156010980476,
+            0.9240214274710877
           ]
         },
         "1x2": {
@@ -102,23 +102,23 @@
           "ci95": null
         },
         "double_chance": {
-          "n": 23,
-          "hits": 18,
-          "hit_rate": 0.782608695652174,
+          "n": 29,
+          "hits": 24,
+          "hit_rate": 0.8275862068965517,
           "ci95": [
-            0.5809651698373599,
-            0.9033602197341379
+            0.6545156010980476,
+            0.9240214274710877
           ]
         }
       },
       "stack": {
         "all": {
-          "n": 21,
-          "hits": 15,
-          "hit_rate": 0.7142857142857143,
+          "n": 26,
+          "hits": 20,
+          "hit_rate": 0.7692307692307693,
           "ci95": [
-            0.5004361928391441,
-            0.8618613704787788
+            0.5794844592105632,
+            0.8896615059421671
           ]
         },
         "1x2": {
@@ -128,12 +128,12 @@
           "ci95": null
         },
         "double_chance": {
-          "n": 21,
-          "hits": 15,
-          "hit_rate": 0.7142857142857143,
+          "n": 26,
+          "hits": 20,
+          "hit_rate": 0.7692307692307693,
           "ci95": [
-            0.5004361928391441,
-            0.8618613704787788
+            0.5794844592105632,
+            0.8896615059421671
           ]
         }
       }
@@ -142,26 +142,26 @@
   "picks_at_least_75_by_league": {
     "EN1": {
       "base": {
-        "n": 6,
-        "hits": 4,
-        "hit_rate": 0.6666666666666666,
+        "n": 12,
+        "hits": 10,
+        "hit_rate": 0.8333333333333334,
         "ci95": [
-          0.299993315138392,
-          0.9032285888942195
+          0.5519691377470266,
+          0.9530348578161463
         ]
       },
       "stack": {
-        "n": 5,
-        "hits": 4,
-        "hit_rate": 0.8,
+        "n": 10,
+        "hits": 9,
+        "hit_rate": 0.9,
         "ci95": [
-          0.37553462976252533,
-          0.9637758913675698
+          0.5958499732047615,
+          0.9821237869049271
         ]
       },
       "paired": {
-        "n": 4,
-        "both_hit": 2,
+        "n": 8,
+        "both_hit": 6,
         "only_base": 0,
         "only_stack": 2,
         "neither": 0

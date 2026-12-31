@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-31T14:56:45.889352+00:00",
+  "fixture": {
+    "event_id": "EN1_0846aa77ab0b865c0f15adce",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2027-01-06",
+    "home": "leeds united fc",
+    "away": "manchester city fc",
+    "home_name": "Leeds United FC",
+    "away_name": "Manchester City FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-31T14:48:54.823342+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-06",
+    "verified_start_utc": "2027-01-06T20:15:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879171",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2027-01-06T20:15:00+00:00",
+      "captured_at": "2026-12-31T14:55:36.780010+00:00",
+      "home_name": "Leeds United",
+      "away_name": "Manchester City",
+      "provider_home_id": "357",
+      "provider_away_id": "382",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879171",
+      "status": "scheduled",
+      "event_id": "EN1_0846aa77ab0b865c0f15adce",
+      "home": "leeds united fc",
+      "away": "manchester city fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "leeds united fc",
+    "away": "manchester city fc",
+    "expected_home_goals": 1.2749172833948006,
+    "expected_away_goals": 1.3050489609403235,
+    "probabilities": {
+      "home": 0.3603804591817883,
+      "draw": 0.26507320020734354,
+      "away": 0.3745463406108682
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.7287224664011379,
+      "2.5": 0.476529512500842,
+      "3.5": 0.2596464097935329
+    },
+    "both_teams_score": 0.5251632206011384,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2026-12-31",
+    "training_games": 1124,
+    "prior_team_games": {
+      "leeds united fc": 56,
+      "manchester city fc": 113
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "1d7b077414abedaccb238679c0c0174121eaba1550c9c33e0c8490ad4ba76900",
+  "source_code_sha256": "f6173e3980639d4bbfc8610f66175615f194b82150d31495e9b6b895427f0970",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-31T14:56:43.504089+00:00",
+    "information_cutoff_exclusive": "2026-12-31",
+    "teams": {
+      "leeds united fc": {
+        "prior_finals": 170,
+        "active_season_finals": 18,
+        "last_final_date": "2026-12-29",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      },
+      "manchester city fc": {
+        "prior_finals": 246,
+        "active_season_finals": 18,
+        "last_final_date": "2026-12-29",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "453b33b5020a46a09cd8f213ac85b165b7c3327f0de244435fa518e3962afeba"
+}

@@ -1,12 +1,12 @@
 # Günün tahmin listesi
 
-Hazırlanma: 30 Aralık 2026 17:46 (İstanbul)
+Hazırlanma: 31 Aralık 2026 17:58 (İstanbul)
 
-**64 tahmin** · %75–80: 40 · %80–90: 20 · %90–100: 4
+**65 tahmin** · %75–80: 39 · %80–90: 23 · %90–100: 3
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
-**Listenin başından beri: 44/52 tuttu (%84)**
+**Listenin başından beri: 52/60 tuttu (%86)**
 
 ## Çekirdek liste (%80 ve üzeri)
 
@@ -14,12 +14,7 @@ Ana listenin model olasılığı en az %80 olan tahminleri; ★ en az %85. Aynı
 
 Geriye dönük ölçüm: son tamamlanan sezonda 1187/1363 tuttu (%87). Bu seviye sonuçlar görüldükten sonra seçildi; gelecek için söz değildir.
 
-**27 Aralık 2026 03:00 sonrasındaki maçlar: 11/13 tuttu (%84)**
-
-### 30 Aralık Çarşamba
-
-**22:00** · EuroLeague · LDLC ASVEL Villeurbanne – Olympiacos Piraeus\
-Olympiacos Piraeus kazanır · **%91** ★
+**27 Aralık 2026 03:00 sonrasındaki maçlar: 12/14 tuttu (%85)**
 
 ### 1 Ocak Cuma
 
@@ -94,7 +89,29 @@ Dubai Basketball kazanır · **%93** ★
 **20:00** · FIBA Europe Cup · Athilitikos Omilos Mykonoy KAE – Esenler Erokspor\
 Esenler Erokspor kazanır · **%80**
 
-## Bugün · 30 Aralık Çarşamba · 3/3 tuttu
+**20:30** · İtalya Serie A · Venezia FC – AS Roma\
+AS Roma kaybetmez · **%85** ★
+
+**22:45** · İtalya Serie A · AC Milan – ACF Fiorentina\
+AC Milan kaybetmez · **%81**
+
+### 6 Ocak Çarşamba
+
+**20:00** · Kadınlar EuroCup · GEAS Basket SSDRL – Hozono Global Jairis\
+Hozono Global Jairis kazanır · **%82**
+
+## Bugün · 31 Aralık Perşembe · 1/1 tuttu
+
+**03:00** · NBA · Detroit Pistons – New Orleans Pelicans\
+Detroit Pistons kazanır · **%75**\
+✅ tuttu · 115–97
+
+**23:00** · NBA · Atlanta Hawks – Milwaukee Bucks\
+Atlanta Hawks kazanır · **%79**
+
+## Son 7 gün · 51/59 tuttu
+
+### 30 Aralık Çarşamba · 10/10 tuttu
 
 **04:00** · NBA · Oklahoma City Thunder – Milwaukee Bucks\
 Oklahoma City Thunder kazanır · **%79**\
@@ -109,27 +126,32 @@ Nagasaki Velca kazanır · **%86**\
 ✅ tuttu · 82–71
 
 **22:00** · EuroLeague · LDLC ASVEL Villeurbanne – Olympiacos Piraeus\
-Olympiacos Piraeus kazanır · **%91**
+Olympiacos Piraeus kazanır · **%91**\
+✅ tuttu · 83–109
 
 **22:30** · İngiltere Premier Lig · Fulham FC – Arsenal FC\
-Arsenal FC kaybetmez · **%77**
+Arsenal FC kaybetmez · **%77**\
+✅ tuttu · 1–2
 
 **22:30** · İngiltere Premier Lig · Crystal Palace FC – AFC Bournemouth\
-beraberlik olmaz · **%75**
+beraberlik olmaz · **%75**\
+✅ tuttu · 0–2
 
 **22:30** · İngiltere Premier Lig · Coventry City FC – Brentford FC\
-beraberlik olmaz · **%77**
+beraberlik olmaz · **%77**\
+✅ tuttu · 1–3
 
 **22:30** · İngiltere Premier Lig · Manchester United FC – Sunderland AFC\
-beraberlik olmaz · **%75**
+beraberlik olmaz · **%75**\
+✅ tuttu · 2–0
 
 **23:15** · İngiltere Premier Lig · Aston Villa FC – Liverpool FC\
-beraberlik olmaz · **%75**
+beraberlik olmaz · **%75**\
+✅ tuttu · 2–5
 
 **23:15** · İngiltere Premier Lig · Ipswich Town FC – Chelsea FC\
-beraberlik olmaz · **%77**
-
-## Son 7 gün · 41/49 tuttu
+beraberlik olmaz · **%77**\
+✅ tuttu · 0–4
 
 ### 29 Aralık Salı · 9/12 tuttu
 
@@ -341,14 +363,6 @@ Dubai Basketball kazanır · **%88**\
 Bahçeşehir Koleji kazanır · **%76**\
 ✅ tuttu · 101–79
 
-## 31 Aralık Perşembe
-
-**03:00** · NBA · Detroit Pistons – New Orleans Pelicans\
-Detroit Pistons kazanır · **%75**
-
-**23:00** · NBA · Atlanta Hawks – Milwaukee Bucks\
-Atlanta Hawks kazanır · **%79**
-
 ## 1 Ocak Cuma
 
 **18:00** · İngiltere Championship · Middlesbrough FC – Preston North End FC\
@@ -515,16 +529,45 @@ beraberlik olmaz · **%76** · ayrı sayılır
 **20:00** · FIBA Europe Cup · Athilitikos Omilos Mykonoy KAE – Esenler Erokspor\
 Esenler Erokspor kazanır · **%80**
 
+**20:30** · İtalya Serie A · Venezia FC – AS Roma\
+AS Roma kaybetmez · **%85**
+
 **22:30** · İngiltere Premier Lig · Arsenal FC – Brentford FC\
 Arsenal FC kaybetmez · **%77**
 
 **22:30** · İngiltere Premier Lig · Brighton & Hove Albion FC – AFC Bournemouth\
 Brighton & Hove Albion FC kaybetmez · **%79**
 
+**22:45** · İtalya Serie A · AC Milan – ACF Fiorentina\
+AC Milan kaybetmez · **%81**
+
 ## 6 Ocak Çarşamba
 
 **06:00** · NBA · Sacramento Kings – Detroit Pistons\
 Detroit Pistons kazanır · **%78**
+
+**14:30** · İtalya Serie A · Juventus FC – Torino FC\
+Juventus FC kaybetmez · **%79**
+
+**17:00** · İtalya Serie A · Frosinone Calcio – Bologna FC 1909\
+beraberlik olmaz · **%77**
+
+**20:00** · Kadınlar EuroCup · GEAS Basket SSDRL – Hozono Global Jairis\
+Hozono Global Jairis kazanır · **%82**
+
+**20:00** · FIBA Europe Cup · VEF RIGA – Kolossos H Hotels BC\
+VEF RIGA kazanır · **%76**
+
+**22:00** · Kadınlar EuroCup · Charnay Basket Bourgogne Sud – InvestInTheWest Enea Gorzow\
+Charnay Basket Bourgogne Sud kazanır · **%75**
+
+**22:30** · EuroLeague · FC Barcelona – Besiktas Fuzul Istanbul\
+FC Barcelona kazanır · **%78**
+
+## 7 Ocak Perşembe
+
+**04:00** · NBA · San Antonio Spurs – Indiana Pacers\
+San Antonio Spurs kazanır · **%76**
 
 ---
 
@@ -536,9 +579,8 @@ Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya
 
 ---
 
-**Bekletilen: 4 maç.** Kurala uyuyorlar, ama son program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). Bu yüzden tahmin listede değil.
+**Bekletilen: 3 maç.** Kurala uyuyorlar, ama son program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). Bu yüzden tahmin listede değil.
 
-- 5 Ocak 20:30 · İtalya Serie A · Venezia FC – AS Roma
-- 5 Ocak 22:45 · İtalya Serie A · AC Milan – ACF Fiorentina
-- 6 Ocak 14:30 · İtalya Serie A · Juventus FC – Torino FC
-- 6 Ocak 17:00 · İtalya Serie A · Frosinone Calcio – Bologna FC 1909
+- 6 Ocak 22:30 · İngiltere Premier Lig · Ipswich Town FC – Coventry City FC
+- 6 Ocak 22:30 · İngiltere Premier Lig · Crystal Palace FC – Chelsea FC
+- 6 Ocak 22:45 · İtalya Serie A · SS Lazio – FC Internazionale Milano

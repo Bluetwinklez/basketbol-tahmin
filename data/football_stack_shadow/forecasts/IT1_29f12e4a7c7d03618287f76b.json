@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-31T14:56:51.233527+00:00",
+  "event_id": "IT1_29f12e4a7c7d03618287f76b",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "frosinone calcio",
+  "away": "bologna fc 1909",
+  "match_date": "2027-01-06",
+  "kickoff_utc": "2027-01-06T14:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-30T14:45:48.207181+00:00",
+    "probabilities": {
+      "home": 0.4067978749778514,
+      "draw": 0.22022237580188245,
+      "away": 0.3729797492202664
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-30",
+    "features": {
+      "pi": -0.4133863973924503,
+      "elo": -0.35912733268019087,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.3328147528799789,
+      "draw": 0.2562920845240817,
+      "away": 0.4108931625959394
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "a681787b51dd676da243190fe73aa9654740bae30b0afa4c070fe95156fa68cc",
+    "base_payload_sha256": "e30b0481c9a1f522179eb4e1b8e98179eeff58f5ce706d6802facc0674920b9d"
+  },
+  "sha256": "5bd8c30fe0eb7f4fdfd550c7897b9a9e1d7594df27d9cebac467bd572f4b69d9"
+}

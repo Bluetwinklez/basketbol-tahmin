@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2026-12-31T14:56:51.241213+00:00",
+  "event_id": "IT1_d3d9f089c37a9e455048e938",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "venezia fc",
+  "away": "as roma",
+  "match_date": "2027-01-05",
+  "kickoff_utc": "2027-01-05T17:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-30T14:45:48.421462+00:00",
+    "probabilities": {
+      "home": 0.14466875456853542,
+      "draw": 0.20922395525758258,
+      "away": 0.6461072901738818
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-30",
+    "features": {
+      "pi": -1.3320908010326484,
+      "elo": -0.9756152530168294,
+      "rest_home": 2.0,
+      "rest_away": 2.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.10338347958201541,
+      "draw": 0.21110623440526474,
+      "away": 0.6855102860127199
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "a681787b51dd676da243190fe73aa9654740bae30b0afa4c070fe95156fa68cc",
+    "base_payload_sha256": "95ad4504510d07865d29285768d14a8c524d6bc32ffa6531fd7492f9f44c7719"
+  },
+  "sha256": "8bc15e4869979d4736a8982fbba9b2b6c95482a2fce35e365e01e12da6f8eda8"
+}

@@ -1,34 +1,34 @@
 {
   "spec": "market-comparison-report-v1",
-  "checked_at_utc": "2026-12-30T14:46:36.685813+00:00",
+  "checked_at_utc": "2026-12-31T14:58:03.996947+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model_weight": 0.1,
   "primary_games": 500,
   "sports": {
     "basketball": {
-      "settled": 153,
+      "settled": 166,
       "priced": {
-        "games": 85,
-        "dates": 7,
-        "prices_captured_after_forecast": 85,
+        "games": 96,
+        "dates": 8,
+        "prices_captured_after_forecast": 96,
         "leagues": {
           "ABA": 6,
           "ARG_LNB": 8,
-          "E": 5,
+          "E": 9,
           "JP_B2": 2,
-          "KBL": 13,
-          "NBA": 45,
+          "KBL": 15,
+          "NBA": 50,
           "TR_BSL": 6
         },
         "log_loss": {
-          "model": 0.6551339365705849,
-          "blend": 0.6115514216948872
+          "model": 0.6534644582709666,
+          "blend": 0.6127625339916078
         },
         "blend_minus_model": {
-          "delta": -0.04358251487569786,
+          "delta": -0.04070192427935873,
           "ci95": [
-            -0.07322973380098584,
-            -0.015427286146844209
+            -0.06785249424212092,
+            -0.014983162639555831
           ]
         }
       },
@@ -60,15 +60,17 @@
           }
         },
         "E": {
-          "games": 5,
-          "in_bulletin": 5,
-          "matched": 5,
+          "games": 10,
+          "in_bulletin": 10,
+          "matched": 9,
           "recent": {
-            "games": 5,
-            "in_bulletin": 5,
-            "matched": 5
+            "games": 10,
+            "in_bulletin": 10,
+            "matched": 9
           },
-          "reasons": {}
+          "reasons": {
+            "incomplete_price": 1
+          }
         },
         "JP_B1": {
           "games": 33,
@@ -97,27 +99,27 @@
           }
         },
         "KBL": {
-          "games": 13,
-          "in_bulletin": 13,
-          "matched": 13,
+          "games": 15,
+          "in_bulletin": 15,
+          "matched": 15,
           "recent": {
-            "games": 13,
-            "in_bulletin": 13,
-            "matched": 13
+            "games": 15,
+            "in_bulletin": 15,
+            "matched": 15
           },
           "reasons": {}
         },
         "NBA": {
-          "games": 53,
-          "in_bulletin": 50,
-          "matched": 45,
+          "games": 59,
+          "in_bulletin": 56,
+          "matched": 50,
           "recent": {
-            "games": 53,
-            "in_bulletin": 50,
-            "matched": 45
+            "games": 59,
+            "in_bulletin": 56,
+            "matched": 50
           },
           "reasons": {
-            "incomplete_price": 5,
+            "incomplete_price": 6,
             "no_bulletin_event": 3
           }
         },
@@ -140,37 +142,37 @@
       "primary_read": null
     },
     "football": {
-      "settled": 41,
+      "settled": 48,
       "priced": {
-        "games": 40,
-        "dates": 4,
-        "prices_captured_after_forecast": 40,
+        "games": 47,
+        "dates": 5,
+        "prices_captured_after_forecast": 47,
         "leagues": {
-          "EN1": 13,
+          "EN1": 20,
           "EN2": 24,
           "PT1": 3
         },
         "log_loss": {
-          "model": 1.1213915718149585,
-          "blend": 1.1250573040959477
+          "model": 1.0826569026103292,
+          "blend": 1.0696986944362752
         },
         "blend_minus_model": {
-          "delta": 0.0036657322809889536,
+          "delta": -0.012958208174054197,
           "ci95": [
-            -0.024872566279378328,
-            0.029344793437054997
+            -0.07724039930476569,
+            0.022819116302460002
           ]
         }
       },
       "coverage": {
         "EN1": {
-          "games": 13,
-          "in_bulletin": 13,
-          "matched": 13,
+          "games": 20,
+          "in_bulletin": 20,
+          "matched": 20,
           "recent": {
-            "games": 13,
-            "in_bulletin": 13,
-            "matched": 13
+            "games": 20,
+            "in_bulletin": 20,
+            "matched": 20
           },
           "reasons": {}
         },

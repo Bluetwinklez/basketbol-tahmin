@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2026-12-31T14:56:45.938246+00:00",
+  "fixture": {
+    "event_id": "EN1_923b985a2200e6a3e839c7ec",
+    "league": "EN1",
+    "season": "2026-27",
+    "date": "2027-01-06",
+    "home": "fulham fc",
+    "away": "tottenham hotspur fc",
+    "home_name": "Fulham FC",
+    "away_name": "Tottenham Hotspur FC",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+    "captured_at_utc": "2026-12-31T14:48:54.823342+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-06",
+    "verified_start_utc": "2027-01-06T19:30:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401879173",
+      "league": "EN1",
+      "season_year": 2026,
+      "start_utc": "2027-01-06T19:30:00+00:00",
+      "captured_at": "2026-12-31T14:55:36.780010+00:00",
+      "home_name": "Fulham",
+      "away_name": "Tottenham Hotspur",
+      "provider_home_id": "370",
+      "provider_away_id": "367",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401879173",
+      "status": "scheduled",
+      "event_id": "EN1_923b985a2200e6a3e839c7ec",
+      "home": "fulham fc",
+      "away": "tottenham hotspur fc"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "EN1",
+    "home": "fulham fc",
+    "away": "tottenham hotspur fc",
+    "expected_home_goals": 1.1256333000163705,
+    "expected_away_goals": 1.176766342208399,
+    "probabilities": {
+      "home": 0.34567799018957934,
+      "draw": 0.2833977033363957,
+      "away": 0.37092430647402497
+    },
+    "predicted_outcome": "away",
+    "most_likely_score": [
+      1,
+      1
+    ],
+    "over": {
+      "1.5": 0.6696987868429568,
+      "2.5": 0.4045974225235699,
+      "3.5": 0.20114099373615174
+    },
+    "both_teams_score": 0.4672976356028182,
+    "total_goals_80": [
+      0,
+      4
+    ],
+    "training_cutoff_exclusive": "2026-12-31",
+    "training_games": 1124,
+    "prior_team_games": {
+      "fulham fc": 112,
+      "tottenham hotspur fc": 112
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "1d7b077414abedaccb238679c0c0174121eaba1550c9c33e0c8490ad4ba76900",
+  "source_code_sha256": "f6173e3980639d4bbfc8610f66175615f194b82150d31495e9b6b895427f0970",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2026-12-31T14:56:43.504089+00:00",
+    "information_cutoff_exclusive": "2026-12-31",
+    "teams": {
+      "fulham fc": {
+        "prior_finals": 398,
+        "active_season_finals": 18,
+        "last_final_date": "2026-12-30",
+        "days_since_last_final": 1,
+        "unresolved_past_fixture_ids": []
+      },
+      "tottenham hotspur fc": {
+        "prior_finals": 246,
+        "active_season_finals": 18,
+        "last_final_date": "2026-12-29",
+        "days_since_last_final": 2,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "7416dead86150bc599065bfd54096d1c1f586a29b7ff1b49bfcdd1947c29ec86"
+}
