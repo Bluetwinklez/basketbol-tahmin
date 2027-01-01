@@ -1,7 +1,8 @@
 """US college basketball (men) from the CollegeBasketballData API, held in memory only.
 
 The terms bar republishing raw data and this repository is public, so nothing here writes a file
-or prints. Error messages carry fixed words, season labels and counts: never a key, a URL or a row.
+or prints; ncaa_store seals the live archive before it is stored. Error messages carry fixed words,
+season labels and counts: never a key, a URL or a row.
 """
 import json
 import math
@@ -11,6 +12,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from dataclasses import dataclass
 from datetime import datetime
 from http.client import HTTPException
 from urllib.parse import urlencode
@@ -134,18 +136,20 @@ def windows(season, now):
     return [(start, end) for start, end in zip(edges, edges[1:]) if start < now]
 
 
+def fetch_window(client, path, season, start, end, fields):
+    # Both ends are inclusive at the source.
+    part = client.get(path, season=season, startDateRange=start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                      endDateRange=(end - pd.Timedelta(seconds=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    times = [parse_time(row.get("startDate")) for row in part]
+    outside = sum(when is not None and not start <= when < end for when in times)
+    if outside:
+        raise SourceError(f"{path} {label(season)}: {outside} rows outside the requested window")
+    return [{field: row.get(field) for field in fields} for row in part]
+
+
 def fetch_windows(client, path, season, now, fields):
-    rows = []
-    for start, end in windows(season, now):
-        # Both ends are inclusive at the source.
-        part = client.get(path, season=season, startDateRange=start.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                          endDateRange=(end - pd.Timedelta(seconds=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))
-        times = [parse_time(row.get("startDate")) for row in part]
-        outside = sum(when is not None and not start <= when < end for when in times)
-        if outside:
-            raise SourceError(f"{path} {label(season)}: {outside} rows outside the requested window")
-        rows += [{field: row.get(field) for field in fields} for row in part]
-    return rows
+    return [row for start, end in windows(season, now)
+            for row in fetch_window(client, path, season, start, end, fields)]
 
 
 def division_one(rows, season):
@@ -272,3 +276,139 @@ def collect(client, now):
     lines = [row for season in LINE_SEASONS
              for row in fetch_windows(client, "/lines", season, now, ("gameId", "lines"))]
     return frame, counts, market_probabilities(lines)
+
+
+# The live archive: every final once, kept current with one ranged call a day.
+LOOK_BACK, LOOK_AHEAD, MAX_BACK = pd.Timedelta(days=3), pd.Timedelta(days=2), pd.Timedelta(days=30)
+# One /games and one /teams call, every attempt counted.
+UPDATE_CALLS = 2 * ATTEMPTS
+REBUILD_CALLS, SPARE_CALLS = 60, 6
+# The thinnest completed season (2020-21) has 3,944 games; far fewer means a cut answer.
+MIN_SEASON_GAMES = 3000
+OPEN = {"scheduled", "in_progress"}
+
+
+@dataclass
+class Archive:
+    games: pd.DataFrame
+    teams: dict  # season: its Division I rows of /teams
+    waiting: list  # games of the last window that have no usable final yet
+    updated: pd.Timestamp
+
+
+def season_of(now):
+    return now.year + (now.month >= 7)
+
+
+def stale(archive, now):
+    """Whether one window can no longer reach back to the last successful update."""
+    return now - archive.updated > MAX_BACK - LOOK_BACK
+
+
+def update_window(archive, now):
+    """From 3 days before the last update to 2 days ahead, or None between seasons.
+
+    It starts earlier after missed updates, or while an older game still waits for its final.
+    MAX_BACK bounds it, so a game that never gets a final is given up after 30 days.
+    """
+    late = [pd.Timestamp(row["startDate"]) for row in archive.waiting]
+    start = max(min([now - LOOK_BACK, archive.updated - LOOK_BACK, *late]), now - MAX_BACK).floor("D")
+    season = season_of(now)
+    first, last = (pd.Timestamp(day, tz="UTC") for day in (f"{season - 1}-10-01", f"{season}-07-01"))
+    start, end = max(start, first), min((now + LOOK_AHEAD).ceil("D"), last)
+    return (start, end) if start < end else None
+
+
+def sift(rows, teams, season, seen):
+    """Usable finals, games still open and defects by name.
+
+    A defective row is left out and counted, so one bad game cannot block the league. Many of them
+    mean that the format changed, and that is an error.
+    """
+    finals, waiting, defects = [], [], Counter()
+    for row in rows:
+        defect = structure_defect(row, season, seen)
+        if defect is None and drop_reason(row, teams) is None:
+            defect = score_defect(row)
+            (waiting if defect else finals).append(row)
+        elif defect is None and row["status"] in OPEN:
+            waiting.append(row)
+        if defect:
+            defects[defect] += 1
+    if defects.total() > 5 + len(rows) // 100:
+        raise SourceError(f"/games {label(season)}: {defects.total()} of {len(rows)} rows are defective: "
+                          + "; ".join(f"{name}: {n}" for name, n in sorted(defects.items())))
+    return finals, waiting, defects
+
+
+def season_teams(client, season):
+    rows = client.get("/teams", season=season)
+    members = division_one(rows, season)
+    return [{name: value for name, value in row.items() if isinstance(value, (str, int))}
+            for row in rows if row["id"] in members]
+
+
+def merge_finals(games, new):
+    """Add unseen finals. A stored final is never overwritten; the second value counts those that differ."""
+    both = new.merge(games, on="mac_id", suffixes=("", "_stored"))
+    fields = [name for name in games.columns if name != "mac_id"]
+    changed = sum(any(row[name] != row[f"{name}_stored"] for name in fields) for _, row in both.iterrows())
+    fresh = new[~new.mac_id.isin(games.mac_id)]
+    if len(fresh):
+        games = pd.concat([games, fresh]).sort_values(["tarih_utc", "mac_id"]).reset_index(drop=True)
+    return games, changed
+
+
+def facts(archive, now, new, changed, defects):
+    starts = [parse_time(row["startDate"]) for row in archive.waiting]
+    return dict(new_finals=new, changed_finals=changed, defective_rows=defects.total(),
+                overdue=sum(when < now - pd.Timedelta(hours=6) for when in starts),
+                upcoming=sum(when > now for when in starts))
+
+
+def update(client, archive, now):
+    """The archive with the finals of one ranged call merged in, and counts that are safe to publish."""
+    window, season = update_window(archive, now), season_of(now)
+    if window is None:
+        archive = Archive(archive.games, archive.teams, [], now)
+        return archive, facts(archive, now, 0, 0, Counter())
+    rows = fetch_window(client, "/games", season, *window, GAME_FIELDS)
+    teams, games, changed = archive.teams, archive.games, 0
+    if rows and season not in teams:
+        teams = {**teams, season: season_teams(client, season)}
+    finals, waiting, defects = sift(rows, {row["id"] for row in teams.get(season, [])}, season, set())
+    if finals:
+        frame, _ = games_frame({season: finals}, {season: {row["id"] for row in teams[season]}})
+        games, changed = merge_finals(games, frame)
+    # A stored final that the source has reopened or withdrawn also stays as it is.
+    stored, usable = set(archive.games.mac_id), {row["id"] for row in finals}
+    undone = {row["id"] for row in rows if type(row["id"]) is int and f"{CODE}_{row['id']}" in stored} - usable
+    waiting = [row for row in waiting if row["id"] not in undone]
+    new = len(games) - len(archive.games)
+    archive = Archive(games, teams, waiting, now)
+    return archive, facts(archive, now, new, changed + len(undone), defects)
+
+
+def live_seasons(now):
+    return range(SEASONS[0], season_of(now) + 1)
+
+
+def rebuild_calls(now):
+    return max(REBUILD_CALLS, SPARE_CALLS + sum(1 + len(windows(season, now)) for season in live_seasons(now)))
+
+
+def rebuild(client, now):
+    """The whole archive from the source, without lines."""
+    teams, finals, waiting, defects, seen = {}, {}, [], Counter(), set()
+    for season in live_seasons(now):
+        rows = fetch_windows(client, "/games", season, now, GAME_FIELDS)
+        if rows:
+            teams[season] = season_teams(client, season)
+            finals[season], waiting, found = sift(rows, {row["id"] for row in teams[season]}, season, seen)
+            defects += found
+        if season < season_of(now) and len(finals.get(season, [])) < MIN_SEASON_GAMES:
+            raise SourceError(f"/games {label(season)}: too few finals for a completed season")
+    games, _ = games_frame(finals, {season: {row["id"] for row in rows} for season, rows in teams.items()})
+    waiting = [row for row in waiting if now - MAX_BACK <= parse_time(row["startDate"]) < now + LOOK_AHEAD]
+    archive = Archive(games, teams, waiting, now)
+    return archive, facts(archive, now, len(games), 0, defects)

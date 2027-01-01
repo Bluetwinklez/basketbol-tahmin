@@ -36,6 +36,7 @@ def repo(tmp_path):
     write(tmp_path, 'data/football_stack_shadow/primary_read.json', '{}\n')
     write(tmp_path, 'data/football_stack_shadow/latest.json', '{}\n')
     write(tmp_path, 'data/market_comparison/basketball/primary_read.json', '{}\n')
+    write(tmp_path, 'data/ncaa_ledger/budget.json', '{}\n')
     write(tmp_path, 'data/nba_day_before/forecasts/a.json', '{"p": 0.5}\n')
     write(tmp_path, 'data/nba_day_before/primary_read.json', '{}\n')
     write(tmp_path, 'data/nba_day_before/latest.json', '{}\n')
@@ -54,6 +55,8 @@ def change(repo, profile='sports'):
 
 
 def test_new_forecasts_and_ordinary_data_updates_pass(repo):
+    write(repo, 'data/ncaa_ledger/budget.json', '{"calls": 1}\n')
+    write(repo, 'data/ncaa_ledger/latest.json')
     write(repo, 'data/football_ledger/forecasts/b.json')
     write(repo, 'data/improvement_shadow/experiments/abc/forecasts/g.json')
     write(repo, 'data/basketball_ledger/check_2.json')
