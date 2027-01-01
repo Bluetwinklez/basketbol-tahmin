@@ -1,0 +1,67 @@
+{
+  "TR1": {
+    "accuracy": 0.5833333333333334,
+    "brier": 0.5623719898857945,
+    "hypothetical": [
+      21,
+      36
+    ],
+    "log_loss": 0.9498934382753517,
+    "previous": [
+      18,
+      30
+    ]
+  },
+  "coverage_only": true,
+  "football": {
+    "accuracy": 0.5116279069767442,
+    "brier": 0.6059681973740934,
+    "hypothetical": [
+      264,
+      516
+    ],
+    "log_loss": 1.0127541138395022,
+    "previous": [
+      261,
+      510
+    ]
+  },
+  "rows": [
+    {
+      "brier": 1.0725150253672158,
+      "correct": false,
+      "event_id": "TR1_03d2d34d8f6437ce7f2355d3",
+      "log_loss": 1.6066995162006454
+    },
+    {
+      "brier": 0.9966600592367103,
+      "correct": false,
+      "event_id": "TR1_15937b93752e218bb0608b18",
+      "log_loss": 1.5996230951762225
+    },
+    {
+      "brier": 0.24304460558217467,
+      "correct": true,
+      "event_id": "TR1_595328dedfeea8b1cb00e96b",
+      "log_loss": 0.5150494449403009
+    },
+    {
+      "brier": 0.8935676540195148,
+      "correct": false,
+      "event_id": "TR1_7815a70771daf93af297e0f3",
+      "log_loss": 1.4311002984298615
+    },
+    {
+      "brier": 0.5667826080017838,
+      "correct": true,
+      "event_id": "TR1_80ea4f17c4a8aadfab88bde5",
+      "log_loss": 0.9417553990218599
+    },
+    {
+      "brier": 0.4655866844269922,
+      "correct": true,
+      "event_id": "TR1_fde46b9b776b05aa972c7e86",
+      "log_loss": 0.8026858666135399
+    }
+  ]
+}
