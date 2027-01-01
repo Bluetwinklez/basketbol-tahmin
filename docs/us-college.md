@@ -1,0 +1,64 @@
+# US college basketball, men (NCAAM): retrospective test
+
+Fixed on 1 January 2027, before any row of the source was fetched. Retrospective only: nothing here serves a forecast, and no prediction module changes.
+
+## Source and publication limit
+
+- [CollegeBasketballData API](https://api.collegebasketballdata.com/): `/teams`, `/games` and `/lines`, with a key from the environment.
+- Its terms bar republishing raw data in bulk, and this repository is public. Raw rows, per-game scores, lines and predictions are never committed, cached, logged or uploaded. Only aggregates and counts leave the run, and any cell with fewer than 10 games shows its count only.
+- Requests: at most 120 a run, retries included. Each season has five date windows. A response with 3,000 rows is an error, because the source cuts there.
+
+## Sample
+
+- Seasons 2018-19 to 2025-26 (completed) and 2026-27 to date. The source calls 2025-26 "2026"; the code checks `seasonLabel` on every row.
+- `walk_forward` needs two earlier seasons, so 2018-19 and 2019-20 are history only. Scored completed seasons: **2020-21 to 2025-26**. 2020-21 was short; it stays in and every season is reported.
+- Only final games between two teams that have a conference in the `/teams` result of that season (Division I). Other final games are dropped from the history too and counted. An independent without a conference is dropped by this rule.
+- Preseason games and games whose `gameType` names an exhibition are dropped and counted. Games without a final status are counted.
+- Neutral games stay in the history with `tarafsiz_saha=True` and are not scored; their number is reported.
+- The run stops, before any metric, on: a duplicate game or team id, a missing, non-positive or equal score in a game that would be used, a time without a zone, a season label or status it does not know, a game outside its requested window, or a Division I team count outside 300 to 400.
+
+## Method
+
+Unchanged `competition_model.walk_forward('NCAAM', frame)`: for each season, coefficients from seasons before the previous one, spread and feature set from the previous season. Neutral games are in those fits, with the home feature at zero. Non-neutral games of the test season are then scored.
+
+Baseline: the home win rate of all non-neutral games in the history on earlier UTC days. Always-home picks the home side every time.
+
+### The day cutoff
+
+Features, the low-history flag and the baseline use only games of earlier UTC days. In winter a game at 19:00 Eastern starts at 00:00 UTC of the next day. This has two effects:
+
+- **Lost information, not a leak.** Two games of one team on consecutive US days can share a UTC day. The first is then withheld from the second, and rest days can be off by one.
+- **A small look-ahead in league averages.** A game that starts at 23:30 UTC is not finished at 00:00 UTC, but counts as the day before. A team cannot play twice at once, so no team's own rating, form or rest contains a result that was unknown at its tip-off. Only league-wide numbers can: average points, average home margin and the baseline home rate. The home margin averages thousands of games, so one evening moves it by about a hundredth of a point or less. The points level is a faster average and can move by around a point; it enters the margin model only through the expected-total features, equally for both teams. The target game's own result is never used.
+
+The prediction modules are not changed for this. The run reports how many scored games start between 00:00 and 03:00 UTC and how many team games share a UTC day with an earlier game of the same team.
+
+## Serve bar
+
+On all scored games of the completed seasons together, all three:
+
+1. At least 500 games.
+2. Log loss below the baseline: the paired 95% interval of model minus baseline (10,000 resamples of UTC match dates, seed 20261222) lies below zero.
+3. At least as many correct picks as always-home.
+
+## List bar
+
+A pick is a game whose favourite has a probability of at least 75%. Both:
+
+1. Scored completed seasons together: at least 100 picks, Wilson 95% lower bound at least 70%.
+2. 2025-26 plus 2026-27 to date: at least 20 picks, at least 70% correct.
+
+The second condition is the only place where 2026-27 counts. Everywhere else that season is reported apart and decides nothing.
+
+## Reported, deciding nothing
+
+- Accuracy and losses by season and by part of the season (November and earlier, December, January, February, March and later). Months are pooled over seasons so that no cell describes single games.
+- Picks at 75%, 80% and 85%, and calibration of the home probability in 10-point bins.
+- On games with both moneylines: the market's probability without its margin (median over providers) against the model on the same games. The time of these lines is not known. They are possibly closing lines, which know more than a forecast made earlier, so this comparison flatters the market.
+
+## One run
+
+One run decides. A failed bar is not retried this season. A crash or a data defect found before any metric is printed may be fixed and the run repeated; that is then stated here. The script prints and writes metrics only as its last step.
+
+## Result
+
+Not run yet.

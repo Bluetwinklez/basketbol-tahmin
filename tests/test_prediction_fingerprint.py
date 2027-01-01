@@ -81,6 +81,7 @@ NON_PREDICTION = {
     'veri/nba_odds.py': 'NBA odds ingestion.',
     'veri/nba_oyuncu.py': 'NBA player archive ingestion.',
     'veri/nba_schedule.py': 'NBA schedule ingestion.',
+    'veri/ncaa.py': 'US college ingestion for a retrospective test; keeps nothing.',
     'veri/pba_current.py': 'Current PBA ingestion.',
     'veri/philippines.py': 'Philippines ingestion.',
     'veri/public_bytes.py': 'Collector transport.',
