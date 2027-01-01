@@ -2,14 +2,19 @@
 
   reserve  decide between update and rebuild, and count the calls before any is made
   fetch    make the calls and seal the new archive
-  accept   check the two public files in the refresh job, which has no key
+  forecast settle from the new archive, then freeze forecasts for the bulletin's games; no call
+  accept   check the public files in the refresh job, which has no key
 
-WORK holds archive/ and budget/ (sealed files, cached) and public/ (counts only, uploaded). The
-repository and its logs are public: messages carry fixed words and counts.
+WORK holds archive/ and budget/ (sealed files, cached) and public/ (uploaded: counts, forecasts of bulletin
+games and the final scores of those games). The repository and its logs are public: messages carry fixed
+words and counts.
 """
 import argparse
+import html
 import json
 import os
+import re
+import shutil
 import sys
 import traceback
 from pathlib import Path
@@ -19,13 +24,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src")]
 
+from bbtahmin import ncaa_live as live  # noqa: E402
 from bbtahmin import ncaa_store as store  # noqa: E402
+from bbtahmin.atomic import create_exclusive  # noqa: E402
 from bbtahmin.veri import ncaa  # noqa: E402
 
 LEDGER = ROOT / "data/ncaa_ledger"
+ODDS = ROOT / "data/observations/odds"
 STATUSES = {"failed", "updated", "rebuilt", "refused_month", "refused_recent_rebuild"}
 COUNTS = ("history_games", "new_finals", "changed_finals", "defective_rows", "overdue", "upcoming", "calls")
-MAX_BYTES = 10_000
+MAX_BYTES = 50_000
 
 
 def warn(message):
@@ -35,18 +43,35 @@ def warn(message):
 def status(now, name, archive=None, **counts):
     return dict(checked_at_utc=now.isoformat(), status=name,
                 last_success_utc=archive.updated.isoformat() if archive else None,
+                 forecast=None,  # Until the forecast stage has finished.
                 **{key: 0 for key in COUNTS} | dict(history_games=len(archive.games) if archive else 0) | counts)
 
 
-def parse_status(text, now):
+def forecast_ok(value, now, odds):
+    """Counts of the forecast stage; the only text is names that stand in the bulletin it read."""
+    if value is None:
+        return True
+    captured, names = value["bulletin_captured_at_utc"], value["unresolved_names"]
+    good = (set(value) == {*live.COUNTS, "unresolved_names", "bulletin_captured_at_utc"}
+            and all(type(value[name]) is int and value[name] >= 0 for name in live.COUNTS)
+            and isinstance(names, list) and names == sorted(set(names))
+            and (captured is None or live.iso(captured) and pd.Timestamp(captured) <= now))
+    if good and names:
+        listed = live.listing(odds, captured).values()
+        good = set(names) <= {event[side] for event in listed for side in ("home", "away")}
+    return good
+
+
+def parse_status(text, now, odds=ODDS):
     try:
         value = json.loads(text)
         times = [pd.Timestamp(value[name]) for name in ("checked_at_utc", "last_success_utc") if value[name] is not None]
-        good = (set(value) == {"checked_at_utc", "status", "last_success_utc", *COUNTS}
+        good = (set(value) == {"checked_at_utc", "status", "last_success_utc", "forecast", *COUNTS}
                 and value["status"] in STATUSES and value["checked_at_utc"] is not None
                 and all(isinstance(value[name], (str, type(None))) for name in ("checked_at_utc", "last_success_utc"))
                 and all(when <= now + pd.Timedelta(hours=1) for when in times)
-                and all(type(value[name]) is int and value[name] >= 0 for name in COUNTS))
+                and all(type(value[name]) is int and value[name] >= 0 for name in COUNTS)
+                and forecast_ok(value["forecast"], now, odds))
     except (KeyError, TypeError, ValueError):
         good = False
     if not good:
@@ -108,34 +133,81 @@ def fetch(work, client, mode, key, now):
     print(f"US college archive {name}: {len(archive.games)} games, {counts['new_finals']} new, {client.calls} calls")
 
 
+def forecast(work, ledger, odds, key, clock):
+    """Everything is written to a staging folder first, so an interrupted stage publishes counts only."""
+    archive = store.load_archive(work / "archive/archive.bin", key)
+    staged, public = work / "staged", work / "public"
+    shutil.rmtree(staged, ignore_errors=True)
+    staged.mkdir(parents=True)
+    counts = live.run(archive, ledger, odds, staged, clock)
+    latest = json.loads((public / "latest.json").read_text(encoding="utf-8"))
+    for path in [path for path in staged.rglob("*") if path.is_file()]:
+        target = public / path.relative_to(staged)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(path, target)
+    write_status(public, latest | dict(forecast=counts))
+    rate, listed = live.match_rate(counts)
+    for name, text in (("old_bulletin", "bulletin under 12 hours old was missing; nothing was frozen"),
+                       ("needs_review", "frozen games have a final that cannot settle them"),
+                       ("changed_after_settlement", "settled games have another final now; the settlement stays")):
+        if counts[name]:
+            warn(f"{counts[name]} {text}")
+    if listed >= live.MIN_EVENTS and rate < live.MIN_RATE:
+        warn(f"only {rate:.0%} of {listed} bulletin games were identified; see latest.md")
+    print(f"US college: {counts['frozen']} forecasts frozen, {counts['settled']} of {counts['forecasts']} settled")
+
+
 def read_small(path):
     if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_BYTES:
         raise store.StoreError(f"{path.name} is missing or not a small regular file")
     return path.read_bytes()
 
 
-def accept(source, ledger, now):
-    """Take the two known files, rewritten from checked values. A count never goes down within a month."""
+def markdown(latest):
+    """Page built from the checked counts."""
+    text = ["# US college forecasts", "", f"Checked: {latest['checked_at_utc']}. Archive: {latest['status'].replace('_', ' ')}, "
+            f"{latest['history_games']} games.", ""]
+    counts = latest["forecast"]
+    if counts is None:
+        return "\n".join(text + ["No forecast or settlement was made in this run.", ""])
+    rate, listed = live.match_rate(counts)
+    text += [f"Bulletin of {counts['bulletin_captured_at_utc'] or 'no date'}: {listed} games in the next 30 hours, "
+             f"{rate:.0%} identified.", "", "| Bulletin games | Count |", "|---|---:|"]
+    text += [f"| {name.replace('_', ' ')} | {counts[name]} |" for name in live.REASONS]
+    text += ["", f"Frozen in all: {counts['forecasts']}. Settled: {counts['settled']}. Open: {counts['open']}, of these "
+             f"{counts['overdue']} overdue and {counts['needs_review']} for review."]
+    if counts["unresolved_names"]:
+        names = (re.sub(r"[^\w .,&'()/-]", " ", html.unescape(name)) for name in counts["unresolved_names"])
+        text += ["", "Bulletin names without a known team: " + "; ".join(names) + "."]
+    return "\n".join(text + [""])
+
+
+def accept(source, ledger, odds, root, now):
+    """Take the known files after every check. A count never goes down within a month."""
     budget = store.Budget.parse(read_small(source / "budget.json"), now)
-    latest = parse_status(read_small(source / "latest.json"), now)
+    latest = parse_status(read_small(source / "latest.json"), now, odds)
+    texts = live.accept(source, ledger, odds, root, now)
     try:
         budget = store.merge_budgets([budget, store.Budget.parse(read_small(ledger / "budget.json"), now)])
     except store.StoreError:
         warn("the published call budget was unreadable and is replaced")
     try:
-        old = parse_status(read_small(ledger / "latest.json"), now)
+        old = parse_status(read_small(ledger / "latest.json"), now, odds)
     except store.StoreError:
         old = latest
     newest = max(old, latest, key=lambda value: pd.Timestamp(value["checked_at_utc"]))
+    for name, text in texts.items():
+        create_exclusive(ledger / name, text)
     write(ledger, "budget.json", budget.text())
     write_status(ledger, newest)
+    write(ledger, "latest.md", markdown(newest))
 
 
 def guarded(work):
     """Run work; print our own errors in full and any other only by type and code position."""
     try:
         return work()
-    except (ncaa.SourceError, store.StoreError) as error:
+    except (ncaa.SourceError, store.StoreError, live.LiveError) as error:
         message = str(error)
     except Exception as error:
         places = [f"{Path(item.filename).name}:{item.lineno}" for item in traceback.extract_tb(error.__traceback__)]
@@ -148,7 +220,7 @@ def guarded(work):
 def main():
     key = os.environ.pop("CBBD_API_KEY", "")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("stage", choices=("reserve", "fetch", "accept"))
+    parser.add_argument("stage", choices=("reserve", "fetch", "forecast", "accept"))
     parser.add_argument("work", type=Path, help="Work folder; for accept, the downloaded folder")
     parser.add_argument("--mode", choices=("update", "rebuild"))
     parser.add_argument("--calls", type=int, default=0)
@@ -160,8 +232,13 @@ def main():
             file.write(f"mode={mode}\ncalls={calls}\n")
     elif options.stage == "fetch":
         guarded(lambda: fetch(options.work, ncaa.Client(key, cap=options.calls), options.mode, key, now))
+    elif options.stage == "forecast":
+        from threadpoolctl import threadpool_limits
+
+        with threadpool_limits(limits=1):
+            guarded(lambda: forecast(options.work, LEDGER, ODDS, key, lambda: pd.Timestamp.now(tz="UTC")))
     else:
-        guarded(lambda: accept(options.work, LEDGER, now))
+        guarded(lambda: accept(options.work, LEDGER, ODDS, ROOT, now))
 
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ LEAGUES.update({'g. kore guney kore basketbol ligi':'KBL','japonya b.ligi':'JP_B
 # Spellings seen in archived snapshots since 23 October 2026.
 LEAGUES.update({'europe kupasi':'FEC','eurocup, kadinlar':'ECW','aba liga, group a':'ABA','aba liga, group b':'ABA',
     'guney kore basketbol ligi':'KBL','arjantin lnb':'ARG_LNB','ukrayna fbu superligi':'UKR',
-    'abd nba sezon ici turnuva':'NBA','filipinler pba, governors kupas, playoffs':'PBA_GOV'})
+    'abd nba sezon ici turnuva':'NBA','abd kolej basketbol ligi':'NCAAM','filipinler pba, governors kupas, playoffs':'PBA_GOV'})
 # Football names seen in the live competition list on 22 December 2026. Split-round, cup,
 # women's and youth names, and names that do not identify one division, stay unmapped.
 FOOTBALL_LEAGUES = {'ingiltere premier lig':'EN1','ingiltere championship':'EN2','ispanya la liga':'ES1',

@@ -33,15 +33,16 @@ jobs:
             echo "A requested refresh succeeded since $since, so this backup run collects nothing." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-  # US college archive (docs/us-college.md). The API terms bar republishing rows, so they leave this
-  # job only encrypted: the cache is readable from fork pull requests. The artifact holds counts.
+  # US college archive and forecasts (docs/us-college.md). The API terms bar republishing rows, so they
+  # leave this job only encrypted: the cache is readable from fork pull requests. The artifact holds
+  # counts, forecasts of bulletin games and the final scores of those games; refresh checks each of them.
   # A failure here stays a warning. A red run would make the backup schedule repeat the refresh, and a
   # job that hits its own time limit counts as cancelled, so the steps have shorter limits.
   ncaa:
     needs: gate
     if: ${{ !cancelled() && needs.gate.outputs.needed != 'false' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 28
     continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -118,16 +119,23 @@ jobs:
         with:
           path: ${{ runner.temp }}/ncaa/archive
           key: ncaa-archive-v1-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Hand the counts to the refresh job
+      # After the save, so a failed forecast never costs the archive.
+      - name: Settle and freeze forecasts
+        id: ncaa_forecast
+        if: steps.ncaa_fetch.outcome == 'success'
+        timeout-minutes: 6
+        continue-on-error: true
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+        run: python scripts/ncaa_daily.py forecast "$RUNNER_TEMP/ncaa"
+      - name: Hand the public files to the refresh job
         if: always() && steps.ncaa_reserve.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         timeout-minutes: 1
         continue-on-error: true
         with:
           name: ncaa-ledger
-          path: |
-            ${{ runner.temp }}/ncaa/public/budget.json
-            ${{ runner.temp }}/ncaa/public/latest.json
+          path: ${{ runner.temp }}/ncaa/public
           retention-days: 14
           if-no-files-found: error
           overwrite: true
@@ -268,8 +276,8 @@ jobs:
         if: always() && (steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')
         continue-on-error: true
         run: python scripts/target_picks.py --output "$RUNNER_TEMP/target-picks"
-      # US college counts. Whatever happens to them, the published files stay and the run goes on.
-      - name: Fetch the US college counts
+      # US college files. Whatever happens to them, the published ones stay and the run goes on.
+      - name: Fetch the US college files
         id: ncaa_counts
         if: always() && steps.collect.outcome != 'skipped' && needs.ncaa.result != 'skipped'
         continue-on-error: true
@@ -278,7 +286,7 @@ jobs:
         with:
           name: ncaa-ledger
           path: ${{ runner.temp }}/ncaa-ledger
-      - name: Check and take the US college counts
+      - name: Check and take the US college files
         id: ncaa_accept
         if: always() && steps.ncaa_counts.outcome == 'success'
         continue-on-error: true
@@ -289,9 +297,9 @@ jobs:
             git clean -fdq -- data/ncaa_ledger
             exit 1
           }
-      - name: Warn when the US college counts are missing
+      - name: Warn when the US college files are missing
         if: always() && steps.collect.outcome != 'skipped' && needs.ncaa.result != 'skipped' && steps.ncaa_accept.outcome != 'success'
-        run: echo '::warning::US college counts were not taken; data/ncaa_ledger stays as published.'
+        run: echo '::warning::US college files were not taken; data/ncaa_ledger stays as published.'
       - name: Preserve data and earliest forecasts even on partial failure
         id: persist
         if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && (steps.shadow.outcome == 'success' || steps.shadow_restore.outcome == 'success') && (steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')

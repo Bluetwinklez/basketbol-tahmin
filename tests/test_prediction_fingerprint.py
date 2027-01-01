@@ -53,6 +53,8 @@ NON_PREDICTION = {
     'match_detail.py': 'Read-only native ledger inspection and offline exchange export.',
     'mcp_server.py': 'MCP tool wrappers.',
     'monitoring.py': 'Diagnostics for distribution shift and reliability.',
+    'ncaa_live.py': 'Separate US college forecast and ledger; calls the shared feature and fit code unchanged; '
+                    'no other league\'s forecast reads it.',
     'ncaa_store.py': 'Encrypted storage and call budget of the separate US college archive; no model logic.',
     'player_context.py': 'Standalone player observations outside forecast paths.',
     'prospective.py': 'Native frozen-record integrity and ledger functions.',

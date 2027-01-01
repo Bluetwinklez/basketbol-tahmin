@@ -67,6 +67,8 @@ def predict_event(event_id,root='.'):
         raise ValueError('This is a pregame model; the event has already started')
     if not league:
         raise ValueError('This competition has no trained model in this project')
+    if league=='NCAAM':
+        raise ValueError('US college forecasts need the private archive; see data/ncaa_ledger for the published ones')
     if snapshot['stale']:
         raise ValueError('Bulletin is older than 15 minutes; refresh before comparing odds')
     path=(f'data/competitions/{league}.parquet' if league in ('ECW','FEC','VTB','ABA','UKR','TR_BSL','ARG_LNB') else

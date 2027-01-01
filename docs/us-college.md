@@ -1,6 +1,6 @@
 # US college basketball, men (NCAAM): retrospective test
 
-Fixed on 1 January 2027, before any row of the source was fetched. Retrospective only: nothing here serves a forecast, and no prediction module changes.
+Fixed on 1 January 2027, before any row of the source was fetched. The test is retrospective and no prediction module changes. What is served since is described under [Live](#live).
 
 ## Source and publication limit
 
@@ -70,13 +70,13 @@ Run once on 1 January 2027 ([run](https://github.com/Bluetwinklez/basketbol-tahm
 
 This is retrospective evidence. Division I has many uneven games, so a high hit rate at 75% says more about the fixtures than about an edge over the market. November and December games are the easiest; from January to February accuracy is about 70%.
 
-Passing allows the league to be served and listed. Neither is built yet.
+Passing allows the league to be served and listed. It is served since January 2027; it is not on the pick list.
 
 ## Private archive
 
-A live forecast needs the history every day, and 54 calls a day would break the limit of 1,000 a month. The `ncaa` job of the [sports-data workflow](../.github/workflows/sports-data.yml) therefore keeps one archive of final games since 2018-19, the Division I teams of each season and the games of the last window without a final.
+A live forecast needs the history every day, and 54 calls a day would break the limit of 1,000 a month. The `ncaa` job of the [sports-data workflow](../.github/workflows/sports-data.yml) therefore keeps one archive of final games since 2018-19, the Division I teams of each season, the names of this season's other teams and the games of the last window without a final.
 
-- **Encrypted cache.** The archive is sealed with AES-256-GCM before it is written. The key is derived from `CBBD_API_KEY`, which must have at least 32 characters. Pull requests from forks can restore a cache of this repository, so the ciphertext counts as public. Only sealed files go into the cache. Nothing is committed, logged or uploaded except [counts](../data/ncaa_ledger).
+- **Encrypted cache.** The archive is sealed with AES-256-GCM before it is written. The key is derived from `CBBD_API_KEY`, which must have at least 32 characters. Pull requests from forks can restore a cache of this repository, so the ciphertext counts as public. Only sealed files go into the cache. Nothing is committed, logged or uploaded except [counts](../data/ncaa_ledger) and what [Live](#live) names.
 - **Daily update.** One `/games` call from 3 days before the last update to 2 days ahead, rounded to whole UTC days, and one `/teams` call at the start of a season. The window starts earlier after missed updates, or while an older game still has no final, by at most 30 days. Such a span holds well under 3,000 rows: every completed season was fetched in windows of 26 days or longer, and each stayed below. After more than 27 days without an update the archive is rebuilt.
 - **Corrected finals.** A stored final is never overwritten. When the source later shows another score, team, time or site for it, or reopens it, the stored version stays, `changed_finals` counts it and the run warns. The update goes on, so one correction cannot block the league. A rebuild takes the source's version.
 - **Defective rows.** A row with an unknown status, a missing score or a similar defect is left out and counted. More than 5 plus 1% of a response stops the run, because the format has then probably changed.
@@ -93,3 +93,55 @@ January 2027 starts at 85, the calls of the retrospective run. Runs of [research
 To allow a rebuild before the 7 days are over, set `last_rebuild_utc` to `null` in a pull request and delete the `ncaa-budget-v1-*` caches. To force a rebuild, delete the `ncaa-archive-v1-*` caches.
 
 A failure of this job is shown as a warning and in `data/ncaa_ledger/latest.json`. It never stops the other leagues and does not turn the run red, because a red run would make the backup schedule repeat the whole refresh.
+
+## Live
+
+After each archive update the same job settles earlier forecasts and then freezes new ones. Results reach the history first: a game is settled only from the archive, never from a separate request.
+
+### What is forecast
+
+Only games in the newest archived bulletin snapshot, at most 12 hours old, that start within the next 30 hours. Each game is frozen once. A game is frozen only if
+
+- both bulletin names lead to one source game that starts within 15 minutes of the bulletin's time,
+- both teams are in Division I this season,
+- the source marks the site as not neutral. Games at neutral or unknown sites were not tested and get no forecast, so the league goes quiet with the conference tournaments in March,
+- home and away are the same in the bulletin and at the source,
+- it has not started,
+- it passes the repository's data gate (`quality.assess`: five games in 400 days and a result in the last 60 days, for both teams). The gate was not part of the retrospective test. It only removes games,
+- its favourite has at least `MIN_CONFIDENCE` in [`ncaa_live.py`](../src/bbtahmin/ncaa_live.py). The value is 0.75: games below it are counted only, so few scores are published. Calibration and the market comparison therefore cover confident picks only.
+
+Every other bulletin game is counted by reason in [`latest.json`](../data/ncaa_ledger/latest.json) and `latest.md`. Games that start before the run, or that the bulletin adds after it, get no forecast and are never filled in later.
+
+### Model
+
+`ozellik.build_features` and `competition_model.fit`, unchanged, with the season split of `walk_forward`: coefficients from the seasons before the previous one, spread and feature set from the previous one. A test holds the live probabilities equal to those of `walk_forward`. `competition_model.predict` takes the same split but reads public files and fits once per game, so it is not used.
+
+`ncaa_live.py` is not in the list of prediction modules. That is a judgement: no other league reads it, and adding it would restart the paired experiment of every league. Each record therefore carries its own hash of this file, next to the prediction fingerprint and a hash of the private history.
+
+### Names
+
+The bulletin spells many teams its own way. A name counts as known when it equals a source name after case, accents and punctuation are removed. Otherwise it is learned from the opponent: a known team plays one game at a time, so the other name belongs to the other team. That needs two different opponents. One contradiction removes the name. The table is replayed from all archived snapshots of the season in each run and is not stored.
+
+The bulletin also lists Division II games. They are recognised by the names of the source's other teams. Names that stay unknown are printed in `latest.md`. The run warns when fewer than 80% of at least 10 games in the window are identified. Identified means frozen, frozen before, below `MIN_CONFIDENCE`, neutral or unknown site, not Division I, or an exhibition.
+
+### What is published
+
+- `forecasts/<time>.json`: the forecasts of one run, with the bulletin's names and start time, the ids of the game and both teams at the source, and the bulletin's event id.
+- `check_<time>.json`: for these games only, the final score and the errors that follow from it.
+- Counts, and the one read below. No other score, game or team list, price or feature.
+
+A recorded settlement is never rewritten. If the source later shows another score, `changed_after_settlement` counts it. A postponed game, or one without a final, stays open and is counted as overdue after two days. A game that moved by more than six hours, or whose teams changed, stays open for review.
+
+The job that reads the API cannot write to the repository. The `refresh` job repeats every check on its files without the key: file names, all fields, the checksum, the serving rules, each game against the bulletin snapshot in the repository, each score against its errors, and that no frozen file or recorded settlement changed. If one check fails, `data/ncaa_ledger` stays as it was.
+
+### Served-population read
+
+The test covered all Division I games with a home side; the bulletin lists a part of them. One read therefore measures the same model on the games of 2026-27 that were already played, were in an archived bulletin snapshot before tip-off, and pass the rules above. Names are joined with today's table, and the price is the one in the last snapshot before tip-off.
+
+This was written on 1 January 2027, before any such number was seen:
+
+- It is written once, to `data/ncaa_ledger/primary_read.json`, in the first run that has at least 100 picks at 75%. Until then only the number of games, `read_games`, is shown. The results do not decide when it is written.
+- It holds the number of games and hits for all games, for picks at 75% and at 80%, and for model and market on the games with a winner price. A group under 10 games shows its size only.
+- **Rule: if at least 100 picks at 75% have a Wilson 95% upper bound under 75%, the league does not go on the pick list** (`list_blocked`). Nothing else in the read decides anything.
+
+The bulletin shows no winner price for most of these games (151 of 1,954 events up to 1 January 2027), so its market comparison will be small.
