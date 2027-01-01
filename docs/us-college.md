@@ -116,6 +116,8 @@ Every other bulletin game is counted by reason in [`latest.json`](../data/ncaa_l
 
 `ozellik.build_features` and `competition_model.fit`, unchanged, with the season split of `walk_forward`: coefficients from the seasons before the previous one, spread and feature set from the previous one. A test holds the live probabilities equal to those of `walk_forward`. `competition_model.predict` takes the same split but reads public files and fits once per game, so it is not used.
 
+One difference from the test remains. A team can have an earlier game that is not final when its next one is frozen. The forecast then lacks that result, while `walk_forward` had it. This loses information and leaks none.
+
 `ncaa_live.py` is not in the list of prediction modules. That is a judgement: no other league reads it, and adding it would restart the paired experiment of every league. Each record therefore carries its own hash of this file, next to the prediction fingerprint and a hash of the private history.
 
 ### Names
@@ -140,7 +142,7 @@ The test covered all Division I games with a home side; the bulletin lists a par
 
 This was written on 1 January 2027, before any such number was seen:
 
-- It is written once, to `data/ncaa_ledger/primary_read.json`, in the first run that has at least 100 picks at 75%. Until then only the number of games, `read_games`, is shown. The results do not decide when it is written.
+- It is written once, to `data/ncaa_ledger/primary_read.json`, in the first run that has at least 100 picks at 75%. Until then only the number of games, `read_games`, is shown. The results do not decide when it is written. It uses 2026-27 only; if that season ends before 100 picks, no read is made.
 - It holds the number of games and hits for all games, for picks at 75% and at 80%, and for model and market on the games with a winner price. A group under 10 games shows its size only.
 - **Rule: if at least 100 picks at 75% have a Wilson 95% upper bound under 75%, the league does not go on the pick list** (`list_blocked`). Nothing else in the read decides anything.
 

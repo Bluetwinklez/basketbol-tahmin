@@ -51,6 +51,8 @@ COUNTS = REASONS + ("old_bulletin", "learned_names", "contradicted_names", "fore
 
 SOURCE_URL = ncaa.BASE + "/games"
 RECORDS, READ = "data/ncaa_ledger/forecasts/", "primary_read.json"
+# The read is registered for 2026-27 only.
+READ_SEASON = 2027
 READ_SPEC, PROTOCOL = "ncaa-served-population-read-v1", "docs/us-college.md"
 NOTE = ("US college men, experimental. Tested retrospectively only, where the market was better on priced games. "
         "Not betting advice.")
@@ -448,7 +450,7 @@ def run(archive, ledger, odds, output, clock):
     chosen, counts, unresolved = choose(newest, names, source, frozen, now) if fresh else ([], Counter(), [])
     counts.update(old_bulletin=int(not fresh), learned_names=len(learned), contradicted_names=contradicted)
 
-    past = [] if (ledger / READ).exists() else past_games(before, names, source)
+    past = [] if season != READ_SEASON or (ledger / READ).exists() else past_games(before, names, source)
     counts["read_games"] = len(past)
     past = past if len(past) >= READ_PICKS else []
     if chosen or past:
@@ -590,7 +592,7 @@ def check_report(report, records, previous, now):
 def check_read(value, now):
     cells = ("all_games", "picks_75", "picks_80", "priced_model", "priced_market")
     require(set(value) == {"spec", "protocol", "read_at_utc", "season", "gate_refused", "decision", *cells}
-            and (value["spec"], value["protocol"]) == (READ_SPEC, PROTOCOL) and SEASON.fullmatch(value["season"])
+            and (value["spec"], value["protocol"]) == (READ_SPEC, PROTOCOL) and value["season"] == ncaa.label(READ_SEASON)
             and type(value["gate_refused"]) is int and iso(value["read_at_utc"])
             and timestamp(value["read_at_utc"]) <= now + pd.Timedelta(minutes=5), "read fields")
     for name in cells:

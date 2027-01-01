@@ -461,6 +461,9 @@ def test_read_is_aggregate_uses_the_last_price_and_is_written_once(place, histor
     # Captured after the start: never used.
     snapshot(odds, NOW - 4 * HOUR, *(event(row.mac_id, fields[row.ev], fields[row.dep], row.tarih_utc,
                                            moneyline=dict(home_odds=9.0, away_odds=1.1)) for row in current.itertuples()))
+    with monkeypatch.context() as other:
+        other.setattr(live, "READ_SEASON", 2028)
+        assert forecast(place)["read_games"] == 0
     counts = forecast(place)
     assert counts["read_games"] == len(current)
     path = work / "public/primary_read.json"
