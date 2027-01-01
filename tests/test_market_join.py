@@ -4,7 +4,7 @@ import math
 import pandas as pd
 import pytest
 
-from bbtahmin.market_join import MarketBook, fixed_blend
+from bbtahmin.market_join import BASKETBALL_ALIASES, MarketBook, fixed_blend
 from bbtahmin.odds import market_blend
 from scripts.live_scorecard import run
 from test_live_scorecard import basketball_checks, basketball_game, football_game, football_report, save, utc
@@ -27,6 +27,30 @@ def status(*snapshots, fixtures=(FIXTURE,), start=START):
     book = MarketBook('basketball', snapshots, fixtures)
     quote = book.quote(fixtures[0], start)
     return quote, next(iter(book.summary()['total'])), book
+
+
+@pytest.mark.parametrize('home,away,matched', [
+    ('Altiri Chiba', 'Yokohama B Corsairs', True),
+    ('Yokohama B Corsairs', 'Altiri Chiba', False),
+    ('Chiba Jets', 'Yokohama B Corsairs', False),
+    ('Altiri Chiba', 'Yokohama Excellence', False),
+])
+def test_japanese_bulletin_sides(home, away, matched):
+    fixture = dict(FIXTURE, league='JP_B1', home='JP_ac', away='JP_yb',
+                   home_name='Altiri', away_name='Corsairs')
+    other = dict(fixture, home='JP_cj', home_name='Jets')
+    row = event(home, away, league='Japonya B.Ligi')
+    quote, _, _ = status(snapshot('2026-12-01T10:00Z', row), fixtures=(fixture, other))
+    if matched:
+        assert quote.prices == (1.5, 2.5)
+    else:
+        assert quote is None
+
+
+def test_basketball_aliases_unique_within_league():
+    for league, aliases in BASKETBALL_ALIASES.items():
+        names = [name for values in aliases.values() for name in values]
+        assert len(names) == len(set(names)), league
 
 
 def test_latest_quote_strictly_before_tipoff_is_used():
