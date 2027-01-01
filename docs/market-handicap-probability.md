@@ -13,10 +13,10 @@ line into a home win probability so that those games can be compared with the mo
 ## Formula
 
 - Home win probability = Φ(−home_line / σ). `home_line` is the points added to the home score,
-  negative when the home team is the favourite. This sign convention was established before this
-  registration on 2,000 fully priced games (both a winner price and a handicap line): in 2,000 of
-  2,000 the line was below zero exactly when the home team was the winner-price favourite. That
-  check is not stored in this repository.
+  negative when the home team is the favourite. The sign was checked against
+  the archived bulletins on 1 January 2027: in all 516 distinct games with both a handicap line
+  and unequal winner prices, the line was below zero exactly when the home team was the favourite.
+  No game listed more than one line.
 - σ is the model's margin standard deviation for the game. Frozen forecasts store no σ, but every
   model writes `fark_80 = fark ± norm.ppf(0.9)·σ`, so σ = (upper − lower) / (2·norm.ppf(0.9)). This
   amendment was made before any result was computed. A game is left out, and counted, when

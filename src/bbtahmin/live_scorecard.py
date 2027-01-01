@@ -2,10 +2,10 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
-from scipy.stats import norm
 
 from .experiment_metrics import losses, validate
 from .football.daily import digest as football_digest
@@ -22,6 +22,7 @@ MODEL_NAMES = {"model": "Model", "always_home": "Always home",
                "expanding_rate": "Expanding league rate", "market": "Market"}
 SEED = 20261124
 REPLICATES = 2000
+NORMAL = NormalDist()
 # docs/market-handicap-probability.md, fixed before any result was computed.
 HANDICAP_MIN_GAMES = 200
 # Midpoint of fark_80 against fark, in points: allows one-decimal rounding of all three values.
@@ -566,13 +567,13 @@ def _margin_sigma(prediction):
     if (not np.isfinite([low, high, margin]).all() or high <= low
             or abs((low + high) / 2 - margin) > HANDICAP_SYMMETRY_TOLERANCE):
         return None
-    return (high - low) / (2 * norm.ppf(.9))
+    return (high - low) / (2 * NORMAL.inv_cdf(.9))
 
 
 def _handicap_home_probability(game):
     """Phi(-home_line / sigma); the line is negative when home is the favourite. None without sigma."""
     sigma = _margin_sigma(game.prediction or {})
-    return None if sigma is None else float(norm.cdf(-game.handicap_line / sigma))
+    return None if sigma is None else NORMAL.cdf(-game.handicap_line / sigma)
 
 
 def _handicap_probability(games, line_statuses):
