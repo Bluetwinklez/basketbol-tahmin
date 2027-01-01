@@ -1,8 +1,12 @@
 import csv
 import json
 from pathlib import Path
+import pandas as pd
 import pytest
 from bbtahmin.football import screenshots
+
+
+NOW=pd.Timestamp('2026-12-15T12:00Z')  # The fixtures hold the 2026 season only.
 
 
 def source(tmp_path, monkeypatch):
@@ -15,7 +19,7 @@ def source(tmp_path, monkeypatch):
 def test_missing_current_source_retains_archive_and_reports_pinned_path(tmp_path, monkeypatch):
     p=source(tmp_path,monkeypatch);root=tmp_path/'archive';root.mkdir()
     prior=root/'AR2_2026.json.gz';prior.write_bytes(b'original snapshot')
-    report=screenshots.argentina(p,root=root,first=2026)
+    report=screenshots.argentina(p,root=root,first=2026,now=NOW)
     assert report['partial'] and not report['files']
     assert report['errors'][0]['season']=='2026'
     assert '/revision123/data/partidos-2026.csv' in report['errors'][0]['source_url']
@@ -26,7 +30,7 @@ def test_missing_current_source_retains_archive_and_reports_pinned_path(tmp_path
 def test_ineligible_rows_are_not_reported_as_success(tmp_path,monkeypatch):
     p=source(tmp_path,monkeypatch)
     (p/'data/partidos-2026.csv').write_text('source\nhttps://unlicensed.example/game\n')
-    report=screenshots.argentina(p,root=tmp_path/'output',first=2026)
+    report=screenshots.argentina(p,root=tmp_path/'output',first=2026,now=NOW)
     assert report['partial'] and not report['files']
     assert {e['league'] for e in report['errors']}=={'AR1','AR2'}
     assert all(e['source_sha256'] and e['retained_previous'] for e in report['errors'])
@@ -54,7 +58,14 @@ def test_missing_backfill_does_not_block_healthy_current_leagues(tmp_path,monkey
     rows=[dict(common,tournament=t) for t in ('Primera Nacional','Primera Division')]
     with (p/'data/partidos-2026.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
-    report=screenshots.argentina(p,root=tmp_path/'output',first=2025)
+    report=screenshots.argentina(p,root=tmp_path/'output',first=2025,now=NOW)
     assert report['partial'] and report['errors'][0]['season']=='2025'
     assert {f['league'] for f in report['files']}=={'AR1','AR2'}
     assert all(f['rows']==1 for f in report['files'])
+
+
+def test_new_year_looks_for_the_new_season_file(tmp_path,monkeypatch):
+    p=source(tmp_path,monkeypatch)
+    report=screenshots.argentina(p,root=tmp_path/'output',first=2027,now=pd.Timestamp('2027-01-01T12:00Z'))
+    assert [(e['source'],e['season']) for e in report['errors']]==[('argentina','2027')]
+    assert report['partial'] and not report['files']

@@ -30,7 +30,7 @@ Bütün maçlarda %75 hedef değildir; piyasa da oraya ulaşmıyor.
 | İş | Neden | Bitti sayılması için |
 |---|---|---|
 | Japon takım adlarını bültenle eşlemek | Sonuçlanan 55 maçın 53'ü eşleşmiyor; liste Japonya'dan çok maç alıyor | Yeni maçların en az %90'ı eşleşir, yanlış eşleşme yok. Hazırlık: PR 330 |
-| 17 "bilinen eksik kaynak" kaydı | Hepsi 9 Ocak'ta doluyor, sonra her çalışma kırmızı biter | Tarihler kaynak kaynak yenilenir ya da kayıt silinir |
+| "Bilinen eksik kaynak" kayıtları | 18 kaydın 17'si 9 Ocak'ta doluyor, sonra her çalışma kırmızı biter | Tarihler kaynak kaynak yenilenir ya da kayıt silinir |
 | Türkiye'nin 6 eksik skoru | 18 takımın 11'inin tahminini durduruyor, lig 17 Ocak'ta dönüyor | Skorlar içeride. Hazırlık: PR 324 |
 | Liste bayatlayınca uyarı | Kesinti bugün ancak bakınca görülüyor | 28 saatte yeni liste yoksa GitHub'da tek kayıt açılır, düzelince kapanır |
 | İlk hafta denetimi (4 Ocak) | Planlı | Kaybolan, değişen, geciken tahmin yok |

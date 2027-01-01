@@ -61,6 +61,8 @@ def test_refresh_retains_nested_source_errors_and_continues(monkeypatch):
     import refresh_sports
     import refresh_screenshot_leagues
     original = dict(source='argentina', error='missing current CSV', retained_previous=True)
+    # An unregistered error must fail the run, whatever the live registry lists today.
+    monkeypatch.setattr(refresh_sports, 'load_known_missing', lambda path: [])
     monkeypatch.setattr(refresh_screenshot_leagues, 'run', lambda *a: dict(errors=[original]))
     monkeypatch.setattr(refresh_sports, 'collect', lambda **kw: dict(errors=[]))
     calls = []
