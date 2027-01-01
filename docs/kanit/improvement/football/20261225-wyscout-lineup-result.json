@@ -1,0 +1,1423 @@
+{
+  "spec": "football-lagged-lineup-v1",
+  "season": "2017-18",
+  "cutoff": "2018-01-01",
+  "penalty": 25.0,
+  "source_sha256": {
+    "matches.zip": "c8f92bb7533e5c127e043cee764c991b5c25b4f5e70a65be931baae0b1765ce9",
+    "teams.json": "9f7a4a3b3d92c0be33f40613ad6e6eb4316c3b9771ec74c61a22c9b8ece23a4d"
+  },
+  "coverage": {
+    "EN1": {
+      "archive": 380,
+      "source": 380,
+      "joined": 380,
+      "valid_team_lineups": 715,
+      "unmatched": [],
+      "score_mismatches": []
+    },
+    "DE1": {
+      "archive": 306,
+      "source": 306,
+      "joined": 306,
+      "valid_team_lineups": 578,
+      "unmatched": [],
+      "score_mismatches": []
+    },
+    "ES1": {
+      "archive": 380,
+      "source": 380,
+      "joined": 380,
+      "valid_team_lineups": 680,
+      "unmatched": [],
+      "score_mismatches": []
+    },
+    "IT1": {
+      "archive": 380,
+      "source": 380,
+      "joined": 380,
+      "valid_team_lineups": 743,
+      "unmatched": [],
+      "score_mismatches": []
+    },
+    "FR1": {
+      "archive": 380,
+      "source": 380,
+      "joined": 380,
+      "valid_team_lineups": 708,
+      "unmatched": [],
+      "score_mismatches": []
+    }
+  },
+  "model_changed": false,
+  "train_known": 654,
+  "train_all": 909,
+  "test_all": 917,
+  "test_known": 560,
+  "exact_fallback": 357,
+  "pooled": {
+    "arms": {
+      "raw": {
+        "games": 917,
+        "accuracy": 0.5408942202835333,
+        "log_loss": 0.9751138828207955,
+        "brier": 0.5797623477253641,
+        "correct": 496,
+        "confusion": [
+          [
+            356,
+            0,
+            66
+          ],
+          [
+            167,
+            0,
+            59
+          ],
+          [
+            129,
+            0,
+            140
+          ]
+        ]
+      },
+      "control": {
+        "games": 917,
+        "accuracy": 0.5387131952017448,
+        "log_loss": 0.9770986719962416,
+        "brier": 0.5820637308230121,
+        "correct": 494,
+        "confusion": [
+          [
+            343,
+            1,
+            78
+          ],
+          [
+            152,
+            1,
+            73
+          ],
+          [
+            118,
+            1,
+            150
+          ]
+        ]
+      },
+      "lineup": {
+        "games": 917,
+        "accuracy": 0.5332606324972737,
+        "log_loss": 0.9787399968515355,
+        "brier": 0.583680649339328,
+        "correct": 489,
+        "confusion": [
+          [
+            341,
+            3,
+            78
+          ],
+          [
+            153,
+            1,
+            72
+          ],
+          [
+            120,
+            2,
+            147
+          ]
+        ]
+      }
+    },
+    "comparison": {
+      "games": 917,
+      "day_blocks": 95,
+      "changes": {
+        "accuracy": {
+          "delta": -0.0054525627044711015,
+          "day_block_95_interval": [
+            -0.014145938982076499,
+            0.003405318078629656
+          ]
+        },
+        "log_loss": {
+          "delta": 0.00164132485529403,
+          "day_block_95_interval": [
+            -0.0033073843465456308,
+            0.006530171245257305
+          ]
+        },
+        "brier": {
+          "delta": 0.0016169185163155725,
+          "day_block_95_interval": [
+            -0.0013977114547804627,
+            0.0044447659672735285
+          ]
+        }
+      },
+      "equal_coverage": [
+        {
+          "variant": "control",
+          "requested_coverage": 0.25,
+          "coverage": 0.25081788440567065,
+          "games": 230,
+          "accuracy": 0.7260869565217392,
+          "log_loss": 0.7524645158287507,
+          "brier": 0.42737954969144404
+        },
+        {
+          "variant": "control",
+          "requested_coverage": 0.5,
+          "coverage": 0.5005452562704471,
+          "games": 459,
+          "accuracy": 0.6318082788671024,
+          "log_loss": 0.8797240234177238,
+          "brier": 0.5153628734215553
+        },
+        {
+          "variant": "control",
+          "requested_coverage": 0.75,
+          "coverage": 0.7502726281352236,
+          "games": 688,
+          "accuracy": 0.5799418604651163,
+          "log_loss": 0.937963528449669,
+          "brier": 0.555238304096854
+        },
+        {
+          "variant": "control",
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "games": 917,
+          "accuracy": 0.5387131952017448,
+          "log_loss": 0.977098671996241,
+          "brier": 0.5820637308230123
+        },
+        {
+          "variant": "lineup",
+          "requested_coverage": 0.25,
+          "coverage": 0.25081788440567065,
+          "games": 230,
+          "accuracy": 0.717391304347826,
+          "log_loss": 0.766523132105978,
+          "brier": 0.4371988108236926
+        },
+        {
+          "variant": "lineup",
+          "requested_coverage": 0.5,
+          "coverage": 0.5005452562704471,
+          "games": 459,
+          "accuracy": 0.6318082788671024,
+          "log_loss": 0.8800511594690773,
+          "brier": 0.5162737277843763
+        },
+        {
+          "variant": "lineup",
+          "requested_coverage": 0.75,
+          "coverage": 0.7502726281352236,
+          "games": 688,
+          "accuracy": 0.5799418604651163,
+          "log_loss": 0.9388407463586981,
+          "brier": 0.5563337921417724
+        },
+        {
+          "variant": "lineup",
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "games": 917,
+          "accuracy": 0.5332606324972737,
+          "log_loss": 0.9787399968515357,
+          "brier": 0.5836806493393274
+        }
+      ],
+      "replicates": 2000,
+      "seed": 20261025,
+      "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+    }
+  },
+  "leagues": {
+    "EN1": {
+      "arms": {
+        "raw": {
+          "games": 171,
+          "accuracy": 0.543859649122807,
+          "log_loss": 0.9722116702038809,
+          "brier": 0.5778543579751206,
+          "correct": 93,
+          "confusion": [
+            [
+              66,
+              0,
+              15
+            ],
+            [
+              35,
+              0,
+              8
+            ],
+            [
+              20,
+              0,
+              27
+            ]
+          ]
+        },
+        "control": {
+          "games": 171,
+          "accuracy": 0.543859649122807,
+          "log_loss": 0.9716490332377097,
+          "brier": 0.5785715005581674,
+          "correct": 93,
+          "confusion": [
+            [
+              65,
+              0,
+              16
+            ],
+            [
+              34,
+              0,
+              9
+            ],
+            [
+              18,
+              1,
+              28
+            ]
+          ]
+        },
+        "lineup": {
+          "games": 171,
+          "accuracy": 0.5555555555555556,
+          "log_loss": 0.9680575459611311,
+          "brier": 0.5783245935635137,
+          "correct": 95,
+          "confusion": [
+            [
+              65,
+              0,
+              16
+            ],
+            [
+              33,
+              1,
+              9
+            ],
+            [
+              17,
+              1,
+              29
+            ]
+          ]
+        }
+      },
+      "comparison": {
+        "games": 171,
+        "day_blocks": 51,
+        "changes": {
+          "accuracy": {
+            "delta": 0.011695906432748537,
+            "day_block_95_interval": [
+              0.0,
+              0.028089887640449437
+            ]
+          },
+          "log_loss": {
+            "delta": -0.003591487276579014,
+            "day_block_95_interval": [
+              -0.012836631946425115,
+              0.0049973193742037895
+            ]
+          },
+          "brier": {
+            "delta": -0.0002469069946539777,
+            "day_block_95_interval": [
+              -0.005483051104306503,
+              0.005092218137693383
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "control",
+            "requested_coverage": 0.25,
+            "coverage": 0.25146198830409355,
+            "games": 43,
+            "accuracy": 0.7674418604651163,
+            "log_loss": 0.7066082031121085,
+            "brier": 0.3902636411323995
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.5,
+            "coverage": 0.5029239766081871,
+            "games": 86,
+            "accuracy": 0.6511627906976745,
+            "log_loss": 0.8600284484731852,
+            "brier": 0.5003845818257742
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.75,
+            "coverage": 0.7543859649122807,
+            "games": 129,
+            "accuracy": 0.5658914728682171,
+            "log_loss": 0.9443301105409618,
+            "brier": 0.5594952377120472
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 171,
+            "accuracy": 0.543859649122807,
+            "log_loss": 0.9716490332377097,
+            "brier": 0.5785715005581675
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.25,
+            "coverage": 0.25146198830409355,
+            "games": 43,
+            "accuracy": 0.7209302325581395,
+            "log_loss": 0.7519557090600695,
+            "brier": 0.4312685915106143
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.5,
+            "coverage": 0.5029239766081871,
+            "games": 86,
+            "accuracy": 0.6395348837209303,
+            "log_loss": 0.8663115317028394,
+            "brier": 0.507881154618679
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.75,
+            "coverage": 0.7543859649122807,
+            "games": 129,
+            "accuracy": 0.5658914728682171,
+            "log_loss": 0.9382706174988572,
+            "brier": 0.5581128669261153
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 171,
+            "accuracy": 0.5555555555555556,
+            "log_loss": 0.9680575459611315,
+            "brier": 0.5783245935635134
+          }
+        ],
+        "replicates": 2000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      }
+    },
+    "DE1": {
+      "arms": {
+        "raw": {
+          "games": 153,
+          "accuracy": 0.49673202614379086,
+          "log_loss": 1.0069896567532974,
+          "brier": 0.5998200171591069,
+          "correct": 76,
+          "confusion": [
+            [
+              60,
+              0,
+              11
+            ],
+            [
+              34,
+              0,
+              4
+            ],
+            [
+              28,
+              0,
+              16
+            ]
+          ]
+        },
+        "control": {
+          "games": 153,
+          "accuracy": 0.5098039215686274,
+          "log_loss": 1.0185710316601262,
+          "brier": 0.607875434048113,
+          "correct": 78,
+          "confusion": [
+            [
+              57,
+              1,
+              13
+            ],
+            [
+              28,
+              1,
+              9
+            ],
+            [
+              24,
+              0,
+              20
+            ]
+          ]
+        },
+        "lineup": {
+          "games": 153,
+          "accuracy": 0.477124183006536,
+          "log_loss": 1.0249783847373153,
+          "brier": 0.6111430794220896,
+          "correct": 73,
+          "confusion": [
+            [
+              55,
+              2,
+              14
+            ],
+            [
+              29,
+              0,
+              9
+            ],
+            [
+              25,
+              1,
+              18
+            ]
+          ]
+        }
+      },
+      "comparison": {
+        "games": 153,
+        "day_blocks": 51,
+        "changes": {
+          "accuracy": {
+            "delta": -0.032679738562091505,
+            "day_block_95_interval": [
+              -0.06060606060606061,
+              -0.007352941176470588
+            ]
+          },
+          "log_loss": {
+            "delta": 0.006407353077189119,
+            "day_block_95_interval": [
+              -0.005268821195413322,
+              0.01894585607779722
+            ]
+          },
+          "brier": {
+            "delta": 0.003267645373976476,
+            "day_block_95_interval": [
+              -0.003118065713460508,
+              0.009733050420391354
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "control",
+            "requested_coverage": 0.25,
+            "coverage": 0.2549019607843137,
+            "games": 39,
+            "accuracy": 0.6410256410256411,
+            "log_loss": 0.8801780513153517,
+            "brier": 0.5033465612197063
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.5,
+            "coverage": 0.5032679738562091,
+            "games": 77,
+            "accuracy": 0.5714285714285714,
+            "log_loss": 0.9527134184129958,
+            "brier": 0.5600566711098787
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.75,
+            "coverage": 0.7516339869281046,
+            "games": 115,
+            "accuracy": 0.5391304347826087,
+            "log_loss": 0.9880253468166472,
+            "brier": 0.5859380290811457
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 153,
+            "accuracy": 0.5098039215686274,
+            "log_loss": 1.0185710316601264,
+            "brier": 0.607875434048113
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.25,
+            "coverage": 0.2549019607843137,
+            "games": 39,
+            "accuracy": 0.6153846153846154,
+            "log_loss": 0.9021990190790217,
+            "brier": 0.5168350162692724
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.5,
+            "coverage": 0.5032679738562091,
+            "games": 77,
+            "accuracy": 0.5454545454545454,
+            "log_loss": 0.9723635384604724,
+            "brier": 0.5713881342731064
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.75,
+            "coverage": 0.7516339869281046,
+            "games": 115,
+            "accuracy": 0.5217391304347826,
+            "log_loss": 1.0019989646588454,
+            "brier": 0.5936860461031627
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 153,
+            "accuracy": 0.477124183006536,
+            "log_loss": 1.0249783847373157,
+            "brier": 0.6111430794220893
+          }
+        ],
+        "replicates": 2000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      }
+    },
+    "ES1": {
+      "arms": {
+        "raw": {
+          "games": 211,
+          "accuracy": 0.5639810426540285,
+          "log_loss": 0.9650045954663679,
+          "brier": 0.5741738817944355,
+          "correct": 119,
+          "confusion": [
+            [
+              87,
+              0,
+              15
+            ],
+            [
+              36,
+              0,
+              12
+            ],
+            [
+              29,
+              0,
+              32
+            ]
+          ]
+        },
+        "control": {
+          "games": 211,
+          "accuracy": 0.5545023696682464,
+          "log_loss": 0.9614449016221829,
+          "brier": 0.572087548649077,
+          "correct": 117,
+          "confusion": [
+            [
+              84,
+              0,
+              18
+            ],
+            [
+              34,
+              0,
+              14
+            ],
+            [
+              28,
+              0,
+              33
+            ]
+          ]
+        },
+        "lineup": {
+          "games": 211,
+          "accuracy": 0.5639810426540285,
+          "log_loss": 0.9630314120384332,
+          "brier": 0.5741259443783449,
+          "correct": 119,
+          "confusion": [
+            [
+              86,
+              0,
+              16
+            ],
+            [
+              34,
+              0,
+              14
+            ],
+            [
+              28,
+              0,
+              33
+            ]
+          ]
+        }
+      },
+      "comparison": {
+        "games": 211,
+        "day_blocks": 75,
+        "changes": {
+          "accuracy": {
+            "delta": 0.009478672985781991,
+            "day_block_95_interval": [
+              -0.008929572389493913,
+              0.031092130829015522
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0015865104162497568,
+            "day_block_95_interval": [
+              -0.0083878853508577,
+              0.01116218784664976
+            ]
+          },
+          "brier": {
+            "delta": 0.0020383957292676213,
+            "day_block_95_interval": [
+              -0.0041295537227897805,
+              0.008052963183979444
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "control",
+            "requested_coverage": 0.25,
+            "coverage": 0.25118483412322273,
+            "games": 53,
+            "accuracy": 0.660377358490566,
+            "log_loss": 0.8407631720640408,
+            "brier": 0.4984390657980789
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.5,
+            "coverage": 0.5023696682464455,
+            "games": 106,
+            "accuracy": 0.6415094339622641,
+            "log_loss": 0.8751248244268435,
+            "brier": 0.51499731673686
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.75,
+            "coverage": 0.7535545023696683,
+            "games": 159,
+            "accuracy": 0.610062893081761,
+            "log_loss": 0.9192742727981628,
+            "brier": 0.5432940485280169
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 211,
+            "accuracy": 0.5545023696682464,
+            "log_loss": 0.961444901622183,
+            "brier": 0.572087548649077
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.25,
+            "coverage": 0.25118483412322273,
+            "games": 53,
+            "accuracy": 0.660377358490566,
+            "log_loss": 0.8371120614155582,
+            "brier": 0.5009752638176989
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.5,
+            "coverage": 0.5023696682464455,
+            "games": 106,
+            "accuracy": 0.6415094339622641,
+            "log_loss": 0.8798442933429024,
+            "brier": 0.5194594653484025
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.75,
+            "coverage": 0.7535545023696683,
+            "games": 159,
+            "accuracy": 0.610062893081761,
+            "log_loss": 0.9247728893126169,
+            "brier": 0.5477976517797288
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 211,
+            "accuracy": 0.5639810426540285,
+            "log_loss": 0.9630314120384331,
+            "brier": 0.5741259443783446
+          }
+        ],
+        "replicates": 2000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      }
+    },
+    "IT1": {
+      "arms": {
+        "raw": {
+          "games": 192,
+          "accuracy": 0.5729166666666666,
+          "log_loss": 0.9459666185093988,
+          "brier": 0.5581459549183823,
+          "correct": 110,
+          "confusion": [
+            [
+              68,
+              0,
+              18
+            ],
+            [
+              22,
+              0,
+              21
+            ],
+            [
+              21,
+              0,
+              42
+            ]
+          ]
+        },
+        "control": {
+          "games": 192,
+          "accuracy": 0.5677083333333334,
+          "log_loss": 0.9525518558116514,
+          "brier": 0.5637662701497085,
+          "correct": 109,
+          "confusion": [
+            [
+              64,
+              0,
+              22
+            ],
+            [
+              16,
+              0,
+              27
+            ],
+            [
+              18,
+              0,
+              45
+            ]
+          ]
+        },
+        "lineup": {
+          "games": 192,
+          "accuracy": 0.5520833333333334,
+          "log_loss": 0.9529449444350447,
+          "brier": 0.564271744591748,
+          "correct": 106,
+          "confusion": [
+            [
+              63,
+              0,
+              23
+            ],
+            [
+              17,
+              0,
+              26
+            ],
+            [
+              20,
+              0,
+              43
+            ]
+          ]
+        }
+      },
+      "comparison": {
+        "games": 192,
+        "day_blocks": 46,
+        "changes": {
+          "accuracy": {
+            "delta": -0.015625,
+            "day_block_95_interval": [
+              -0.03431425145165363,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0003930886233932578,
+            "day_block_95_interval": [
+              -0.010288723644587671,
+              0.01176268649541815
+            ]
+          },
+          "brier": {
+            "delta": 0.0005054744420397032,
+            "day_block_95_interval": [
+              -0.006020686564478795,
+              0.007066585706687902
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "control",
+            "requested_coverage": 0.25,
+            "coverage": 0.25,
+            "games": 48,
+            "accuracy": 0.7916666666666666,
+            "log_loss": 0.6533858095217889,
+            "brier": 0.3516218635503967
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.5,
+            "coverage": 0.5,
+            "games": 96,
+            "accuracy": 0.6666666666666666,
+            "log_loss": 0.829721239548107,
+            "brier": 0.47950966829332947
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.75,
+            "coverage": 0.75,
+            "games": 144,
+            "accuracy": 0.6180555555555556,
+            "log_loss": 0.8976523270965926,
+            "brier": 0.526582313675841
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 192,
+            "accuracy": 0.5677083333333334,
+            "log_loss": 0.9525518558116515,
+            "brier": 0.5637662701497084
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.25,
+            "coverage": 0.25,
+            "games": 48,
+            "accuracy": 0.7916666666666666,
+            "log_loss": 0.6493653421618175,
+            "brier": 0.35020083073088326
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.5,
+            "coverage": 0.5,
+            "games": 96,
+            "accuracy": 0.6770833333333334,
+            "log_loss": 0.8258723485197997,
+            "brier": 0.4754815466481657
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.75,
+            "coverage": 0.75,
+            "games": 144,
+            "accuracy": 0.6041666666666666,
+            "log_loss": 0.9071371683274957,
+            "brier": 0.5327719359695661
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 192,
+            "accuracy": 0.5520833333333334,
+            "log_loss": 0.9529449444350436,
+            "brier": 0.5642717445917477
+          }
+        ],
+        "replicates": 2000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      }
+    },
+    "FR1": {
+      "arms": {
+        "raw": {
+          "games": 190,
+          "accuracy": 0.5157894736842106,
+          "log_loss": 0.9927381950596971,
+          "brier": 0.5933779085374454,
+          "correct": 98,
+          "confusion": [
+            [
+              75,
+              0,
+              7
+            ],
+            [
+              40,
+              0,
+              14
+            ],
+            [
+              31,
+              0,
+              23
+            ]
+          ]
+        },
+        "control": {
+          "games": 190,
+          "accuracy": 0.5105263157894737,
+          "log_loss": 0.9907963112357275,
+          "brier": 0.5939904027694446,
+          "correct": 97,
+          "confusion": [
+            [
+              73,
+              0,
+              9
+            ],
+            [
+              40,
+              0,
+              14
+            ],
+            [
+              30,
+              0,
+              24
+            ]
+          ]
+        },
+        "lineup": {
+          "games": 190,
+          "accuracy": 0.5052631578947369,
+          "log_loss": 0.9946315085108304,
+          "brier": 0.5966105766725065,
+          "correct": 96,
+          "confusion": [
+            [
+              72,
+              1,
+              9
+            ],
+            [
+              40,
+              0,
+              14
+            ],
+            [
+              30,
+              0,
+              24
+            ]
+          ]
+        }
+      },
+      "comparison": {
+        "games": 190,
+        "day_blocks": 55,
+        "changes": {
+          "accuracy": {
+            "delta": -0.005263157894736842,
+            "day_block_95_interval": [
+              -0.017392568250758342,
+              0.0
+            ]
+          },
+          "log_loss": {
+            "delta": 0.0038351972751026176,
+            "day_block_95_interval": [
+              -0.0034567391136623563,
+              0.011555734603284696
+            ]
+          },
+          "brier": {
+            "delta": 0.002620173903061675,
+            "day_block_95_interval": [
+              -0.0016307442610102817,
+              0.007347739048052118
+            ]
+          }
+        },
+        "equal_coverage": [
+          {
+            "variant": "control",
+            "requested_coverage": 0.25,
+            "coverage": 0.25263157894736843,
+            "games": 48,
+            "accuracy": 0.7083333333333334,
+            "log_loss": 0.7815096592621139,
+            "brier": 0.4510562957409827
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.5,
+            "coverage": 0.5,
+            "games": 95,
+            "accuracy": 0.6210526315789474,
+            "log_loss": 0.881653675036554,
+            "brier": 0.5209639915324598
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 0.75,
+            "coverage": 0.7526315789473684,
+            "games": 143,
+            "accuracy": 0.5454545454545454,
+            "log_loss": 0.9563560937303127,
+            "brier": 0.5714344101085593
+          },
+          {
+            "variant": "control",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 190,
+            "accuracy": 0.5105263157894737,
+            "log_loss": 0.9907963112357275,
+            "brier": 0.5939904027694451
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.25,
+            "coverage": 0.25263157894736843,
+            "games": 48,
+            "accuracy": 0.6875,
+            "log_loss": 0.8203729155705691,
+            "brier": 0.4737870341368211
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.5,
+            "coverage": 0.5,
+            "games": 95,
+            "accuracy": 0.6105263157894737,
+            "log_loss": 0.8958031343297039,
+            "brier": 0.5305863422667577
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 0.75,
+            "coverage": 0.7526315789473684,
+            "games": 143,
+            "accuracy": 0.5454545454545454,
+            "log_loss": 0.9595467419216822,
+            "brier": 0.5735725673033175
+          },
+          {
+            "variant": "lineup",
+            "requested_coverage": 1.0,
+            "coverage": 1.0,
+            "games": 190,
+            "accuracy": 0.5052631578947369,
+            "log_loss": 0.9946315085108305,
+            "brier": 0.5966105766725067
+          }
+        ],
+        "replicates": 2000,
+        "seed": 20261025,
+        "note": "Candidate minus reference. Higher accuracy/lower losses are better. Exploratory intervals are not corrected for multiple candidate searches; historical comparisons cannot promote a model automatically."
+      }
+    }
+  },
+  "rows_sha256": "8e87beb96608683476768be470f1408e46991db24e407f5ed0d265d1d53ff599",
+  "control": {
+    "columns": [
+      "log_home",
+      "log_away",
+      "form_home",
+      "form_away",
+      "rest_home",
+      "rest_away"
+    ],
+    "leagues": [
+      "EN1",
+      "EN2",
+      "ES1",
+      "IT1",
+      "DE1",
+      "FR1",
+      "NL1",
+      "PT1",
+      "TR1",
+      "BR1"
+    ],
+    "classes": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "mean": [
+      0.5956792416960249,
+      0.14126295414123316,
+      -0.10142711518858308,
+      0.10193679918450559,
+      7.444954128440367,
+      7.458715596330276
+    ],
+    "scale": [
+      0.5087423288402498,
+      0.4287670868897434,
+      1.2907607070614278,
+      1.2919704138261274,
+      3.332611163809787,
+      3.335103197056531
+    ],
+    "weights": [
+      [
+        -0.07883768560248886,
+        0.10520099927127452,
+        -0.02636331366878577
+      ],
+      [
+        -0.1644886213709056,
+        0.05537202858927764,
+        0.10911659278162787
+      ],
+      [
+        0.09041952741877263,
+        -0.0385056495638568,
+        -0.05191387785491583
+      ],
+      [
+        -0.11415958848742694,
+        0.03216262494578905,
+        0.08199696354163795
+      ],
+      [
+        -0.01036426010425411,
+        0.02501841878105842,
+        -0.014654158676804165
+      ],
+      [
+        -0.007994322949592925,
+        0.008163083319769556,
+        -0.00016876037017670911
+      ],
+      [
+        -0.021080870161464347,
+        0.11542842618974865,
+        -0.09434755602828429
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.03888208880717458,
+        -0.017303652447049466,
+        -0.021578436360125117
+      ],
+      [
+        -0.034793537299268824,
+        -0.028232031692105194,
+        0.06302556899137399
+      ],
+      [
+        -0.1041398998853585,
+        0.1928910800317187,
+        -0.08875118014636017
+      ],
+      [
+        -0.006750467875032845,
+        0.05686478613207466,
+        -0.050114318257041775
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "candidate": {
+    "columns": [
+      "log_home",
+      "log_away",
+      "form_home",
+      "form_away",
+      "rest_home",
+      "rest_away",
+      "continuity_home",
+      "continuity_away",
+      "coach_change_home",
+      "coach_change_away"
+    ],
+    "leagues": [
+      "EN1",
+      "EN2",
+      "ES1",
+      "IT1",
+      "DE1",
+      "FR1",
+      "NL1",
+      "PT1",
+      "TR1",
+      "BR1"
+    ],
+    "classes": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "mean": [
+      0.5956792416960249,
+      0.14126295414123316,
+      -0.10142711518858308,
+      0.10193679918450559,
+      7.444954128440367,
+      7.458715596330276,
+      0.7775924381428969,
+      0.7732137892688351,
+      0.04434250764525994,
+      0.05045871559633028
+    ],
+    "scale": [
+      0.5087423288402498,
+      0.4287670868897434,
+      1.2907607070614278,
+      1.2919704138261274,
+      3.332611163809787,
+      3.335103197056531,
+      0.11934517077318332,
+      0.12024730359009439,
+      0.20585492382012632,
+      0.2188895466135807
+    ],
+    "weights": [
+      [
+        -0.08122454549805787,
+        0.10246358497511422,
+        -0.021239039477056354
+      ],
+      [
+        -0.17090881859282428,
+        0.06668164017494271,
+        0.10422717841788155
+      ],
+      [
+        0.09765221254930923,
+        -0.026016676201478763,
+        -0.07163553634783046
+      ],
+      [
+        -0.1087722034909743,
+        0.019656773241284932,
+        0.08911543024968953
+      ],
+      [
+        -0.007815190232487926,
+        0.02601623748625881,
+        -0.01820104725377093
+      ],
+      [
+        -0.008510564287930953,
+        0.008046730910831044,
+        0.0004638333771001885
+      ],
+      [
+        -0.041265763656491546,
+        -0.020388755729964736,
+        0.06165451938645639
+      ],
+      [
+        -0.030807991380612222,
+        0.0726110456309953,
+        -0.04180305425038308
+      ],
+      [
+        0.04671144468186958,
+        -0.007059313352058316,
+        -0.03965213132981122
+      ],
+      [
+        -0.009792041509017324,
+        -0.01853106927693665,
+        0.028323110785953915
+      ],
+      [
+        -0.008060926173098022,
+        0.10764874756061199,
+        -0.09958782138751397
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.03573580843898358,
+        -0.010910395794476054,
+        -0.02482541264450756
+      ],
+      [
+        -0.03702278147645114,
+        -0.02671350309831666,
+        0.06373628457476775
+      ],
+      [
+        -0.09778093317243867,
+        0.1918822812076069,
+        -0.0941013480351682
+      ],
+      [
+        -0.007317297538872578,
+        0.058060893520300465,
+        -0.05074359598142786
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}
