@@ -5,8 +5,9 @@ the two start times agree within START_TOLERANCE and the snapshot was captured s
 before both start times. The latest such quote with a complete price is chosen. It is the
 last archived pre-tipoff price, which can be many hours old, and not a closing price.
 Anything ambiguous or unresolved gets no market and is counted, per league and reason, so that
-a game missing from the bulletin is told apart from one that is listed but not matched. Nothing
-here writes to forecasts or snapshots.
+a game missing from the bulletin is told apart from one that is listed but not matched. The basketball
+handicap line is matched by the same rules and counted apart. Nothing here writes to forecasts or
+snapshots.
 """
 import re
 from collections import Counter, defaultdict
@@ -173,6 +174,19 @@ def _football_name(value):
     return ' '.join(kept or words)
 
 
+def _main_line(event):
+    """The handicap line added to the home score, exactly as the collector stored it first.
+
+    The collector keeps only the full-game handicap market. A missing or malformed line is None
+    and never makes the snapshot unreadable, so the winner-price join is unaffected.
+    """
+    try:
+        line = float(event['handicaps'][0]['home_line'])
+    except (IndexError, KeyError, TypeError, ValueError):
+        return None
+    return line if np.isfinite(line) else None
+
+
 def _basketball_name(value, league):
     # The bulletin marks women's teams with a trailing (K).
     return anahtar(re.sub(r'\(K\)\s*$', '', str(value)) if league == 'ECW' else value)
@@ -186,6 +200,7 @@ class MarketBook:
         self.names = self._team_names(fixtures)
         self.events = defaultdict(list)
         self.counts = defaultdict(Counter)
+        self.line_counts = Counter()
         self.ages = []
         self.log = []
         self.first_capture = None
@@ -244,10 +259,11 @@ class MarketBook:
                 prices = None
             yield dict(league=league, event_id=str(event['event_id']), start=timestamp(event['start_utc']),
                        captured=captured, prices=prices, incomplete=bool(event.get('incomplete_price')),
+                       line=_main_line(event) if self.sport == 'basketball' else None,
                        names=(event['home'], event['away']),
                        teams=tuple(self._resolve(league, event[side]) for side in ('home', 'away')))
 
-    def _find(self, fixture, start):
+    def _find(self, fixture, start, field='prices'):
         wanted = (fixture['home'], fixture['away'])
         near = [row for row in self.events.get(fixture['league'], ())
                 if abs(row['start'] - start) <= START_TOLERANCE]
@@ -265,14 +281,18 @@ class MarketBook:
         before = [row for row in same if row['captured'] < min(start, row['start'])]
         if not before:
             return None, 'no_pre_tipoff_capture'
-        priced = [row for row in before if row['prices']]
+        priced = [row for row in before if row[field] is not None]
         if not priced:
+            if field == 'line':
+                return None, 'no_line'
             return None, 'incomplete_price' if any(row['incomplete'] for row in before) else 'no_price'
         captured = max(row['captured'] for row in priced)
         latest = [row for row in priced if row['captured'] == captured]
-        if len({(row['event_id'], row['prices']) for row in latest}) > 1:
+        if len({(row['event_id'], row[field]) for row in latest}) > 1:
             return None, 'ambiguous_event'
         row = latest[0]
+        if field == 'line':
+            return row['line'], 'matched'
         return Quote(row['prices'], captured, (start - captured).total_seconds() / 60, row['event_id']), 'matched'
 
     def _absence(self, league, wanted, start):
@@ -292,6 +312,15 @@ class MarketBook:
         self.log.append((fixture['league'], start, status))
         if found:
             self.ages.append(found.age_minutes)
+        return found
+
+    def line(self, fixture, start):
+        """Return the latest eligible home handicap line for a frozen fixture, or None.
+
+        Same matching as quote. Outcomes are counted apart, so the winner-price counts do not change.
+        """
+        found, status = self._find(fixture, start, 'line')
+        self.line_counts[status] += 1
         return found
 
     def coverage(self):

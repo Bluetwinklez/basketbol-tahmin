@@ -167,3 +167,55 @@ def test_coverage_counts_listed_games_and_recent_starts_per_league():
     assert book.coverage() == {'E': dict(games=2, in_bulletin=2, matched=1,
                                          recent=dict(games=1, in_bulletin=1, matched=0),
                                          reasons=dict(no_price=1))}
+
+
+def lined(line, **options):
+    return dict(event(**options), handicaps=[dict(market_id='2_113', home_line=line, home_odds=1.9, away_odds=1.9)])
+
+
+def test_handicap_line_is_the_latest_pre_tipoff_line_and_counted_apart():
+    book = MarketBook('basketball', [
+        snapshot('2026-12-01T10:00Z', lined(-3.5)),
+        snapshot('2026-12-01T18:00Z', lined(-6.5, odds=None)),
+        snapshot('2026-12-01T19:00Z', lined(-9.5)),
+        snapshot('2026-12-01T20:00Z', lined(14.5))], (FIXTURE,))
+    # The winner price has no quote at 18:00, yet its handicap line is the latest one before tipoff.
+    assert book.line(FIXTURE, START) == -6.5
+    assert book.quote(FIXTURE, START).prices == (1.5, 2.5)
+    assert book.line_counts == {'matched': 1} and book.summary()['total'] == dict(matched=1)
+
+
+def test_handicap_line_after_tipoff_only_is_ignored():
+    book = MarketBook('basketball', [snapshot('2026-12-01T19:00Z', lined(-9.5)),
+                                     snapshot('2026-12-01T10:00Z', event())], (FIXTURE,))
+    assert book.line(FIXTURE, START) is None and book.line_counts == {'no_line': 1}
+    book = MarketBook('basketball', [snapshot('2026-12-01T19:30Z', lined(-9.5))], (FIXTURE,))
+    assert book.line(FIXTURE, START) is None and book.line_counts == {'no_pre_tipoff_capture': 1}
+
+
+def test_malformed_handicap_never_hides_the_winner_price():
+    for handicaps in (None, [], [dict(home_line='x')], [dict(home_line=float('nan'))], 'bad'):
+        book = MarketBook('basketball', [snapshot('2026-12-01T10:00Z', dict(event(), handicaps=handicaps))],
+                          (FIXTURE,))
+        assert book.line(FIXTURE, START) is None
+        assert book.quote(FIXTURE, START).prices == (1.5, 2.5) and book.skipped_snapshots == 0
+
+
+def test_handicap_lines_leave_the_winner_price_block_unchanged(tmp_path):
+    batches = [basketball_game(tmp_path, 'a', 1, .75, (80, 75), extra_prediction=dict(fark=3, fark_80=[-9, 15])),
+               basketball_game(tmp_path, 'b', 2, .60, (76, 81), extra_prediction=dict(fark=2, fark_80=[-10, 14]))]
+    basketball_checks(tmp_path, batches)
+    rows = [event('H', 'A', utc(1), (1.1, 9)), event('H', 'A', utc(2), None, '2')]
+    path = tmp_path / 'data/observations/odds/iddaa_1.json'
+    save(path, snapshot('2026-10-01T09:00:00+00:00', *rows))
+    plain = run(tmp_path, tmp_path / 'plain')['sports']['basketball']
+    save(path, snapshot('2026-10-01T09:00:00+00:00', *(dict(row, handicaps=[dict(home_line=line)])
+                                                       for row, line in zip(rows, (-12.5, 4.5)))))
+    report = run(tmp_path, tmp_path / 'lined')
+    basketball = report['sports']['basketball']
+    handicap = basketball.pop('handicap_probability')
+    assert plain.pop('handicap_probability')['line_join'] == dict(no_line=2)
+    assert basketball == plain
+    assert (handicap['games'], handicap['without_winner_price'], handicap['line_join']) == (2, 1, dict(matched=2))
+    assert handicap['status'] == 'waiting for 200 games' and 'handicap' not in handicap
+    assert 'Games 2: waiting for 200 games.' in (tmp_path / 'lined/scorecard.md').read_text(encoding='utf-8')

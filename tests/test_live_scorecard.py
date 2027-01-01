@@ -3,8 +3,10 @@ import json
 import math
 
 import pytest
+from scipy.stats import norm
 
 from bbtahmin.football.daily import digest
+from bbtahmin.live_scorecard import Game, _handicap_home_probability, _handicap_markdown, _handicap_probability
 from bbtahmin.prospective import canonical
 from scripts.live_scorecard import run
 
@@ -301,3 +303,53 @@ def test_football_double_chance_ties_and_home_or_draw_base(tmp_path):
     assert total["ci95"] == pytest.approx([.30064, .95441], abs=1e-4)
     selected = summary["selected_forecasts"]["cohorts"]["retrospective"]["total"]
     assert (selected["n"], selected["coverage"]) == (1, .25)
+
+
+def handicap_game(line, outcome=0, sigma=10, margin=3, prediction=None, market=None):
+    z = norm.ppf(.9)
+    if prediction is None:
+        prediction = {"ev_kazanir": .6, "fark": margin, "fark_80": [margin - z * sigma, margin + z * sigma]}
+    return Game("NBA", "g", None, None, outcome, (.6, .4), market, prediction=prediction, handicap_line=line)
+
+
+def test_handicap_line_sign_for_home_and_away_favourites():
+    assert _handicap_home_probability(handicap_game(-5)) == pytest.approx(norm.cdf(.5))
+    assert _handicap_home_probability(handicap_game(5)) == pytest.approx(norm.cdf(-.5))
+    assert _handicap_home_probability(handicap_game(-5)) > .5 > _handicap_home_probability(handicap_game(5))
+    assert _handicap_home_probability(handicap_game(0)) == .5
+
+
+def test_handicap_without_readable_sigma_is_left_out_and_counted():
+    games = [handicap_game(-4, prediction={"ev_kazanir": .6, "fark": 3}),
+             handicap_game(-4, prediction={"ev_kazanir": .6, "fark": 3, "fark_80": None}),
+             handicap_game(-4, prediction={"ev_kazanir": .6, "fark": 3, "fark_80": [-8, 16]}),
+             handicap_game(-4, prediction={"ev_kazanir": .6, "fark": 3, "fark_80": [3, 3]}),
+             handicap_game(-4, prediction={"ev_kazanir": .6, "fark": 3, "fark_80": [3.2, 2.8]}),
+             handicap_game(-4, prediction={"ev_kazanir": .6, "fark": 3.05, "fark_80": [-9.8, 15.8]}),
+             handicap_game(None)]
+    assert [_handicap_home_probability(game) for game in games[:5]] == [None] * 5
+    block = _handicap_probability(games, {"matched": 6, "no_line": 1})
+    assert (block["games"], block["excluded_missing_sigma"]) == (1, 5)
+    assert block["line_join"] == {"matched": 6, "no_line": 1}
+
+
+def test_handicap_block_under_200_games_shows_only_the_count():
+    block = _handicap_probability([handicap_game(-5, i % 2) for i in range(199)], {"matched": 199})
+    assert block["status"] == "waiting for 200 games" and block["games"] == 199
+    assert "handicap" not in block and "model_same_games" not in block
+    text = "\n".join(_handicap_markdown(block))
+    assert "Games 199: waiting for 200 games." in text
+    assert "shown only from 200 games" in text
+    assert "| Handicap-implied |" not in text
+
+
+def test_handicap_block_at_200_games_shows_accuracy_and_the_model_on_the_same_games():
+    games = [handicap_game(-5, int(i % 4 == 0), market=(.7, .3) if i % 2 else None) for i in range(200)]
+    block = _handicap_probability(games, {"matched": 200})
+    assert block["status"] == "available" and block["without_winner_price"] == 100
+    handicap, model = block["handicap"], block["model_same_games"]
+    assert handicap["n"] == model["n"] == 200
+    assert handicap["accuracy"] == model["accuracy"] == .75
+    assert handicap["log_loss"] == pytest.approx(-(.75 * math.log(norm.cdf(.5)) + .25 * math.log(norm.cdf(-.5))))
+    assert model["brier"] == pytest.approx(.75 * .4 ** 2 + .25 * .6 ** 2)
+    assert "| Handicap-implied | 200 | 75.0% [" in "\n".join(_handicap_markdown(block))
