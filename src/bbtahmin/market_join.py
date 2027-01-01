@@ -85,6 +85,24 @@ BASKETBALL_ALIASES = {
             'ECW_2760': ['Saarlouis Royals'], 'ECW_9315': ['San Giovanni'], 'ECW_2827': ['Sleza Wroclaw'],
             'ECW_9985': ['Stars Keltern'], 'ECW_58145': ['Univ. de Ferrol'], 'ECW_58477': ['ZKK Celje'],
             'ECW_70406': ['ZKK Student']},
+    # Checked against fixtures at the same start time by scripts/audit_japan_aliases.py.
+    'JP_B1': {'JP_sm': ['Aisin Seahorses Mikawa'], 'JP_an': ['Akita Northern Happinets'], 'JP_ac': ['Altiri Chiba'],
+              'JP_at': ['Alvark Tokyo'], 'JP_kb': ['Brave Thunders Kawasaki'], 'JP_cj': ['Chiba Jets'],
+              'JP_dd': ['Diamond Dolphins'], 'JP_gc': ['Gunma Crane'], 'JP_hd': ['Hiroshima Dr'],
+              'JP_ir': ['Ibaraki Rob'], 'JP_kh': ['Kyoto Hannarizu'], 'JP_lh': ['Levanga Hokkaido'],
+              'JP_ns': ['Nishinomiya'], 'JP_rg': ['R.G.K.Okinaw'], 'JP_sg': ['Saga Ballooners'],
+              'JP_sn': ['San-En Neophoenix'], 'JP_se': ['Sendai 89ers'], 'JP_ss': ['Sh. Susanoo'],
+              'JP_bw': ['Shinsh Brave'], 'JP_tg': ['Toyama Grous'], 'JP_ub': ['Utsunomiya Brex'],
+              'JP_yb': ['Yokohama B Corsairs'], 'JP_ls': ['Shiga Lake Stars'], 'JP_nv': ['Nagasaki Velca'],
+              'JP_oe': ['Osaka Evessa'], 'JP_sr': ['SUN Rockers Shibuya']},
+    'JP_B2': {'JP_aw': ['Aomori Watts'], 'JP_bn': ['Bambitious'], 'JP_eo': ['Ehime O.V.'], 'JP_ff': ['Fukushima'],
+              'JP_gs': ['Gifu Swoops'], 'JP_ib': ['Iwate Big Bulls'], 'JP_fa': ['Kagawa F.A.'],
+              'JP_rk': ['Kagoshima Rebnise'], 'JP_ks': ['Kanazawa Sa'], 'JP_ka': ['Koshigaya Alphas'],
+              'JP_kv': ['Kumamoto Vor'], 'JP_na': ['N. Albirex'], 'JP_sb': ['Saitama Broncos'],
+              'JP_td': ['Tachikawa Dice'], 'JP_gb': ['Tokushima Gambarous'], 'JP_ex': ['Tokyo Excellence'],
+              'JP_to': ['Tryhoop Okayama'], 'JP_vs': ['Veltex Shizuoka'], 'JP_ez': ['Erth Tokyo Z'],
+              'JP_fb': ['Fukui Blowwinds'], 'JP_fe': ['Fighting Eag'], 'JP_hb': ['Tokyo Hac'],
+              'JP_rf': ['Rizing Fukuoka BB'], 'JP_tu': ['Tokyo United'], 'JP_yw': ['Yamagata Wyverns']},
 }
 # Football club-form words and founding years carry no identity within one division.
 CLUB_FORMS = frozenset('ac acf afc aj as bc ca cd cf cfc cs fc fk gd ogc osc rc rcd sc sco sfk sk ss ssc sv ud us'
