@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
@@ -21,6 +22,11 @@ MODEL_NAMES = {"model": "Model", "always_home": "Always home",
                "expanding_rate": "Expanding league rate", "market": "Market"}
 SEED = 20261124
 REPLICATES = 2000
+NORMAL = NormalDist()
+# docs/market-handicap-probability.md, fixed before any result was computed.
+HANDICAP_MIN_GAMES = 200
+# Midpoint of fark_80 against fark, in points: allows one-decimal rounding of all three values.
+HANDICAP_SYMMETRY_TOLERANCE = .1
 _EXCLUSION_REASON = ("Favourites were overstated or below the always-home baseline "
                      "when the policy was registered.")
 # Fixed before the prospective games were played. Any change needs a new registration time.
@@ -129,6 +135,7 @@ class Game:
     fixture: dict | None = None
     prediction: dict | None = None
     final_score: tuple[int, int] | None = None
+    handicap_line: float | None = None
 
 
 def _key(fixture):
@@ -200,8 +207,9 @@ def _game(sport, frozen, start, known, final, book=None):
     if market is None and book is not None:
         quote = book.quote(fixture, start)
         market = quote.probabilities() if quote else None
+    line = book.line(fixture, start) if book is not None and sport == "basketball" else None
     return Game(*_key(fixture), frozen_at, known, outcome, probabilities, market, score_details,
-                start, fixture, prediction, (home, away))
+                start, fixture, prediction, (home, away), line)
 
 
 def _basketball_games(records, checks, book=None):
@@ -549,6 +557,53 @@ def _double_chance_summary(games):
     }
 
 
+def _margin_sigma(prediction):
+    """Margin sigma read back from fark_80 = fark ± norm.ppf(.9)·sigma, or None if it cannot be."""
+    try:
+        low, high = (float(value) for value in prediction["fark_80"])
+        margin = float(prediction["fark"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if (not np.isfinite([low, high, margin]).all() or high <= low
+            or abs((low + high) / 2 - margin) > HANDICAP_SYMMETRY_TOLERANCE):
+        return None
+    return (high - low) / (2 * NORMAL.inv_cdf(.9))
+
+
+def _handicap_home_probability(game):
+    """Phi(-home_line / sigma); the line is negative when home is the favourite. None without sigma."""
+    sigma = _margin_sigma(game.prediction or {})
+    return None if sigma is None else NORMAL.cdf(-game.handicap_line / sigma)
+
+
+def _handicap_probability(games, line_statuses):
+    """Home win probability implied by the pre-tipoff handicap line, shown only from 200 games."""
+    rows, missing_sigma = [], 0
+    for game in games:
+        if game.handicap_line is None:
+            continue
+        p_home = _handicap_home_probability(game)
+        if p_home is None:
+            missing_sigma += 1
+            continue
+        rows.append((game, p_home))
+    block = {
+        "games": len(rows),
+        "minimum_games": HANDICAP_MIN_GAMES,
+        "without_winner_price": sum(game.market is None for game, _ in rows),
+        "excluded_missing_sigma": missing_sigma,
+        "line_join": dict(sorted(line_statuses.items())),
+    }
+    if len(rows) < HANDICAP_MIN_GAMES:
+        return {"status": f"waiting for {HANDICAP_MIN_GAMES} games", **block}
+    outcomes = np.array([game.outcome for game, _ in rows], dtype=int)
+    implied = np.array([(p_home, 1 - p_home) for _, p_home in rows])
+    model = np.array([game.probabilities for game, _ in rows])
+    return {"status": "available", **block,
+            "handicap": _metrics(outcomes, implied, "basketball"),
+            "model_same_games": _metrics(outcomes, model, "basketball")}
+
+
 def _sport_summary(games, cutoff, sport, availability):
     games = sorted(games, key=lambda game: (game.league, game.event_id))
     rates = expanding_rates(games, len(CLASSES[sport]))
@@ -596,6 +651,8 @@ def build_scorecard(basketball_records, basketball_checks, football_records, foo
     }
     for sport, book in books.items():
         sports[sport]["market_join"] = book.summary()
+    sports["basketball"]["handicap_probability"] = _handicap_probability(
+        basketball, books["basketball"].line_counts)
     missing_kickoff = {league: counts["no_verified_kickoff"]
                        for league, counts in football_availability.items()
                        if counts["no_verified_kickoff"]}
@@ -679,6 +736,29 @@ def _double_chance_markdown(chance):
     return lines
 
 
+def _handicap_markdown(block):
+    statuses = ", ".join(f"{key.replace('_', ' ')}: {value}" for key, value in block["line_join"].items())
+    lines = ["", "### Handicap-implied win probability", "",
+             f"Accuracy, log loss and Brier are shown only from {block['minimum_games']} games; "
+             "below that only the count.",
+             "Home win probability Φ(−home line / σ), with σ read from the frozen 80% margin interval "
+             "(docs/market-handicap-probability.md). It is not part of the market rows or the blend.",
+             f"Handicap line join for scored games: {statuses or 'no rows'}. "
+             f"Left out for missing or inconsistent σ: {block['excluded_missing_sigma']}. "
+             f"Games without a winner price: {block['without_winner_price']}."]
+    if block["status"] != "available":
+        lines.append(f"Games {block['games']}: {block['status']}.")
+        return lines
+    lines += ["", "| Forecast | n | Accuracy (95% CI) | Log loss (95% CI) | Brier (95% CI) |",
+              "|---|---:|---:|---:|---:|"]
+    for label, metrics in (("Handicap-implied", block["handicap"]),
+                           ("Model on handicap games", block["model_same_games"])):
+        cells = [_interval(metrics[key], metrics["ci95"][key], key == "accuracy")
+                 for key in ("accuracy", "log_loss", "brier")]
+        lines.append(f"| {label} | {metrics['n']} | {' | '.join(cells)} |")
+    return lines
+
+
 def _coverage_markdown(joined):
     lines = ["", "### Bulletin coverage of scored games", "",
              "| League | Scored | In bulletin | Matched | Recent: scored / in bulletin / matched | Reasons not matched |",
@@ -751,6 +831,8 @@ def markdown(report):
                                         market["fixed_blend_same_games"]))
             else:
                 lines.append(f"| {league} | Market (no market data) | 0 | — | — | — |")
+        if "handicap_probability" in summary:
+            lines += _handicap_markdown(summary["handicap_probability"])
         lines += ["", "### Model calibration", "",
                   "| League | Favourite probability | n | Forecast mean | Observed frequency |",
                   "|---|---|---:|---:|---:|"]

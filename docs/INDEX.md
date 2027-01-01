@@ -12,6 +12,7 @@ Guide to the documents under `docs/` and the `docs/kanit/` evidence directory. F
 - [local-app.md](local-app.md) — Startup, daily usage, security boundaries and testing for the local browser application (`python -m bbtahmin app`).
 - [sports-upgrade.md](sports-upgrade.md) — Cross-sport reliability expansion adding Belgium/Greece/Scotland football archives, explicit football research candidates, Turkish basketball duplicate/identity safeguards, board exports and weekly refresh/Playwright checks.
 - [live-scorecard.md](live-scorecard.md) — Offline prospective scorecard (`scripts/live_scorecard.py`) evaluating frozen basketball and football forecasts against local ledger finals, with metric definitions, baselines, calibration and interpretation limits.
+- [market-handicap-probability.md](market-handicap-probability.md) — Basketball home win probability implied by the pre-tipoff handicap line, reported in the scorecard from 200 games; changes no forecast, list or winner-price figure.
 - [target-picks.md](target-picks.md) — Pick list with per-league probability thresholds chosen on earlier seasons and confirmed once on 2025–26, with failures and limits.
 - [yol-haritasi.md](yol-haritasi.md) — Yol haritası (Türkçe): 1 Ocak 2027 ölçümleri, hedefler ve iş sırası.
 - [second-list.md](second-list.md) — Second pick list at 70% to 75%: 3 of 26 listed pairs pass (EuroLeague, NBA, Serie A double chance); registered from 8 January 2027 and counted apart.
