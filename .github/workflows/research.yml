@@ -1,5 +1,7 @@
 name: US college research
 # One run decides (docs/us-college.md). Only aggregates may leave it: no cache, no raw data artifact.
+# Its calls (85 on 1 January 2027, 120 at most) are not added to data/ncaa_ledger/budget.json. Before another
+# run, add them there in a pull request, and do not run it in a month that already counts more than 800.
 on:
   workflow_dispatch:
 permissions:

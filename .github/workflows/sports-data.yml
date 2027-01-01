@@ -33,10 +33,111 @@ jobs:
             echo "A requested refresh succeeded since $since, so this backup run collects nothing." >> "$GITHUB_STEP_SUMMARY"
           fi
 
+  # US college archive (docs/us-college.md). The API terms bar republishing rows, so they leave this
+  # job only encrypted: the cache is readable from fork pull requests. The artifact holds counts.
+  # A failure here stays a warning. A red run would make the backup schedule repeat the refresh, and a
+  # job that hits its own time limit counts as cancelled, so the steps have shorter limits.
+  ncaa:
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.needed != 'false' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        timeout-minutes: 1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --require-hashes -r requirements-lock.txt
+        timeout-minutes: 4
+      - run: python -m pip install --no-deps --no-build-isolation -e .
+        timeout-minutes: 1
+      - name: Restore the sealed archive
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 1
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/ncaa/archive
+          key: ncaa-archive-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ncaa-archive-v1-
+      - name: Restore the sealed call budget
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 1
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/ncaa/budget
+          key: ncaa-budget-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ncaa-budget-v1-
+      - name: Count the calls before they are made
+        id: ncaa_reserve
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+        run: python scripts/ncaa_daily.py reserve "$RUNNER_TEMP/ncaa"
+      - name: Save the sealed call budget
+        if: steps.ncaa_reserve.outcome == 'success' && steps.ncaa_reserve.outputs.mode != 'none'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 1
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/ncaa/budget
+          key: ncaa-budget-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      # The save action reports a failed save as a warning only, so the entry is looked up.
+      - name: Confirm the saved call budget
+        id: ncaa_confirm
+        if: steps.ncaa_reserve.outcome == 'success' && steps.ncaa_reserve.outputs.mode != 'none'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 1
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/ncaa/budget
+          key: ncaa-budget-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          lookup-only: true
+          fail-on-cache-miss: true
+      - name: Update the archive
+        id: ncaa_fetch
+        if: steps.ncaa_confirm.outcome == 'success'
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          MODE: ${{ steps.ncaa_reserve.outputs.mode }}
+          CALLS: ${{ steps.ncaa_reserve.outputs.calls }}
+        run: python scripts/ncaa_daily.py fetch "$RUNNER_TEMP/ncaa" --mode "$MODE" --calls "$CALLS"
+      - name: Save the sealed archive
+        if: steps.ncaa_fetch.outcome == 'success'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 1
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/ncaa/archive
+          key: ncaa-archive-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Hand the counts to the refresh job
+        if: always() && steps.ncaa_reserve.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        timeout-minutes: 1
+        continue-on-error: true
+        with:
+          name: ncaa-ledger
+          path: |
+            ${{ runner.temp }}/ncaa/public/budget.json
+            ${{ runner.temp }}/ncaa/public/latest.json
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+
   # Collection parses untrusted public responses and installs dependencies, so it runs
   # without a write token. It hands one commit to the publish job as a git bundle.
   refresh:
-    needs: gate
+    # ncaa is waited for, never required: with !cancelled() in the condition, a failed or skipped ncaa
+    # job does not skip this one.
+    needs: [gate, ncaa]
     if: ${{ !cancelled() && needs.gate.outputs.needed != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -167,6 +268,30 @@ jobs:
         if: always() && (steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')
         continue-on-error: true
         run: python scripts/target_picks.py --output "$RUNNER_TEMP/target-picks"
+      # US college counts. Whatever happens to them, the published files stay and the run goes on.
+      - name: Fetch the US college counts
+        id: ncaa_counts
+        if: always() && steps.collect.outcome != 'skipped' && needs.ncaa.result != 'skipped'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ncaa-ledger
+          path: ${{ runner.temp }}/ncaa-ledger
+      - name: Check and take the US college counts
+        id: ncaa_accept
+        if: always() && steps.ncaa_counts.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          python scripts/ncaa_daily.py accept "$RUNNER_TEMP/ncaa-ledger" || {
+            git checkout HEAD -- data/ncaa_ledger
+            git clean -fdq -- data/ncaa_ledger
+            exit 1
+          }
+      - name: Warn when the US college counts are missing
+        if: always() && steps.collect.outcome != 'skipped' && needs.ncaa.result != 'skipped' && steps.ncaa_accept.outcome != 'success'
+        run: echo '::warning::US college counts were not taken; data/ncaa_ledger stays as published.'
       - name: Preserve data and earliest forecasts even on partial failure
         id: persist
         if: always() && steps.collect.outcome != 'skipped' && steps.originals.outcome == 'success' && (steps.shadow.outcome == 'success' || steps.shadow_restore.outcome == 'success') && (steps.football.outcome == 'success' || steps.football_restore.outcome == 'success')
