@@ -1,0 +1,913 @@
+{
+  "aliases": {
+    "JP_B1": {
+      "JP_ac": [
+        "Altiri Chiba"
+      ],
+      "JP_an": [
+        "Akita Northern Happinets"
+      ],
+      "JP_at": [
+        "Alvark Tokyo"
+      ],
+      "JP_cj": [
+        "Chiba Jets"
+      ],
+      "JP_lh": [
+        "Levanga Hokkaido"
+      ],
+      "JP_ns": [
+        "Nishinomiya"
+      ],
+      "JP_se": [
+        "Sendai 89ers"
+      ],
+      "JP_sg": [
+        "Saga Ballooners"
+      ],
+      "JP_sn": [
+        "San-En Neophoenix"
+      ],
+      "JP_ub": [
+        "Utsunomiya Brex"
+      ],
+      "JP_yb": [
+        "Yokohama B Corsairs"
+      ]
+    },
+    "JP_B2": {
+      "JP_ex": [
+        "Tokyo Excellence"
+      ],
+      "JP_gb": [
+        "Tokushima Gambarous"
+      ],
+      "JP_gs": [
+        "Gifu Swoops"
+      ],
+      "JP_ib": [
+        "Iwate Big Bulls"
+      ],
+      "JP_ka": [
+        "Koshigaya Alphas"
+      ],
+      "JP_rk": [
+        "Kagoshima Rebnise"
+      ],
+      "JP_sb": [
+        "Saitama Broncos"
+      ],
+      "JP_td": [
+        "Tachikawa Dice"
+      ],
+      "JP_to": [
+        "Tryhoop Okayama"
+      ],
+      "JP_vs": [
+        "Veltex Shizuoka"
+      ]
+    }
+  },
+  "base": "162ac1d612d3d52997ca025fe96014ab8ad0cef2",
+  "card_sha256": "3f7ab9460a3485f3ade34f356004518e7333bc910f040fabe29f2db0b11f8561",
+  "coverage": {
+    "JP_B1": {
+      "after": {
+        "incomplete_price": 2,
+        "matched": 1,
+        "unresolved_team": 10
+      },
+      "before": {
+        "unresolved_team": 13
+      }
+    },
+    "JP_B2": {
+      "after": {
+        "matched": 5,
+        "unresolved_team": 7
+      },
+      "before": {
+        "matched": 1,
+        "unresolved_team": 11
+      }
+    }
+  },
+  "cutoff": "2026-12-26 13:41:55.159089+00:00",
+  "model_changed": false,
+  "priced_pair_preview": {
+    "after": {
+      "benchmark": {
+        "brier": 0.24025934351779057,
+        "correct": 4,
+        "log_loss": 0.6718798596860939
+      },
+      "model": {
+        "brier": 0.2209939176058111,
+        "correct": 4,
+        "log_loss": 0.6283119346391292
+      },
+      "n": 6
+    },
+    "before": {
+      "benchmark": {
+        "brier": 0.05143001086910887,
+        "correct": 1,
+        "log_loss": 0.25719406768553377
+      },
+      "model": {
+        "brier": 0.06327632259190208,
+        "correct": 1,
+        "log_loss": 0.2897480096752346
+      },
+      "n": 1
+    }
+  },
+  "registered_preview": {
+    "added": [
+      [
+        "JP_B1",
+        "JP_B1_506698"
+      ],
+      [
+        "JP_B2",
+        "JP_B2_507509"
+      ],
+      [
+        "JP_B2",
+        "JP_B2_507515"
+      ],
+      [
+        "JP_B2",
+        "JP_B2_507519"
+      ],
+      [
+        "JP_B2",
+        "JP_B2_507520"
+      ]
+    ],
+    "after": 27,
+    "before": 22,
+    "changed_existing": [],
+    "new_coverage": {
+      "ABA": {
+        "games": 1,
+        "in_bulletin": 1,
+        "matched": 0,
+        "reasons": {
+          "incomplete_price": 1
+        },
+        "recent": {
+          "games": 1,
+          "in_bulletin": 1,
+          "matched": 0
+        }
+      },
+      "JP_B1": {
+        "games": 13,
+        "in_bulletin": 13,
+        "matched": 1,
+        "reasons": {
+          "incomplete_price": 2,
+          "unresolved_team": 10
+        },
+        "recent": {
+          "games": 13,
+          "in_bulletin": 13,
+          "matched": 1
+        }
+      },
+      "JP_B2": {
+        "games": 12,
+        "in_bulletin": 12,
+        "matched": 5,
+        "reasons": {
+          "unresolved_team": 7
+        },
+        "recent": {
+          "games": 12,
+          "in_bulletin": 12,
+          "matched": 5
+        }
+      },
+      "KBL": {
+        "games": 7,
+        "in_bulletin": 7,
+        "matched": 7,
+        "reasons": {},
+        "recent": {
+          "games": 7,
+          "in_bulletin": 7,
+          "matched": 7
+        }
+      },
+      "NBA": {
+        "games": 20,
+        "in_bulletin": 17,
+        "matched": 14,
+        "reasons": {
+          "incomplete_price": 3,
+          "no_bulletin_event": 3
+        },
+        "recent": {
+          "games": 20,
+          "in_bulletin": 17,
+          "matched": 14
+        }
+      },
+      "TR_BSL": {
+        "games": 2,
+        "in_bulletin": 1,
+        "matched": 0,
+        "reasons": {
+          "incomplete_price": 1,
+          "no_bulletin_event": 1
+        },
+        "recent": {
+          "games": 2,
+          "in_bulletin": 1,
+          "matched": 0
+        }
+      }
+    },
+    "old_coverage": {
+      "ABA": {
+        "games": 1,
+        "in_bulletin": 1,
+        "matched": 0,
+        "reasons": {
+          "incomplete_price": 1
+        },
+        "recent": {
+          "games": 1,
+          "in_bulletin": 1,
+          "matched": 0
+        }
+      },
+      "JP_B1": {
+        "games": 13,
+        "in_bulletin": 13,
+        "matched": 0,
+        "reasons": {
+          "unresolved_team": 13
+        },
+        "recent": {
+          "games": 13,
+          "in_bulletin": 13,
+          "matched": 0
+        }
+      },
+      "JP_B2": {
+        "games": 12,
+        "in_bulletin": 12,
+        "matched": 1,
+        "reasons": {
+          "unresolved_team": 11
+        },
+        "recent": {
+          "games": 12,
+          "in_bulletin": 12,
+          "matched": 1
+        }
+      },
+      "KBL": {
+        "games": 7,
+        "in_bulletin": 7,
+        "matched": 7,
+        "reasons": {},
+        "recent": {
+          "games": 7,
+          "in_bulletin": 7,
+          "matched": 7
+        }
+      },
+      "NBA": {
+        "games": 20,
+        "in_bulletin": 17,
+        "matched": 14,
+        "reasons": {
+          "incomplete_price": 3,
+          "no_bulletin_event": 3
+        },
+        "recent": {
+          "games": 20,
+          "in_bulletin": 17,
+          "matched": 14
+        }
+      },
+      "TR_BSL": {
+        "games": 2,
+        "in_bulletin": 1,
+        "matched": 0,
+        "reasons": {
+          "incomplete_price": 1,
+          "no_bulletin_event": 1
+        },
+        "recent": {
+          "games": 2,
+          "in_bulletin": 1,
+          "matched": 0
+        }
+      }
+    },
+    "settled": 55
+  },
+  "registered_report_sha256": "0b8aa9bb78c0a91abbc26d9506d0315244325f3db189d3dbdd8ef98776fd4c5c",
+  "rows": [
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_gc",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506697",
+      "frozen_at": "2026-12-22T22:39:03.215056+00:00",
+      "home": "JP_lh",
+      "league": "JP_B1",
+      "model": [
+        0.2593980824049681,
+        0.7406019175950319
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-25T10:05:00+00:00"
+    },
+    {
+      "after": {
+        "bulletin_event_id": "3407412",
+        "bulletin_names": [
+          "Utsunomiya Brex",
+          "Nishinomiya"
+        ],
+        "bulletin_start_utc": "2026-12-25T10:05:00+00:00",
+        "capture_utc": "2026-12-25T00:15:37.910929+00:00",
+        "ordered_teams": [
+          "JP_ub",
+          "JP_ns"
+        ],
+        "probabilities": [
+          0.723716381418093,
+          0.2762836185819071
+        ],
+        "start_delta_minutes": 0.0,
+        "status": "matched"
+      },
+      "away": "JP_ns",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506698",
+      "frozen_at": "2026-12-22T22:39:03.441806+00:00",
+      "home": "JP_ub",
+      "league": "JP_B1",
+      "model": [
+        0.7415174707283186,
+        0.25848252927168136
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-25T10:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "incomplete_price"
+      },
+      "away": "JP_at",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506699",
+      "frozen_at": "2026-12-22T22:39:04.206901+00:00",
+      "home": "JP_ac",
+      "league": "JP_B1",
+      "model": [
+        0.10854282169880632,
+        0.8914571783011936
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T05:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_tg",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506700",
+      "frozen_at": "2026-12-22T22:39:04.436282+00:00",
+      "home": "JP_an",
+      "league": "JP_B1",
+      "model": [
+        0.3421886101290104,
+        0.6578113898709896
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T05:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_ir",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506701",
+      "frozen_at": "2026-12-22T22:39:05.530012+00:00",
+      "home": "JP_sr",
+      "league": "JP_B1",
+      "model": [
+        0.7494203705141668,
+        0.25057962948583323
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T08:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_cj",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506702",
+      "frozen_at": "2026-12-22T22:39:05.744115+00:00",
+      "home": "JP_kb",
+      "league": "JP_B1",
+      "model": [
+        0.42957531959302986,
+        0.5704246804069701
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T08:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "incomplete_price"
+      },
+      "away": "JP_se",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506703",
+      "frozen_at": "2026-12-22T22:39:05.094275+00:00",
+      "home": "JP_yb",
+      "league": "JP_B1",
+      "model": [
+        0.12425818783854148,
+        0.8757418121614585
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T06:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_nv",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506704",
+      "frozen_at": "2026-12-22T22:39:03.665919+00:00",
+      "home": "JP_bw",
+      "league": "JP_B1",
+      "model": [
+        0.23321784945946844,
+        0.7667821505405316
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T04:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_sn",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506705",
+      "frozen_at": "2026-12-22T22:39:05.967801+00:00",
+      "home": "JP_sm",
+      "league": "JP_B1",
+      "model": [
+        0.4975075775931262,
+        0.5024924224068739
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T08:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_oe",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506706",
+      "frozen_at": "2026-12-22T22:39:04.652827+00:00",
+      "home": "JP_dd",
+      "league": "JP_B1",
+      "model": [
+        0.9210848050839578,
+        0.07891519491604215
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T05:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_hd",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506707",
+      "frozen_at": "2026-12-22T22:39:04.874415+00:00",
+      "home": "JP_ls",
+      "league": "JP_B1",
+      "model": [
+        0.2974461691319716,
+        0.7025538308680284
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T05:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_rg",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506708",
+      "frozen_at": "2026-12-22T22:39:05.310078+00:00",
+      "home": "JP_kh",
+      "league": "JP_B1",
+      "model": [
+        0.4669424301809734,
+        0.5330575698190265
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T07:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_sg",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B1_506709",
+      "frozen_at": "2026-12-22T22:39:03.980966+00:00",
+      "home": "JP_ss",
+      "league": "JP_B1",
+      "model": [
+        0.7700242532549781,
+        0.22997574674502186
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T04:10:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_gs",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507501",
+      "frozen_at": "2026-12-22T22:39:10.473472+00:00",
+      "home": "JP_aw",
+      "league": "JP_B2",
+      "model": [
+        0.4555665519764035,
+        0.5444334480235965
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T06:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_bn",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507503",
+      "frozen_at": "2026-12-22T22:39:10.653654+00:00",
+      "home": "JP_ib",
+      "league": "JP_B2",
+      "model": [
+        0.7345898007710412,
+        0.2654101992289588
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T06:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_ka",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507505",
+      "frozen_at": "2026-12-22T22:39:10.828939+00:00",
+      "home": "JP_ff",
+      "league": "JP_B2",
+      "model": [
+        0.1899228077521581,
+        0.8100771922478419
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T06:05:00+00:00"
+    },
+    {
+      "after": {
+        "bulletin_event_id": "3407394",
+        "bulletin_names": [
+          "Erth Tokyo Z",
+          "Tokyo United"
+        ],
+        "bulletin_start_utc": "2026-12-26T04:05:00+00:00",
+        "capture_utc": "2026-12-24T17:16:27.142959+00:00",
+        "ordered_teams": [
+          "JP_ez",
+          "JP_tu"
+        ],
+        "probabilities": [
+          0.2267818574514039,
+          0.7732181425485961
+        ],
+        "start_delta_minutes": 0.0,
+        "status": "matched"
+      },
+      "away": "JP_tu",
+      "before": {
+        "bulletin_event_id": "3407394",
+        "bulletin_names": [
+          "Erth Tokyo Z",
+          "Tokyo United"
+        ],
+        "bulletin_start_utc": "2026-12-26T04:05:00+00:00",
+        "capture_utc": "2026-12-24T17:16:27.142959+00:00",
+        "ordered_teams": [
+          "JP_ez",
+          "JP_tu"
+        ],
+        "probabilities": [
+          0.2267818574514039,
+          0.7732181425485961
+        ],
+        "start_delta_minutes": 0.0,
+        "status": "matched"
+      },
+      "event_id": "JP_B2_507507",
+      "frozen_at": "2026-12-22T22:39:09.538803+00:00",
+      "home": "JP_ez",
+      "league": "JP_B2",
+      "model": [
+        0.2515478534829945,
+        0.7484521465170055
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T04:05:00+00:00"
+    },
+    {
+      "after": {
+        "bulletin_event_id": "3407396",
+        "bulletin_names": [
+          "Tachikawa Dice",
+          "Veltex Shizuoka"
+        ],
+        "bulletin_start_utc": "2026-12-26T06:05:00+00:00",
+        "capture_utc": "2026-12-26T02:59:46.867345+00:00",
+        "ordered_teams": [
+          "JP_td",
+          "JP_vs"
+        ],
+        "probabilities": [
+          0.45288753799392095,
+          0.547112462006079
+        ],
+        "start_delta_minutes": 0.0,
+        "status": "matched"
+      },
+      "away": "JP_vs",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507509",
+      "frozen_at": "2026-12-22T22:39:11.005508+00:00",
+      "home": "JP_td",
+      "league": "JP_B2",
+      "model": [
+        0.4756083266970982,
+        0.5243916733029018
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T06:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_hb",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507511",
+      "frozen_at": "2026-12-22T22:39:09.714749+00:00",
+      "home": "JP_na",
+      "league": "JP_B2",
+      "model": [
+        0.7643874975266141,
+        0.23561250247338594
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T04:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_ex",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507513",
+      "frozen_at": "2026-12-22T22:39:11.185965+00:00",
+      "home": "JP_ks",
+      "league": "JP_B2",
+      "model": [
+        0.3125092350379911,
+        0.6874907649620089
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T06:05:00+00:00"
+    },
+    {
+      "after": {
+        "bulletin_event_id": "3407399",
+        "bulletin_names": [
+          "Tokushima Gambarous",
+          "Tryhoop Okayama"
+        ],
+        "bulletin_start_utc": "2026-12-26T06:05:00+00:00",
+        "capture_utc": "2026-12-26T02:59:46.867345+00:00",
+        "ordered_teams": [
+          "JP_gb",
+          "JP_to"
+        ],
+        "probabilities": [
+          0.364406779661017,
+          0.6355932203389831
+        ],
+        "start_delta_minutes": 0.0,
+        "status": "matched"
+      },
+      "away": "JP_to",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507515",
+      "frozen_at": "2026-12-22T22:39:11.364428+00:00",
+      "home": "JP_gb",
+      "league": "JP_B2",
+      "model": [
+        0.33645014773346404,
+        0.663549852266536
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T06:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_eo",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507517",
+      "frozen_at": "2026-12-22T22:39:09.893413+00:00",
+      "home": "JP_fa",
+      "league": "JP_B2",
+      "model": [
+        0.42412098212125743,
+        0.5758790178787425
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T05:05:00+00:00"
+    },
+    {
+      "after": {
+        "bulletin_event_id": "3407392",
+        "bulletin_names": [
+          "Rizing Fukuoka BB",
+          "Kagoshima Rebnise"
+        ],
+        "bulletin_start_utc": "2026-12-25T10:05:00+00:00",
+        "capture_utc": "2026-12-25T00:15:37.910929+00:00",
+        "ordered_teams": [
+          "JP_rf",
+          "JP_rk"
+        ],
+        "probabilities": [
+          0.5688622754491017,
+          0.43113772455089816
+        ],
+        "start_delta_minutes": 0.0,
+        "status": "matched"
+      },
+      "away": "JP_rk",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507519",
+      "frozen_at": "2026-12-22T22:39:09.359929+00:00",
+      "home": "JP_rf",
+      "league": "JP_B2",
+      "model": [
+        0.6598163348596359,
+        0.34018366514036413
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-25T10:05:00+00:00"
+    },
+    {
+      "after": {
+        "bulletin_event_id": "3407398",
+        "bulletin_names": [
+          "Rizing Fukuoka BB",
+          "Kagoshima Rebnise"
+        ],
+        "bulletin_start_utc": "2026-12-26T05:05:00+00:00",
+        "capture_utc": "2026-12-26T02:59:46.867345+00:00",
+        "ordered_teams": [
+          "JP_rf",
+          "JP_rk"
+        ],
+        "probabilities": [
+          0.7202970297029703,
+          0.2797029702970297
+        ],
+        "start_delta_minutes": 0.0,
+        "status": "matched"
+      },
+      "away": "JP_rk",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507520",
+      "frozen_at": "2026-12-22T22:39:10.117180+00:00",
+      "home": "JP_rf",
+      "league": "JP_B2",
+      "model": [
+        0.6431542211704687,
+        0.3568457788295313
+      ],
+      "outcome": 1,
+      "start_utc": "2026-12-26T05:05:00+00:00"
+    },
+    {
+      "after": {
+        "status": "unresolved_team"
+      },
+      "away": "JP_sb",
+      "before": {
+        "status": "unresolved_team"
+      },
+      "event_id": "JP_B2_507521",
+      "frozen_at": "2026-12-22T22:39:10.294604+00:00",
+      "home": "JP_kv",
+      "league": "JP_B2",
+      "model": [
+        0.5236177099719341,
+        0.47638229002806587
+      ],
+      "outcome": 0,
+      "start_utc": "2026-12-26T05:05:00+00:00"
+    }
+  ],
+  "sources": {
+    "JP_ex": [
+      "https://www.bleague.jp/news_detail/id%3D86263",
+      "https://yokohama-ex.jp/news/detail/id%3D19856"
+    ],
+    "JP_ns": "https://www.storks.jp/news/detail/id%3D17675",
+    "current": "https://www.bleague.jp/en/club/"
+  },
+  "writes_to_production": false
+}
