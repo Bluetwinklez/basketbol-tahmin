@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2027-01-01T15:22:20.756874+00:00",
+  "event_id": "EN1_923b985a2200e6a3e839c7ec",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "fulham fc",
+  "away": "tottenham hotspur fc",
+  "match_date": "2027-01-06",
+  "kickoff_utc": "2027-01-06T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-31T14:56:45.938246+00:00",
+    "probabilities": {
+      "home": 0.34567799018957934,
+      "draw": 0.2833977033363957,
+      "away": 0.37092430647402497
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-31",
+    "features": {
+      "pi": -0.016735449951226222,
+      "elo": -0.08337299177368425,
+      "rest_home": 4.0,
+      "rest_away": 3.0,
+      "stage": 0.5
+    },
+    "probabilities": {
+      "home": 0.37269989933491365,
+      "draw": 0.2876699864693936,
+      "away": 0.33963011419569267
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "133edd9d1838141567c103c25d85c5cb3a79e8be2c9ed759bb0cfca1806cfaa8",
+    "base_payload_sha256": "7416dead86150bc599065bfd54096d1c1f586a29b7ff1b49bfcdd1947c29ec86"
+  },
+  "sha256": "e9c4e9bef391c4430a01436d5804d67423ddddc67e72ab7fcc91c0c39062d689"
+}

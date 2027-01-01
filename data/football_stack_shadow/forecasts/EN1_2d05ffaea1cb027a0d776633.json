@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2027-01-01T15:22:20.755504+00:00",
+  "event_id": "EN1_2d05ffaea1cb027a0d776633",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "ipswich town fc",
+  "away": "coventry city fc",
+  "match_date": "2027-01-06",
+  "kickoff_utc": "2027-01-06T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-31T14:56:45.912296+00:00",
+    "probabilities": {
+      "home": 0.40658472603927615,
+      "draw": 0.23615552237699639,
+      "away": 0.35725975158372736
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-31",
+    "features": {
+      "pi": -0.4447972748462119,
+      "elo": -0.23345781255734147,
+      "rest_home": 4.0,
+      "rest_away": 4.0,
+      "stage": 0.5
+    },
+    "probabilities": {
+      "home": 0.3586187861591831,
+      "draw": 0.25209040394953547,
+      "away": 0.3892908098912815
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "133edd9d1838141567c103c25d85c5cb3a79e8be2c9ed759bb0cfca1806cfaa8",
+    "base_payload_sha256": "79e48ae484c9f1dcdbd49a43be08b5f6247f101158b7f192c2092f410ea1881a"
+  },
+  "sha256": "9ba8b9284894f91cea5105a7ca0c2a82f9a77b1bcb1e6b5f1e18cf650f0458c5"
+}

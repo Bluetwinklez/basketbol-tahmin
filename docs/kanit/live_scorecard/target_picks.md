@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 31 Dec 2026 17:58 (Istanbul). 192 upcoming frozen forecasts checked, 65 picks.
+Generated 01 Jan 2027 18:22 (Istanbul). 197 upcoming frozen forecasts checked, 61 picks.
 
-By probability band: 75%–80%: 39, 80%–90%: 23, 90%–100%: 3.
+By probability band: 75%–80%: 37, 80%–90%: 21, 90%–100%: 3.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -26,9 +26,6 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Fri 01 Jan 18:00 | EN2 | Middlesbrough FC – Preston North End FC | Double chance: 1X | 84.7% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 18:00 | EN2 | Norwich City FC – Lincoln City FC | Double chance: 1X | 83.4% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 18:00 | EN2 | Southampton FC – Cardiff City FC | Double chance: 12 | 81.0% | 78.5% [71.9%, 83.8%] | 181 |
 | Sat 02 Jan 15:30 | EN1 | Brighton & Hove Albion FC – Manchester United FC | Double chance: 1X | 82.1% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Brentford FC – Crystal Palace FC | Double chance: 1X | 83.2% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Liverpool FC – Coventry City FC | Double chance: 1X ★ | 86.0% | 78.2% [72.7%, 82.9%] | 248 |
@@ -50,20 +47,12 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Tue 05 Jan 20:30 | IT1 | Venezia FC – AS Roma | Double chance: X2 ★ | 85.5% | 81.7% [75.5%, 86.6%] | 186 |
 | Tue 05 Jan 22:45 | IT1 | AC Milan – ACF Fiorentina | Double chance: 1X | 81.6% | 81.7% [75.5%, 86.6%] | 186 |
 | Wed 06 Jan 20:00 | ECW | GEAS Basket SSDRL – Hozono Global Jairis | Winner: Hozono Global Jairis | 82.2% | 78.5% [68.2%, 86.1%] | 79 |
+| Thu 07 Jan 20:00 | ECW | DVTK HUNTHERM – CBK Mersin | Winner: CBK Mersin ★ | 85.7% | 78.5% [68.2%, 86.1%] | 79 |
 
 ## Main list
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Thu 31 Dec 23:00 | NBA | Atlanta Hawks – Milwaukee Bucks | Winner: Atlanta Hawks | 79.8% | 82.7% [77.5%, 86.8%] | 254 |
-| Fri 01 Jan 18:00 | EN2 | Middlesbrough FC – Preston North End FC | Double chance: 1X | 84.7% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 18:00 | EN2 | Birmingham City FC – Portsmouth FC | Double chance: 1X | 76.3% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 18:00 | EN2 | Norwich City FC – Lincoln City FC | Double chance: 1X | 83.4% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 18:00 | EN2 | West Bromwich Albion FC – Stoke City FC | Double chance: 1X | 75.2% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 18:00 | EN2 | Southampton FC – Cardiff City FC | Double chance: 12 | 81.0% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 18:00 | EN2 | Swansea City AFC – Charlton Athletic FC | Double chance: 1X | 77.9% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 18:00 | EN2 | Bristol City FC – West Ham United FC | Double chance: 12 | 76.7% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 18:00 | EN2 | Wrexham AFC – Bolton Wanderers FC | Double chance: 12 | 77.0% | 78.5% [71.9%, 83.8%] | 181 |
 | Fri 01 Jan 20:30 | EN2 | Burnley FC – Sheffield United FC | Double chance: 12 | 75.8% | 78.5% [71.9%, 83.8%] | 181 |
 | Fri 01 Jan 23:00 | EN1 | Leeds United FC – Everton FC | Double chance: 1X | 77.7% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 01:00 | NBA | Washington Wizards – San Antonio Spurs | Winner: San Antonio Spurs | 77.7% | 82.7% [77.5%, 86.8%] | 254 |
@@ -119,13 +108,18 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Wed 06 Jan 20:00 | FEC | VEF RIGA – Kolossos H Hotels BC | Winner: VEF RIGA | 76.2% | 77.0% [67.1%, 84.6%] | 87 |
 | Wed 06 Jan 22:00 | ECW | Charnay Basket Bourgogne Sud – InvestInTheWest Enea Gorzow | Winner: Charnay Basket Bourgogne Sud | 75.1% | 78.5% [68.2%, 86.1%] | 79 |
 | Wed 06 Jan 22:30 | E | FC Barcelona – Besiktas Fuzul Istanbul | Winner: FC Barcelona | 78.3% | 79.0% [68.9%, 86.5%] | 81 |
+| Wed 06 Jan 22:30 | EN1 | Ipswich Town FC – Coventry City FC | Double chance: 12 | 76.4% | 78.2% [72.7%, 82.9%] | 248 |
+| Wed 06 Jan 22:30 | EN1 | Crystal Palace FC – Chelsea FC | Double chance: 12 | 78.2% | 78.2% [72.7%, 82.9%] | 248 |
+| Wed 06 Jan 22:45 | IT1 | SS Lazio – FC Internazionale Milano | Double chance: 12 | 78.1% | 81.7% [75.5%, 86.6%] | 186 |
 | Thu 07 Jan 04:00 | NBA | San Antonio Spurs – Indiana Pacers | Winner: San Antonio Spurs | 76.1% | 82.7% [77.5%, 86.8%] | 254 |
+| Thu 07 Jan 20:00 | ECW | DVTK HUNTHERM – CBK Mersin | Winner: CBK Mersin | 85.7% | 78.5% [68.2%, 86.1%] | 79 |
+| Thu 07 Jan 22:30 | E | Valencia Basket – Partizan Mozzart Bet Belgrade | Winner: Valencia Basket | 76.5% | 79.0% [68.9%, 86.5%] | 81 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
 
 Withheld: 3 qualifying forecasts whose fixture the latest schedule check does not confirm.
-- EN1: Ipswich Town FC – Coventry City FC
-- EN1: Crystal Palace FC – Chelsea FC
-- IT1: SS Lazio – FC Internazionale Milano
+- IT1: US Sassuolo Calcio – Udinese Calcio
+- IT1: SSC Napoli – Cagliari Calcio
+- EN1: Manchester United FC – Newcastle United FC
 
 Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.

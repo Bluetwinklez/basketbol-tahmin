@@ -1,22 +1,22 @@
 # Fixed model-market blend comparison
 
-Checked 2026-12-31 14:58 UTC. Games starting from 2026-12-24. Blend: 10% model, 90% de-margined bulletin price. Each price was captured before the start, often after the forecast was recorded.
+Checked 2027-01-01 15:22 UTC. Games starting from 2026-12-24. Blend: 10% model, 90% de-margined bulletin price. Each price was captured before the start, often after the forecast was recorded.
 
 ## Basketball
 
-Settled: 166. Priced: 96 of 500.
+Settled: 180. Priced: 148 of 500.
 Descriptive only until the one read at 500 priced games.
-- All priced games: 96 games on 8 dates, 96 priced after the forecast. Log loss model 0.65346, blend 0.61276, blend minus model -0.04070 [-0.06785, -0.01498].
+- All priced games: 148 games on 9 dates, 148 priced after the forecast. Log loss model 0.65010, blend 0.62521, blend minus model -0.02490 [-0.05325, +0.00651].
 
 | League | Settled | In bulletin | Priced | Reasons not priced |
 |---|---:|---:|---:|---|
 | ABA | 10 | 10 | 6 | incomplete price: 4 |
 | ARG_LNB | 9 | 9 | 8 | incomplete price: 1 |
 | E | 10 | 10 | 9 | incomplete price: 1 |
-| JP_B1 | 33 | 33 | 0 | unresolved team: 33 |
-| JP_B2 | 22 | 22 | 2 | unresolved team: 20 |
-| KBL | 15 | 15 | 15 | none |
-| NBA | 59 | 56 | 50 | incomplete price: 6, no bulletin event: 3 |
+| JP_B1 | 36 | 36 | 26 | incomplete price: 10 |
+| JP_B2 | 22 | 22 | 19 | incomplete price: 3 |
+| KBL | 17 | 17 | 17 | none |
+| NBA | 68 | 65 | 57 | incomplete price: 8, no bulletin event: 3 |
 | TR_BSL | 8 | 7 | 6 | incomplete price: 1, no bulletin event: 1 |
 
 ## Football

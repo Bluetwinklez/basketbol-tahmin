@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2027-01-01T15:22:20.758179+00:00",
+  "event_id": "EN1_ddce4689eadb6dfa66b312b7",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "crystal palace fc",
+  "away": "chelsea fc",
+  "match_date": "2027-01-06",
+  "kickoff_utc": "2027-01-06T19:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-31T14:56:45.962376+00:00",
+    "probabilities": {
+      "home": 0.2899349628230211,
+      "draw": 0.21788197508483384,
+      "away": 0.492183062092145
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-31",
+    "features": {
+      "pi": -0.519078679637186,
+      "elo": -0.3797140716788757,
+      "rest_home": 4.0,
+      "rest_away": 3.0,
+      "stage": 0.5
+    },
+    "probabilities": {
+      "home": 0.26800252970867855,
+      "draw": 0.23600940390007405,
+      "away": 0.49598806639124754
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "133edd9d1838141567c103c25d85c5cb3a79e8be2c9ed759bb0cfca1806cfaa8",
+    "base_payload_sha256": "a833a7f9e1d972062bfc6335e44a0f5b0c58fef9613e649fec0e073c1c10b3ea"
+  },
+  "sha256": "d5084474b733a73533cee04b9786c2b3036dda203ecedfa5ccc7b4fd3cccc864"
+}

@@ -1,12 +1,12 @@
 # Günün tahmin listesi
 
-Hazırlanma: 31 Aralık 2026 17:58 (İstanbul)
+Hazırlanma: 1 Ocak 2027 18:22 (İstanbul)
 
-**65 tahmin** · %75–80: 39 · %80–90: 23 · %90–100: 3
+**61 tahmin** · %75–80: 37 · %80–90: 21 · %90–100: 3
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
-**Listenin başından beri: 52/60 tuttu (%86)**
+**Listenin başından beri: 53/61 tuttu (%86)**
 
 ## Çekirdek liste (%80 ve üzeri)
 
@@ -15,17 +15,6 @@ Ana listenin model olasılığı en az %80 olan tahminleri; ★ en az %85. Aynı
 Geriye dönük ölçüm: son tamamlanan sezonda 1187/1363 tuttu (%87). Bu seviye sonuçlar görüldükten sonra seçildi; gelecek için söz değildir.
 
 **27 Aralık 2026 03:00 sonrasındaki maçlar: 12/14 tuttu (%85)**
-
-### 1 Ocak Cuma
-
-**18:00** · İngiltere Championship · Middlesbrough FC – Preston North End FC\
-Middlesbrough FC kaybetmez · **%84**
-
-**18:00** · İngiltere Championship · Norwich City FC – Lincoln City FC\
-Norwich City FC kaybetmez · **%83**
-
-**18:00** · İngiltere Championship · Southampton FC – Cardiff City FC\
-beraberlik olmaz · **%80**
 
 ### 2 Ocak Cumartesi
 
@@ -100,16 +89,62 @@ AC Milan kaybetmez · **%81**
 **20:00** · Kadınlar EuroCup · GEAS Basket SSDRL – Hozono Global Jairis\
 Hozono Global Jairis kazanır · **%82**
 
-## Bugün · 31 Aralık Perşembe · 1/1 tuttu
+### 7 Ocak Perşembe
+
+**20:00** · Kadınlar EuroCup · DVTK HUNTHERM – CBK Mersin\
+CBK Mersin kazanır · **%85** ★
+
+## Bugün · 1 Ocak Cuma
+
+**18:00** · İngiltere Championship · Middlesbrough FC – Preston North End FC\
+Middlesbrough FC kaybetmez · **%84**\
+⏳ sonuç bekliyor
+
+**18:00** · İngiltere Championship · Birmingham City FC – Portsmouth FC\
+Birmingham City FC kaybetmez · **%76**\
+⏳ sonuç bekliyor
+
+**18:00** · İngiltere Championship · Norwich City FC – Lincoln City FC\
+Norwich City FC kaybetmez · **%83**\
+⏳ sonuç bekliyor
+
+**18:00** · İngiltere Championship · West Bromwich Albion FC – Stoke City FC\
+West Bromwich Albion FC kaybetmez · **%75**\
+⏳ sonuç bekliyor
+
+**18:00** · İngiltere Championship · Southampton FC – Cardiff City FC\
+beraberlik olmaz · **%80**\
+⏳ sonuç bekliyor
+
+**18:00** · İngiltere Championship · Swansea City AFC – Charlton Athletic FC\
+Swansea City AFC kaybetmez · **%77**\
+⏳ sonuç bekliyor
+
+**18:00** · İngiltere Championship · Bristol City FC – West Ham United FC\
+beraberlik olmaz · **%76**\
+⏳ sonuç bekliyor
+
+**18:00** · İngiltere Championship · Wrexham AFC – Bolton Wanderers FC\
+beraberlik olmaz · **%77**\
+⏳ sonuç bekliyor
+
+**20:30** · İngiltere Championship · Burnley FC – Sheffield United FC\
+beraberlik olmaz · **%75**
+
+**23:00** · İngiltere Premier Lig · Leeds United FC – Everton FC\
+Leeds United FC kaybetmez · **%77**
+
+## Son 7 gün · 53/61 tuttu
+
+### 31 Aralık Perşembe · 2/2 tuttu
 
 **03:00** · NBA · Detroit Pistons – New Orleans Pelicans\
 Detroit Pistons kazanır · **%75**\
 ✅ tuttu · 115–97
 
 **23:00** · NBA · Atlanta Hawks – Milwaukee Bucks\
-Atlanta Hawks kazanır · **%79**
-
-## Son 7 gün · 51/59 tuttu
+Atlanta Hawks kazanır · **%79**\
+✅ tuttu · 128–111
 
 ### 30 Aralık Çarşamba · 10/10 tuttu
 
@@ -363,38 +398,6 @@ Dubai Basketball kazanır · **%88**\
 Bahçeşehir Koleji kazanır · **%76**\
 ✅ tuttu · 101–79
 
-## 1 Ocak Cuma
-
-**18:00** · İngiltere Championship · Middlesbrough FC – Preston North End FC\
-Middlesbrough FC kaybetmez · **%84**
-
-**18:00** · İngiltere Championship · Birmingham City FC – Portsmouth FC\
-Birmingham City FC kaybetmez · **%76**
-
-**18:00** · İngiltere Championship · Norwich City FC – Lincoln City FC\
-Norwich City FC kaybetmez · **%83**
-
-**18:00** · İngiltere Championship · West Bromwich Albion FC – Stoke City FC\
-West Bromwich Albion FC kaybetmez · **%75**
-
-**18:00** · İngiltere Championship · Southampton FC – Cardiff City FC\
-beraberlik olmaz · **%80**
-
-**18:00** · İngiltere Championship · Swansea City AFC – Charlton Athletic FC\
-Swansea City AFC kaybetmez · **%77**
-
-**18:00** · İngiltere Championship · Bristol City FC – West Ham United FC\
-beraberlik olmaz · **%76**
-
-**18:00** · İngiltere Championship · Wrexham AFC – Bolton Wanderers FC\
-beraberlik olmaz · **%77**
-
-**20:30** · İngiltere Championship · Burnley FC – Sheffield United FC\
-beraberlik olmaz · **%75**
-
-**23:00** · İngiltere Premier Lig · Leeds United FC – Everton FC\
-Leeds United FC kaybetmez · **%77**
-
 ## 2 Ocak Cumartesi
 
 **01:00** · NBA · Washington Wizards – San Antonio Spurs\
@@ -564,10 +567,25 @@ Charnay Basket Bourgogne Sud kazanır · **%75**
 **22:30** · EuroLeague · FC Barcelona – Besiktas Fuzul Istanbul\
 FC Barcelona kazanır · **%78**
 
+**22:30** · İngiltere Premier Lig · Ipswich Town FC – Coventry City FC\
+beraberlik olmaz · **%76**
+
+**22:30** · İngiltere Premier Lig · Crystal Palace FC – Chelsea FC\
+beraberlik olmaz · **%78**
+
+**22:45** · İtalya Serie A · SS Lazio – FC Internazionale Milano\
+beraberlik olmaz · **%78**
+
 ## 7 Ocak Perşembe
 
 **04:00** · NBA · San Antonio Spurs – Indiana Pacers\
 San Antonio Spurs kazanır · **%76**
+
+**20:00** · Kadınlar EuroCup · DVTK HUNTHERM – CBK Mersin\
+CBK Mersin kazanır · **%85**
+
+**22:30** · EuroLeague · Valencia Basket – Partizan Mozzart Bet Belgrade\
+Valencia Basket kazanır · **%76**
 
 ---
 
@@ -581,6 +599,6 @@ Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya
 
 **Bekletilen: 3 maç.** Kurala uyuyorlar, ama son program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). Bu yüzden tahmin listede değil.
 
-- 6 Ocak 22:30 · İngiltere Premier Lig · Ipswich Town FC – Coventry City FC
-- 6 Ocak 22:30 · İngiltere Premier Lig · Crystal Palace FC – Chelsea FC
-- 6 Ocak 22:45 · İtalya Serie A · SS Lazio – FC Internazionale Milano
+- 7 Ocak 20:30 · İtalya Serie A · US Sassuolo Calcio – Udinese Calcio
+- 7 Ocak 22:45 · İtalya Serie A · SSC Napoli – Cagliari Calcio
+- 7 Ocak 23:00 · İngiltere Premier Lig · Manchester United FC – Newcastle United FC

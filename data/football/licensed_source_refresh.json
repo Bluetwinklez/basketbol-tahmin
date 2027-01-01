@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-31T14:55:41.384119+00:00",
+  "checked_at_utc": "2027-01-01T15:21:21.733955+00:00",
   "results": [
     {
       "league": "EN1",
@@ -9,7 +9,7 @@
     {
       "league": "EN2",
       "dated": false,
-      "score_pairs": 288
+      "score_pairs": 289
     },
     {
       "league": "DE1",
@@ -45,6 +45,20 @@
       "league": "TR1",
       "dated": false,
       "score_pairs": 138
+    }
+  ],
+  "optional_results": [
+    {
+      "league": "TR1",
+      "format": "italian-first-leg-v1",
+      "dated": true,
+      "score_pairs": 135,
+      "rejected_rounds": [
+        {
+          "round": 10,
+          "reason": "Explicit Italian calendar date required"
+        }
+      ]
     }
   ]
 }

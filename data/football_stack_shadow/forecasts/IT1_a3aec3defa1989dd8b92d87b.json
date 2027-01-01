@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2027-01-01T15:22:20.821459+00:00",
+  "event_id": "IT1_a3aec3defa1989dd8b92d87b",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "ss lazio",
+  "away": "fc internazionale milano",
+  "match_date": "2027-01-06",
+  "kickoff_utc": "2027-01-06T19:45:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-31T14:56:46.029157+00:00",
+    "probabilities": {
+      "home": 0.37719504619910266,
+      "draw": 0.21887789776312566,
+      "away": 0.40392705603777146
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-31",
+    "features": {
+      "pi": -0.5298687587279867,
+      "elo": -0.3914506741519988,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.3057378283426508,
+      "draw": 0.25290563665484966,
+      "away": 0.4413565350024996
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "133edd9d1838141567c103c25d85c5cb3a79e8be2c9ed759bb0cfca1806cfaa8",
+    "base_payload_sha256": "6795195c79a03844fd0e557abb9c50a04b8d3c0a1432ab592d87eefbf343a326"
+  },
+  "sha256": "a632649ee3069b09c571eeddd65a1631d6d88e04f6684053fa78c1d005b7c942"
+}

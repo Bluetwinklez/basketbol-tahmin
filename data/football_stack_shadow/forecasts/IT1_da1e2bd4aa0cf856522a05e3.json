@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2027-01-01T15:22:20.823247+00:00",
+  "event_id": "IT1_da1e2bd4aa0cf856522a05e3",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "atalanta bc",
+  "away": "como 1907",
+  "match_date": "2027-01-06",
+  "kickoff_utc": "2027-01-06T17:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-31T14:56:46.052070+00:00",
+    "probabilities": {
+      "home": 0.31803694360403645,
+      "draw": 0.2560436825069579,
+      "away": 0.4259193738890057
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-31",
+    "features": {
+      "pi": -0.19913811810071547,
+      "elo": -0.16855263047581126,
+      "rest_home": 3.0,
+      "rest_away": 3.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.3241858583134107,
+      "draw": 0.28586032455298294,
+      "away": 0.3899538171336064
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "133edd9d1838141567c103c25d85c5cb3a79e8be2c9ed759bb0cfca1806cfaa8",
+    "base_payload_sha256": "3f770b1f83c96d86e9a3cf3e758e407043a92b49a60495a840ef44a97d9b8a4f"
+  },
+  "sha256": "89c752ee8de44ec94920fa364ee30936ea8796926217e2e22eb4207b7d00a513"
+}

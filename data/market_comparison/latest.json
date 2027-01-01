@@ -1,34 +1,35 @@
 {
   "spec": "market-comparison-report-v1",
-  "checked_at_utc": "2026-12-31T14:58:03.996947+00:00",
+  "checked_at_utc": "2027-01-01T15:22:56.141450+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model_weight": 0.1,
   "primary_games": 500,
   "sports": {
     "basketball": {
-      "settled": 166,
+      "settled": 180,
       "priced": {
-        "games": 96,
-        "dates": 8,
-        "prices_captured_after_forecast": 96,
+        "games": 148,
+        "dates": 9,
+        "prices_captured_after_forecast": 148,
         "leagues": {
           "ABA": 6,
           "ARG_LNB": 8,
           "E": 9,
-          "JP_B2": 2,
-          "KBL": 15,
-          "NBA": 50,
+          "JP_B1": 26,
+          "JP_B2": 19,
+          "KBL": 17,
+          "NBA": 57,
           "TR_BSL": 6
         },
         "log_loss": {
-          "model": 0.6534644582709666,
-          "blend": 0.6127625339916078
+          "model": 0.6501003445186133,
+          "blend": 0.6252051812895474
         },
         "blend_minus_model": {
-          "delta": -0.04070192427935873,
+          "delta": -0.02489516322906606,
           "ci95": [
-            -0.06785249424212092,
-            -0.014983162639555831
+            -0.05324603951016133,
+            0.006507063609424125
           ]
         }
       },
@@ -73,53 +74,53 @@
           }
         },
         "JP_B1": {
-          "games": 33,
-          "in_bulletin": 33,
-          "matched": 0,
+          "games": 36,
+          "in_bulletin": 36,
+          "matched": 26,
           "recent": {
-            "games": 33,
-            "in_bulletin": 33,
-            "matched": 0
+            "games": 36,
+            "in_bulletin": 36,
+            "matched": 26
           },
           "reasons": {
-            "unresolved_team": 33
+            "incomplete_price": 10
           }
         },
         "JP_B2": {
           "games": 22,
           "in_bulletin": 22,
-          "matched": 2,
+          "matched": 19,
           "recent": {
             "games": 22,
             "in_bulletin": 22,
-            "matched": 2
+            "matched": 19
           },
           "reasons": {
-            "unresolved_team": 20
+            "incomplete_price": 3
           }
         },
         "KBL": {
-          "games": 15,
-          "in_bulletin": 15,
-          "matched": 15,
+          "games": 17,
+          "in_bulletin": 17,
+          "matched": 17,
           "recent": {
-            "games": 15,
-            "in_bulletin": 15,
-            "matched": 15
+            "games": 17,
+            "in_bulletin": 17,
+            "matched": 17
           },
           "reasons": {}
         },
         "NBA": {
-          "games": 59,
-          "in_bulletin": 56,
-          "matched": 50,
+          "games": 68,
+          "in_bulletin": 65,
+          "matched": 57,
           "recent": {
-            "games": 59,
-            "in_bulletin": 56,
-            "matched": 50
+            "games": 68,
+            "in_bulletin": 65,
+            "matched": 57
           },
           "reasons": {
-            "incomplete_price": 6,
+            "incomplete_price": 8,
             "no_bulletin_event": 3
           }
         },
@@ -160,7 +161,7 @@
           "delta": -0.012958208174054197,
           "ci95": [
             -0.07724039930476569,
-            0.022819116302460002
+            0.02281911630245999
           ]
         }
       },

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2027-01-01T15:22:20.753522+00:00",
+  "event_id": "EN1_0846aa77ab0b865c0f15adce",
+  "league": "EN1",
+  "season": "2026-27",
+  "home": "leeds united fc",
+  "away": "manchester city fc",
+  "match_date": "2027-01-06",
+  "kickoff_utc": "2027-01-06T20:15:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2026-12-31T14:56:45.889352+00:00",
+    "probabilities": {
+      "home": 0.3603804591817883,
+      "draw": 0.26507320020734354,
+      "away": 0.3745463406108682
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2026-12-31",
+    "features": {
+      "pi": -0.5782797044273609,
+      "elo": -0.5201063236822785,
+      "rest_home": 8.0,
+      "rest_away": 3.0,
+      "stage": 0.4868421052631579
+    },
+    "probabilities": {
+      "home": 0.2774769657634487,
+      "draw": 0.26864371418296945,
+      "away": 0.45387932005358195
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "133edd9d1838141567c103c25d85c5cb3a79e8be2c9ed759bb0cfca1806cfaa8",
+    "base_payload_sha256": "453b33b5020a46a09cd8f213ac85b165b7c3327f0de244435fa518e3962afeba"
+  },
+  "sha256": "81b053f4e2f7ac3fc4948692f717db56044b406cd5a5c85588cf2725c8020ce0"
+}
