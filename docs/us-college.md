@@ -61,4 +61,12 @@ One run decides. A failed bar is not retried this season. A crash or a data defe
 
 ## Result
 
-Not run yet.
+Run once on 1 January 2027 ([run](https://github.com/Bluetwinklez/basketbol-tahmin/actions/runs/53162559832), 85 API calls). **Both bars passed.** All numbers: [summary](kanit/us_college/summary.md), [result.json](kanit/us_college/result.json).
+
+- Serve bar: 28,280 scored games in six completed seasons. Accuracy 72.4%, always home 64.1%. Log loss 0.5318 against 0.6529, difference -0.1212 [-0.1265, -0.1161].
+- List bar: 10,451 of 12,080 picks at 75% were right, 86.5% [85.9%, 87.1%]. In 2025-26 and 2026-27 to date: 3,016 of 3,455, 87.3%.
+- On 26,728 games with both moneylines the market was better: 73.0% and log loss 0.5242, against 72.0% and 0.5387 for the model.
+
+This is retrospective evidence. Division I has many uneven games, so a high hit rate at 75% says more about the fixtures than about an edge over the market. November and December games are the easiest; from January to February accuracy is about 70%.
+
+Passing allows the league to be served and listed. Neither is built yet.
