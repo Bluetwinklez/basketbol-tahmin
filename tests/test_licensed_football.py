@@ -150,3 +150,33 @@ def test_retained_final_is_added_only_for_fixtures_still_without_a_score():
     assert result[:1] == latest and latest == [dict(status='unconfirmed', event_id='covered')]
     assert [(row['status'], row['event_id'], row['observation']['home_score']) for row in result[1:]] == [
         ('confirmed', 'late', 3)]
+
+
+def test_italian_fallback_checks_provenance_and_only_fills_recent_unresolved():
+    import hashlib
+    from scripts.collect_licensed_football import build_italian_tr1_fallback
+    from scripts.inspect_wikipedia_football import ITALIAN_TR1_FORMAT, italian_tr1_url, parse_italian_tr1_available
+
+    raw = b'''<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC</a>
+    <table><tr><td>andata (16\xc2\xaa)</td><td>16\xc2\xaa giornata</td><td>ritorno (33\xc2\xaa)</td></tr>
+    <tr><td rowspan="1">20 dic.</td><td>2-1</td><td>A-B</td><td>-</td><td rowspan="1">-</td></tr></table>'''
+    rows, rounds, rejected = parse_italian_tr1_available(raw, 2026)
+    assert rounds == [16] and len(rejected) == 16 and len(rows) == 1
+    src = dict(format=ITALIAN_TR1_FORMAT, league="TR1", season="2026-27", source_url=italian_tr1_url(2026),
+               captured_at_utc="2026-12-25T12:00Z", sha256=hashlib.sha256(raw).hexdigest(),
+               license="CC-BY-SA-4.0", license_url="https://creativecommons.org/licenses/by-sa/4.0/",
+               rows=rows, rounds=rounds, rejected_rounds=rejected)
+    row = dict(base(), league="TR1", date="2026-12-20", status="unverified")
+    f = pd.DataFrame([row])
+    review = dict(event_id="x", status="confirmed", observation=dict(league="TR1", status="final",
+                  start_utc="2026-12-20T19:00Z", captured_at="2026-12-21T12:00Z", home_name="A",
+                  away_name="B", home_score=2, away_score=1, source_url="https://www.espn.com/soccer/game/_/gameId/1"))
+    args = (src, raw, [review], "2026-12-25T13:00Z", {})
+    recovered, skipped = build_italian_tr1_fallback(f, f, *args)
+    assert len(recovered)==1 and recovered[0]["home_goals"]==2 and not skipped
+    assert build_italian_tr1_fallback(f, pd.DataFrame([dict(row, status="final")]), *args)==([], [])
+    assert build_italian_tr1_fallback(f, pd.DataFrame([dict(row, date="2026-11-01")]), *args)==([], [])
+    for bad in (dict(src, sha256="bad"), dict(src, source_url="https://wrong.example/"),
+                dict(src, captured_at_utc="2026-12-20T12:00Z"), dict(src, rows=[])):
+        with pytest.raises(ValueError):
+            build_italian_tr1_fallback(f, f, bad, *args[1:])

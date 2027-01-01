@@ -100,6 +100,31 @@ def with_retained_finals(reviews,evidence,now,already_final=()):
                           for fact in settlement_finals(evidence,now=now) if fact['event_id'] not in seen]
 
 
+
+def build_italian_tr1_fallback(base, combined, source, raw, reviews, now, aliases, score_reviews=None):
+    """Only recover recently unresolved TR1 archive rows with an exact dated licensed score."""
+    if __package__:
+        from .inspect_wikipedia_football import ITALIAN_TR1_FORMAT, italian_tr1_url, parse_italian_tr1_available
+    else:
+        from inspect_wikipedia_football import ITALIAN_TR1_FORMAT, italian_tr1_url, parse_italian_tr1_available
+
+    now=timestamp(now)
+    year=now.year if now.month>=7 else now.year-1
+    if (source.get("format")!=ITALIAN_TR1_FORMAT or source.get("league")!="TR1"
+            or source.get("season")!=f"{year}-{str(year+1)[-2:]}" or source.get("source_url")!=italian_tr1_url(year)
+            or hashlib.sha256(raw).hexdigest()!=source.get("sha256")
+            or not now-pd.Timedelta(hours=24)<=timestamp(source["captured_at_utc"])<=now):
+        raise ValueError("Invalid Italian fallback provenance or capture")
+    rows,rounds,rejected=parse_italian_tr1_available(raw,year)
+    if (rows,rounds,rejected)!=(source["rows"],source["rounds"],source["rejected_rounds"]):
+        raise ValueError("Italian fallback extraction no longer matches its captured source")
+    start=(now-pd.Timedelta(days=21)).strftime("%Y-%m-%d")
+    today=now.strftime("%Y-%m-%d")
+    candidates=set(combined.loc[(combined.league=="TR1")&(combined.status!="final")
+                                &(combined.date>=start)&(combined.date<today),"event_id"])
+    scoped=[r for r in reviews if r["event_id"] in candidates]
+    return build(base,source,scoped,now,aliases,score_reviews=score_reviews)
+
 def main():
     now=pd.Timestamp.now(tz='UTC');frame=load(include_licensed=False)
     before=load();before_final_ids=set(before.loc[before.status=='final','event_id'])
@@ -109,14 +134,18 @@ def main():
     if now-timestamp(checks['checked_at_utc'])>pd.Timedelta(hours=24):raise ValueError('Refresh independent fixture checks')
     reviews=with_retained_finals(checks['reviews'],read_settlement_evidence(
         Path('data/football_fixture_checks')/SETTLEMENT_FILE),now,before_final_ids)
-    reports=[];errors=[]
+    reports=[];errors=[];fallback_errors=[]
+    optional_failed=False
     refresh_status=ROOT/'licensed_source_refresh.json'
     if refresh_status.exists():
         status=json.loads(refresh_status.read_text(encoding='utf8'))
         errors.extend(dict(league=r['league'],reason=r['error'],retained_previous=True)
                       for r in status['results'] if 'error' in r)
+        optional_errors=[r for r in status.get('optional_results',[]) if r.get('format')=='italian-first-leg-v1' and r.get('optional_error')]
+        optional_failed=bool(optional_errors)
+        fallback_errors.extend(dict(league='TR1',reason=r['optional_error'],retained_previous=True) for r in optional_errors)
     for path in sorted(Path('.runtime/wiki_football').glob('*.json')):
-        if path.name=='report.json':continue
+        if path.name in ('report.json','TR1_italian.json'):continue
         source=json.loads(path.read_text(encoding='utf8'))
         try:
             if now-timestamp(source['captured_at_utc'])>pd.Timedelta(hours=24):raise ValueError('Refresh licensed score source')
@@ -137,6 +166,25 @@ def main():
                     note='Only the listed fixture IDs were independently matched; matrix dates remain unavailable.'),ensure_ascii=False).encode(),mtime=0))
             reports.append(dict(league=source['league'],added_candidates=len(rows),skipped=skipped,source_url=source['source_url']))
         except Exception as exc:errors.append(dict(league=source['league'],reason=f'{type(exc).__name__}: {exc}',retained_previous=True))
+    # Apply optional licensed fallback only after the normal sources. Preserve
+    # already-final rows and the prior overlay on any parsing/matching error.
+    fallback=Path(".runtime/wiki_football/TR1_italian.json")
+    if fallback.exists() and not optional_failed:
+        try:
+            source=json.loads(fallback.read_text(encoding="utf8"))
+            raw_path=Path("data/raw/domestic_feeds")/(hashlib.sha256(source["source_url"].encode()).hexdigest()+".bin")
+            rows,skipped=build_italian_tr1_fallback(frame,load(),source,raw_path.read_bytes(),reviews,now,aliases,score_reviews)
+            if rows:
+                save(rows,"TR1",source["season"],ROOT/"licensed_overlays",dict(
+                    license="CC-BY-SA-4.0",attribution="Wikipedia contributors",source_url=source["source_url"]))
+                evidence=ROOT/"licensed_source_evidence"/(source["sha256"]+".json.gz")
+                evidence.parent.mkdir(parents=True,exist_ok=True)
+                if not evidence.exists():
+                    evidence.write_bytes(gzip.compress(json.dumps(dict(source,training_imported=True,
+                        matched_fixture_ids=[r["event_id"] for r in rows]),ensure_ascii=False).encode(),mtime=0))
+            reports.append(dict(league="TR1",format="italian-first-leg-v1",added_candidates=len(rows),skipped=skipped,source_url=source["source_url"]))
+        except Exception as exc:
+            fallback_errors.append(dict(league="TR1",reason=f"{type(exc).__name__}: {exc}",retained_previous=True))
     # Verify the combined archive and expose all remaining missing sources.
     combined=load()
     registry_path=ROOT/'fixture_reviews.json'
@@ -147,7 +195,7 @@ def main():
             checked_at_utc=now.isoformat(),status='quarantined_date_conflict',
             note='Training date independently checked against licensed score; original forecast settlement still requires timing review.'))
     write_json(registry_path,registry)
-    report=dict(checked_at_utc=now.isoformat(),leagues=reports,errors=errors,
+    report=dict(checked_at_utc=now.isoformat(),leagues=reports,errors=errors,fallback_errors=fallback_errors,
                 licensed_finals=int((combined.source_kind=='wikipedia_CC_BY_SA_independently_checked').sum()),
                 new_unique_finals=len(set(combined.loc[combined.status=='final','event_id'])-before_final_ids),
                 note='Partial CC BY-SA supplement; original CC0 archives and frozen forecasts retained. Same-day, unknown date, name mismatch and conflicting results are excluded; calendar completeness is unverified.')
