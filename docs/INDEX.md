@@ -13,7 +13,7 @@ Guide to the documents under `docs/` and the `docs/kanit/` evidence directory. F
 - [sports-upgrade.md](sports-upgrade.md) — Cross-sport reliability expansion adding Belgium/Greece/Scotland football archives, explicit football research candidates, Turkish basketball duplicate/identity safeguards, board exports and weekly refresh/Playwright checks.
 - [live-scorecard.md](live-scorecard.md) — Offline prospective scorecard (`scripts/live_scorecard.py`) evaluating frozen basketball and football forecasts against local ledger finals, with metric definitions, baselines, calibration and interpretation limits.
 - [target-picks.md](target-picks.md) — Pick list with per-league probability thresholds chosen on earlier seasons and confirmed once on 2025–26, with failures and limits.
-- [yol-haritasi.md](yol-haritasi.md) — Yol haritası (Türkçe): 24 Aralık 2026 incelemesinin bulguları ve iş sırası.
+- [yol-haritasi.md](yol-haritasi.md) — Yol haritası (Türkçe): 1 Ocak 2027 ölçümleri, hedefler ve iş sırası.
 - [second-list.md](second-list.md) — Second pick list at 70% to 75%: 3 of 26 listed pairs pass (EuroLeague, NBA, Serie A double chance); registered from 8 January 2027 and counted apart.
 - [double-chance-pick-type.md](double-chance-pick-type.md) — Registered study of double chance pick types (12, 1X, X2) by probability band; not a blind test, changes no list.
 - [football-list-extension.md](football-list-extension.md) — One test of all 26 league and market pairs without a pick list rule: ES1 double chance passes the fixed bar but trails always "12" in 2025–26; nothing added.

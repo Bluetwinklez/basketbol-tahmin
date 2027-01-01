@@ -10,11 +10,11 @@ def save(rows,code,season,root):
     return len(save_snapshot(rows, code, season, root))
 
 
-def argentina(directory,root=ROOT,first=2023):
+def argentina(directory,root=ROOT,first=2023,now=None):
     directory=Path(directory);license_text=(directory/'LICENSE-DATOS.md').read_text(encoding='utf8')
     if 'CC BY-SA 4.0' not in license_text:raise ValueError('Expected share-alike data license')
     revision=subprocess.check_output(['git','-C',str(directory),'rev-parse','HEAD'],text=True).strip()
-    captured=pd.Timestamp.now(tz='UTC').isoformat();report=[];errors=[]
+    captured=(now or pd.Timestamp.now(tz='UTC')).isoformat();report=[];errors=[]
     current_year=int(captured[:4])
     if not 2023 <= first <= current_year:raise ValueError('Invalid Argentina source years')
     for year in range(first,current_year+1):
