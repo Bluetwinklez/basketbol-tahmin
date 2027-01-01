@@ -15,6 +15,7 @@ takımında oynayınca eski takımının kadrosundan çıkarılır.
 """
 from collections import defaultdict
 from itertools import groupby
+import unicodedata
 import pandas as pd
 
 EKSIK_FEATURES = ['eksik_dk_diff', 'eksik_deger_diff', 'eksik_dk_top']
@@ -113,19 +114,28 @@ def _anahtar(ad):
 
 def rapor_eslestir(rapor, oyuncu_mac, takimlar, durumlar=('Out',)):
     """Sakatlık raporu satırlarını ('Beal,Bradley') oyuncu kimliklerine çevirir.
-    Ad eşleşmesi tüm NBA oyuncuları arasında yapılır; aynı adlıda en son oynayan seçilir.
+    Ad eşleşmesi aksanlardan bağımsızdır; aynı anahtara birden fazla kimlik düşerse eşleşme yapılmaz.
     Hiç NBA maçı olmayan (çaylak) oyuncular eşleşmez: geçmiş değerleri olmadığı için etkileri 0'dır.
     {takim: set(oyuncu_id)} ve eşleşmeyen adlar döner."""
     sonuc, eslesmeyen = {t: set() for t in takimlar}, []
     if rapor is None or oyuncu_mac is None or rapor.empty:
         return sonuc, eslesmeyen
+    def folded(name):
+        text = unicodedata.normalize('NFKD', str(name))
+        return _anahtar(''.join(c for c in text if not unicodedata.combining(c)))
+
+    # Build once on unique identities, not once per report row on all appearances.
+    index = defaultdict(set)
+    for player, name in oyuncu_mac[['oyuncu_id', 'ad']].drop_duplicates().itertuples(index=False):
+        if pd.notna(player) and pd.notna(name):
+            key = folded(name)
+            if key:
+                index[key].add(player)
     for r in rapor[rapor.durum.isin(durumlar) & rapor.takim.isin(takimlar)].itertuples():
-        soyad, _, ad = r.oyuncu.partition(',')
-        hedef = _anahtar(ad + soyad)
-        aday = oyuncu_mac[oyuncu_mac.ad.map(_anahtar) == hedef]
-        if aday.empty:
+        soyad, sep, ad = str(r.oyuncu).partition(',')
+        candidates = index.get(folded(ad + soyad), set()) if sep and ad.strip() and soyad.strip() else set()
+        if len(candidates) != 1:
             eslesmeyen.append(r.oyuncu)
             continue
-        sonuc[r.takim].add(aday.sort_values('mac_id').oyuncu_id.iloc[-1])
+        sonuc[r.takim].add(next(iter(candidates)))
     return sonuc, eslesmeyen
-

@@ -40,9 +40,14 @@ def ayristir(metin, include_dates=False):
     game_date=None
     for satir in metin.splitlines():
         date=re.search(r'(?<![0-9])(\d{2}/\d{2}/\d{4})(?![0-9])',satir)
-        if date:game_date=pd.to_datetime(date[1],format='%m/%d/%Y').strftime('%Y-%m-%d')
+        if date:
+            new_date = pd.to_datetime(date[1], format='%m/%d/%Y').strftime('%Y-%m-%d')
+            if new_date != game_date:
+                mac, takim = None, None
+            game_date = new_date
         m = MAC.search(satir)
         if m:
+            takim = None
             mac = f'{RAPOR_KODU.get(m.group(1), m.group(1))}@{RAPOR_KODU.get(m.group(2), m.group(2))}'
             satir = satir[m.end():].strip()
         # Takım adı satırın başında, oyuncudan önce bitişik yazılır: "AtlantaHawks Dennis,RayJ Questionable ..."
@@ -51,7 +56,7 @@ def ayristir(metin, include_dates=False):
             takim = _takim_kodu(parca[0])
             satir = parca[1] if len(parca) > 1 else ''
         o = SATIR.search(satir)
-        if o and mac and takim:
+        if o and mac and takim in mac.split('@'):
             row=dict(mac=mac,takim=takim,oyuncu=o.group('oyuncu'),durum=o.group('durum'),neden=o.group('neden').strip())
             if include_dates:row['game_date']=game_date
             satirlar.append(row)

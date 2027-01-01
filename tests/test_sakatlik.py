@@ -38,3 +38,16 @@ def test_future_fixture_never_requests_a_future_injury_report(tmp_path,monkeypat
     assert result.empty and len(urls)==1
     date=re.search(r'Injury-Report_(\d{4}-\d{2}-\d{2})_',urls[0])[1]
     assert date<=pd.Timestamp.now(tz='America/New_York').strftime('%Y-%m-%d')
+
+
+def test_new_match_without_recognized_team_never_inherits_previous_team():
+    text = """10/21/2026 07:00(ET) ATL@ORL AtlantaHawks Dennis,RayJ Out
+07:30(ET) CHA@BKN UnknownTeam Unknown,First Out
+BrooklynNets Bilodeau,Tyler Out
+AtlantaHawks Wrong,Team Out
+Another,Wrong Out"""
+    rows = ayristir(text, include_dates=True)
+    assert rows[['mac', 'takim', 'oyuncu']].values.tolist() == [
+        ['ATL@ORL', 'ATL', 'Dennis,RayJ'],
+        ['CHO@BRK', 'BRK', 'Bilodeau,Tyler'],
+    ]

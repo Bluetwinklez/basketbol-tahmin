@@ -66,3 +66,21 @@ def test_takas_edilen_oyuncu_eski_takimda_eksik_sayilmaz():
                        dict(mac_id='m3', rol='ev', oyuncu_id='a2', ad='', dakika=30., pm=1.)])
     f = eksik_ozellikleri(games, om).set_index('mac_id')
     assert f.loc['m3', 'eksik_dk_diff'] == 0
+
+
+def test_report_matching_folds_accents_and_rejects_ambiguous_names():
+    from bbtahmin.eksik_ozellik import rapor_eslestir
+
+    players = pd.DataFrame([
+        ('m1', 1, 'Luka Dončić'), ('m2', 1, 'Luka Dončić'),
+        ('m1', 2, 'Kristaps Porziņģis'), ('m1', 3, 'Sam Same'),
+        ('m2', 4, 'Sam Same'), ('m3', 5, 'Sam Sáme'),
+    ], columns=['mac_id', 'oyuncu_id', 'ad'])
+    report = pd.DataFrame([
+        ('LAL', 'Doncic,Luka', 'Out'), ('GSW', 'Porzingis,Kristaps', 'Out'),
+        ('LAL', 'Same,Sam', 'Out'), ('LAL', 'Unknown,New', 'Out'),
+        ('GSW', 'Doncic,Luka', 'Questionable'),
+    ], columns=['takim', 'oyuncu', 'durum'])
+    result, missing = rapor_eslestir(report, players, ['LAL', 'GSW'])
+    assert result == {'LAL': {1}, 'GSW': {2}}
+    assert missing == ['Same,Sam', 'Unknown,New']
