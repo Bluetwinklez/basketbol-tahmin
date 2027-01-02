@@ -1,0 +1,83 @@
+{
+  "spec": "nba-report-submission-audit-v1",
+  "checked_at_utc": "2026-12-24T22:51:10.143346+00:00",
+  "published_at_utc": "2026-12-24T22:45:00+00:00",
+  "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_05_45PM.pdf",
+  "source_pdf_sha256": "a4ba1fd90924d1b9ca1935eed6c063c2beb604e868bc5e734193d6a42979584e",
+  "eastern_game_date": "2026-12-25",
+  "games": 5,
+  "team_states": {
+    "players_listed": 5,
+    "not_submitted": 5
+  },
+  "both_submitted": 2,
+  "model_changed": false,
+  "rows": [
+    {
+      "event_id": "401909097",
+      "away": "SAS",
+      "home": "NYK",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+      "start_utc": "2026-12-25T17:00:00+00:00",
+      "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+      "submission": {
+        "away": "players_listed",
+        "home": "players_listed"
+      },
+      "both_submitted": true
+    },
+    {
+      "event_id": "401909098",
+      "away": "MIA",
+      "home": "BOS",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+      "start_utc": "2026-12-25T19:30:00+00:00",
+      "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+      "submission": {
+        "away": "players_listed",
+        "home": "players_listed"
+      },
+      "both_submitted": true
+    },
+    {
+      "event_id": "401909099",
+      "away": "PHI",
+      "home": "LAL",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+      "start_utc": "2026-12-25T22:00:00+00:00",
+      "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+      "submission": {
+        "away": "not_submitted",
+        "home": "not_submitted"
+      },
+      "both_submitted": false
+    },
+    {
+      "event_id": "401909100",
+      "away": "OKC",
+      "home": "MIN",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+      "start_utc": "2026-12-26T01:00:00+00:00",
+      "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+      "submission": {
+        "away": "players_listed",
+        "home": "not_submitted"
+      },
+      "both_submitted": false
+    },
+    {
+      "event_id": "401909101",
+      "away": "DEN",
+      "home": "GSW",
+      "fixture_source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+      "start_utc": "2026-12-26T03:30:00+00:00",
+      "scheduled_capture_utc": "2026-12-24T07:21:17.679525+00:00",
+      "submission": {
+        "away": "not_submitted",
+        "home": "not_submitted"
+      },
+      "both_submitted": false
+    }
+  ],
+  "sha256": "903ebf061112b33c15b6e192b198fc73b6b38ebadcbab8f138f31690d47789b5"
+}
