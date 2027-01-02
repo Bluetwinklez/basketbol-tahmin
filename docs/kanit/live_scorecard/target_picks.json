@@ -1,6 +1,6 @@
 {
   "spec": "target-picks-v1",
-  "generated_at_utc": "2027-01-01T15:22:58.927325+00:00",
+  "generated_at_utc": "2027-01-02T14:10:46.886541+00:00",
   "registered_at_utc": "2026-12-24T00:00:00+00:00",
   "in_force": true,
   "minimum_probability": 0.75,
@@ -36,242 +36,8 @@
       "mean_probability": 0.8087543092808045
     }
   },
-  "upcoming_forecasts": 197,
+  "upcoming_forecasts": 193,
   "picks": [
-    {
-      "sport": "football",
-      "league": "EN2",
-      "event_id": "EN2_a044187ea90f4fe68724bf65",
-      "start_utc": "2027-01-01T17:30:00+00:00",
-      "start_istanbul": "2027-01-01T20:30:00+03:00",
-      "home": "Burnley FC",
-      "away": "Sheffield United FC",
-      "market": "double_chance",
-      "pick": "12",
-      "model_probability": 0.7575296986569244,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 181,
-        "hits": 142,
-        "hit_rate": 0.7845303867403315,
-        "ci95": [
-          0.7190513581991826,
-          0.838182936840197
-        ],
-        "mean_probability": 0.779241192607858
-      },
-      "forecast_recorded_at_utc": "2026-12-25T18:38:45.178581+00:00",
-      "forecast_sha256": "e835104e92f94f2fc3bc6a926d70aab4c8300c84fc2f5698e768590638554fe7"
-    },
-    {
-      "sport": "football",
-      "league": "EN1",
-      "event_id": "EN1_d57850a97bb64e018378bcb4",
-      "start_utc": "2027-01-01T20:00:00+00:00",
-      "start_istanbul": "2027-01-01T23:00:00+03:00",
-      "home": "Leeds United FC",
-      "away": "Everton FC",
-      "market": "double_chance",
-      "pick": "1X",
-      "model_probability": 0.7773536381336594,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 248,
-        "hits": 194,
-        "hit_rate": 0.782258064516129,
-        "ci95": [
-          0.72679927078013,
-          0.8291060223975001
-        ],
-        "mean_probability": 0.7824461947434942
-      },
-      "forecast_recorded_at_utc": "2026-12-26T13:36:28.121529+00:00",
-      "forecast_sha256": "f5dfee65fb1ba3bf596e2f6daecd3d9c4e3569af73fb723b7d0aa15b1c873136"
-    },
-    {
-      "sport": "basketball",
-      "league": "NBA",
-      "event_id": "401910235",
-      "start_utc": "2027-01-01T22:00:00+00:00",
-      "start_istanbul": "2027-01-02T01:00:00+03:00",
-      "home": "Washington Wizards",
-      "away": "San Antonio Spurs",
-      "market": "winner",
-      "pick": "away",
-      "model_probability": 0.7773820368148193,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 254,
-        "hits": 210,
-        "hit_rate": 0.8267716535433071,
-        "ci95": [
-          0.7754546270532428,
-          0.8683518451845609
-        ],
-        "mean_probability": 0.811076981328936
-      },
-      "forecast_recorded_at_utc": "2026-12-26T13:41:33.154105+00:00",
-      "forecast_sha256": "eeeefe411ee94a4dbbc9f2bb8eccebf41cb2b36ceef019d131b7c4cc41c0ce15"
-    },
-    {
-      "sport": "basketball",
-      "league": "NBA",
-      "event_id": "401910240",
-      "start_utc": "2027-01-02T02:30:00+00:00",
-      "start_istanbul": "2027-01-02T05:30:00+03:00",
-      "home": "Utah Jazz",
-      "away": "Boston Celtics",
-      "market": "winner",
-      "pick": "away",
-      "model_probability": 0.7596647123913791,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 254,
-        "hits": 210,
-        "hit_rate": 0.8267716535433071,
-        "ci95": [
-          0.7754546270532428,
-          0.8683518451845609
-        ],
-        "mean_probability": 0.811076981328936
-      },
-      "forecast_recorded_at_utc": "2026-12-26T13:41:51.205454+00:00",
-      "forecast_sha256": "7f827a6cb2ad3361b0f8c7d8825b296358622a2a82a1ee4d048dd02ad8605730"
-    },
-    {
-      "sport": "basketball",
-      "league": "JP_B1",
-      "event_id": "JP_B1_506737",
-      "start_utc": "2027-01-02T05:05:00+00:00",
-      "start_istanbul": "2027-01-02T08:05:00+03:00",
-      "home": "富山",
-      "away": "東京SR",
-      "market": "winner",
-      "pick": "away",
-      "model_probability": 0.7992483653580215,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 254,
-        "hits": 204,
-        "hit_rate": 0.8031496062992126,
-        "ci95": [
-          0.7498903181028481,
-          0.8473759272261986
-        ],
-        "mean_probability": 0.8265660029604308
-      },
-      "forecast_recorded_at_utc": "2026-12-26T13:41:27.524745+00:00",
-      "forecast_sha256": "031185e7de62f94735a28d43090cf29479970edec46846f21548353fd6cace4d"
-    },
-    {
-      "sport": "football",
-      "league": "EN1",
-      "event_id": "EN1_d637cfe1c31fd8c90323f4cc",
-      "start_utc": "2027-01-02T12:30:00+00:00",
-      "start_istanbul": "2027-01-02T15:30:00+03:00",
-      "home": "Brighton & Hove Albion FC",
-      "away": "Manchester United FC",
-      "market": "double_chance",
-      "pick": "1X",
-      "model_probability": 0.821461452882923,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 248,
-        "hits": 194,
-        "hit_rate": 0.782258064516129,
-        "ci95": [
-          0.72679927078013,
-          0.8291060223975001
-        ],
-        "mean_probability": 0.7824461947434942
-      },
-      "forecast_recorded_at_utc": "2026-12-26T13:42:37.716854+00:00",
-      "forecast_sha256": "09eda75313cef32577c9baa8196c08caa2fc373d880eae8ef4b5e46269190f90"
-    },
-    {
-      "sport": "basketball",
-      "league": "TR_BSL",
-      "event_id": "TR_BSL_BID2026_1518225",
-      "start_utc": "2027-01-02T12:30:00+00:00",
-      "start_istanbul": "2027-01-02T15:30:00+03:00",
-      "home": "Fenerbahçe Tarfin",
-      "away": "Galatasaray MCT Technic",
-      "market": "winner",
-      "pick": "home",
-      "model_probability": 0.7691285818264361,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 112,
-        "hits": 95,
-        "hit_rate": 0.8482142857142857,
-        "ci95": [
-          0.7703137583391775,
-          0.9030203035249151
-        ],
-        "mean_probability": 0.8473884190017132
-      },
-      "forecast_recorded_at_utc": "2026-12-28T17:12:18.935425+00:00",
-      "forecast_sha256": "20c1f5ae777e22dd8c0786684b97424365dcbfb27cbcc3c5dd257c3d2fa944e4"
-    },
-    {
-      "sport": "football",
-      "league": "IT1",
-      "event_id": "IT1_ceeb9208434336c0b743c89b",
-      "start_utc": "2027-01-02T14:00:00+00:00",
-      "start_istanbul": "2027-01-02T17:00:00+03:00",
-      "home": "ACF Fiorentina",
-      "away": "SS Lazio",
-      "market": "double_chance",
-      "pick": "12",
-      "model_probability": 0.7725579577002865,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 186,
-        "hits": 152,
-        "hit_rate": 0.8172043010752689,
-        "ci95": [
-          0.7554327240559171,
-          0.8661385635491334
-        ],
-        "mean_probability": 0.8092959504000399
-      },
-      "forecast_recorded_at_utc": "2026-12-27T11:39:02.075977+00:00",
-      "forecast_sha256": "a164ef162ac77900e8b25db2c7ce3d58da01707e9324ff6149d2c7277119374f"
-    },
-    {
-      "sport": "football",
-      "league": "IT1",
-      "event_id": "IT1_eae8129a6aabfeeddef6432d",
-      "start_utc": "2027-01-02T14:00:00+00:00",
-      "start_istanbul": "2027-01-02T17:00:00+03:00",
-      "home": "Torino FC",
-      "away": "Venezia FC",
-      "market": "double_chance",
-      "pick": "1X",
-      "model_probability": 0.7644213260536812,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 186,
-        "hits": 152,
-        "hit_rate": 0.8172043010752689,
-        "ci95": [
-          0.7554327240559171,
-          0.8661385635491334
-        ],
-        "mean_probability": 0.8092959504000399
-      },
-      "forecast_recorded_at_utc": "2026-12-27T11:39:02.088063+00:00",
-      "forecast_sha256": "1fa7ace2e65a62177aedd8e6e444058c64808e45cd1dc853ae238c098974777c"
-    },
     {
       "sport": "football",
       "league": "EN1",
@@ -1605,34 +1371,6 @@
       "forecast_sha256": "b21d9392892939820043634bbd1f4a0d847bd3a8f3e0ea193564642f800679d2"
     },
     {
-      "sport": "basketball",
-      "league": "E",
-      "event_id": "E2026_206",
-      "start_utc": "2027-01-07T19:30:00+00:00",
-      "start_istanbul": "2027-01-07T22:30:00+03:00",
-      "home": "Valencia Basket",
-      "away": "Partizan Mozzart Bet Belgrade",
-      "market": "winner",
-      "pick": "home",
-      "model_probability": 0.7654909089710789,
-      "threshold": 0.75,
-      "history": {
-        "season": "2025-26",
-        "n": 81,
-        "hits": 64,
-        "hit_rate": 0.7901234567901234,
-        "ci95": [
-          0.6893461803165967,
-          0.8646282639386685
-        ],
-        "mean_probability": 0.8007197419831127
-      },
-      "forecast_recorded_at_utc": "2027-01-01T15:20:20.111571+00:00",
-      "forecast_sha256": "5375343d05ef92f4d70418fa90cded200fe25875bc19ed364f4cc15634c6006f"
-    }
-  ],
-  "withheld": [
-    {
       "sport": "football",
       "league": "IT1",
       "event_id": "IT1_a71f87639fbe0539c9ccc841",
@@ -1657,6 +1395,32 @@
       },
       "forecast_recorded_at_utc": "2027-01-01T15:22:17.036728+00:00",
       "forecast_sha256": "9dcfd309c31fdb94e56192767e07b1b01f5efcc8dbaeebdb3c61f340bd79b3a9"
+    },
+    {
+      "sport": "basketball",
+      "league": "E",
+      "event_id": "E2026_206",
+      "start_utc": "2027-01-07T19:30:00+00:00",
+      "start_istanbul": "2027-01-07T22:30:00+03:00",
+      "home": "Valencia Basket",
+      "away": "Partizan Mozzart Bet Belgrade",
+      "market": "winner",
+      "pick": "home",
+      "model_probability": 0.7654909089710789,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 81,
+        "hits": 64,
+        "hit_rate": 0.7901234567901234,
+        "ci95": [
+          0.6893461803165967,
+          0.8646282639386685
+        ],
+        "mean_probability": 0.8007197419831127
+      },
+      "forecast_recorded_at_utc": "2027-01-01T15:20:20.111571+00:00",
+      "forecast_sha256": "5375343d05ef92f4d70418fa90cded200fe25875bc19ed364f4cc15634c6006f"
     },
     {
       "sport": "football",
@@ -1709,6 +1473,192 @@
       },
       "forecast_recorded_at_utc": "2027-01-01T15:22:17.079807+00:00",
       "forecast_sha256": "721cf8173a24573bf22fc86fb230b282f4ec153e3844c599c4f38a2096571b95"
+    },
+    {
+      "sport": "basketball",
+      "league": "E",
+      "event_id": "E2026_208",
+      "start_utc": "2027-01-08T16:00:00+00:00",
+      "start_istanbul": "2027-01-08T19:00:00+03:00",
+      "home": "Dubai Basketball",
+      "away": "FC Bayern Munich",
+      "market": "winner",
+      "pick": "home",
+      "model_probability": 0.8673853879446953,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 81,
+        "hits": 64,
+        "hit_rate": 0.7901234567901234,
+        "ci95": [
+          0.6893461803165967,
+          0.8646282639386685
+        ],
+        "mean_probability": 0.8007197419831127
+      },
+      "forecast_recorded_at_utc": "2027-01-02T14:06:56.919281+00:00",
+      "forecast_sha256": "3cb0d5c15d0418f4c9090ee2f700224a66515ee95fb7d0e65a3019779c03841b"
+    },
+    {
+      "sport": "basketball",
+      "league": "UKR",
+      "event_id": "UKR_2026_N81_UKR_21058_UKR_2228",
+      "start_utc": "2027-01-08T16:00:00+00:00",
+      "start_istanbul": "2027-01-08T19:00:00+03:00",
+      "home": "CHERKASKI MAVPY (Cherkasy)",
+      "away": "DNIPRO (Dnipro)",
+      "market": "winner",
+      "pick": "away",
+      "model_probability": 0.8395706000050833,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 38,
+        "hits": 32,
+        "hit_rate": 0.8421052631578947,
+        "ci95": [
+          0.6958318822077686,
+          0.9255613658484106
+        ],
+        "mean_probability": 0.8357451435455602
+      },
+      "forecast_recorded_at_utc": "2027-01-02T14:07:03.691402+00:00",
+      "forecast_sha256": "fd5ede7ac51f8dc46730070105212c2805dc216dd2ac711f58faeb008c49efc9"
+    },
+    {
+      "sport": "basketball",
+      "league": "E",
+      "event_id": "E2026_207",
+      "start_utc": "2027-01-08T19:00:00+00:00",
+      "start_istanbul": "2027-01-08T22:00:00+03:00",
+      "home": "Crvena Zvezda Meridianbet Belgrade",
+      "away": "LDLC ASVEL Villeurbanne",
+      "market": "winner",
+      "pick": "home",
+      "model_probability": 0.9457500096762861,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 81,
+        "hits": 64,
+        "hit_rate": 0.7901234567901234,
+        "ci95": [
+          0.6893461803165967,
+          0.8646282639386685
+        ],
+        "mean_probability": 0.8007197419831127
+      },
+      "forecast_recorded_at_utc": "2027-01-02T14:06:58.795078+00:00",
+      "forecast_sha256": "614bab0066e145bc86c99f20f0e1c3700c4a5294733b31363e647707855bf960"
+    },
+    {
+      "sport": "football",
+      "league": "NL1",
+      "event_id": "NL1_ac018104741e952e3d412422",
+      "start_utc": "2027-01-08T19:00:00+00:00",
+      "start_istanbul": "2027-01-08T22:00:00+03:00",
+      "home": "FC Twente '65",
+      "away": "Fortuna Sittard",
+      "market": "double_chance",
+      "pick": "1X",
+      "model_probability": 0.8188079534878517,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 244,
+        "hits": 187,
+        "hit_rate": 0.7663934426229508,
+        "ci95": [
+          0.709424833137179,
+          0.8151040355136915
+        ],
+        "mean_probability": 0.7934177565101702
+      },
+      "forecast_recorded_at_utc": "2027-01-02T14:00:51.505501+00:00",
+      "forecast_sha256": "ba7e940e22db733f4abed115ce9004885c4b5dc3a66ae6790cef0ec5da4b7c71"
+    },
+    {
+      "sport": "basketball",
+      "league": "NBA",
+      "event_id": "401910295",
+      "start_utc": "2027-01-09T01:00:00+00:00",
+      "start_istanbul": "2027-01-09T04:00:00+03:00",
+      "home": "San Antonio Spurs",
+      "away": "Memphis Grizzlies",
+      "market": "winner",
+      "pick": "home",
+      "model_probability": 0.7389492639919519,
+      "threshold": 0.7,
+      "history": {
+        "season": "2025-26",
+        "n": 161,
+        "hits": 126,
+        "hit_rate": 0.782608695652174,
+        "ci95": [
+          0.7127129915497117,
+          0.8393325960775189
+        ],
+        "mean_probability": 0.7241891385868948
+      },
+      "forecast_recorded_at_utc": "2027-01-02T14:07:32.312786+00:00",
+      "forecast_sha256": "67f571ecbac3e72e3d761028febe06441a4160891790d8073797d8c8715d8a03",
+      "registered_at_utc": "2027-01-08T00:00:00+00:00",
+      "maximum_probability": 0.75
+    },
+    {
+      "sport": "basketball",
+      "league": "NBA",
+      "event_id": "401910298",
+      "start_utc": "2027-01-09T03:00:00+00:00",
+      "start_istanbul": "2027-01-09T06:00:00+03:00",
+      "home": "Sacramento Kings",
+      "away": "New York Knicks",
+      "market": "winner",
+      "pick": "away",
+      "model_probability": 0.7654039335907477,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 254,
+        "hits": 210,
+        "hit_rate": 0.8267716535433071,
+        "ci95": [
+          0.7754546270532428,
+          0.8683518451845609
+        ],
+        "mean_probability": 0.811076981328936
+      },
+      "forecast_recorded_at_utc": "2027-01-02T14:07:49.020268+00:00",
+      "forecast_sha256": "30e623bf80658c43db2594b869b4b5d06afeae764c67401c49a34fb9159db2b2"
+    }
+  ],
+  "withheld": [
+    {
+      "sport": "football",
+      "league": "DE1",
+      "event_id": "DE1_8cf00638907b0e3054b6cb82",
+      "start_utc": "2027-01-08T19:30:00+00:00",
+      "start_istanbul": "2027-01-08T22:30:00+03:00",
+      "home": "Borussia Dortmund",
+      "away": "1. FSV Mainz 05",
+      "market": "double_chance",
+      "pick": "1X",
+      "model_probability": 0.8333459462112001,
+      "threshold": 0.75,
+      "history": {
+        "season": "2025-26",
+        "n": 236,
+        "hits": 181,
+        "hit_rate": 0.7669491525423728,
+        "ci95": [
+          0.7089979285843053,
+          0.8163491094947024
+        ],
+        "mean_probability": 0.7928111683515312
+      },
+      "forecast_recorded_at_utc": "2027-01-02T14:09:21.430565+00:00",
+      "forecast_sha256": "4167046e97e6c02a520bd4a4dbf172b2b1f64a38e968ad38d00f6848077aa63b"
     }
   ],
   "stop_rule": {
@@ -1874,33 +1824,6 @@
     "withdrawn": null,
     "in_force": true,
     "picks": [
-      {
-        "sport": "football",
-        "league": "EN1",
-        "event_id": "EN1_d637cfe1c31fd8c90323f4cc",
-        "start_utc": "2027-01-02T12:30:00+00:00",
-        "start_istanbul": "2027-01-02T15:30:00+03:00",
-        "home": "Brighton & Hove Albion FC",
-        "away": "Manchester United FC",
-        "market": "double_chance",
-        "pick": "1X",
-        "model_probability": 0.821461452882923,
-        "threshold": 0.75,
-        "history": {
-          "season": "2025-26",
-          "n": 248,
-          "hits": 194,
-          "hit_rate": 0.782258064516129,
-          "ci95": [
-            0.72679927078013,
-            0.8291060223975001
-          ],
-          "mean_probability": 0.7824461947434942
-        },
-        "forecast_recorded_at_utc": "2026-12-26T13:42:37.716854+00:00",
-        "forecast_sha256": "09eda75313cef32577c9baa8196c08caa2fc373d880eae8ef4b5e46269190f90",
-        "marked": false
-      },
       {
         "sport": "football",
         "league": "EN1",
@@ -2467,40 +2390,147 @@
         "forecast_recorded_at_utc": "2027-01-01T15:20:22.167799+00:00",
         "forecast_sha256": "b21d9392892939820043634bbd1f4a0d847bd3a8f3e0ea193564642f800679d2",
         "marked": true
+      },
+      {
+        "sport": "football",
+        "league": "IT1",
+        "event_id": "IT1_2e2b38dae3fdb9a33adbf59c",
+        "start_utc": "2027-01-07T19:45:00+00:00",
+        "start_istanbul": "2027-01-07T22:45:00+03:00",
+        "home": "SSC Napoli",
+        "away": "Cagliari Calcio",
+        "market": "double_chance",
+        "pick": "1X",
+        "model_probability": 0.8153761646708885,
+        "threshold": 0.75,
+        "history": {
+          "season": "2025-26",
+          "n": 186,
+          "hits": 152,
+          "hit_rate": 0.8172043010752689,
+          "ci95": [
+            0.7554327240559171,
+            0.8661385635491334
+          ],
+          "mean_probability": 0.8092959504000399
+        },
+        "forecast_recorded_at_utc": "2027-01-01T15:22:17.022731+00:00",
+        "forecast_sha256": "e327024f91be0dfb25fd29d79881dfbf46eb844db4fffd7c9fec62feb793613a",
+        "marked": false
+      },
+      {
+        "sport": "basketball",
+        "league": "E",
+        "event_id": "E2026_208",
+        "start_utc": "2027-01-08T16:00:00+00:00",
+        "start_istanbul": "2027-01-08T19:00:00+03:00",
+        "home": "Dubai Basketball",
+        "away": "FC Bayern Munich",
+        "market": "winner",
+        "pick": "home",
+        "model_probability": 0.8673853879446953,
+        "threshold": 0.75,
+        "history": {
+          "season": "2025-26",
+          "n": 81,
+          "hits": 64,
+          "hit_rate": 0.7901234567901234,
+          "ci95": [
+            0.6893461803165967,
+            0.8646282639386685
+          ],
+          "mean_probability": 0.8007197419831127
+        },
+        "forecast_recorded_at_utc": "2027-01-02T14:06:56.919281+00:00",
+        "forecast_sha256": "3cb0d5c15d0418f4c9090ee2f700224a66515ee95fb7d0e65a3019779c03841b",
+        "marked": true
+      },
+      {
+        "sport": "basketball",
+        "league": "UKR",
+        "event_id": "UKR_2026_N81_UKR_21058_UKR_2228",
+        "start_utc": "2027-01-08T16:00:00+00:00",
+        "start_istanbul": "2027-01-08T19:00:00+03:00",
+        "home": "CHERKASKI MAVPY (Cherkasy)",
+        "away": "DNIPRO (Dnipro)",
+        "market": "winner",
+        "pick": "away",
+        "model_probability": 0.8395706000050833,
+        "threshold": 0.75,
+        "history": {
+          "season": "2025-26",
+          "n": 38,
+          "hits": 32,
+          "hit_rate": 0.8421052631578947,
+          "ci95": [
+            0.6958318822077686,
+            0.9255613658484106
+          ],
+          "mean_probability": 0.8357451435455602
+        },
+        "forecast_recorded_at_utc": "2027-01-02T14:07:03.691402+00:00",
+        "forecast_sha256": "fd5ede7ac51f8dc46730070105212c2805dc216dd2ac711f58faeb008c49efc9",
+        "marked": false
+      },
+      {
+        "sport": "basketball",
+        "league": "E",
+        "event_id": "E2026_207",
+        "start_utc": "2027-01-08T19:00:00+00:00",
+        "start_istanbul": "2027-01-08T22:00:00+03:00",
+        "home": "Crvena Zvezda Meridianbet Belgrade",
+        "away": "LDLC ASVEL Villeurbanne",
+        "market": "winner",
+        "pick": "home",
+        "model_probability": 0.9457500096762861,
+        "threshold": 0.75,
+        "history": {
+          "season": "2025-26",
+          "n": 81,
+          "hits": 64,
+          "hit_rate": 0.7901234567901234,
+          "ci95": [
+            0.6893461803165967,
+            0.8646282639386685
+          ],
+          "mean_probability": 0.8007197419831127
+        },
+        "forecast_recorded_at_utc": "2027-01-02T14:06:58.795078+00:00",
+        "forecast_sha256": "614bab0066e145bc86c99f20f0e1c3700c4a5294733b31363e647707855bf960",
+        "marked": true
+      },
+      {
+        "sport": "football",
+        "league": "NL1",
+        "event_id": "NL1_ac018104741e952e3d412422",
+        "start_utc": "2027-01-08T19:00:00+00:00",
+        "start_istanbul": "2027-01-08T22:00:00+03:00",
+        "home": "FC Twente '65",
+        "away": "Fortuna Sittard",
+        "market": "double_chance",
+        "pick": "1X",
+        "model_probability": 0.8188079534878517,
+        "threshold": 0.75,
+        "history": {
+          "season": "2025-26",
+          "n": 244,
+          "hits": 187,
+          "hit_rate": 0.7663934426229508,
+          "ci95": [
+            0.709424833137179,
+            0.8151040355136915
+          ],
+          "mean_probability": 0.7934177565101702
+        },
+        "forecast_recorded_at_utc": "2027-01-02T14:00:51.505501+00:00",
+        "forecast_sha256": "ba7e940e22db733f4abed115ce9004885c4b5dc3a66ae6790cef0ec5da4b7c71",
+        "marked": false
       }
     ]
   },
   "results": {
     "days": 7,
     "picks": [
-      {
-        "sport": "basketball",
-        "league": "ABA",
-        "event_id": "ABA_2026_127",
-        "start_utc": "2026-12-25T15:30:00+00:00",
-        "home": "Dubai Basketball",
-        "away": "Bosna BH Telecom",
-        "market": "winner",
-        "pick": "home",
-        "model_probability": 0.8844812132106483,
-        "state": "hit",
-        "home_score": 100,
-        "away_score": 70
-      },
-      {
-        "sport": "basketball",
-        "league": "TR_BSL",
-        "event_id": "TR_BSL_BID2026_1518218",
-        "start_utc": "2026-12-25T16:00:00+00:00",
-        "home": "Bahçeşehir Koleji",
-        "away": "Trabzonspor",
-        "market": "winner",
-        "pick": "home",
-        "model_probability": 0.7674032570731286,
-        "state": "hit",
-        "home_score": 101,
-        "away_score": 79
-      },
       {
         "sport": "basketball",
         "league": "JP_B1",
@@ -3351,9 +3381,9 @@
         "market": "double_chance",
         "pick": "1X",
         "model_probability": 0.846890058716857,
-        "state": "pending",
-        "home_score": null,
-        "away_score": null
+        "state": "hit",
+        "home_score": 7,
+        "away_score": 1
       },
       {
         "sport": "football",
@@ -3365,9 +3395,9 @@
         "market": "double_chance",
         "pick": "1X",
         "model_probability": 0.76303142537704,
-        "state": "pending",
-        "home_score": null,
-        "away_score": null
+        "state": "hit",
+        "home_score": 2,
+        "away_score": 1
       },
       {
         "sport": "football",
@@ -3379,9 +3409,9 @@
         "market": "double_chance",
         "pick": "1X",
         "model_probability": 0.8337488145886403,
-        "state": "pending",
-        "home_score": null,
-        "away_score": null
+        "state": "hit",
+        "home_score": 3,
+        "away_score": 0
       },
       {
         "sport": "football",
@@ -3393,9 +3423,9 @@
         "market": "double_chance",
         "pick": "1X",
         "model_probability": 0.7520246874966567,
-        "state": "pending",
-        "home_score": null,
-        "away_score": null
+        "state": "hit",
+        "home_score": 1,
+        "away_score": 0
       },
       {
         "sport": "football",
@@ -3407,9 +3437,9 @@
         "market": "double_chance",
         "pick": "12",
         "model_probability": 0.8099015470607535,
-        "state": "pending",
-        "home_score": null,
-        "away_score": null
+        "state": "hit",
+        "home_score": 2,
+        "away_score": 1
       },
       {
         "sport": "football",
@@ -3421,9 +3451,9 @@
         "market": "double_chance",
         "pick": "1X",
         "model_probability": 0.7793464220435554,
-        "state": "pending",
-        "home_score": null,
-        "away_score": null
+        "state": "hit",
+        "home_score": 3,
+        "away_score": 1
       },
       {
         "sport": "football",
@@ -3435,9 +3465,9 @@
         "market": "double_chance",
         "pick": "12",
         "model_probability": 0.7665267519074704,
-        "state": "pending",
-        "home_score": null,
-        "away_score": null
+        "state": "hit",
+        "home_score": 1,
+        "away_score": 2
       },
       {
         "sport": "football",
@@ -3449,6 +3479,132 @@
         "market": "double_chance",
         "pick": "12",
         "model_probability": 0.7703479856636123,
+        "state": "hit",
+        "home_score": 1,
+        "away_score": 2
+      },
+      {
+        "sport": "football",
+        "league": "EN2",
+        "event_id": "EN2_a044187ea90f4fe68724bf65",
+        "start_utc": "2027-01-01T17:30:00+00:00",
+        "home": "Burnley FC",
+        "away": "Sheffield United FC",
+        "market": "double_chance",
+        "pick": "12",
+        "model_probability": 0.7575296986569244,
+        "state": "hit",
+        "home_score": 4,
+        "away_score": 2
+      },
+      {
+        "sport": "football",
+        "league": "EN1",
+        "event_id": "EN1_d57850a97bb64e018378bcb4",
+        "start_utc": "2027-01-01T20:00:00+00:00",
+        "home": "Leeds United FC",
+        "away": "Everton FC",
+        "market": "double_chance",
+        "pick": "1X",
+        "model_probability": 0.7773536381336594,
+        "state": "hit",
+        "home_score": 3,
+        "away_score": 1
+      },
+      {
+        "sport": "basketball",
+        "league": "NBA",
+        "event_id": "401910235",
+        "start_utc": "2027-01-01T22:00:00+00:00",
+        "home": "Washington Wizards",
+        "away": "San Antonio Spurs",
+        "market": "winner",
+        "pick": "away",
+        "model_probability": 0.7773820368148193,
+        "state": "hit",
+        "home_score": 101,
+        "away_score": 120
+      },
+      {
+        "sport": "basketball",
+        "league": "NBA",
+        "event_id": "401910240",
+        "start_utc": "2027-01-02T02:30:00+00:00",
+        "home": "Utah Jazz",
+        "away": "Boston Celtics",
+        "market": "winner",
+        "pick": "away",
+        "model_probability": 0.7596647123913791,
+        "state": "hit",
+        "home_score": 107,
+        "away_score": 121
+      },
+      {
+        "sport": "basketball",
+        "league": "JP_B1",
+        "event_id": "JP_B1_506737",
+        "start_utc": "2027-01-02T05:05:00+00:00",
+        "home": "富山",
+        "away": "東京SR",
+        "market": "winner",
+        "pick": "away",
+        "model_probability": 0.7992483653580215,
+        "state": "hit",
+        "home_score": 77,
+        "away_score": 97
+      },
+      {
+        "sport": "football",
+        "league": "EN1",
+        "event_id": "EN1_d637cfe1c31fd8c90323f4cc",
+        "start_utc": "2027-01-02T12:30:00+00:00",
+        "home": "Brighton & Hove Albion FC",
+        "away": "Manchester United FC",
+        "market": "double_chance",
+        "pick": "1X",
+        "model_probability": 0.821461452882923,
+        "state": "pending",
+        "home_score": null,
+        "away_score": null
+      },
+      {
+        "sport": "basketball",
+        "league": "TR_BSL",
+        "event_id": "TR_BSL_BID2026_1518225",
+        "start_utc": "2027-01-02T12:30:00+00:00",
+        "home": "Fenerbahçe Tarfin",
+        "away": "Galatasaray MCT Technic",
+        "market": "winner",
+        "pick": "home",
+        "model_probability": 0.7691285818264361,
+        "state": "pending",
+        "home_score": null,
+        "away_score": null
+      },
+      {
+        "sport": "football",
+        "league": "IT1",
+        "event_id": "IT1_ceeb9208434336c0b743c89b",
+        "start_utc": "2027-01-02T14:00:00+00:00",
+        "home": "ACF Fiorentina",
+        "away": "SS Lazio",
+        "market": "double_chance",
+        "pick": "12",
+        "model_probability": 0.7725579577002865,
+        "state": "pending",
+        "home_score": null,
+        "away_score": null
+      },
+      {
+        "sport": "football",
+        "league": "IT1",
+        "event_id": "IT1_eae8129a6aabfeeddef6432d",
+        "start_utc": "2027-01-02T14:00:00+00:00",
+        "home": "Torino FC",
+        "away": "Venezia FC",
+        "market": "double_chance",
+        "pick": "1X",
+        "model_probability": 0.7644213260536812,
         "state": "pending",
         "home_score": null,
         "away_score": null
@@ -3457,8 +3613,8 @@
     "totals": [
       {
         "registered_at_utc": "2026-12-24T00:00:00+00:00",
-        "n": 61,
-        "hits": 53
+        "n": 74,
+        "hits": 66
       },
       {
         "registered_at_utc": "2027-01-01T00:00:00+00:00",
@@ -3473,8 +3629,8 @@
       }
     ],
     "core": {
-      "n": 14,
-      "hits": 12
+      "n": 17,
+      "hits": 15
     }
   }
 }

@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2027-01-02T14:09:26.469936+00:00",
+  "event_id": "IT1_a71f87639fbe0539c9ccc841",
+  "league": "IT1",
+  "season": "2026-27",
+  "home": "us sassuolo calcio",
+  "away": "udinese calcio",
+  "match_date": "2027-01-07",
+  "kickoff_utc": "2027-01-07T17:30:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2027-01-01T15:22:17.036728+00:00",
+    "probabilities": {
+      "home": 0.42678001223681145,
+      "draw": 0.24434803741750782,
+      "away": 0.32887195034568073
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2027-01-01",
+    "features": {
+      "pi": 0.025416680514713574,
+      "elo": -0.02714794611819783,
+      "rest_home": 4.0,
+      "rest_away": 4.0,
+      "stage": 0.4473684210526316
+    },
+    "probabilities": {
+      "home": 0.41705231228647766,
+      "draw": 0.2747720083444102,
+      "away": 0.3081756793691121
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "06e107b4195fb6d6bdbefd60ca4af2d5324302e0485128f87e67b8ef90411282",
+    "base_payload_sha256": "9dcfd309c31fdb94e56192767e07b1b01f5efcc8dbaeebdb3c61f340bd79b3a9"
+  },
+  "sha256": "50d9635a02868262996080daa39be27eb80005dd5f1532214cd7be2831d23e87"
+}

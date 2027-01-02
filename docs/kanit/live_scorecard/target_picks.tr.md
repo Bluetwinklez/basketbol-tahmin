@@ -1,12 +1,12 @@
 # Günün tahmin listesi
 
-Hazırlanma: 1 Ocak 2027 18:22 (İstanbul)
+Hazırlanma: 2 Ocak 2027 17:10 (İstanbul)
 
-**61 tahmin** · %75–80: 37 · %80–90: 21 · %90–100: 3
+**60 tahmin** · %75–80: 32 · %80–90: 24 · %90–100: 4
 
 Yüzdeler model olasılığıdır. Bahis tavsiyesi değildir; hiçbir sonuç garanti değildir.
 
-**Listenin başından beri: 53/61 tuttu (%86)**
+**Listenin başından beri: 66/74 tuttu (%89)**
 
 ## Çekirdek liste (%80 ve üzeri)
 
@@ -14,12 +14,9 @@ Ana listenin model olasılığı en az %80 olan tahminleri; ★ en az %85. Aynı
 
 Geriye dönük ölçüm: son tamamlanan sezonda 1187/1363 tuttu (%87). Bu seviye sonuçlar görüldükten sonra seçildi; gelecek için söz değildir.
 
-**27 Aralık 2026 03:00 sonrasındaki maçlar: 12/14 tuttu (%85)**
+**27 Aralık 2026 03:00 sonrasındaki maçlar: 15/17 tuttu (%88)**
 
 ### 2 Ocak Cumartesi
-
-**15:30** · İngiltere Premier Lig · Brighton & Hove Albion FC – Manchester United FC\
-Brighton & Hove Albion FC kaybetmez · **%82**
 
 **18:00** · İngiltere Premier Lig · Brentford FC – Crystal Palace FC\
 Brentford FC kaybetmez · **%83**
@@ -94,47 +91,138 @@ Hozono Global Jairis kazanır · **%82**
 **20:00** · Kadınlar EuroCup · DVTK HUNTHERM – CBK Mersin\
 CBK Mersin kazanır · **%85** ★
 
-## Bugün · 1 Ocak Cuma
+**22:45** · İtalya Serie A · SSC Napoli – Cagliari Calcio\
+SSC Napoli kaybetmez · **%81**
 
-**18:00** · İngiltere Championship · Middlesbrough FC – Preston North End FC\
-Middlesbrough FC kaybetmez · **%84**\
+### 8 Ocak Cuma
+
+**19:00** · EuroLeague · Dubai Basketball – FC Bayern Munich\
+Dubai Basketball kazanır · **%86** ★
+
+**19:00** · Ukrayna Süper Ligi · CHERKASKI MAVPY (Cherkasy) – DNIPRO (Dnipro)\
+DNIPRO (Dnipro) kazanır · **%83**
+
+**22:00** · EuroLeague · Crvena Zvezda Meridianbet Belgrade – LDLC ASVEL Villeurbanne\
+Crvena Zvezda Meridianbet Belgrade kazanır · **%94** ★
+
+**22:00** · Hollanda Eredivisie · FC Twente '65 – Fortuna Sittard\
+FC Twente '65 kaybetmez · **%81**
+
+## Bugün · 2 Ocak Cumartesi · 3/3 tuttu
+
+**01:00** · NBA · Washington Wizards – San Antonio Spurs\
+San Antonio Spurs kazanır · **%77**\
+✅ tuttu · 101–120
+
+**05:30** · NBA · Utah Jazz – Boston Celtics\
+Boston Celtics kazanır · **%75**\
+✅ tuttu · 107–121
+
+**08:05** · Japonya B.PREMIER · Toyama Grouses – Tokyo Sunrockers\
+Tokyo Sunrockers kazanır · **%79**\
+✅ tuttu · 77–97
+
+**15:30** · İngiltere Premier Lig · Brighton & Hove Albion FC – Manchester United FC\
+Brighton & Hove Albion FC kaybetmez · **%82**\
 ⏳ sonuç bekliyor
 
-**18:00** · İngiltere Championship · Birmingham City FC – Portsmouth FC\
-Birmingham City FC kaybetmez · **%76**\
+**15:30** · Basketbol Süper Ligi · Fenerbahçe Tarfin – Galatasaray MCT Technic\
+Fenerbahçe Tarfin kazanır · **%76**\
 ⏳ sonuç bekliyor
 
-**18:00** · İngiltere Championship · Norwich City FC – Lincoln City FC\
-Norwich City FC kaybetmez · **%83**\
-⏳ sonuç bekliyor
-
-**18:00** · İngiltere Championship · West Bromwich Albion FC – Stoke City FC\
-West Bromwich Albion FC kaybetmez · **%75**\
-⏳ sonuç bekliyor
-
-**18:00** · İngiltere Championship · Southampton FC – Cardiff City FC\
-beraberlik olmaz · **%80**\
-⏳ sonuç bekliyor
-
-**18:00** · İngiltere Championship · Swansea City AFC – Charlton Athletic FC\
-Swansea City AFC kaybetmez · **%77**\
-⏳ sonuç bekliyor
-
-**18:00** · İngiltere Championship · Bristol City FC – West Ham United FC\
-beraberlik olmaz · **%76**\
-⏳ sonuç bekliyor
-
-**18:00** · İngiltere Championship · Wrexham AFC – Bolton Wanderers FC\
+**17:00** · İtalya Serie A · ACF Fiorentina – SS Lazio\
 beraberlik olmaz · **%77**\
 ⏳ sonuç bekliyor
 
-**20:30** · İngiltere Championship · Burnley FC – Sheffield United FC\
+**17:00** · İtalya Serie A · Torino FC – Venezia FC\
+Torino FC kaybetmez · **%76**\
+⏳ sonuç bekliyor
+
+**18:00** · İngiltere Premier Lig · Brentford FC – Crystal Palace FC\
+Brentford FC kaybetmez · **%83**
+
+**18:00** · İngiltere Premier Lig · Liverpool FC – Coventry City FC\
+Liverpool FC kaybetmez · **%86**
+
+**18:00** · İngiltere Premier Lig · Arsenal FC – Ipswich Town FC\
+Arsenal FC kaybetmez · **%91**
+
+**19:00** · Fransa Ligue 1 · Stade Brestois 29 – Olympique de Marseille\
+beraberlik olmaz · **%76**
+
+**20:00** · Adriyatik Ligi (ABA) · Borac Mozzart – Budućnost VOLI\
+Budućnost VOLI kazanır · **%87**
+
+**20:00** · İtalya Serie A · AS Roma – Frosinone Calcio\
+beraberlik olmaz · **%82**
+
+**20:30** · İngiltere Premier Lig · AFC Bournemouth – Aston Villa FC\
 beraberlik olmaz · **%75**
 
-**23:00** · İngiltere Premier Lig · Leeds United FC – Everton FC\
-Leeds United FC kaybetmez · **%77**
+**20:30** · İspanya La Liga · Real Sociedad de Fútbol – CA Osasuna\
+beraberlik olmaz · **%77** · ayrı sayılır
 
-## Son 7 gün · 53/61 tuttu
+**22:45** · İtalya Serie A · AC Monza – AC Milan\
+beraberlik olmaz · **%77**
+
+**23:00** · İspanya La Liga · RCD Espanyol de Barcelona – FC Barcelona\
+FC Barcelona kaybetmez · **%83** · ayrı sayılır
+
+**23:00** · Fransa Ligue 1 · Toulouse FC – Angers SCO\
+Toulouse FC kaybetmez · **%82**
+
+**23:00** · Fransa Ligue 1 · AS Monaco FC – OGC Nice\
+beraberlik olmaz · **%76**
+
+**23:00** · Fransa Ligue 1 · FC Lorient – AJ Auxerre\
+FC Lorient kaybetmez · **%77**
+
+**23:00** · Fransa Ligue 1 · ES Troyes AC – Stade Rennais FC 1901\
+beraberlik olmaz · **%77**
+
+## Son 7 gün · 61/69 tuttu
+
+### 1 Ocak Cuma · 10/10 tuttu
+
+**18:00** · İngiltere Championship · Middlesbrough FC – Preston North End FC\
+Middlesbrough FC kaybetmez · **%84**\
+✅ tuttu · 7–1
+
+**18:00** · İngiltere Championship · Birmingham City FC – Portsmouth FC\
+Birmingham City FC kaybetmez · **%76**\
+✅ tuttu · 2–1
+
+**18:00** · İngiltere Championship · Norwich City FC – Lincoln City FC\
+Norwich City FC kaybetmez · **%83**\
+✅ tuttu · 3–0
+
+**18:00** · İngiltere Championship · West Bromwich Albion FC – Stoke City FC\
+West Bromwich Albion FC kaybetmez · **%75**\
+✅ tuttu · 1–0
+
+**18:00** · İngiltere Championship · Southampton FC – Cardiff City FC\
+beraberlik olmaz · **%80**\
+✅ tuttu · 2–1
+
+**18:00** · İngiltere Championship · Swansea City AFC – Charlton Athletic FC\
+Swansea City AFC kaybetmez · **%77**\
+✅ tuttu · 3–1
+
+**18:00** · İngiltere Championship · Bristol City FC – West Ham United FC\
+beraberlik olmaz · **%76**\
+✅ tuttu · 1–2
+
+**18:00** · İngiltere Championship · Wrexham AFC – Bolton Wanderers FC\
+beraberlik olmaz · **%77**\
+✅ tuttu · 1–2
+
+**20:30** · İngiltere Championship · Burnley FC – Sheffield United FC\
+beraberlik olmaz · **%75**\
+✅ tuttu · 4–2
+
+**23:00** · İngiltere Premier Lig · Leeds United FC – Everton FC\
+Leeds United FC kaybetmez · **%77**\
+✅ tuttu · 3–1
 
 ### 31 Aralık Perşembe · 2/2 tuttu
 
@@ -388,81 +476,6 @@ Budućnost VOLI kazanır · **%89**\
 beraberlik olmaz · **%76**\
 ✅ tuttu · 1–2
 
-### 25 Aralık Cuma · 2/2 tuttu
-
-**18:30** · Adriyatik Ligi (ABA) · Dubai Basketball – Bosna BH Telecom\
-Dubai Basketball kazanır · **%88**\
-✅ tuttu · 100–70
-
-**19:00** · Basketbol Süper Ligi · Bahçeşehir Koleji – Trabzonspor\
-Bahçeşehir Koleji kazanır · **%76**\
-✅ tuttu · 101–79
-
-## 2 Ocak Cumartesi
-
-**01:00** · NBA · Washington Wizards – San Antonio Spurs\
-San Antonio Spurs kazanır · **%77**
-
-**05:30** · NBA · Utah Jazz – Boston Celtics\
-Boston Celtics kazanır · **%75**
-
-**08:05** · Japonya B.PREMIER · Toyama Grouses – Tokyo Sunrockers\
-Tokyo Sunrockers kazanır · **%79**
-
-**15:30** · İngiltere Premier Lig · Brighton & Hove Albion FC – Manchester United FC\
-Brighton & Hove Albion FC kaybetmez · **%82**
-
-**15:30** · Basketbol Süper Ligi · Fenerbahçe Tarfin – Galatasaray MCT Technic\
-Fenerbahçe Tarfin kazanır · **%76**
-
-**17:00** · İtalya Serie A · ACF Fiorentina – SS Lazio\
-beraberlik olmaz · **%77**
-
-**17:00** · İtalya Serie A · Torino FC – Venezia FC\
-Torino FC kaybetmez · **%76**
-
-**18:00** · İngiltere Premier Lig · Brentford FC – Crystal Palace FC\
-Brentford FC kaybetmez · **%83**
-
-**18:00** · İngiltere Premier Lig · Liverpool FC – Coventry City FC\
-Liverpool FC kaybetmez · **%86**
-
-**18:00** · İngiltere Premier Lig · Arsenal FC – Ipswich Town FC\
-Arsenal FC kaybetmez · **%91**
-
-**19:00** · Fransa Ligue 1 · Stade Brestois 29 – Olympique de Marseille\
-beraberlik olmaz · **%76**
-
-**20:00** · Adriyatik Ligi (ABA) · Borac Mozzart – Budućnost VOLI\
-Budućnost VOLI kazanır · **%87**
-
-**20:00** · İtalya Serie A · AS Roma – Frosinone Calcio\
-beraberlik olmaz · **%82**
-
-**20:30** · İngiltere Premier Lig · AFC Bournemouth – Aston Villa FC\
-beraberlik olmaz · **%75**
-
-**20:30** · İspanya La Liga · Real Sociedad de Fútbol – CA Osasuna\
-beraberlik olmaz · **%77** · ayrı sayılır
-
-**22:45** · İtalya Serie A · AC Monza – AC Milan\
-beraberlik olmaz · **%77**
-
-**23:00** · İspanya La Liga · RCD Espanyol de Barcelona – FC Barcelona\
-FC Barcelona kaybetmez · **%83** · ayrı sayılır
-
-**23:00** · Fransa Ligue 1 · Toulouse FC – Angers SCO\
-Toulouse FC kaybetmez · **%82**
-
-**23:00** · Fransa Ligue 1 · AS Monaco FC – OGC Nice\
-beraberlik olmaz · **%76**
-
-**23:00** · Fransa Ligue 1 · FC Lorient – AJ Auxerre\
-FC Lorient kaybetmez · **%77**
-
-**23:00** · Fransa Ligue 1 · ES Troyes AC – Stade Rennais FC 1901\
-beraberlik olmaz · **%77**
-
 ## 3 Ocak Pazar
 
 **08:05** · Japonya B.PREMIER · Sendai 89ers – Kyoto Hannaryz\
@@ -584,8 +597,45 @@ San Antonio Spurs kazanır · **%76**
 **20:00** · Kadınlar EuroCup · DVTK HUNTHERM – CBK Mersin\
 CBK Mersin kazanır · **%85**
 
+**20:30** · İtalya Serie A · US Sassuolo Calcio – Udinese Calcio\
+beraberlik olmaz · **%75**
+
 **22:30** · EuroLeague · Valencia Basket – Partizan Mozzart Bet Belgrade\
 Valencia Basket kazanır · **%76**
+
+**22:45** · İtalya Serie A · SSC Napoli – Cagliari Calcio\
+SSC Napoli kaybetmez · **%81**
+
+**23:00** · İngiltere Premier Lig · Manchester United FC – Newcastle United FC\
+beraberlik olmaz · **%76**
+
+## 8 Ocak Cuma
+
+**19:00** · EuroLeague · Dubai Basketball – FC Bayern Munich\
+Dubai Basketball kazanır · **%86**
+
+**19:00** · Ukrayna Süper Ligi · CHERKASKI MAVPY (Cherkasy) – DNIPRO (Dnipro)\
+DNIPRO (Dnipro) kazanır · **%83**
+
+**22:00** · EuroLeague · Crvena Zvezda Meridianbet Belgrade – LDLC ASVEL Villeurbanne\
+Crvena Zvezda Meridianbet Belgrade kazanır · **%94**
+
+**22:00** · Hollanda Eredivisie · FC Twente '65 – Fortuna Sittard\
+FC Twente '65 kaybetmez · **%81**
+
+## 9 Ocak Cumartesi
+
+**06:00** · NBA · Sacramento Kings – New York Knicks\
+New York Knicks kazanır · **%76**
+
+## İkinci liste (%70–75)
+
+Ana listeden daha zayıf tahminler: geçmişte yaklaşık %73'ü tuttu. Ana listenin isabetine katılmaz.
+
+### 9 Ocak Cumartesi
+
+**04:00** · NBA · San Antonio Spurs – Memphis Grizzlies\
+San Antonio Spurs kazanır · **%73**
 
 ---
 
@@ -597,8 +647,6 @@ Ek kural, 1 Ocak 2027 03:00 (İstanbul) ve sonrasındaki maçlar için: İspanya
 
 ---
 
-**Bekletilen: 3 maç.** Kurala uyuyorlar, ama son program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). Bu yüzden tahmin listede değil.
+**Bekletilen: 1 maç.** Kurala uyuyorlar, ama son program kontrolü maçı doğrulayamadı (ertelenmiş, saati değişmiş ya da kontrol eskimiş olabilir). Bu yüzden tahmin listede değil.
 
-- 7 Ocak 20:30 · İtalya Serie A · US Sassuolo Calcio – Udinese Calcio
-- 7 Ocak 22:45 · İtalya Serie A · SSC Napoli – Cagliari Calcio
-- 7 Ocak 23:00 · İngiltere Premier Lig · Manchester United FC – Newcastle United FC
+- 8 Ocak 22:30 · Almanya Bundesliga · Borussia Dortmund – 1. FSV Mainz 05

@@ -1,8 +1,8 @@
 # Target picks
 
-Generated 01 Jan 2027 18:22 (Istanbul). 197 upcoming frozen forecasts checked, 61 picks.
+Generated 02 Jan 2027 17:10 (Istanbul). 193 upcoming frozen forecasts checked, 61 picks.
 
-By probability band: 75%–80%: 37, 80%–90%: 21, 90%–100%: 3.
+By probability band: 75%–80%: 32, 80%–90%: 24, 90%–100%: 4.
 
 Only picks with a model probability of at least 75% are listed. With the same rules, 80.9% [79.5%, 82.3%] of 2900 picks hit in the last completed season and 81.4% [80.9%, 81.8%] of 25577 in earlier seasons.
 
@@ -26,7 +26,6 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Sat 02 Jan 15:30 | EN1 | Brighton & Hove Albion FC – Manchester United FC | Double chance: 1X | 82.1% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Brentford FC – Crystal Palace FC | Double chance: 1X | 83.2% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Liverpool FC – Coventry City FC | Double chance: 1X ★ | 86.0% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Arsenal FC – Ipswich Town FC | Double chance: 1X ★ | 92.0% | 78.2% [72.7%, 82.9%] | 248 |
@@ -48,20 +47,16 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Tue 05 Jan 22:45 | IT1 | AC Milan – ACF Fiorentina | Double chance: 1X | 81.6% | 81.7% [75.5%, 86.6%] | 186 |
 | Wed 06 Jan 20:00 | ECW | GEAS Basket SSDRL – Hozono Global Jairis | Winner: Hozono Global Jairis | 82.2% | 78.5% [68.2%, 86.1%] | 79 |
 | Thu 07 Jan 20:00 | ECW | DVTK HUNTHERM – CBK Mersin | Winner: CBK Mersin ★ | 85.7% | 78.5% [68.2%, 86.1%] | 79 |
+| Thu 07 Jan 22:45 | IT1 | SSC Napoli – Cagliari Calcio | Double chance: 1X | 81.5% | 81.7% [75.5%, 86.6%] | 186 |
+| Fri 08 Jan 19:00 | E | Dubai Basketball – FC Bayern Munich | Winner: Dubai Basketball ★ | 86.7% | 79.0% [68.9%, 86.5%] | 81 |
+| Fri 08 Jan 19:00 | UKR | CHERKASKI MAVPY (Cherkasy) – DNIPRO (Dnipro) | Winner: DNIPRO (Dnipro) | 84.0% | 84.2% [69.6%, 92.6%] | 38 |
+| Fri 08 Jan 22:00 | E | Crvena Zvezda Meridianbet Belgrade – LDLC ASVEL Villeurbanne | Winner: Crvena Zvezda Meridianbet Belgrade ★ | 94.6% | 79.0% [68.9%, 86.5%] | 81 |
+| Fri 08 Jan 22:00 | NL1 | FC Twente '65 – Fortuna Sittard | Double chance: 1X | 81.9% | 76.6% [70.9%, 81.5%] | 244 |
 
 ## Main list
 
 | Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
 |---|---|---|---|---:|---:|---:|
-| Fri 01 Jan 20:30 | EN2 | Burnley FC – Sheffield United FC | Double chance: 12 | 75.8% | 78.5% [71.9%, 83.8%] | 181 |
-| Fri 01 Jan 23:00 | EN1 | Leeds United FC – Everton FC | Double chance: 1X | 77.7% | 78.2% [72.7%, 82.9%] | 248 |
-| Sat 02 Jan 01:00 | NBA | Washington Wizards – San Antonio Spurs | Winner: San Antonio Spurs | 77.7% | 82.7% [77.5%, 86.8%] | 254 |
-| Sat 02 Jan 05:30 | NBA | Utah Jazz – Boston Celtics | Winner: Boston Celtics | 76.0% | 82.7% [77.5%, 86.8%] | 254 |
-| Sat 02 Jan 08:05 | JP_B1 | Toyama Grouses – Tokyo Sunrockers | Winner: Tokyo Sunrockers | 79.9% | 80.3% [75.0%, 84.7%] | 254 |
-| Sat 02 Jan 15:30 | EN1 | Brighton & Hove Albion FC – Manchester United FC | Double chance: 1X | 82.1% | 78.2% [72.7%, 82.9%] | 248 |
-| Sat 02 Jan 15:30 | TR_BSL | Fenerbahçe Tarfin – Galatasaray MCT Technic | Winner: Fenerbahçe Tarfin | 76.9% | 84.8% [77.0%, 90.3%] | 112 |
-| Sat 02 Jan 17:00 | IT1 | ACF Fiorentina – SS Lazio | Double chance: 12 | 77.3% | 81.7% [75.5%, 86.6%] | 186 |
-| Sat 02 Jan 17:00 | IT1 | Torino FC – Venezia FC | Double chance: 1X | 76.4% | 81.7% [75.5%, 86.6%] | 186 |
 | Sat 02 Jan 18:00 | EN1 | Brentford FC – Crystal Palace FC | Double chance: 1X | 83.2% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Liverpool FC – Coventry City FC | Double chance: 1X | 86.0% | 78.2% [72.7%, 82.9%] | 248 |
 | Sat 02 Jan 18:00 | EN1 | Arsenal FC – Ipswich Town FC | Double chance: 1X | 92.0% | 78.2% [72.7%, 82.9%] | 248 |
@@ -113,13 +108,25 @@ Withdrawal rule: at every 200 settled core picks, a 95% upper bound below 80% wi
 | Wed 06 Jan 22:45 | IT1 | SS Lazio – FC Internazionale Milano | Double chance: 12 | 78.1% | 81.7% [75.5%, 86.6%] | 186 |
 | Thu 07 Jan 04:00 | NBA | San Antonio Spurs – Indiana Pacers | Winner: San Antonio Spurs | 76.1% | 82.7% [77.5%, 86.8%] | 254 |
 | Thu 07 Jan 20:00 | ECW | DVTK HUNTHERM – CBK Mersin | Winner: CBK Mersin | 85.7% | 78.5% [68.2%, 86.1%] | 79 |
+| Thu 07 Jan 20:30 | IT1 | US Sassuolo Calcio – Udinese Calcio | Double chance: 12 | 75.6% | 81.7% [75.5%, 86.6%] | 186 |
 | Thu 07 Jan 22:30 | E | Valencia Basket – Partizan Mozzart Bet Belgrade | Winner: Valencia Basket | 76.5% | 79.0% [68.9%, 86.5%] | 81 |
+| Thu 07 Jan 22:45 | IT1 | SSC Napoli – Cagliari Calcio | Double chance: 1X | 81.5% | 81.7% [75.5%, 86.6%] | 186 |
+| Thu 07 Jan 23:00 | EN1 | Manchester United FC – Newcastle United FC | Double chance: 12 | 76.7% | 78.2% [72.7%, 82.9%] | 248 |
+| Fri 08 Jan 19:00 | E | Dubai Basketball – FC Bayern Munich | Winner: Dubai Basketball | 86.7% | 79.0% [68.9%, 86.5%] | 81 |
+| Fri 08 Jan 19:00 | UKR | CHERKASKI MAVPY (Cherkasy) – DNIPRO (Dnipro) | Winner: DNIPRO (Dnipro) | 84.0% | 84.2% [69.6%, 92.6%] | 38 |
+| Fri 08 Jan 22:00 | E | Crvena Zvezda Meridianbet Belgrade – LDLC ASVEL Villeurbanne | Winner: Crvena Zvezda Meridianbet Belgrade | 94.6% | 79.0% [68.9%, 86.5%] | 81 |
+| Fri 08 Jan 22:00 | NL1 | FC Twente '65 – Fortuna Sittard | Double chance: 1X | 81.9% | 76.6% [70.9%, 81.5%] | 244 |
+| Sat 09 Jan 06:00 | NBA | Sacramento Kings – New York Knicks | Winner: New York Knicks | 76.5% | 82.7% [77.5%, 86.8%] | 254 |
 
 The hit rate is the average over every pick of that rule. A pick with a lower model probability is weaker than that average.
 
-Withheld: 3 qualifying forecasts whose fixture the latest schedule check does not confirm.
-- IT1: US Sassuolo Calcio – Udinese Calcio
-- IT1: SSC Napoli – Cagliari Calcio
-- EN1: Manchester United FC – Newcastle United FC
+## Second list, 70% to 75%
+
+| Kickoff (Istanbul) | League | Match | Pick | Model probability | Rule's hit rate, last completed season (95% CI) | Games |
+|---|---|---|---|---:|---:|---:|
+| Sat 09 Jan 04:00 | NBA | San Antonio Spurs – Memphis Grizzlies | Winner: San Antonio Spurs (rule from 08 Jan 2027) | 73.9% | 78.3% [71.3%, 83.9%] | 161 |
+
+Withheld: 1 qualifying forecasts whose fixture the latest schedule check does not confirm.
+- DE1: Borussia Dortmund – 1. FSV Mainz 05
 
 Model probabilities and past records only. This is not betting advice and past hit rates do not guarantee future results.

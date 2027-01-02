@@ -1,0 +1,43 @@
+{
+  "spec": "football-stack-shadow-pair-v1",
+  "recorded_at_utc": "2027-01-02T14:09:26.517035+00:00",
+  "event_id": "NL1_ac018104741e952e3d412422",
+  "league": "NL1",
+  "season": "2026-27",
+  "home": "fc twente '65",
+  "away": "fortuna sittard",
+  "match_date": "2027-01-08",
+  "kickoff_utc": "2027-01-08T19:00:00+00:00",
+  "base": {
+    "model": "football-opponent-v1",
+    "recorded_at_utc": "2027-01-02T14:00:51.505501+00:00",
+    "probabilities": {
+      "home": 0.6102346537476675,
+      "draw": 0.2085732997401842,
+      "away": 0.18119204651214843
+    }
+  },
+  "stack": {
+    "model": "football-rating-stack-v1",
+    "ratings_cutoff_exclusive": "2027-01-02",
+    "features": {
+      "pi": 1.188537589062692,
+      "elo": 0.6697701131186617,
+      "rest_home": 14.0,
+      "rest_away": 14.0,
+      "stage": 0.4342105263157895
+    },
+    "probabilities": {
+      "home": 0.6666372343459599,
+      "draw": 0.21006009011909743,
+      "away": 0.12330267553494262
+    }
+  },
+  "hashes": {
+    "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
+    "code_sha256": "dbead4452c98e7becbd7bd0bc4a48b8e57d4e8d9e09d4f2849595eb9193ca960",
+    "archive_sha256": "06e107b4195fb6d6bdbefd60ca4af2d5324302e0485128f87e67b8ef90411282",
+    "base_payload_sha256": "ba7e940e22db733f4abed115ce9004885c4b5dc3a66ae6790cef0ec5da4b7c71"
+  },
+  "sha256": "aa459e5555a44622f561f11cc935d5f5513553c61355fbc44f684de4d99048af"
+}

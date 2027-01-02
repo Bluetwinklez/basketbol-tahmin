@@ -1,7 +1,7 @@
 {
   "spec": "football-daily-v1",
-  "checked_at_utc": "2027-01-01T15:22:15.347970+00:00",
-  "collection_checked_at_utc": "2027-01-01T15:14:58.824891+00:00",
+  "checked_at_utc": "2027-01-02T14:09:19.214177+00:00",
+  "collection_checked_at_utc": "2027-01-02T14:00:44.919243+00:00",
   "source_errors": [
     {
       "league": "DE2",
@@ -20627,6 +20627,103 @@
     },
     {
       "fixture": {
+        "event_id": "EN1_cd14d4615d565ec1f013731f",
+        "league": "EN1",
+        "season": "2026-27",
+        "date": "2027-01-07",
+        "home": "manchester united fc",
+        "away": "newcastle united fc",
+        "home_name": "Manchester United FC",
+        "away_name": "Newcastle United FC",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/en.1.json",
+        "captured_at_utc": "2027-01-01T15:14:58.824891+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-07",
+        "verified_start_utc": "2027-01-07T20:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401879170",
+          "league": "EN1",
+          "season_year": 2026,
+          "start_utc": "2027-01-07T20:00:00+00:00",
+          "captured_at": "2027-01-01T15:21:14.652455+00:00",
+          "home_name": "Manchester United",
+          "away_name": "Newcastle United",
+          "provider_home_id": "360",
+          "provider_away_id": "361",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401879170",
+          "status": "scheduled",
+          "event_id": "EN1_cd14d4615d565ec1f013731f",
+          "home": "manchester united fc",
+          "away": "newcastle united fc"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "EN1",
+        "home": "manchester united fc",
+        "away": "newcastle united fc",
+        "expected_home_goals": 1.6371716673991097,
+        "expected_away_goals": 1.5945122287944644,
+        "probabilities": {
+          "home": 0.3926132073834444,
+          "draw": 0.23291751226129026,
+          "away": 0.37446928035526517
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.8328868077300997,
+          "2.5": 0.6266694256559484,
+          "3.5": 0.4045262947345375
+        },
+        "both_teams_score": 0.6419539595672384,
+        "total_goals_80": [
+          1,
+          6
+        ],
+        "training_cutoff_exclusive": "2027-01-01",
+        "training_games": 1123,
+        "prior_team_games": {
+          "manchester united fc": 112,
+          "newcastle united fc": 112
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2027-01-01T15:22:17.079807+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "EN1_cde98a7ba31dc1ad76c01ec6",
         "league": "EN1",
         "season": "2026-27",
@@ -21381,8 +21478,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-26T13:36:28.121529+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.10121491319384292
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.337844394772171
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.6207333126969201
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.3018137225592596
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.5195059015319299,
+        "away_absolute_error": 0.12448786891681018,
+        "total_absolute_error": 1.64399377044874,
+        "margin_absolute_error": 1.3950180326151198,
+        "total_in_80": true,
+        "log_loss": 0.6662379870803793,
+        "brier": 0.35566644893113175,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League"
+      },
       "fixture_review": null
     },
     {
@@ -24408,8 +24541,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.083566+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 7,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.05615566527733101
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.22815347362816024
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.48936225919673193
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2683740951508087
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 5.062137746344074,
+        "away_absolute_error": 0.17209741486338126,
+        "total_absolute_error": 5.234235161207456,
+        "margin_absolute_error": 4.890040331480693,
+        "total_in_80": false,
+        "log_loss": 0.454889168657639,
+        "brier": 0.20212130427065622,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -24505,8 +24674,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.097867+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.095502305665986
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.3253795023271142
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.048712039171809315
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.28618848876570885
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.5277404127207224,
+        "away_absolute_error": 0.07498305105910086,
+        "total_absolute_error": 0.6027234637798231,
+        "margin_absolute_error": 0.4527573616616215,
+        "total_in_80": true,
+        "log_loss": 0.6950501131082466,
+        "brier": 0.3767920599134067,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -29233,8 +29438,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T14:19:48.401275+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.06958398048651931
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.23645219356091768
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.07186706515960373
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.2827292532961988
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.7570252458400057,
+        "away_absolute_error": 1.3757602030458793,
+        "total_absolute_error": 0.6187349572058736,
+        "margin_absolute_error": 2.132785448885885,
+        "total_in_80": true,
+        "log_loss": 1.0848588773144652,
+        "brier": 0.6669612413154826,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -29330,8 +29571,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.111584+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.030818154026654266
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1496353935035264
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.15220393248017475
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.3156943916301948
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.8414666595598592,
+        "away_absolute_error": 1.0084956397637777,
+        "total_absolute_error": 0.1670289802039182,
+        "margin_absolute_error": 1.8499622993236369,
+        "total_in_80": true,
+        "log_loss": 0.4523428438284224,
+        "brier": 0.19908725006439698,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -31408,8 +31685,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.125251+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 0,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.4397903504881445
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.15770747168370655
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.03819697477654932
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.1971465933515831
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.3694194705289213,
+        "away_absolute_error": 0.9048400147911447,
+        "total_absolute_error": 1.2742594853200662,
+        "margin_absolute_error": 0.5354205442622234,
+        "total_in_80": true,
+        "log_loss": 0.7416769610860402,
+        "brier": 0.4117543907189251,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -32754,8 +33067,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.138919+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 2,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.014016565172919158
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.08379486184393314
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.25088050079071134
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1145571278621071
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.3669878273259175,
+        "away_absolute_error": 0.3092675377526355,
+        "total_absolute_error": 0.676255365078553,
+        "margin_absolute_error": 0.05772028957328201,
+        "total_in_80": true,
+        "log_loss": 0.4956056351719997,
+        "brier": 0.22914099432571378,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -33644,8 +33993,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.152076+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 3,
+        "actual_away": 1,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.08130281996076529
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.2927958793018799
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.5705016170188397
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.27016529750917284
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.416356046949229,
+        "away_absolute_error": 0.07307995736733897,
+        "total_absolute_error": 1.489436004316568,
+        "margin_absolute_error": 1.3432760895818898,
+        "total_in_80": true,
+        "log_loss": 0.639963157524394,
+        "brier": 0.3356435124404019,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -36243,8 +36628,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.165294+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.042972751734415754
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.18949118788822836
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.11611798561428115
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.18226131069332271
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 0.17116690328509354,
+        "away_absolute_error": 0.22476918922201605,
+        "total_absolute_error": 0.05360228593692273,
+        "margin_absolute_error": 0.3959360925071096,
+        "total_in_80": true,
+        "log_loss": 0.6630618173091067,
+        "brier": 0.3526010454067562,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -38153,8 +38574,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.178581+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 4,
+        "actual_away": 2,
+        "actual_outcome": "home",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.03933160513279164
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.17804136940242618
+          },
+          "over_3.5": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.4173032723581058
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.1568004773514342
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 2.5430343201491237,
+        "away_absolute_error": 0.45142322282664127,
+        "total_absolute_error": 2.994457542975765,
+        "margin_absolute_error": 2.0916110973224824,
+        "total_in_80": false,
+        "log_loss": 1.0254318792839099,
+        "brier": 0.6292442799907101,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -38383,8 +38840,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.191957+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 1,
+        "actual_outcome": "draw",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.08649857513172009
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.2004638193570773
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.05542463004288907
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": false,
+            "brier": 0.25041707006982483
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.3305843161259694,
+        "away_absolute_error": 0.13656090528719544,
+        "total_absolute_error": 0.4671452214131646,
+        "margin_absolute_error": 0.19402341083877395,
+        "total_in_80": true,
+        "log_loss": 1.3071956011047547,
+        "brier": 0.8023961561684744,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -41948,8 +42441,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.205816+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 0,
+        "actual_away": 1,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.5447892416971771
+          },
+          "over_2.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.23886467347717927
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.0730319788876902
+          },
+          "both_teams_score": {
+            "actual": false,
+            "correct": false,
+            "brier": 0.28491848848722046
+          }
+        },
+        "winner_correct": true,
+        "home_absolute_error": 1.2507464300162021,
+        "away_absolute_error": 0.37789953921175456,
+        "total_absolute_error": 1.6286459692279567,
+        "margin_absolute_error": 0.8728468908044476,
+        "total_in_80": true,
+        "log_loss": 0.9192338381476963,
+        "brier": 0.5451572412909247,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -44226,8 +44755,44 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-25T18:38:45.218977+00:00",
-      "status": "pending",
-      "result": null,
+      "status": "publisher_final",
+      "result": {
+        "actual_home": 1,
+        "actual_away": 2,
+        "actual_outcome": "away",
+        "goal_markets": {
+          "over_1.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.03611503232223052
+          },
+          "over_2.5": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.16759706396308552
+          },
+          "over_3.5": {
+            "actual": false,
+            "correct": true,
+            "brier": 0.13447969223961606
+          },
+          "both_teams_score": {
+            "actual": true,
+            "correct": true,
+            "brier": 0.16323628295950432
+          }
+        },
+        "winner_correct": false,
+        "home_absolute_error": 0.8204026881891959,
+        "away_absolute_error": 0.7581393515862009,
+        "total_absolute_error": 0.06226333660299499,
+        "margin_absolute_error": 1.5785420397753969,
+        "total_in_80": true,
+        "log_loss": 1.3443076503256397,
+        "brier": 0.8589952629464491,
+        "verification": "community_source_final_not_official",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship"
+      },
       "fixture_review": null
     },
     {
@@ -65265,6 +65830,103 @@
     },
     {
       "fixture": {
+        "event_id": "IT1_2e2b38dae3fdb9a33adbf59c",
+        "league": "IT1",
+        "season": "2026-27",
+        "date": "2027-01-07",
+        "home": "ssc napoli",
+        "away": "cagliari calcio",
+        "home_name": "SSC Napoli",
+        "away_name": "Cagliari Calcio",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/it.1.json",
+        "captured_at_utc": "2027-01-01T15:14:58.824891+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-06",
+        "verified_start_utc": "2027-01-07T19:45:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401874787",
+          "league": "IT1",
+          "season_year": 2026,
+          "start_utc": "2027-01-07T19:45:00+00:00",
+          "captured_at": "2027-01-01T15:21:15.232759+00:00",
+          "home_name": "Napoli",
+          "away_name": "Cagliari",
+          "provider_home_id": "114",
+          "provider_away_id": "2925",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401874787",
+          "status": "scheduled",
+          "event_id": "IT1_2e2b38dae3fdb9a33adbf59c",
+          "home": "ssc napoli",
+          "away": "cagliari calcio"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "IT1",
+        "home": "ssc napoli",
+        "away": "cagliari calcio",
+        "expected_home_goals": 1.4877313469424247,
+        "expected_away_goals": 0.7351956618744754,
+        "probabilities": {
+          "home": 0.5520320790669931,
+          "draw": 0.26334408560389533,
+          "away": 0.18462383532911156
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          0
+        ],
+        "over": {
+          "1.5": 0.6509838396799189,
+          "2.5": 0.38342735829540947,
+          "3.5": 0.18517451534419546
+        },
+        "both_teams_score": 0.4029954982692118,
+        "total_goals_80": [
+          0,
+          4
+        ],
+        "training_cutoff_exclusive": "2027-01-01",
+        "training_games": 1110,
+        "prior_team_games": {
+          "ssc napoli": 111,
+          "cagliari calcio": 111
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2027-01-01T15:22:17.022731+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
         "event_id": "IT1_2e2c28bcdb11dc661ff167c8",
         "league": "IT1",
         "season": "2026-27",
@@ -69877,6 +70539,103 @@
         "research_candidate": false
       },
       "recorded_at_utc": "2026-12-30T14:45:48.399815+00:00",
+      "status": "pending",
+      "result": null,
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "IT1_a71f87639fbe0539c9ccc841",
+        "league": "IT1",
+        "season": "2026-27",
+        "date": "2027-01-07",
+        "home": "us sassuolo calcio",
+        "away": "udinese calcio",
+        "home_name": "US Sassuolo Calcio",
+        "away_name": "Udinese Calcio",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/d2e7f3a19cc33c927bc094a6206e6251475cfa20/2026-27/it.1.json",
+        "captured_at_utc": "2027-01-01T15:14:58.824891+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-06",
+        "verified_start_utc": "2027-01-07T17:30:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401874999",
+          "league": "IT1",
+          "season_year": 2026,
+          "start_utc": "2027-01-07T17:30:00+00:00",
+          "captured_at": "2027-01-01T15:21:15.232759+00:00",
+          "home_name": "Sassuolo",
+          "away_name": "Udinese",
+          "provider_home_id": "3997",
+          "provider_away_id": "118",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401874999",
+          "status": "scheduled",
+          "event_id": "IT1_a71f87639fbe0539c9ccc841",
+          "home": "us sassuolo calcio",
+          "away": "udinese calcio"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "IT1",
+        "home": "us sassuolo calcio",
+        "away": "udinese calcio",
+        "expected_home_goals": 1.5786778601146818,
+        "expected_away_goals": 1.3577660548820314,
+        "probabilities": {
+          "home": 0.42678001223681145,
+          "draw": 0.24434803741750782,
+          "away": 0.32887195034568073
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          1,
+          1
+        ],
+        "over": {
+          "1.5": 0.7911556745540171,
+          "2.5": 0.5624209837466714,
+          "3.5": 0.3385321200900429
+        },
+        "both_teams_score": 0.5895716682639125,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2027-01-01",
+        "training_games": 1110,
+        "prior_team_games": {
+          "us sassuolo calcio": 74,
+          "udinese calcio": 111
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2027-01-01T15:22:17.036728+00:00",
       "status": "pending",
       "result": null,
       "fixture_review": null
@@ -81341,6 +82100,103 @@
         "verification": "community_source_final_not_official",
         "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie"
       },
+      "fixture_review": null
+    },
+    {
+      "fixture": {
+        "event_id": "NL1_ac018104741e952e3d412422",
+        "league": "NL1",
+        "season": "2026-27",
+        "date": "2027-01-08",
+        "home": "fc twente '65",
+        "away": "fortuna sittard",
+        "home_name": "FC Twente '65",
+        "away_name": "Fortuna Sittard",
+        "home_goals": null,
+        "away_goals": null,
+        "status": "scheduled",
+        "date_precision": "day",
+        "source_url": "https://github.com/openfootball/football.json/blob/968ca0175b30f684414ef1e71b8aafd840823fc4/2026-27/nl.1.json",
+        "captured_at_utc": "2027-01-02T14:00:44.919243+00:00",
+        "source_kind": "community_CC0_not_official",
+        "license": null,
+        "attribution": null,
+        "publisher_url": null,
+        "source_home_ident": null,
+        "source_away_ident": null,
+        "original_date": null,
+        "date_correction_verified": null,
+        "license_url": null,
+        "source_sha256": null,
+        "fixture_verification_url": null,
+        "actual_start_utc": null,
+        "official_result_url": null,
+        "source_original_date": "2027-01-08",
+        "verified_start_utc": "2027-01-08T19:00:00+00:00",
+        "independent_fixture": {
+          "provider_event_id": "401875502",
+          "league": "NL1",
+          "season_year": 2026,
+          "start_utc": "2027-01-08T19:00:00+00:00",
+          "captured_at": "2027-01-01T15:21:15.412117+00:00",
+          "home_name": "FC Twente",
+          "away_name": "Fortuna Sittard",
+          "provider_home_id": "152",
+          "provider_away_id": "143",
+          "source_url": "https://www.espn.com/soccer/game/_/gameId/401875502",
+          "status": "scheduled",
+          "event_id": "NL1_ac018104741e952e3d412422",
+          "home": "fc twente '65",
+          "away": "fortuna sittard"
+        }
+      },
+      "prediction": {
+        "model": "football-opponent-v1",
+        "league": "NL1",
+        "home": "fc twente '65",
+        "away": "fortuna sittard",
+        "expected_home_goals": 2.0388301508717457,
+        "expected_away_goals": 1.015273939805361,
+        "probabilities": {
+          "home": 0.6102346537476675,
+          "draw": 0.2085732997401842,
+          "away": 0.18119204651214843
+        },
+        "predicted_outcome": "home",
+        "most_likely_score": [
+          2,
+          1
+        ],
+        "over": {
+          "1.5": 0.8087883533797642,
+          "2.5": 0.5888215619396762,
+          "3.5": 0.3648877360895793
+        },
+        "both_teams_score": 0.5546808765319989,
+        "total_goals_80": [
+          1,
+          5
+        ],
+        "training_cutoff_exclusive": "2027-01-02",
+        "training_games": 924,
+        "prior_team_games": {
+          "fc twente '65": 102,
+          "fortuna sittard": 103
+        },
+        "issues": [],
+        "recommendation_validated": false,
+        "settings": {
+          "half_life_days": 180.0,
+          "shrinkage_games": 8.0,
+          "window_days": 1095
+        },
+        "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+        "low_score_rho": 0.0,
+        "research_candidate": false
+      },
+      "recorded_at_utc": "2027-01-02T14:00:51.505501+00:00",
+      "status": "pending",
+      "result": null,
       "fixture_review": null
     },
     {
@@ -97816,67 +98672,59 @@
   "skipped": [
     {
       "event_id": "ES1_2f51ba2672e2e21dac6ceab8",
-      "reason": "Insufficient history (current coverage): rayo vallecano de madrid: 1 unresolved past fixtures; refresh/review required"
+      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
     {
       "event_id": "ES1_64992330ac8ea752fc352926",
       "reason": "Insufficient history (current coverage): athletic club: 1 unresolved past fixtures; refresh/review required"
     },
     {
-      "event_id": "NL1_ac018104741e952e3d412422",
+      "event_id": "DE1_139719a198425da4a8b2f3ed",
       "reason": "Fresh independent future scheduled fixture required"
     },
     {
-      "event_id": "DE1_139719a198425da4a8b2f3ed",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
       "event_id": "DE1_367966778f50ebf9ad8797ec",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "DE1_457e7ad3b1bc407600f3fbd8",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "DE1_59a4a6511609d8cf826af3d5",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
-    },
-    {
-      "event_id": "DE1_8cf00638907b0e3054b6cb82",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "DE1_9c8c73d7d3fb7f51627544eb",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "DE1_9fdf7b0373ee9bfcf6eac378",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "DE1_b96cd836fce5f097517666a8",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "DE1_f957b8d0708007f8c3c9cdfe",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "NL1_1b8fce7ea36f043a8dcb097a",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "NL1_8a7d852fc5e2dbed6c375b42",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "NL1_a1acc314a5d22d9c9b1e3c34",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "NL1_f43225df730102bdf8437c7d",
-      "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
+      "reason": "Fresh independent future scheduled fixture required"
     },
     {
       "event_id": "ES1_3be3dbf948c9a50dbc03c15f",
@@ -98011,48 +98859,40 @@
       "reason": "Independent fixture identity/time unconfirmed; refresh fixture checks"
     },
     {
-      "record": "data/football_ledger/forecasts/EN1_cd14d4615d565ec1f013731f.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/IT1_2e2b38dae3fdb9a33adbf59c.json",
-      "reason": "Forecast was recorded after requested clock"
-    },
-    {
-      "record": "data/football_ledger/forecasts/IT1_a71f87639fbe0539c9ccc841.json",
+      "record": "data/football_ledger/forecasts/DE1_8cf00638907b0e3054b6cb82.json",
       "reason": "Forecast was recorded after requested clock"
     }
   ],
-  "pending": 79,
+  "pending": 70,
   "requested_model_variant": "opponent",
   "publisher_performance": {
-    "games": 720,
-    "winner_accuracy": 0.5263888888888889,
-    "log_loss": 1.0066664340035958,
-    "brier": 0.6017859222228543,
-    "total_mae": 1.407653847022178,
-    "margin_mae": 1.391065294281303,
-    "total_in_80": 0.8722222222222222,
-    "team_score_games": 720,
-    "home_score_mae": 0.9932934174277608,
-    "away_score_mae": 0.9829624232674855,
-    "team_score_mae": 0.9881279203476232,
+    "games": 733,
+    "winner_accuracy": 0.529331514324693,
+    "log_loss": 1.0031237217087745,
+    "brier": 0.59925160325817,
+    "total_mae": 1.4057620073665567,
+    "margin_mae": 1.3906643271639438,
+    "total_in_80": 0.8717598908594816,
+    "team_score_games": 733,
+    "home_score_mae": 0.9974731712367721,
+    "away_score_mae": 0.9737036134355845,
+    "team_score_mae": 0.9855883923361785,
     "goal_markets": {
       "over_1.5": {
-        "accuracy": 0.8055555555555556,
-        "brier": 0.15733803203292793
+        "accuracy": 0.8062755798090041,
+        "brier": 0.15678236701773343
       },
       "over_2.5": {
-        "accuracy": 0.5583333333333333,
-        "brier": 0.24327071780091647
+        "accuracy": 0.5620736698499318,
+        "brier": 0.24275735075220908
       },
       "over_3.5": {
-        "accuracy": 0.6652777777777777,
-        "brier": 0.22144091325620235
+        "accuracy": 0.6643929058663028,
+        "brier": 0.2216593080557976
       },
       "both_teams_score": {
-        "accuracy": 0.5555555555555556,
-        "brier": 0.2446859393204205
+        "accuracy": 0.5525238744884038,
+        "brier": 0.24454048964582414
       }
     }
   },

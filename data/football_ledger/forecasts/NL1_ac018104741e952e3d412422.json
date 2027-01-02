@@ -1,0 +1,126 @@
+{
+  "spec": "football-prospective-v1",
+  "recorded_at_utc": "2027-01-02T14:00:51.505501+00:00",
+  "fixture": {
+    "event_id": "NL1_ac018104741e952e3d412422",
+    "league": "NL1",
+    "season": "2026-27",
+    "date": "2027-01-08",
+    "home": "fc twente '65",
+    "away": "fortuna sittard",
+    "home_name": "FC Twente '65",
+    "away_name": "Fortuna Sittard",
+    "home_goals": null,
+    "away_goals": null,
+    "status": "scheduled",
+    "date_precision": "day",
+    "source_url": "https://github.com/openfootball/football.json/blob/968ca0175b30f684414ef1e71b8aafd840823fc4/2026-27/nl.1.json",
+    "captured_at_utc": "2027-01-02T14:00:44.919243+00:00",
+    "source_kind": "community_CC0_not_official",
+    "license": null,
+    "attribution": null,
+    "publisher_url": null,
+    "source_home_ident": null,
+    "source_away_ident": null,
+    "original_date": null,
+    "date_correction_verified": null,
+    "license_url": null,
+    "source_sha256": null,
+    "fixture_verification_url": null,
+    "actual_start_utc": null,
+    "official_result_url": null,
+    "source_original_date": "2027-01-08",
+    "verified_start_utc": "2027-01-08T19:00:00+00:00",
+    "independent_fixture": {
+      "provider_event_id": "401875502",
+      "league": "NL1",
+      "season_year": 2026,
+      "start_utc": "2027-01-08T19:00:00+00:00",
+      "captured_at": "2027-01-01T15:21:15.412117+00:00",
+      "home_name": "FC Twente",
+      "away_name": "Fortuna Sittard",
+      "provider_home_id": "152",
+      "provider_away_id": "143",
+      "source_url": "https://www.espn.com/soccer/game/_/gameId/401875502",
+      "status": "scheduled",
+      "event_id": "NL1_ac018104741e952e3d412422",
+      "home": "fc twente '65",
+      "away": "fortuna sittard"
+    }
+  },
+  "prediction": {
+    "model": "football-opponent-v1",
+    "league": "NL1",
+    "home": "fc twente '65",
+    "away": "fortuna sittard",
+    "expected_home_goals": 2.0388301508717457,
+    "expected_away_goals": 1.015273939805361,
+    "probabilities": {
+      "home": 0.6102346537476675,
+      "draw": 0.2085732997401842,
+      "away": 0.18119204651214843
+    },
+    "predicted_outcome": "home",
+    "most_likely_score": [
+      2,
+      1
+    ],
+    "over": {
+      "1.5": 0.8087883533797642,
+      "2.5": 0.5888215619396762,
+      "3.5": 0.3648877360895793
+    },
+    "both_teams_score": 0.5546808765319989,
+    "total_goals_80": [
+      1,
+      5
+    ],
+    "training_cutoff_exclusive": "2027-01-02",
+    "training_games": 924,
+    "prior_team_games": {
+      "fc twente '65": 102,
+      "fortuna sittard": 103
+    },
+    "issues": [],
+    "recommendation_validated": false,
+    "settings": {
+      "half_life_days": 180.0,
+      "shrinkage_games": 8.0,
+      "window_days": 1095
+    },
+    "note": "Regulation only. Opponent-adjusted pooled venue strengths; low-score correction fitted on earlier results. Default since its same-cohort retrospective comparison; no lineup/xG/odds inputs.",
+    "low_score_rho": 0.0,
+    "research_candidate": false
+  },
+  "archive_sha256": "3e56cf9878985408993d92dc6180c5dfd391f19fd66c89387ce9f642bb79fc10",
+  "source_code_sha256": "15e0a8227c2589d04752f302204d16c43c3a67c6146a9c93b64fcfaa7d92de77",
+  "requested_model_variant": "opponent",
+  "history_health": {
+    "spec": "football-history-health-v1",
+    "checked_at_utc": "2027-01-02T14:00:49.122182+00:00",
+    "information_cutoff_exclusive": "2027-01-02",
+    "teams": {
+      "fc twente '65": {
+        "prior_finals": 118,
+        "active_season_finals": 16,
+        "last_final_date": "2026-12-20",
+        "days_since_last_final": 13,
+        "unresolved_past_fixture_ids": []
+      },
+      "fortuna sittard": {
+        "prior_finals": 281,
+        "active_season_finals": 17,
+        "last_final_date": "2026-12-19",
+        "days_since_last_final": 14,
+        "unresolved_past_fixture_ids": []
+      }
+    },
+    "diagnostic_gate_passed": true,
+    "blocking_issues": [],
+    "max_history_age_days": 30,
+    "calendar_completeness_verified": false,
+    "note": "Diagnostic policy, not a validated success threshold. Unresolved fixtures may be postponed or missing results. Fresh source captures do not make old histories current."
+  },
+  "selection_policy": "Current-history diagnostic gate plus existing model issues; research only, no validated recommendation.",
+  "payload_sha256": "ba7e940e22db733f4abed115ce9004885c4b5dc3a66ae6790cef0ec5da4b7c71"
+}

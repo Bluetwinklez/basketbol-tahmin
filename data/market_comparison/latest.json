@@ -1,35 +1,35 @@
 {
   "spec": "market-comparison-report-v1",
-  "checked_at_utc": "2027-01-01T15:22:56.141450+00:00",
+  "checked_at_utc": "2027-01-02T14:10:42.779242+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model_weight": 0.1,
   "primary_games": 500,
   "sports": {
     "basketball": {
-      "settled": 180,
+      "settled": 200,
       "priced": {
-        "games": 148,
-        "dates": 9,
-        "prices_captured_after_forecast": 148,
+        "games": 162,
+        "dates": 10,
+        "prices_captured_after_forecast": 162,
         "leagues": {
           "ABA": 6,
           "ARG_LNB": 8,
           "E": 9,
-          "JP_B1": 26,
+          "JP_B1": 34,
           "JP_B2": 19,
-          "KBL": 17,
-          "NBA": 57,
-          "TR_BSL": 6
+          "KBL": 19,
+          "NBA": 60,
+          "TR_BSL": 7
         },
         "log_loss": {
-          "model": 0.6501003445186133,
-          "blend": 0.6252051812895474
+          "model": 0.6391121557775422,
+          "blend": 0.6130975953075655
         },
         "blend_minus_model": {
-          "delta": -0.02489516322906606,
+          "delta": -0.026014560469976692,
           "ci95": [
-            -0.05324603951016133,
-            0.006507063609424125
+            -0.05197458704541287,
+            0.0038193156243889665
           ]
         }
       },
@@ -74,16 +74,16 @@
           }
         },
         "JP_B1": {
-          "games": 36,
-          "in_bulletin": 36,
-          "matched": 26,
+          "games": 46,
+          "in_bulletin": 46,
+          "matched": 34,
           "recent": {
-            "games": 36,
-            "in_bulletin": 36,
-            "matched": 26
+            "games": 46,
+            "in_bulletin": 46,
+            "matched": 34
           },
           "reasons": {
-            "incomplete_price": 10
+            "incomplete_price": 12
           }
         },
         "JP_B2": {
@@ -100,42 +100,42 @@
           }
         },
         "KBL": {
-          "games": 17,
-          "in_bulletin": 17,
-          "matched": 17,
+          "games": 19,
+          "in_bulletin": 19,
+          "matched": 19,
           "recent": {
-            "games": 17,
-            "in_bulletin": 17,
-            "matched": 17
+            "games": 19,
+            "in_bulletin": 19,
+            "matched": 19
           },
           "reasons": {}
         },
         "NBA": {
-          "games": 68,
-          "in_bulletin": 65,
-          "matched": 57,
+          "games": 74,
+          "in_bulletin": 71,
+          "matched": 60,
           "recent": {
-            "games": 68,
-            "in_bulletin": 65,
-            "matched": 57
+            "games": 74,
+            "in_bulletin": 71,
+            "matched": 60
           },
           "reasons": {
-            "incomplete_price": 8,
+            "incomplete_price": 11,
             "no_bulletin_event": 3
           }
         },
         "TR_BSL": {
-          "games": 8,
-          "in_bulletin": 7,
-          "matched": 6,
+          "games": 10,
+          "in_bulletin": 8,
+          "matched": 7,
           "recent": {
-            "games": 8,
-            "in_bulletin": 7,
-            "matched": 6
+            "games": 10,
+            "in_bulletin": 8,
+            "matched": 7
           },
           "reasons": {
             "incomplete_price": 1,
-            "no_bulletin_event": 1
+            "no_bulletin_event": 2
           }
         }
       },
@@ -143,48 +143,48 @@
       "primary_read": null
     },
     "football": {
-      "settled": 48,
+      "settled": 61,
       "priced": {
-        "games": 47,
-        "dates": 5,
-        "prices_captured_after_forecast": 47,
+        "games": 60,
+        "dates": 6,
+        "prices_captured_after_forecast": 60,
         "leagues": {
-          "EN1": 20,
-          "EN2": 24,
+          "EN1": 21,
+          "EN2": 36,
           "PT1": 3
         },
         "log_loss": {
-          "model": 1.0826569026103292,
-          "blend": 1.0696986944362752
+          "model": 1.022912165877136,
+          "blend": 1.0164914104765266
         },
         "blend_minus_model": {
-          "delta": -0.012958208174054197,
+          "delta": -0.006420755400609461,
           "ci95": [
-            -0.07724039930476569,
-            0.02281911630245999
+            -0.055250996768072956,
+            0.022257532844718115
           ]
         }
       },
       "coverage": {
         "EN1": {
-          "games": 20,
-          "in_bulletin": 20,
-          "matched": 20,
+          "games": 21,
+          "in_bulletin": 21,
+          "matched": 21,
           "recent": {
-            "games": 20,
-            "in_bulletin": 20,
-            "matched": 20
+            "games": 21,
+            "in_bulletin": 21,
+            "matched": 21
           },
           "reasons": {}
         },
         "EN2": {
-          "games": 24,
-          "in_bulletin": 24,
-          "matched": 24,
+          "games": 36,
+          "in_bulletin": 36,
+          "matched": 36,
           "recent": {
-            "games": 24,
-            "in_bulletin": 24,
-            "matched": 24
+            "games": 36,
+            "in_bulletin": 36,
+            "matched": 36
           },
           "reasons": {}
         },

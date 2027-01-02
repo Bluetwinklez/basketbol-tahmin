@@ -1,86 +1,78 @@
 {
   "spec": "football-stack-shadow-report-v1",
-  "checked_at_utc": "2027-01-01T15:22:21.042675+00:00",
+  "checked_at_utc": "2027-01-02T14:09:26.837742+00:00",
   "start_utc": "2026-12-24T00:00:00+00:00",
   "model": "football-rating-stack-v1",
   "coefficients_sha256": "5f6fee475b5ce0f03568fda9b747ad2473de83b114c23d0b145e568b5fa61d77",
-  "pairs": 116,
-  "new_pairs": 6,
-  "reused_pairs": 110,
+  "pairs": 120,
+  "new_pairs": 4,
+  "reused_pairs": 116,
   "skipped": [
     {
-      "event_id": "EN1_cd14d4615d565ec1f013731f",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "IT1_2e2b38dae3fdb9a33adbf59c",
-      "reason": "Not pending in the latest football report, or under fixture review"
-    },
-    {
-      "event_id": "IT1_a71f87639fbe0539c9ccc841",
+      "event_id": "DE1_8cf00638907b0e3054b6cb82",
       "reason": "Not pending in the latest football report, or under fixture review"
     }
   ],
-  "unsettled": 68,
+  "unsettled": 59,
   "settled": {
-    "games": 48,
-    "draws": 16,
+    "games": 61,
+    "draws": 17,
     "arms": {
       "base": {
-        "correct": 22,
-        "double_chance_correct": 35,
-        "brier": 0.6450792415297896,
-        "log_loss": 1.067308366301515,
+        "correct": 31,
+        "double_chance_correct": 47,
+        "brier": 0.6053994226428414,
+        "log_loss": 1.0118140510232032,
         "draws_predicted": 0
       },
       "stack": {
-        "correct": 20,
-        "double_chance_correct": 36,
-        "brier": 0.6437211645214989,
-        "log_loss": 1.0641726003892904,
+        "correct": 30,
+        "double_chance_correct": 47,
+        "brier": 0.5984541831795686,
+        "log_loss": 1.001414210432051,
         "draws_predicted": 0
       }
     },
     "stack_minus_base": {
       "correct_1x2": {
-        "delta": -0.041666666666666664,
+        "delta": -0.01639344262295082,
         "ci95": [
-          -0.08955223880597014,
-          0.0
+          -0.07547169811320754,
+          0.05
         ]
       },
       "double_chance": {
-        "delta": 0.020833333333333332,
+        "delta": 0.0,
         "ci95": [
-          0.0,
-          0.08333333333333333
+          -0.046511627906976744,
+          0.0625
         ]
       },
       "brier": {
-        "delta": -0.0013580770082906573,
+        "delta": -0.00694523946327291,
         "ci95": [
-          -0.033000126598661896,
-          0.009756414784282784
+          -0.030999666103004597,
+          0.006634322240385891
         ]
       },
       "log_loss": {
-        "delta": -0.0031357659122245654,
+        "delta": -0.010399840591152619,
         "ci95": [
-          -0.052521964710211734,
-          0.016681895150185574
+          -0.04714596392753006,
+          0.0105096270418758
         ]
       }
     },
-    "match_dates": 5,
+    "match_dates": 6,
     "picks_at_least_75": {
       "base": {
         "all": {
-          "n": 29,
-          "hits": 24,
-          "hit_rate": 0.8275862068965517,
+          "n": 39,
+          "hits": 34,
+          "hit_rate": 0.8717948717948718,
           "ci95": [
-            0.6545156010980476,
-            0.9240214274710877
+            0.7329425662025455,
+            0.9439718246302862
           ]
         },
         "1x2": {
@@ -90,23 +82,23 @@
           "ci95": null
         },
         "double_chance": {
-          "n": 29,
-          "hits": 24,
-          "hit_rate": 0.8275862068965517,
+          "n": 39,
+          "hits": 34,
+          "hit_rate": 0.8717948717948718,
           "ci95": [
-            0.6545156010980476,
-            0.9240214274710877
+            0.7329425662025455,
+            0.9439718246302862
           ]
         }
       },
       "stack": {
         "all": {
-          "n": 26,
-          "hits": 20,
-          "hit_rate": 0.7692307692307693,
+          "n": 35,
+          "hits": 28,
+          "hit_rate": 0.8,
           "ci95": [
-            0.5794844592105632,
-            0.8896615059421671
+            0.6410838693433439,
+            0.8995755352620137
           ]
         },
         "1x2": {
@@ -116,12 +108,12 @@
           "ci95": null
         },
         "double_chance": {
-          "n": 26,
-          "hits": 20,
-          "hit_rate": 0.7692307692307693,
+          "n": 35,
+          "hits": 28,
+          "hit_rate": 0.8,
           "ci95": [
-            0.5794844592105632,
-            0.8896615059421671
+            0.6410838693433439,
+            0.8995755352620137
           ]
         }
       }
@@ -130,26 +122,26 @@
   "picks_at_least_75_by_league": {
     "EN1": {
       "base": {
-        "n": 12,
-        "hits": 10,
-        "hit_rate": 0.8333333333333334,
+        "n": 13,
+        "hits": 11,
+        "hit_rate": 0.8461538461538461,
         "ci95": [
-          0.5519691377470266,
-          0.9530348578161463
+          0.5776536898051745,
+          0.9567418216419186
         ]
       },
       "stack": {
-        "n": 10,
-        "hits": 9,
-        "hit_rate": 0.9,
+        "n": 11,
+        "hits": 10,
+        "hit_rate": 0.9090909090909091,
         "ci95": [
-          0.5958499732047615,
-          0.9821237869049271
+          0.6226415635484043,
+          0.9837678271141151
         ]
       },
       "paired": {
-        "n": 8,
-        "both_hit": 6,
+        "n": 9,
+        "both_hit": 7,
         "only_base": 0,
         "only_stack": 2,
         "neither": 0
@@ -157,27 +149,27 @@
     },
     "EN2": {
       "base": {
-        "n": 14,
-        "hits": 11,
-        "hit_rate": 0.7857142857142857,
+        "n": 23,
+        "hits": 20,
+        "hit_rate": 0.8695652173913043,
         "ci95": [
-          0.524107694133997,
-          0.9242861328730683
+          0.6787251772990404,
+          0.9546234090636876
         ]
       },
       "stack": {
-        "n": 13,
-        "hits": 8,
-        "hit_rate": 0.6153846153846154,
+        "n": 21,
+        "hits": 15,
+        "hit_rate": 0.7142857142857143,
         "ci95": [
-          0.355228915126657,
-          0.8229029220223743
+          0.5004361928391441,
+          0.8618613704787788
         ]
       },
       "paired": {
-        "n": 10,
-        "both_hit": 7,
-        "only_base": 2,
+        "n": 18,
+        "both_hit": 14,
+        "only_base": 3,
         "only_stack": 0,
         "neither": 1
       }
