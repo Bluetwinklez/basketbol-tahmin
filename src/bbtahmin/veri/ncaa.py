@@ -12,7 +12,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from http.client import HTTPException
 from urllib.parse import urlencode
@@ -294,6 +294,8 @@ class Archive:
     teams: dict  # season: its Division I rows of /teams
     waiting: list  # games of the last window that have no usable final yet
     updated: pd.Timestamp
+    # Newest season: its other rows of /teams. Their names tell a lower-division game from a failed name match.
+    outsiders: dict = field(default_factory=dict)
 
 
 def season_of(now):
@@ -342,10 +344,12 @@ def sift(rows, teams, season, seen):
 
 
 def season_teams(client, season):
+    """Rows of the Division I teams, and of all other teams."""
     rows = client.get("/teams", season=season)
-    members = division_one(rows, season)
-    return [{name: value for name, value in row.items() if isinstance(value, (str, int))}
-            for row in rows if row["id"] in members]
+    members, parts = division_one(rows, season), ([], [])
+    for row in rows:
+        parts[row["id"] not in members].append({name: value for name, value in row.items() if isinstance(value, (str, int))})
+    return parts
 
 
 def merge_finals(games, new):
@@ -370,12 +374,14 @@ def update(client, archive, now):
     """The archive with the finals of one ranged call merged in, and counts that are safe to publish."""
     window, season = update_window(archive, now), season_of(now)
     if window is None:
-        archive = Archive(archive.games, archive.teams, [], now)
+        archive = Archive(archive.games, archive.teams, [], now, archive.outsiders)
         return archive, facts(archive, now, 0, 0, Counter())
     rows = fetch_window(client, "/games", season, *window, GAME_FIELDS)
-    teams, games, changed = archive.teams, archive.games, 0
-    if rows and season not in teams:
-        teams = {**teams, season: season_teams(client, season)}
+    teams, outsiders, games, changed = archive.teams, archive.outsiders, archive.games, 0
+    # An archive from before outsiders were kept asks once more.
+    if rows and (season not in teams or season not in outsiders):
+        members, others = season_teams(client, season)
+        teams, outsiders = {**teams, season: teams.get(season, members)}, {season: others}
     finals, waiting, defects = sift(rows, {row["id"] for row in teams.get(season, [])}, season, set())
     if finals:
         frame, _ = games_frame({season: finals}, {season: {row["id"] for row in teams[season]}})
@@ -385,7 +391,7 @@ def update(client, archive, now):
     undone = {row["id"] for row in rows if type(row["id"]) is int and f"{CODE}_{row['id']}" in stored} - usable
     waiting = [row for row in waiting if row["id"] not in undone]
     new = len(games) - len(archive.games)
-    archive = Archive(games, teams, waiting, now)
+    archive = Archive(games, teams, waiting, now, outsiders)
     return archive, facts(archive, now, new, changed + len(undone), defects)
 
 
@@ -399,16 +405,17 @@ def rebuild_calls(now):
 
 def rebuild(client, now):
     """The whole archive from the source, without lines."""
-    teams, finals, waiting, defects, seen = {}, {}, [], Counter(), set()
+    teams, outsiders, finals, waiting, defects, seen = {}, {}, {}, [], Counter(), set()
     for season in live_seasons(now):
         rows = fetch_windows(client, "/games", season, now, GAME_FIELDS)
         if rows:
-            teams[season] = season_teams(client, season)
+            teams[season], others = season_teams(client, season)
+            outsiders = {season: others}
             finals[season], waiting, found = sift(rows, {row["id"] for row in teams[season]}, season, seen)
             defects += found
         if season < season_of(now) and len(finals.get(season, [])) < MIN_SEASON_GAMES:
             raise SourceError(f"/games {label(season)}: too few finals for a completed season")
     games, _ = games_frame(finals, {season: {row["id"] for row in rows} for season, rows in teams.items()})
     waiting = [row for row in waiting if now - MAX_BACK <= parse_time(row["startDate"]) < now + LOOK_AHEAD]
-    archive = Archive(games, teams, waiting, now)
+    archive = Archive(games, teams, waiting, now, outsiders)
     return archive, facts(archive, now, len(games), 0, defects)

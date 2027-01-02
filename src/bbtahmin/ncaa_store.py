@@ -65,7 +65,8 @@ def open_(blob, key, name="archive"):
 def pack(archive):
     table, out = io.BytesIO(), io.BytesIO()
     archive.games[COLUMNS].to_parquet(table, index=False)
-    facts = dict(updated=archive.updated.isoformat(), teams=archive.teams, waiting=archive.waiting)
+    facts = dict(updated=archive.updated.isoformat(), teams=archive.teams, waiting=archive.waiting,
+                 outsiders=archive.outsiders)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as file:
         file.writestr("games.parquet", table.getvalue())
         file.writestr("facts.json", json.dumps(facts))
@@ -82,6 +83,8 @@ def defect(archive):
         ncaa.division_one(rows, season)
     if set(games.sezon) - {ncaa.label(season) for season in archive.teams} or archive.updated.utcoffset() is None:
         return "seasons"
+    if any(type(row["id"]) is not int for rows in archive.outsiders.values() for row in rows):
+        return "other teams"
     if any(ncaa.structure_defect(row, row.get("season"), seen) for row in archive.waiting):
         return "waiting games"
     return None
@@ -94,7 +97,8 @@ def unpack(raw):
             facts = json.loads(file.read("facts.json"))
         games["tarih_utc"] = games.tarih_utc.dt.tz_convert("UTC").dt.as_unit("ns")
         archive = ncaa.Archive(games, {int(season): rows for season, rows in facts["teams"].items()},
-                               facts["waiting"], pd.Timestamp(facts["updated"]))
+                               facts["waiting"], pd.Timestamp(facts["updated"]),
+                               {int(season): rows for season, rows in facts.get("outsiders", {}).items()})
         problem = defect(archive)
     except Exception:  # Its message could quote a row.
         problem = "format"

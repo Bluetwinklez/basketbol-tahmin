@@ -16,6 +16,7 @@ SPEC = importlib.util.spec_from_file_location("ncaa_daily", ROOT / "scripts/ncaa
 daily = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(daily)
 
+ODDS = ROOT / "data/observations/odds"
 KEY = "synthetic-test-key-" + "x" * 32
 NOW = pd.Timestamp("2027-01-10T14:00Z")
 DAY = pd.Timedelta(days=1)
@@ -185,7 +186,7 @@ def test_count_survives_a_lost_refresh_and_a_lost_cache(place):
     assert daily.reserve(work, ledger, KEY, NOW)[0] == "update"
     assert json.loads((work / "public/budget.json").read_text(encoding="utf-8"))["calls"] == 85 + 2 * ncaa.UPDATE_CALLS
     # Published, then the cache is lost.
-    daily.accept(work / "public", ledger, NOW)
+    daily.accept(work / "public", ledger, ODDS, ROOT, NOW)
     (work / "budget/budget.bin").unlink()
     assert store.load_budget(ledger / "budget.json", work / "budget/budget.bin", KEY, NOW)[0].calls == 101
     # An unreadable copy does not reset the other one; without any copy nothing runs.
@@ -286,6 +287,16 @@ def test_between_seasons_nothing_is_asked():
     assert [item[:2] for item in source.asked] == [("/games", 2028), ("/teams", 2028)] and counts["new_finals"] == 1
 
 
+def test_archive_without_the_other_teams_asks_for_them_once():
+    made = archive()
+    assert [row["id"] for row in made.outsiders[2027]] == [1] and 1 not in {row["id"] for row in made.teams[2027]}
+    made.outsiders = {}
+    teams = made.teams
+    for asked in (["/games", "/teams"], ["/games"]):
+        made, _ = ncaa.update(source := Source(game(50, NOW - DAY)), made, NOW)
+        assert [item[0] for item in source.asked] == asked and made.teams == teams and 2027 in made.outsiders
+
+
 def test_one_defective_row_is_left_out_and_many_stop_the_update():
     made = archive()
     bad = [game(80 + i, NOW - DAY, status="finished") for i in range(7)]
@@ -307,23 +318,22 @@ def test_accept_takes_only_checked_counts(tmp_path):
     daily.write(ledger, "budget.json", budget(200, (NOW - DAY).isoformat()).text())
     daily.write(source, "budget.json", budget(93).text())
     daily.write_status(source, daily.status(NOW, "updated"))
-    daily.write(source, "extra.json", "{}")
-    daily.accept(source, ledger, NOW)
+    daily.accept(source, ledger, ODDS, ROOT, NOW)
     # An artifact of an older attempt lowers neither the count nor the status.
     assert store.Budget.parse((ledger / "budget.json").read_text(encoding="utf-8"), NOW) == budget(200, (NOW - DAY).isoformat())
     daily.write_status(source, daily.status(NOW - DAY, "failed"))
-    daily.accept(source, ledger, NOW)
-    assert sorted(path.name for path in ledger.iterdir()) == ["budget.json", "latest.json"]
+    daily.accept(source, ledger, ODDS, ROOT, NOW)
+    assert sorted(path.name for path in ledger.iterdir()) == ["budget.json", "latest.json", "latest.md"]
     before = (ledger / "latest.json").read_bytes()
     assert json.loads(before)["status"] == "updated"
     for bad in (dict(status="Secretville"), dict(new_finals="80-70"), dict(team="Secretville"), dict(calls=-1),
                 dict(checked_at_utc="2027-01-12T00:00:00+00:00"), dict(last_success_utc=5)):
         daily.write(source, "latest.json", json.dumps(daily.status(NOW, "updated") | bad))
         with pytest.raises(store.StoreError, match="malformed"):
-            daily.accept(source, ledger, NOW)
+            daily.accept(source, ledger, ODDS, ROOT, NOW)
     (source / "latest.json").unlink()
     with pytest.raises(store.StoreError, match="missing"):
-        daily.accept(source, ledger, NOW)
+        daily.accept(source, ledger, ODDS, ROOT, NOW)
     assert (ledger / "latest.json").read_bytes() == before
 
 
@@ -347,7 +357,7 @@ REFRESH = WORKFLOW.split("\n  refresh:\n")[1].split("\n  publish:\n")[0]
 
 
 def test_job_keeps_the_key_and_the_rows_inside():
-    assert WORKFLOW.count("secrets.") == JOB.count("secrets.CBBD_API_KEY") == 2
+    assert WORKFLOW.count("secrets.") == JOB.count("secrets.CBBD_API_KEY") == 3
     assert "github.ref == 'refs/heads/main'" in JOB and "permissions:" not in JOB and ": write" not in JOB
     steps = re.split(r"\n      - ", JOB)
     for step in steps:
@@ -356,10 +366,10 @@ def test_job_keeps_the_key_and_the_rows_inside():
         if "actions/cache" in step:
             assert re.search(r"path: \$\{\{ runner\.temp \}\}/ncaa/(archive|budget)\n", step)
         if "upload-artifact" in step:
-            paths = re.search(r"path: \|\n((?: {12}.+\n)+)", step)[1].split("\n")
-            assert [path.rsplit("/", 2)[1:] for path in paths if path] == [["public", "budget.json"],
-                                                                          ["public", "latest.json"]]
-    order = [JOB.index(text) for text in ("id: ncaa_reserve", "id: ncaa_confirm", "id: ncaa_fetch")]
+            assert re.findall(r"path: (.+)", step) == ["${{ runner.temp }}/ncaa/public"]
+    order = [JOB.index(text) for text in ("id: ncaa_reserve", "id: ncaa_confirm", "id: ncaa_fetch",
+                                            "key: ncaa-archive-v1-${{ github.run_id }}-${{ github.run_attempt }}\n      # After",
+                                            "id: ncaa_forecast", "upload-artifact")]
     assert order == sorted(order) and "lookup-only: true" in JOB and "fail-on-cache-miss: true" in JOB
     assert "steps.ncaa_confirm.outcome == 'success'" in JOB.split("id: ncaa_fetch")[1]
 
@@ -369,7 +379,7 @@ def test_job_cannot_hold_back_the_refresh():
     assert "if: ${{ !cancelled() && needs.gate.outputs.needed != 'false' }}" in REFRESH
     assert "continue-on-error: true" in JOB.split("steps:")[0]
     limits = [int(text) for text in re.findall(r"timeout-minutes: (\d+)", JOB)]
-    assert len(limits) == 1 + len(re.split(r"\n      - ", JOB)) - 1 and sum(limits[1:]) < limits[0] <= 25
+    assert len(limits) == 1 + len(re.split(r"\n      - ", JOB)) - 1 and sum(limits[1:]) < limits[0] <= 30
     steps = {step.split("id: ")[1].split()[0]: step for step in REFRESH.split("      - name: ") if "        id: " in step}
     for name in ("ncaa_counts", "ncaa_accept"):
         assert "continue-on-error: true" in steps[name] and "timeout-minutes: 2" in steps[name]
